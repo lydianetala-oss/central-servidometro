@@ -4511,9 +4511,112 @@ _____________________________________________
 </script>
  <!-- GA4 Servidômetro: Central 5 Abas (Tela Cheia + Eventos Anônimos LGPD) -->
   <script>
-    ... (código colado aqui) ...
-  </script>
-</body>
-</html> 
+  (function () {
+    var GA_ID = 'G-M0BZ2X91R9';
+    var emTelaCheia = false;
+    try { emTelaCheia = (window.self === window.top); } catch (e) { emTelaCheia = false; }
+
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    window.gtag = gtag;
+    gtag('js', new Date());
+    gtag('config', GA_ID, { send_page_view: emTelaCheia });
+
+    function enviarEvento(nome) {
+      try { gtag('event', nome); } catch (e) {}
+    }
+
+    var mapaAbas = {
+      'tab-prog': 'serv_aba_1_progressao',
+      'tab-aud': 'serv_aba_2_contracheque',
+      'tab-abo': 'serv_aba_3_abono',
+      'tab-apo': 'serv_aba_4_aposentadoria',
+      'tab-con': 'serv_aba_5_direitos_pad'
+    };
+
+    var mapaForms = {
+      'prog_form': 'serv_simular_progressao',
+      'aud_form': 'serv_simular_contracheque',
+      'abo_form': 'serv_simular_abono',
+      'apo_form': 'serv_simular_aposentadoria'
+    };
+
+    var mapaBotoes = {
+      'prog_btnPdfTopo': 'serv_pdf_progressao',
+      'prog_btnPdfBase': 'serv_pdf_progressao',
+      'prog_btnPdfAba': 'serv_pdf_progressao',
+      'aud_btnPdfTopo': 'serv_pdf_contracheque',
+      'aud_btnPdfBase': 'serv_pdf_contracheque',
+      'aud_btnPdfAba': 'serv_pdf_contracheque',
+      'abo_btnPdfTopo': 'serv_pdf_abono',
+      'abo_btnPdfBase': 'serv_pdf_abono',
+      'abo_btnPdfAba': 'serv_pdf_abono',
+      'apo_btnPdfTopo': 'serv_pdf_aposentadoria',
+      'apo_btnPdfBase': 'serv_pdf_aposentadoria',
+      'apo_btnPdfAba': 'serv_pdf_aposentadoria',
+      'aud_btnCopiarSei': 'serv_sei_tema163',
+      'abo_btnCopiarSei': 'serv_sei_tema888',
+      'apo_btnCopiarSei': 'serv_sei_tema334'
+    };
+
+    var mapaCategorias = {
+      'PAD_SINDICANCIA': 'serv_cat_pad_sindicancia',
+      'DIREITOS_ESTATUTO': 'serv_cat_direitos_estatuto',
+      'LOTACAO_CARTORIO': 'serv_cat_lotacao_interior',
+      'CARREIRA_PREV': 'serv_cat_carreira_prev'
+    };
+
+    document.addEventListener('submit', function (e) {
+      if (e.target && mapaForms[e.target.id]) {
+        enviarEvento(mapaForms[e.target.id]);
+      }
+    }, true);
+
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('button');
+      if (!btn) return;
+
+      if (mapaAbas[btn.id]) {
+        enviarEvento(mapaAbas[btn.id]);
+        return;
+      }
+      if (mapaBotoes[btn.id]) {
+        enviarEvento(mapaBotoes[btn.id]);
+        return;
+      }
+
+      var cat = btn.getAttribute('data-con-cat');
+      if (cat && mapaCategorias[cat]) {
+        enviarEvento(mapaCategorias[cat]);
+        return;
+      }
+
+      var termo = btn.getAttribute('data-con-termo');
+      if (termo) {
+        var slug = termo
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '_')
+          .replace(/^_|_$/g, '');
+        enviarEvento('serv_tag_' + slug.substring(0, 28));
+        return;
+      }
+
+      if (btn.closest('#con_listaCards')) {
+        if (btn.classList.contains('btn-pdf') || btn.textContent.indexOf('PDF') !== -1) {
+          enviarEvento('serv_pdf_nota_tecnica');
+        } else if (btn.closest('.minuta-drawer') && btn.classList.contains('btn-sei')) {
+          enviarEvento('serv_peca_pjecor');
+        }
+      }
+    });
+  })();
+</script>
 </body>
 </html>
