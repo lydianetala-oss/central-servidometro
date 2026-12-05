@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Painel Servidômetro — Simulador de Planejamento Financeiro, Viabilidade de Comissão e Consignados (TJAM)</title>
+  <title>Servidômetro — Planejador de GAQ, EJUD e Produtividade (PCCS/TJAM)</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     :root {
@@ -20,11 +20,11 @@
       --red-700: #b91c1c;
       --red-600: #dc2626;
       --amber-800: #92400e;
+      --amber-600: #d97706;
+      --blue-700: #1d4ed8;
     }
 
-    :where(html, body) *,
-    :where(html, body) *::before,
-    :where(html, body) *::after {
+    *, *::before, *::after {
       box-sizing: border-box;
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
@@ -32,74 +32,69 @@
     html, body {
       margin: 0;
       padding: 4px;
-      background-color: transparent;
+      background: transparent;
       color: var(--slate-900);
       line-height: 1.5;
       overflow-x: hidden;
     }
 
-    button:focus-visible,
-    input:focus-visible,
-    select:focus-visible,
-    textarea:focus-visible {
-      outline: 2px solid #2563eb;
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--blue-700);
       outline-offset: 2px;
     }
 
-    .container {
+    .app-wrap {
       max-width: 980px;
       margin: 0 auto;
       background: #ffffff;
       border-radius: 12px;
-      box-shadow: 0 3px 16px rgba(6, 26, 64, 0.12);
       border: 1px solid var(--slate-200);
+      box-shadow: 0 3px 16px rgba(6, 26, 64, 0.12);
       overflow: hidden;
     }
 
     .header {
       background: var(--navy);
       color: #ffffff;
-      padding: 22px 20px 18px;
+      padding: 20px 18px 16px;
       text-align: center;
       border-bottom: 4px solid var(--gold);
     }
 
-    .logo-wrapper {
+    .logo-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .logo-title {
-      font-size: 25px;
+      font-size: 24px;
       font-weight: 800;
       letter-spacing: 2px;
-      margin: 4px 0 2px;
-      line-height: 1.1;
+      margin: 3px 0 2px;
     }
 
-    .logo-subtitle {
-      font-size: 11px;
+    .logo-sub {
+      font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.4px;
       color: var(--gold);
       text-transform: uppercase;
-      line-height: 1.35;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .header h1 {
       margin: 0 0 4px;
-      font-size: 18px;
+      font-size: 17.5px;
       font-weight: 700;
-      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
       padding-top: 10px;
     }
 
     .header p {
       margin: 0;
-      font-size: 12.5px;
+      font-size: 12px;
       color: #cbd5e1;
     }
 
@@ -108,15 +103,15 @@
       border-bottom: 1px solid #a7f3d0;
       color: #065f46;
       font-size: 12px;
-      padding: 8px 16px;
+      padding: 8px 14px;
       text-align: center;
       font-weight: 500;
     }
 
-    .module-intro {
+    .intro-bar {
       background: #f8fafc;
       border-bottom: 1px solid var(--slate-200);
-      padding: 12px 20px;
+      padding: 11px 18px;
       font-size: 12.5px;
       color: var(--slate-700);
       display: flex;
@@ -126,163 +121,18 @@
       gap: 8px;
     }
 
-    .module-badge {
+    .badge-law {
       background: var(--navy);
       color: var(--gold);
       font-size: 11px;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 99px;
-      letter-spacing: 0.3px;
       white-space: nowrap;
     }
 
-    .form-section {
-      padding: 20px;
-    }
-
-    .preset-box {
-      background: #f8fafc;
-      border: 1px solid var(--slate-200);
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin-bottom: 18px;
-    }
-
-    .preset-title {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--navy);
-      letter-spacing: 0.4px;
-      margin: 0 0 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .btn-mini {
-      background: var(--navy);
-      color: #ffffff;
-      border: none;
-      border-radius: 6px;
-      padding: 7px 12px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-mini:hover {
-      background: var(--navy-light);
-    }
-
-    .group-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 9px 14px;
-      border-radius: 8px;
-      margin: 16px 0 12px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .group-a { background: #dcfce7; color: var(--green-700); border-left: 4px solid var(--green-600); }
-    .group-b { background: #fef3c7; color: var(--amber-800); border-left: 4px solid #d97706; }
-    .group-c { background: #fee2e2; color: var(--red-700); border-left: 4px solid var(--red-600); }
-    .group-info { background: #eff6ff; color: #1e40af; border-left: 4px solid #2563eb; }
-
-    .risk-tag {
-      font-size: 10.5px;
-      padding: 2px 8px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.88);
-      font-weight: 700;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 12px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .field label {
-      font-size: 12.5px;
-      font-weight: 600;
-      margin-bottom: 5px;
-      color: var(--navy);
-    }
-
-    .field small {
-      font-size: 11px;
-      color: var(--slate-500);
-      margin-top: 3px;
-    }
-
-    .field select,
-    .field input {
-      padding: 9px 11px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 16px;
-      color: var(--slate-900);
-      background-color: #ffffff;
-    }
-
-    @media (min-width: 768px) {
-      .field select,
-      .field input {
-        font-size: 14px;
-      }
-    }
-
-    .field select:disabled,
-    .field input:disabled {
-      background-color: var(--slate-100);
-      color: var(--slate-500);
-      cursor: not-allowed;
-    }
-
-    .checks-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 10px;
-      margin: 10px 0 16px;
-    }
-
-    .checkbox-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      background: var(--slate-100);
-      padding: 11px 13px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      border: 1px solid var(--slate-200);
-    }
-
-    .checkbox-row input {
-      width: 18px;
-      height: 18px;
-      cursor: pointer;
-      flex-shrink: 0;
-      margin-top: 2px;
+    .form-body {
+      padding: 18px;
     }
 
     .alert-msg {
@@ -294,14 +144,217 @@
       border-radius: 6px;
       font-size: 13px;
       font-weight: 600;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 9px 13px;
+      border-radius: 8px;
+      margin: 16px 0 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .sec-head:first-of-type { margin-top: 0; }
+    .sec-blue { background: #eff6ff; color: #1e40af; border-left: 4px solid #2563eb; }
+    .sec-green { background: #dcfce7; color: var(--green-700); border-left: 4px solid var(--green-600); }
+    .sec-amber { background: #fef3c7; color: var(--amber-800); border-left: 4px solid var(--amber-600); }
+    .sec-navy { background: #f1f5f9; color: var(--navy); border-left: 4px solid var(--navy); }
+
+    .sec-tag {
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.9);
+      font-weight: 700;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .field label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .field small {
+      font-size: 11px;
+      color: var(--slate-500);
+      margin-top: 3px;
+    }
+
+    .field select, .field input {
+      padding: 9px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 16px;
+      color: var(--slate-900);
+      background: #ffffff;
+    }
+
+    @media (min-width: 768px) {
+      .field select, .field input { font-size: 13.5px; }
+    }
+
+    .check-strip {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      margin-bottom: 12px;
+    }
+
+    .check-strip input {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Certificados EJUD */
+    .cert-box {
+      background: #f8fafc;
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .cert-row {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr 0.7fr 1.1fr 1.6fr auto;
+      gap: 7px;
+      align-items: center;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--slate-200);
+    }
+
+    .cert-row:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    @media (max-width: 760px) {
+      .cert-row {
+        grid-template-columns: 1fr 1fr;
+        background: #ffffff;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid var(--slate-200);
+      }
+      .cert-row .c-nome, .cert-row .c-aloc { grid-column: 1 / -1; }
+    }
+
+    .cert-row input, .cert-row select {
+      padding: 7px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 13px;
+      width: 100%;
+      background: #ffffff;
+    }
+
+    .btn-del {
+      background: #fee2e2;
+      color: var(--red-700);
+      border: 1px solid #fca5a5;
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-add {
+      background: #ffffff;
+      color: var(--navy);
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-add:hover { background: var(--slate-100); }
+
+    /* Slider Produtividade */
+    .slider-panel {
+      background: #f8fafc;
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .quick-pcts {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .pct-chip {
+      background: #e2e8f0;
+      color: var(--navy);
+      border: none;
+      border-radius: 5px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pct-chip:hover { background: #cbd5e1; }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--navy);
+      cursor: pointer;
     }
 
     .btn-group {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
     .btn {
@@ -311,144 +364,180 @@
       border: none;
       border-radius: 8px;
       font-size: 13.5px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       text-align: center;
-      transition: background-color 0.15s ease;
+      transition: background 0.15s ease;
     }
 
-    .btn-primary { background-color: var(--navy); color: #ffffff; }
-    .btn-primary:hover { background-color: var(--navy-light); }
-    .btn-secondary { background-color: var(--slate-200); color: var(--slate-900); }
-    .btn-secondary:hover { background-color: #cbd5e1; }
-    .btn-pdf { background-color: var(--red-700); color: #ffffff; }
-    .btn-pdf:hover { background-color: #991b1b; }
-    .btn-sei { background-color: var(--green-700); color: #ffffff; }
-    .btn-sei:hover { background-color: #14532d; }
+    .btn-primary { background: var(--navy); color: #ffffff; }
+    .btn-primary:hover { background: var(--navy-light); }
+    .btn-secondary { background: var(--slate-200); color: var(--slate-900); }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-pdf { background: var(--red-700); color: #ffffff; }
+    .btn-pdf:hover { background: #991b1b; }
+    .btn-sei { background: var(--green-700); color: #ffffff; }
+    .btn-sei:hover { background: #14532d; }
 
-    .result-section {
+    /* Resultados */
+    .res-wrap {
       display: none;
-      padding: 0 20px 24px;
+      padding: 0 18px 22px;
     }
 
     .divider {
       height: 1px;
       background: var(--slate-200);
-      margin: 0 0 18px;
+      margin: 0 0 16px;
     }
 
     .status-banner {
       padding: 14px 16px;
       border-radius: 8px;
-      margin-bottom: 18px;
-      font-size: 14px;
-      font-weight: 600;
+      margin-bottom: 16px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
       gap: 10px;
     }
 
-    .badge-green { background: #dcfce7; color: var(--green-700); border-left: 5px solid var(--green-600); }
-    .badge-yellow { background: #fef3c7; color: var(--amber-800); border-left: 5px solid #d97706; }
-    .badge-red { background: #fee2e2; color: #991b1b; border-left: 5px solid var(--red-600); }
+    .b-green { background: #dcfce7; color: var(--green-700); border-left: 5px solid var(--green-600); }
+    .b-amber { background: #fef3c7; color: var(--amber-800); border-left: 5px solid var(--amber-600); }
+    .b-red { background: #fee2e2; color: #991b1b; border-left: 5px solid var(--red-600); }
 
-    .comparison-grid {
+    .meters-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 13px;
       margin-bottom: 18px;
     }
 
-    .box {
+    .card-box {
       border: 1px solid var(--slate-200);
       border-radius: 10px;
-      padding: 15px;
+      padding: 14px;
       background: #f8fafc;
     }
 
-    .box.highlight { background: #eff6ff; border-color: #93c5fd; }
-    .box.highlight-danger { background: #fef2f2; border-color: #fca5a5; }
-    .box.highlight-ok { background: #f0fdf4; border-color: #86efac; }
-    .box.highlight-warn { background: #fffbeb; border-color: #fcd34d; }
-
-    .box h3 {
-      margin: 0 0 10px;
-      font-size: 13px;
+    .card-box h3 {
+      margin: 0 0 8px;
+      font-size: 12.5px;
       text-transform: uppercase;
-      color: var(--slate-500);
-      letter-spacing: 0.5px;
-    }
-
-    .box.highlight h3 {
       color: var(--navy);
+      letter-spacing: 0.4px;
     }
 
-    .val-row {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 7px;
-      font-size: 13.5px;
-      gap: 8px;
-    }
-
-    .val-row.total {
-      border-top: 1px dashed #cbd5e1;
-      padding-top: 8px;
-      margin-top: 8px;
-      font-weight: 700;
-      font-size: 14.5px;
-      color: var(--navy);
-    }
-
-    .pill {
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      display: inline-block;
-      margin-top: 6px;
-    }
-
-    .pill-green { background: var(--green-600); color: #ffffff; }
-    .pill-red { background: var(--red-600); color: #ffffff; }
-    .pill-blue { background: #2563eb; color: #ffffff; }
-    .pill-amber { background: #d97706; color: #ffffff; }
-
-    .meter-wrap {
-      margin: 10px 0 6px;
+    .progress-track {
+      height: 10px;
       background: #e2e8f0;
       border-radius: 99px;
-      height: 10px;
       overflow: hidden;
+      margin: 8px 0;
     }
 
-    .meter-bar {
+    .progress-fill {
       height: 100%;
       width: 0%;
       transition: width 0.3s ease;
     }
 
-    .req-list {
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.8px;
+      margin-bottom: 5px;
+      gap: 8px;
+    }
+
+    .kv-row.total {
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 7px;
+      margin-top: 7px;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--navy);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 5px;
+    }
+
+    .p-green { background: #dcfce7; color: var(--green-700); }
+    .p-amber { background: #fef3c7; color: var(--amber-800); }
+    .p-red { background: #fee2e2; color: var(--red-700); }
+    .p-blue { background: #dbeafe; color: #1e40af; }
+
+    .sub-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 16px 0 8px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-bottom: 16px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.3px;
+    }
+
+    .data-table th, .data-table td {
+      border: 1px solid var(--slate-200);
+      padding: 8px 9px;
+      text-align: left;
+    }
+
+    .data-table th {
+      background: var(--slate-100);
+      color: var(--navy);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .row-total {
+      background: #eff6ff;
+      font-weight: 700;
+    }
+
+    .diag-box {
       background: #fffbeb;
       border: 1px solid #fde68a;
       border-radius: 8px;
-      padding: 14px 18px;
-      margin-bottom: 18px;
-      font-size: 13px;
+      padding: 13px 16px;
+      margin-bottom: 16px;
+      font-size: 12.8px;
     }
 
-    .req-list h4 { margin: 0 0 8px; color: var(--amber-800); font-size: 13.5px; }
-    .req-list ul { margin: 0; padding-left: 18px; color: #78350f; }
-    .req-list li { margin-bottom: 6px; }
+    .diag-box h4 {
+      margin: 0 0 7px;
+      color: var(--amber-800);
+      font-size: 13.5px;
+    }
+
+    .diag-box ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #78350f;
+    }
+
+    .diag-box li { margin-bottom: 5px; }
 
     .sei-box {
       background: #f0fdf4;
       border: 2px solid #86efac;
       border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 20px;
+      padding: 15px;
+      margin-bottom: 18px;
     }
 
     .sei-box h4 {
@@ -457,112 +546,49 @@
       color: var(--green-700);
     }
 
-    .sei-helper {
-      font-size: 12px;
-      color: var(--slate-700);
-      margin: 0 0 12px;
-    }
-
     .sei-textarea {
       display: none;
       width: 100%;
-      min-height: 250px;
-      padding: 12px;
-      margin-top: 12px;
+      min-height: 230px;
+      margin-top: 10px;
+      padding: 11px;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
       font-family: 'Consolas', 'Courier New', monospace;
-      font-size: 12.5px;
-      line-height: 1.5;
-      color: var(--slate-900);
+      font-size: 12px;
+      line-height: 1.45;
       background: #ffffff;
+      color: var(--slate-900);
       resize: vertical;
     }
 
-    .copy-feedback {
+    .copy-msg {
       display: none;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--green-700);
       margin-top: 8px;
-    }
-
-    .section-subtitle {
-      margin: 18px 0 10px;
-      color: var(--navy);
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .table-responsive {
-      overflow-x: auto;
-    }
-
-    .timeline-table {
-      width: 100%;
-      border-collapse: collapse;
       font-size: 12.5px;
-      margin-bottom: 18px;
-    }
-
-    .timeline-table th,
-    .timeline-table td {
-      border: 1px solid var(--slate-200);
-      padding: 8px 9px;
-      text-align: left;
-    }
-
-    .timeline-table th {
-      background: var(--slate-100);
-      color: var(--navy);
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .row-selected {
-      background-color: #eff6ff;
-    }
-
-    .chip-green {
-      background: #dcfce7;
+      font-weight: 700;
       color: var(--green-700);
-      padding: 2px 7px;
-      border-radius: 4px;
-      font-weight: 700;
-      font-size: 11px;
-      white-space: nowrap;
     }
 
-    .chip-amber {
-      background: #fef3c7;
-      color: var(--amber-800);
-      padding: 2px 7px;
-      border-radius: 4px;
-      font-weight: 700;
-      font-size: 11px;
-      white-space: nowrap;
-    }
-
-    .chip-red {
-      background: #fee2e2;
-      color: var(--red-700);
-      padding: 2px 7px;
-      border-radius: 4px;
-      font-weight: 700;
-      font-size: 11px;
-      white-space: nowrap;
-    }
-
-    .footer-note {
+    .footer {
       font-size: 11px;
       color: var(--slate-500);
       text-align: center;
-      padding: 14px 20px;
+      padding: 13px 16px;
       background: var(--slate-100);
       border-top: 1px solid var(--slate-200);
     }
 
-    /* Portão de Acesso Rotativo + Captação */
+    @media print {
+      *, *::before, *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body { background: #ffffff; padding: 0; }
+      .app-wrap { border: none; box-shadow: none; max-width: 100%; }
+      .privacy-bar, .btn-group, .btn-add, .btn-del { display: none !important; }
+    }
+    /* Portão de Acesso Rotativo + Captação Servidômetro (LGPD) */
     .serv-gate-overlay {
       position: fixed;
       inset: 0;
@@ -735,22 +761,17 @@
     }
 
     @media print {
-      :where(html, body) * {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-      body { background: #ffffff; padding: 0; }
-      .container { box-shadow: none; border: none; max-width: 100%; }
-      .privacy-bar, .btn-group, .cta-campanha, .serv-gate-overlay { display: none !important; }
+      .serv-gate-overlay { display: none !important; }
+      body:has(#serv_gate_overlay) .app-wrap { display: none !important; }
     }
   </style>
 </head>
 <body>
 
-<main class="container">
+<main class="app-wrap">
   <header class="header">
-    <div class="logo-wrapper">
-      <svg width="120" height="68" viewBox="0 0 220 125" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logotipo Projeto Servidômetro">
+    <div class="logo-wrap">
+      <svg width="112" height="64" viewBox="0 0 220 125" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logotipo Servidômetro">
         <path d="M 38 110 A 74 74 0 0 1 60 54" fill="none" stroke="#00b87c" stroke-width="13"/>
         <path d="M 67 48 A 74 74 0 0 1 153 48" fill="none" stroke="#f5be2c" stroke-width="13"/>
         <path d="M 160 54 A 74 74 0 0 1 182 110" fill="none" stroke="#f0483e" stroke-width="13"/>
@@ -758,1258 +779,1072 @@
         <circle cx="110" cy="105" r="13" fill="#f5be2c"/>
       </svg>
       <div class="logo-title">SERVIDÔMETRO</div>
-      <div class="logo-subtitle">INTELIGÊNCIA FINANCEIRA, CARREIRA E BLINDAGEM FUNCIONAL</div>
+      <div class="logo-sub">PLANEJAMENTO DE VALORIZAÇÃO FUNCIONAL • PCCS TJAM</div>
     </div>
-    <h1>Simulador de Planejamento Financeiro, Viabilidade de Comissão e Consignados</h1>
-    <p>Lei nº 8.125/2026 (Data-Base 2026) • Lei nº 3.226/2008 (Anexos I, II e III) • LC nº 17/1997 • LC nº 30/2001 • Tema 163/STF</p>
+    <h1>Planejador Integrado de GAQ, Capacitações EJUD e Produtividade (Até 35%)</h1>
+    <p>Lei Estadual nº 3.226/2008 Consolidada • Leis nº 6.897/2024, 7.065/2024 e 8.125/2026 • LC nº 30/2001 • Tema 163/STF</p>
   </header>
 
   <div class="privacy-bar">
-    <strong>Privacidade Garantida (LGPD):</strong> Nenhum valor salarial, despesa ou empréstimo consignado informado sai do seu dispositivo. Processamento 100% local e anônimo.
+    <strong>Privacidade Garantida (LGPD):</strong> Nenhum certificado, salário ou simulação sai do seu dispositivo. Processamento 100% local no navegador.
   </div>
 
-  <div class="module-intro">
-    <span>Analise se vale a pena assumir Cargo em Comissão ou Função Gratificada (tabelas vigentes da Lei nº 8.125/2026) descontando IRRF, perdas de plantão/extras e proteja sua margem de consignados contra risco de exoneração.</span>
-    <span class="module-badge">LEI Nº 8.125/2026 • PCCS TJAM</span>
+  <div class="intro-bar">
+    <span>Simule ganhos brutos e líquidos (IRRF + 14% RPPS), meça quanto falta para o teto de GAQ (20%) e Produtividade (35%) e blinde seus cursos da EJUD contra glosa por <em>bis in idem</em>.</span>
+    <span class="badge-law">ARTS. 17, 20, 27 E 32 PCCS</span>
   </div>
 
-  <form id="fin_form" class="form-section" novalidate>
-    <div id="fin_alert" class="alert-msg" role="alert"></div>
+  <form id="plan_form" class="form-body" novalidate>
+    <div id="plan_alert" class="alert-msg" role="alert"></div>
 
-    <div class="preset-box">
-      <div class="preset-title">
-        <span>Atalho Rápido: Carregar Vencimento Básico + GAJ (20%) + GAQ pela Lei nº 8.125/2026</span>
-        <button type="button" id="fin_btnPreset" class="btn-mini">Recarregar Valores da Tabela</button>
-      </div>
-      <div class="grid-3">
-        <div class="field">
-          <label for="fin_selCarreira">Carreira Efetiva (Art. 4º PCCS / Anexo I)</label>
-          <select id="fin_selCarreira">
-            <option value="CNS">Analista Judiciário / Secretário / Subsecretário (CNS)</option>
-            <option value="CNM" selected>Assistente Judiciário (Nível Médio — CNM)</option>
-            <option value="CNB">Auxiliar Judiciário (Nível Básico — CNB)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="fin_selClasse">Classe e Nível Atual</label>
-          <select id="fin_selClasse"></select>
-        </div>
-        <div class="field">
-          <label for="fin_selQualif">Adicional de Qualificação — GAQ Rápido</label>
-          <select id="fin_selQualif">
-            <option value="0" selected>Sem GAQ / Informar manualmente</option>
-            <option value="0.10">Pós-Graduação (10% do Básico)</option>
-            <option value="0.15">Mestrado (15% do Básico)</option>
-            <option value="0.20">Doutorado (20% do Básico)</option>
-          </select>
-        </div>
-      </div>
+    <!-- BLOCO 1: ENQUADRAMENTO E MARCOS TEMPORAIS -->
+    <div class="sec-head sec-navy">
+      <span>1. Perfil Funcional, Enquadramento Atual vs. Futuro e Marcos Legais</span>
+      <span class="sec-tag">TABELA ANEXA I + ESTÁGIO / CESSÃO</span>
     </div>
 
-    <div class="group-header group-a">
-      <span>1. Remuneração Atual no Cargo Efetivo (Base Estável e Permanente — Anexo I Lei 8.125/2026)</span>
-      <span class="risk-tag">INCIDE 14% AMAZONPREV</span>
-    </div>
-    <div class="grid">
+    <div class="grid-3">
       <div class="field">
-        <label for="fin_venc">Vencimento Básico Efetivo (Art. 24) — R$</label>
-        <input type="number" id="fin_venc" min="0" step="0.01" required>
-        <small>Núcleo permanente irredutível da carreira.</small>
-      </div>
-      <div class="field">
-        <label for="fin_gaj">GAJ 20% (Art. 26, I e § 1º) — R$</label>
-        <input type="number" id="fin_gaj" min="0" step="0.01">
-        <small>20% sobre o vencimento básico efetivo.</small>
-      </div>
-      <div class="field">
-        <label for="fin_gaq">GAQ (10% Pós / 15% Mest. / 20% Dout.) + VPNI/ATS — R$</label>
-        <input type="number" id="fin_gaq" min="0" step="0.01" value="0.00">
-        <small>Vantagens permanentes que sofrem 14% e incorporam.</small>
-      </div>
-      <div class="field">
-        <label for="fin_prod">Gratificação por Produtividade (Art. 32, II) — R$</label>
-        <input type="number" id="fin_prod" min="0" step="0.01" value="0.00">
-        <small>Até 35% (Lei 7.065/24): tributa IRRF, imune aos 14%.</small>
-      </div>
-    </div>
-
-    <div class="checks-grid">
-      <div class="checkbox-row">
-        <input type="checkbox" id="fin_abonoPerm">
-        <label for="fin_abonoPerm">
-          <strong>Já recebo Abono de Permanência (Art. 50, § 4º LC 30/01):</strong> reembolsa 100% da contribuição previdenciária de 14% na folha ativa.
-        </label>
-      </div>
-      <div class="checkbox-row">
-        <input type="checkbox" id="fin_estagioProb">
-        <label for="fin_estagioProb">
-          <strong>Estou em Estágio Probatório (Arts. 14 e 32, § 2º PCCS):</strong> permitido assumir comissão/FG no TJAM, mas veda Gratificação por Produtividade.
-        </label>
-      </div>
-    </div>
-
-    <div class="group-header group-info">
-      <span>2. Cargo em Comissão ou Função Gratificada em Análise (Anexos II e III — Lei nº 8.125/2026)</span>
-      <span class="risk-tag">EXONERÁVEL AD NUTUM • IMUNE AOS 14%</span>
-    </div>
-    <div class="grid">
-      <div class="field">
-        <label for="fin_tipoFuncao">Cargo Comissionado ou Função Gratificada Pretendida</label>
-        <select id="fin_tipoFuncao">
-          <option value="DAS1">PJ-DAS I — Secretário/Direção Sup. I (Integral: R$ 23.724,08 | Opção +65%: R$ 15.420,65)</option>
-          <option value="DAS2">PJ-DAS II — Direção Sup. II / Secretários (Integral: R$ 23.069,67 | Opção +55%: R$ 12.688,32)</option>
-          <option value="DAS3">PJ-DAS III — Direção Sup. III / DSV / DUPJ / AJJEF (Integral: R$ 22.449,91 | Opção +55%: R$ 12.347,45)</option>
-          <option value="DAI" selected>PJ-DAI — Diretor/Assessor Interm. (Integral: R$ 11.724,20 | Opção +55%: R$ 6.448,31)</option>
-          <option value="PJ_ASV">PJ-ASV — Assessor de Juiz de Entrância Final (Integral: R$ 13.760,70)</option>
-          <option value="PJ_AG">PJ-AG — Auxiliar de Gabinete (Integral: R$ 6.021,27)</option>
-          <option value="PJ_AJEI">PJ-AJEI / PJ-ATJ / PJ-AC (Integral: R$ 4.749,56)</option>
-          <option value="FG_5">FG-5 — 60% do PJ-DAS III (+ R$ 13.469,95)</option>
-          <option value="FG_CAI">FG-CAI / FG-AI — 50% do PJ-DAS III (+ R$ 11.224,95)</option>
-          <option value="FG_4">FG-4 — 65% do PJ-DAI (+ R$ 7.620,73)</option>
-          <option value="FG_SCP">FG-SCP — Assistente de Cálculos Judiciais / 60% DAI (+ R$ 7.034,52)</option>
-          <option value="FG_PAC">FG-PAC — Pregoeiro e Agente de Contratação (+ R$ 6.785,10)</option>
-          <option value="FG_3">FG-3 — 50% do PJ-DAI (+ R$ 5.862,10)</option>
-          <option value="FG_ATJEF">FG-ATJEF — Assistente Técnico de Juiz Entrância Final (+ R$ 5.043,33)</option>
-          <option value="FG_CL2">FG-CL2 — Membro da Equipe de Apoio (+ R$ 4.071,05)</option>
-          <option value="FG_2">FG-2 / GFS-2 — Função Gratificada 2 / Social (+ R$ 2.904,21)</option>
-          <option value="FG_1">FG-1 / GFO-3 — Função Gratificada 1 / Operacional (+ R$ 1.482,71)</option>
-          <option value="FG_MANUAL">Substituição Proporcional ou Outra Gratificação — Informar valor</option>
+        <label for="pl_tabela">Tabela Salarial (Anexo I)</label>
+        <select id="pl_tabela">
+          <option value="2026" selected>Vigente — Lei nº 8.125/2026 (Data-Base 2026)</option>
+          <option value="2024">Consolidada Caderno — Lei nº 6.897/2024</option>
         </select>
+        <small>Altera automaticamente todas as 54 referências.</small>
       </div>
       <div class="field">
-        <label for="fin_modoOpcao">Regime de Opção Legal (Art. 29 da Lei nº 3.226/2008)</label>
-        <select id="fin_modoOpcao">
-          <option value="AUTO" selected>Automático (Escolher a opção matematicamente mais vantajosa)</option>
-          <option value="EFETIVO_PCT">Cargo Efetivo + Percentual da Comissão (65% ou 55%)</option>
-          <option value="INTEGRAL_COM">100% da Remuneração Integral do Cargo em Comissão (Art. 29 caput)</option>
+        <label for="pl_carreira">Carreira Efetiva (Art. 4º PCCS)</label>
+        <select id="pl_carreira">
+          <option value="CNS">Nível Superior (CNS) — Analista Judiciário</option>
+          <option value="CNM" selected>Nível Médio (CNM) — Assistente Judiciário</option>
+          <option value="CNB">Nível Básico (CNB) — Auxiliar Judiciário</option>
         </select>
-        <small>Em CNB/CNM iniciais, 100% de DAS pode superar Efetivo + 55%.</small>
+        <small>Vencimento básico + GAJ automática de 20%.</small>
       </div>
       <div class="field">
-        <label for="fin_valorFgManual">Valor Bruto da Substituição / Outra Gratificação — R$</label>
-        <input type="number" id="fin_valorFgManual" min="0" step="0.01" value="0.00" disabled>
-        <small>Habilitado ao selecionar "Substituição Proporcional ou Outra Gratificação".</small>
+        <label for="pl_posAtual">Classe e Nível Atual</label>
+        <select id="pl_posAtual"></select>
+        <small id="pl_lblVencAtual">Vencimento Básico Atual: -</small>
       </div>
     </div>
 
-    <div class="group-header group-b">
-      <span>3. Auxílios Indenizatórios (Anexo IV Lei 8.125/2026), Trocas Salariais e Carga Horária Real</span>
-      <span class="risk-tag">CUSTO DE OPORTUNIDADE</span>
-    </div>
-    <div class="grid">
+    <div class="grid-3">
       <div class="field">
-        <label for="fin_auxAlim">Auxílio-Alimentação Mensal (Isento) — R$</label>
-        <input type="number" id="fin_auxAlim" min="0" step="0.01" value="2660.10">
-        <small>Valor de referência Anexo IV (Lei 8.125/2026) • Jornada 30h.</small>
+        <label for="pl_posFutura">Classe e Nível Alvo p/ Projeção Futura</label>
+        <select id="pl_posFutura"></select>
+        <small id="pl_lblVencFuturo">Simula o efeito cascata na carreira.</small>
       </div>
       <div class="field">
-        <label for="fin_auxSaude">Auxílio-Saúde Mensal (Isento) — R$</label>
-        <input type="number" id="fin_auxSaude" min="0" step="0.01" value="1324.03">
-        <small>Faixa 39-48a (Anexo IV: R$ 1.151,34 a R$ 1.439,17; +50% R$ 2.072,40/R$ 2.158,76).</small>
+        <label for="pl_dataExercicio">Data de Início de Exercício no TJAM</label>
+        <input type="date" id="pl_dataExercicio" value="2021-06-01" required>
+        <small>Verifica os 36m do estágio probatório e o marco 26/09/2024.</small>
       </div>
       <div class="field">
-        <label for="fin_perdaExtras">Plantões (R$ 1.773,11) / Grat. Especial / GAE Perdidos — R$</label>
-        <input type="number" id="fin_perdaExtras" min="0" step="0.01" value="0.00">
-        <small>Comissão/FG veda hora extra em pecúnia e acumulação (Art. 27).</small>
-      </div>
-      <div class="field">
-        <label for="fin_custosFuncao">Gastos Extras para Exercer a Função — R$/mês</label>
-        <input type="number" id="fin_custosFuncao" min="0" step="0.01" value="0.00">
-        <small>Combustível/estacionamento, alimentação fora, vestuário, etc.</small>
+        <label for="pl_situacaoLotacao">Situação Funcional Atual (Art. 32, § 2º)</label>
+        <select id="pl_situacaoLotacao">
+          <option value="ATIVO_TJAM" selected>Em efetivo exercício no TJAM</option>
+          <option value="CEDIDO">Cedido a outro órgão (com ou sem ônus)</option>
+        </select>
+        <small>Cessão suspende a contagem da Produtividade.</small>
       </div>
     </div>
 
-    <div class="grid">
+    <div class="grid-3">
       <div class="field">
-        <label for="fin_horasExtrasSem">Horas Semanais Extras de Dedicação à Chefia/Gabinete (Opcional)</label>
-        <input type="number" id="fin_horasExtrasSem" min="0" max="40" step="1" value="5">
-        <small>Acima das 30h ordinárias (Art. 100 LC 17/97). Mede quanto vale sua hora extra real.</small>
+        <label for="pl_diasCessao">Dias de Cessão / Afastamento após 26/09/2024</label>
+        <input type="number" id="pl_diasCessao" min="0" step="1" value="0">
+        <small>Desconta dias suspensos na apuração da Produtividade.</small>
       </div>
       <div class="field">
-        <label for="fin_depIR">Dependentes no Imposto de Renda (IRRF)</label>
-        <input type="number" id="fin_depIR" min="0" max="15" step="1" value="0">
-        <small>Dedução legal de R$ 189,59 por dependente.</small>
+        <label for="pl_depIR">Dependentes no IRRF (R$ 189,59/dep.)</label>
+        <input type="number" id="pl_depIR" min="0" max="15" step="1" value="0">
+        <small>Para cálculo exato do impacto líquido no bolso.</small>
       </div>
       <div class="field">
-        <label for="fin_pensaoAlim">Pensão Alimentícia Judicial Dedutível no IRRF (Opcional) — R$</label>
-        <input type="number" id="fin_pensaoAlim" min="0" step="0.01" value="0.00">
-        <small>Reduz a base de cálculo legal do Imposto de Renda.</small>
+        <label for="pl_dataAposent">Data Prevista de Aposentadoria (Opcional)</label>
+        <input type="date" id="pl_dataAposent">
+        <small>Alerta prazo para homologar GAQ antes de inativar.</small>
       </div>
     </div>
 
-    <div class="group-header group-c">
-      <span>4. Empréstimos Consignados, Simulação de Nova Parcela e Orçamento Familiar</span>
-      <span class="risk-tag">TESTE DE ESTRESSE DE EXONERAÇÃO</span>
+    <div class="check-strip">
+      <input type="checkbox" id="pl_abonoPerm">
+      <label for="pl_abonoPerm">
+        <strong>Recebo Abono de Permanência (LC nº 30/2001, art. 50, § 4º):</strong> reembolsa 100% dos 14% previdenciários na folha ativa (cada aumento de GAQ eleva também o seu abono).
+      </label>
     </div>
-    <div class="grid">
+
+    <!-- BLOCO 2: PLANEJADOR DE GAQ -->
+    <div class="sec-head sec-green">
+      <span>2. Gratificação Adicional de Qualificação — GAQ (Art. 32, I • Teto de 20%)</span>
+      <span class="sec-tag">QUADRO A • INCORPORA NA APOSENTADORIA</span>
+    </div>
+
+    <div class="grid-2">
       <div class="field">
-        <label for="fin_consigAtual">Parcelas Atuais de Consignados na Folha — R$/mês</label>
-        <input type="number" id="fin_consigAtual" min="0" step="0.01" value="0.00">
-        <small>Soma mensal dos empréstimos já averbados no contracheque.</small>
+        <label for="pl_gaqAtual">GAQ Já Averbada Hoje no Contracheque</label>
+        <select id="pl_gaqAtual">
+          <option value="0" selected>0% — Nenhuma GAQ averbada atualmente</option>
+          <option value="0.05">5% — Graduação Correlata (apenas CNB/CNM, se aplicável)</option>
+          <option value="0.10">10% — Pós-Graduação Lato Sensu (Especialização)</option>
+          <option value="0.15">15% — Mestrado (Stricto Sensu)</option>
+          <option value="0.20">20% — Doutorado (Teto Máximo de Qualificação)</option>
+        </select>
+        <small>Percentuais não cumulativos entre si (Art. 27 PCCS).</small>
       </div>
       <div class="field">
-        <label for="fin_consigNovo">Nova Parcela de Consignado que Cogita Contratar (Opcional) — R$</label>
-        <input type="number" id="fin_consigNovo" min="0" step="0.01" value="0.00">
-        <small>Teste antes de contratar usando margem da função comissionada!</small>
+        <label for="pl_gaqMeta">GAQ Pretendida / Planejada (Simulação de Upgrade)</label>
+        <select id="pl_gaqMeta">
+          <option value="0">0% — Manter sem GAQ</option>
+          <option value="0.05">5% — Graduação Correlata (apenas CNB/CNM)</option>
+          <option value="0.10" selected>10% — Pós-Graduação Lato Sensu (Especialização)</option>
+          <option value="0.15">15% — Mestrado (Stricto Sensu)</option>
+          <option value="0.20">20% — Doutorado (Atingir Teto de 20%)</option>
+        </select>
+        <small>Exige correlação com o cargo e validação prévia pela EJUD/TJAM.</small>
+      </div>
+    </div>
+
+    <!-- BLOCO 3: COFRE EJUD ANTI-BIS IN IDEM -->
+    <div class="sec-head sec-blue">
+      <span>3. Capacitações EJUD/TJAM & Cofre Validador Anti-Bis in Idem (Arts. 17, 20 e 27)</span>
+      <span class="sec-tag">VEDADO REUSO GAQ / TAC (40H)</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="pl_metaEjudTipo">Objetivo Atual de Capacitação na EJUD</label>
+        <select id="pl_metaEjudTipo">
+          <option value="30" selected>Progressão Horizontal (18m • Ciclo Semestral CPPF — ref. 30h)</option>
+          <option value="60">Promoção Vertical de Classe (24m no Nível III — ref. 60h)</option>
+          <option value="40">Cumprimento de TAC Correcional PJeCor (Mínimo legal: 40h)</option>
+          <option value="CUSTOM">Meta Personalizada de Horas (definir ao lado)</option>
+        </select>
+        <small>Junte os certificados no SEI antes do fim do semestre avaliativo.</small>
       </div>
       <div class="field">
-        <label for="fin_saldoDevedor">Saldo Devedor Total p/ Quitação Antecipada (Opcional) — R$</label>
-        <input type="number" id="fin_saldoDevedor" min="0" step="0.01" value="0.00" placeholder="Ex: 30000.00">
-        <small>Calcula em quantos meses o ganho extra da função quita sua dívida.</small>
+        <label for="pl_metaEjudHoras">Meta de Carga Horária Exigida no Ciclo (Horas)</label>
+        <input type="number" id="pl_metaEjudHoras" min="1" max="1000" step="1" value="30">
+        <small>Ajuste conforme a Resolução vigente para o seu edital/ciclo.</small>
       </div>
-      <div class="field">
-        <label for="fin_despesasFixas">Despesas Fixas Essenciais da Casa (Opcional) — R$/mês</label>
-        <input type="number" id="fin_despesasFixas" min="0" step="0.01" value="0.00" placeholder="Moradia, escola, contas">
-        <small>Avalia sua sobra livre real com e sem a função comissionada.</small>
+    </div>
+
+    <div class="cert-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <strong style="font-size:12.5px; color:var(--navy);">Carteira de Cursos e Diplomas (Simule a alocação sem risco de indeferimento):</strong>
+        <button type="button" id="pl_btnAddCert" class="btn-add">+ Adicionar Curso / Certificado</button>
       </div>
+      <div id="pl_listaCerts"></div>
+    </div>
+
+    <!-- BLOCO 4: GRATIFICAÇÃO POR PRODUTIVIDADE -->
+    <div class="sec-head sec-amber">
+      <span>4. Gratificação por Produtividade e Metas (Art. 32, II — Lei nº 7.065/2024 • Teto de 35%)</span>
+      <span class="sec-tag">IMUNE AOS 14% (TEMA 163) • NÃO INCORPORA</span>
+    </div>
+
+    <div class="slider-panel">
+      <div class="grid-2" style="margin-bottom: 8px;">
+        <div class="field">
+          <label for="pl_prodAtual">Percentual de Produtividade Já Recebido Hoje (%)</label>
+          <input type="number" id="pl_prodAtual" min="0" max="35" step="0.5" value="0">
+          <small>Informe 0% se ainda não percebe a parcela em folha.</small>
+        </div>
+        <div class="field">
+          <label for="pl_prodMetaNum">Meta de Produtividade Simulada (% até o teto de 35%)</label>
+          <input type="number" id="pl_prodMetaNum" min="0" max="35" step="0.5" value="20">
+          <small>Incide sobre o Vencimento Básico conforme Resolução TJAM.</small>
+        </div>
+      </div>
+
+      <div class="slider-top">
+        <span style="font-size:12px; font-weight:700; color:var(--navy);">Ajuste Rápido da Meta Simulada: <strong id="pl_lblSliderProd">20,0%</strong></span>
+        <div class="quick-pcts">
+          <button type="button" class="pct-chip" data-pct="0">0%</button>
+          <button type="button" class="pct-chip" data-pct="10">10%</button>
+          <button type="button" class="pct-chip" data-pct="20">20%</button>
+          <button type="button" class="pct-chip" data-pct="30">30%</button>
+          <button type="button" class="pct-chip" data-pct="35">35% (Teto)</button>
+        </div>
+      </div>
+      <input type="range" id="pl_prodSlider" min="0" max="35" step="0.5" value="20" aria-label="Percentual simulado de produtividade">
     </div>
 
     <div class="btn-group">
-      <button type="button" id="fin_btnCalcular" class="btn btn-primary">Analisar Viabilidade Financeira e Consignados</button>
-      <button type="button" id="fin_btnLimpar" class="btn btn-secondary">Restaurar Padrão</button>
-      <button type="button" id="fin_btnPdfTopo" class="btn btn-pdf">Gerar Relatório em PDF</button>
+      <button type="submit" class="btn btn-primary">Calcular Planejamento Completo (GAQ + EJUD + Produtividade)</button>
+      <button type="button" id="pl_btnLimpar" class="btn btn-secondary">Restaurar Padrão</button>
+      <button type="button" id="pl_btnPdfTopo" class="btn btn-pdf">Exportar Diagnóstico (PDF)</button>
     </div>
   </form>
 
-  <section id="fin_resultado" class="result-section" aria-live="polite">
+  <!-- SEÇÃO DE RESULTADOS -->
+  <section id="plan_res" class="res-wrap" aria-live="polite">
     <div class="divider"></div>
 
-    <div id="fin_banner" class="status-banner badge-green">
+    <div id="res_banner" class="status-banner b-green">
       <div>
-        <div id="fin_bannerTitulo" style="font-size: 15px; font-weight: 700;">-</div>
-        <div id="fin_bannerSub" style="font-size: 13px; font-weight: 400; margin-top: 2px;">-</div>
+        <div id="res_banTitulo" style="font-size: 15px; font-weight: 800;">-</div>
+        <div id="res_banSub" style="font-size: 12.8px; margin-top: 2px;">-</div>
       </div>
       <div style="text-align: right;">
-        <span style="font-size: 11px; text-transform: uppercase; opacity: 0.85; display: block;">Resultado Real no Bolso:</span>
-        <strong id="fin_bannerGanho" style="font-size: 16px;">-</strong>
+        <span style="font-size: 11px; text-transform: uppercase; opacity: 0.85; display: block;">Ganho Líquido Mensal Planejado:</span>
+        <strong id="res_banGanhoLiq" style="font-size: 17px;">-</strong>
       </div>
     </div>
 
-    <div class="comparison-grid">
-      <div class="box highlight">
-        <h3>1. Viabilidade Líquida Real da Função</h3>
-        <div class="val-row"><span>Líquido Atual (Cargo Efetivo + Auxílios):</span><strong id="fin_resLiqA">-</strong></div>
-        <div class="val-row"><span>Novo Líquido na Função (+ Auxílios):</span><strong id="fin_resLiqB" style="color: var(--green-700);">-</strong></div>
-        <div class="val-row"><span>IRRF Adicional Retido sobre a Função:</span><span id="fin_resIrExtra">-</span></div>
-        <div class="val-row"><span>Perdas de Plantão/Extras + Custos da Função:</span><span id="fin_resCustoOport">-</span></div>
-        <div class="val-row"><span>Ganho Real Anualizado (12x + 13º + 1/3 Férias):</span><strong id="fin_resGanhoAnual">-</strong></div>
-        <div class="val-row total"><span>Ganho Real Mensal Livre:</span><span id="fin_resGanhoReal">-</span></div>
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 6px;">
-          <span id="fin_pillOpcao" class="pill pill-blue">-</span>
-          <span id="fin_pillHoraExtra" class="pill pill-green">-</span>
-        </div>
+    <!-- 3 MEDIDORES DE TETO -->
+    <div class="meters-grid">
+      <!-- Card 1: Teto GAQ -->
+      <div class="card-box">
+        <h3>1. Teto de Qualificação — GAQ (Máx. 20%)</h3>
+        <div class="kv-row"><span>Atual → Planejada:</span><strong id="m_gaqStatus">-</strong></div>
+        <div class="progress-track"><div id="m_gaqBar" class="progress-fill"></div></div>
+        <div class="kv-row"><span>Valor Bruto GAQ Planejada:</span><strong id="m_gaqValor">-</strong></div>
+        <div class="kv-row"><span>Falta p/ Teto de 20% (Doutorado):</span><span id="m_gaqFalta">-</span></div>
+        <div class="kv-row total"><span>Potencial Extra até os 20%:</span><span id="m_gaqPotencial">-</span></div>
+        <span id="m_gaqPill" class="pill p-green">-</span>
       </div>
 
-      <div id="fin_boxConsig" class="box highlight-ok">
-        <h3>2. Consignados e Risco de Exoneração (Ad Nutum)</h3>
-        <div class="val-row"><span>Parcelas de Consignado (Atual + Novo):</span><strong id="fin_resConsigTotal">-</strong></div>
-        <div class="val-row"><span>Margem Segura 35% (Só Cargo Efetivo):</span><strong id="fin_resMargemEfetiva">-</strong></div>
-        <div class="val-row"><span>Margem Aparente 35% (Com Comissão):</span><span id="fin_resMargemComissao">-</span></div>
-        <div class="val-row"><span>Uso da Margem Segura do Cargo Efetivo:</span><strong id="fin_resUsoMargemPct">-</strong></div>
-        <div class="meter-wrap" aria-hidden="true"><div id="fin_meterBar" class="meter-bar"></div></div>
-        <div class="val-row"><span>Sobra em Conta se Exonerado Amanhã:</span><strong id="fin_resSobraExonerado">-</strong></div>
-        <div class="val-row total"><span>Quitação Antecipada c/ Ganho da Função:</span><span id="fin_resQuitacao">-</span></div>
-        <div style="text-align: right;"><span id="fin_pillConsig" class="pill pill-green">-</span></div>
+      <!-- Card 2: Meta EJUD Anti-Bis in Idem -->
+      <div class="card-box">
+        <h3>2. Meta EJUD & Filtro Anti-Bis in Idem</h3>
+        <div class="kv-row"><span>Horas Limpas Válidas / Meta:</span><strong id="m_ejudStatus">-</strong></div>
+        <div class="progress-track"><div id="m_ejudBar" class="progress-fill"></div></div>
+        <div class="kv-row"><span>Horas Bloqueadas (GAQ/TAC/Ant.):</span><span id="m_ejudBloq">-</span></div>
+        <div class="kv-row"><span>Saldo Faltante p/ Meta:</span><strong id="m_ejudFalta">-</strong></div>
+        <div class="kv-row total"><span>Status p/ Protocolo SEI:</span><span id="m_ejudVeredito">-</span></div>
+        <span id="m_ejudPill" class="pill p-blue">-</span>
+      </div>
+
+      <!-- Card 3: Teto Produtividade 35% -->
+      <div class="card-box">
+        <h3>3. Produtividade — Lei 7.065/24 (Máx. 35%)</h3>
+        <div class="kv-row"><span>Atual → Meta Simulada:</span><strong id="m_prodStatus">-</strong></div>
+        <div class="progress-track"><div id="m_prodBar" class="progress-fill"></div></div>
+        <div class="kv-row"><span>Tempo Válido Pós-26/09/2024:</span><strong id="m_prodTempo">-</strong></div>
+        <div class="kv-row"><span>Falta p/ Teto Legal de 35%:</span><span id="m_prodFalta">-</span></div>
+        <div class="kv-row total"><span>Valor Bruto da Meta Hoje:</span><span id="m_prodValor">-</span></div>
+        <span id="m_prodPill" class="pill p-amber">-</span>
       </div>
     </div>
 
-    <div class="req-list">
-      <h4>Diagnóstico de Engenharia Financeira, Tributária e Salvaguardas Legais (TJAM)</h4>
-      <ul id="fin_listaDiag"></ul>
-    </div>
-
-    <h3 class="section-subtitle">Comparativo Analítico Lado a Lado (Contracheque Efetivo vs. Comissionado)</h3>
-    <div class="table-responsive">
-      <table class="timeline-table">
+    <!-- TABELA FINANCEIRA BRUTO VS LÍQUIDO -->
+    <h3 class="sub-title">Demonstrativo Financeiro Bruto vs. Líquido e Reflexo na Aposentadoria</h3>
+    <div class="table-wrap">
+      <table class="data-table">
         <thead>
           <tr>
             <th>Rubrica / Indicador Mensal</th>
-            <th>Cenário A: Só Cargo Efetivo</th>
-            <th>Cenário B: Exercendo a Função</th>
-            <th>Impacto Mensal</th>
-            <th>Regra Jurídica e Tributária</th>
+            <th>1. Hoje (Atual)</th>
+            <th>2. Planejado (Nível Atual)</th>
+            <th>3. Projeção Nível Alvo</th>
+            <th>4. Leva p/ Aposentadoria?</th>
           </tr>
         </thead>
-        <tbody id="fin_tabelaComp"></tbody>
+        <tbody id="res_tabFin"></tbody>
       </table>
     </div>
 
-    <h3 class="section-subtitle">Mapa Geral de Viabilidade: Todas as Comissões e FGs para o Seu Enquadramento Atual</h3>
-    <div class="table-responsive">
-      <table class="timeline-table">
+    <!-- AUDITORIA DE CERTIFICADOS -->
+    <h3 class="sub-title">Auditoria Individual dos Certificados e Trava de Não Bis in Idem (Art. 27 PCCS)</h3>
+    <div class="table-wrap">
+      <table class="data-table">
         <thead>
           <tr>
-            <th>Cargo em Comissão / Função</th>
-            <th>Melhor Opção Legal (Art. 29)</th>
-            <th>Bruto Tributável</th>
-            <th>IRRF Mensal</th>
-            <th>Ganho Líquido Real / Mês</th>
-            <th>Veredito p/ Seu Cargo</th>
+            <th>Curso / Diploma Informado</th>
+            <th>Tipo</th>
+            <th>Carga Horária</th>
+            <th>Destinação Declarada</th>
+            <th>Cômputo na Meta EJUD</th>
           </tr>
         </thead>
-        <tbody id="fin_tabelaRanking"></tbody>
+        <tbody id="res_tabCerts"></tbody>
       </table>
     </div>
 
+    <!-- DIAGNÓSTICO NORMATIVO -->
+    <div class="diag-box">
+      <h4>Diretrizes Estritas da Lei nº 3.226/2008 Consolidada e Recomendações Práticas</h4>
+      <ul id="res_listaDiag"></ul>
+    </div>
+
+    <!-- GERADOR DE MINUTA SEI -->
     <div class="sei-box">
-      <h4>Minuta Pronta para o SEI/TJAM — Termo de Opção Remuneratória (Art. 29) + Blindagem Previdenciária (Tema 163/STF)</h4>
-      <p class="sei-helper">Protocole após a publicação da Portaria no DJe (Checklist LC nº 17/1997) para formalizar a opção mais vantajosa e impedir preventivamente qualquer cobrança de 14% sobre a comissão ou função gratificada.</p>
-      <div class="btn-group">
-        <button type="button" id="fin_btnCopiarSei" class="btn btn-sei">Copiar Requerimento para o SEI</button>
-        <button type="button" id="fin_btnToggleSei" class="btn btn-secondary">Ver / Editar Texto da Minuta</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+        <h4 style="margin:0;">Minuta Pronta para o SEI/TJAM (Com Declaração de Não Bis in Idem)</h4>
+        <select id="pl_tipoMinuta" style="padding:6px 10px; border-radius:6px; border:1px solid #86efac; font-size:12.5px; font-weight:700; color:var(--navy);">
+          <option value="GAQ">Modelo 1: Averbação de GAQ (Art. 32, I PCCS)</option>
+          <option value="EJUD">Modelo 2: Juntada de Cursos EJUD p/ Progressão/Promoção</option>
+        </select>
       </div>
-      <div id="fin_msgCopiado" class="copy-feedback" role="status"></div>
-      <textarea id="fin_textoSei" class="sei-textarea" aria-label="Minuta SEI Termo de Opção e Tema 163"></textarea>
+      <div class="btn-group">
+        <button type="button" id="pl_btnCopiarSei" class="btn btn-sei">Copiar Requerimento para o SEI</button>
+        <button type="button" id="pl_btnVerSei" class="btn btn-secondary">Ver / Editar Texto da Minuta</button>
+      </div>
+      <div id="pl_msgCopia" class="copy-msg" role="status"></div>
+      <textarea id="pl_txtSei" class="sei-textarea" aria-label="Minuta SEI"></textarea>
     </div>
 
     <div class="btn-group">
-      <button type="button" id="fin_btnPdfBase" class="btn btn-pdf">Baixar Planejamento Completo (PDF)</button>
-      <button type="button" id="fin_btnPdfAba" class="btn btn-secondary">Abrir PDF em Nova Guia</button>
-    </div>
-
-    <!-- Banner de Convite da Campanha Servidômetro -->
-    <div class="cta-campanha" style="margin-top: 20px; background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%); color: #ffffff; border-radius: 10px; padding: 18px 20px; border-left: 5px solid var(--gold); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
-      <div style="flex: 1; min-width: 240px;">
-        <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); margin-bottom: 4px;">Projeto Servidômetro • Acesso Completo</div>
-        <div style="font-size: 15px; font-weight: 700; margin-bottom: 4px;">Quer acesso aos simuladores de Progressão, Contracheque (Tema 163), Abono e Aposentadoria?</div>
-        <div style="font-size: 12.5px; color: #cbd5e1;">Conheça a Central Unificada do Servidômetro e acompanhe atualizações normativas, planilhas e minutas prontas para o SEI.</div>
-      </div>
-      <a id="fin_btnCtaCampanha" href="https://lookerstudio.google.com/reporting/e0c7c966-5ca0-44e1-b12e-87057d836f8e/page/pegDG?utm_source=simulador_financeiro&utm_medium=cta_resultado&utm_campaign=atracao_central" target="_blank" rel="noopener noreferrer" style="background: var(--gold); color: var(--navy); text-decoration: none; font-weight: 800; font-size: 13.5px; padding: 12px 18px; border-radius: 8px; white-space: nowrap; display: inline-block;">
-        Conhecer a Central Completa →
-      </a>
+      <button type="button" id="pl_btnPdfBase" class="btn btn-pdf">Baixar Planejamento em PDF</button>
+      <button type="button" id="pl_btnPrint" class="btn btn-secondary">Imprimir / Salvar PDF pelo Navegador</button>
     </div>
   </section>
 
-  <footer class="footer-note">
-    <strong>© 2026 Projeto Servidômetro • Monitoramento de Direitos, Normas, Defesa Funcional e Carreira</strong><br>
-    Simulador educativo independente voltado aos servidores do Poder Judiciário do Amazonas (sem vínculo institucional com o TJAM, CGJ/AM ou Fundação AMAZONPREV). Base legal: Lei nº 8.125/2026 (Anexos I a IV), Lei nº 3.226/2008, Lei nº 1.762/1986, LC nº 17/1997, LC nº 30/2001 e Tema 163/STF.
+  <footer class="footer">
+    <strong>© 2026 Projeto Servidômetro • Inteligência Legislativa e Valorização da Carreira Judiciária</strong><br>
+    Ferramenta educativa independente (sem vínculo institucional com o TJAM, EJUD, CGJ/AM ou AMAZONPREV). Base estrita: Lei nº 3.226/2008 (Leis nº 6.897/24, 7.065/24 e 8.125/26), LC nº 30/2001, Res. TJAM nº 24/2026 e Tema 163/STF.
   </footer>
 </main>
 
 <script>
-(function () {
+(() => {
   "use strict";
 
-  var ALIQUOTA_GAJ = 0.20;
-  var ALIQUOTA_RPPS = 0.14;
-  var TETO_DESEMBARGADOR_2026 = 41845.49;
-  var ORDEM_CLASSES = ["A", "B", "C", "D", "E", "F"];
-  var ROMANOS = ["I", "II", "III"];
-  var SIMBOLO_BRL = "R\u0024 ";
+  const ALIQUOTA_GAJ = 0.20;
+  const ALIQUOTA_RPPS = 0.14;
+  const TETO_DESEMBARGADOR_2026 = 41845.49;
+  const MARCO_LEI_7065 = new Date(2024, 8, 26, 12, 0, 0); // 26/09/2024
+  const CLASSES = Object.freeze(["A", "B", "C", "D", "E", "F"]);
+  const ROMANOS = Object.freeze(["I", "II", "III"]);
 
-  // Tabela Anexa I — Lei Ordinária nº 8.125, de 04 de março de 2026
-  var TABELA_VENCIMENTOS = {
-    CNB: {
-      nome: "Auxiliar Judiciário (Nível Básico - CNB)",
-      classes: {
-        A: [4967.99, 5117.02, 5270.54],
-        B: [5534.07, 5700.07, 5871.08],
-        C: [6164.66, 6349.57, 6540.08],
-        D: [6867.07, 7073.10, 7285.27],
-        E: [7649.56, 7879.03, 8115.42],
-        F: [8521.05, 8776.79, 9040.12]
+  const TABELAS = Object.freeze({
+    "2026": {
+      rotulo: "Lei nº 8.125/2026 (Data-Base 2026)",
+      CNB: {
+        nome: "Auxiliar Judiciário (Nível Básico — CNB)",
+        A: [4967.99, 5117.02, 5270.54], B: [5534.07, 5700.07, 5871.08],
+        C: [6164.66, 6349.57, 6540.08], D: [6867.07, 7073.10, 7285.27],
+        E: [7649.56, 7879.03, 8115.42], F: [8521.05, 8776.79, 9040.12]
+      },
+      CNM: {
+        nome: "Assistente Judiciário (Nível Médio — CNM)",
+        A: [7311.37, 7530.74, 7756.63], B: [8144.49, 8388.80, 8640.49],
+        C: [9072.48, 9344.66, 9625.02], D: [10106.25, 10409.45, 10721.71],
+        E: [11257.82, 11595.54, 11943.42], F: [12540.59, 12916.82, 13304.29]
+      },
+      CNS: {
+        nome: "Analista Judiciário (Nível Superior — CNS)",
+        A: [14240.77, 14667.98, 15108.03], B: [15863.42, 16339.33, 16829.49],
+        C: [17670.98, 18201.11, 18747.15], D: [19684.51, 20275.03, 20883.29],
+        E: [21927.45, 22585.27, 23262.84], F: [24425.94, 25158.76, 25913.50]
       }
     },
-    CNM: {
-      nome: "Assistente Judiciário (Nível Médio - CNM)",
-      classes: {
-        A: [7311.37, 7530.74, 7756.63],
-        B: [8144.49, 8388.80, 8640.49],
-        C: [9072.48, 9344.66, 9625.02],
-        D: [10106.25, 10409.45, 10721.71],
-        E: [11257.82, 11595.54, 11943.42],
-        F: [12540.59, 12916.82, 13304.29]
-      }
-    },
-    CNS: {
-      nome: "Analista Judiciário / Secretários e Subsecretários (CNS)",
-      classes: {
-        A: [14240.77, 14667.98, 15108.03],
-        B: [15863.42, 16339.33, 16829.49],
-        C: [17670.98, 18201.11, 18747.15],
-        D: [19684.51, 20275.03, 20883.29],
-        E: [21927.45, 22585.27, 23262.84],
-        F: [24425.94, 25158.76, 25913.50]
+    "2024": {
+      rotulo: "Lei nº 6.897/2024 (Consolidada no Caderno)",
+      CNB: {
+        nome: "Auxiliar Judiciário (Nível Básico — CNB)",
+        A: [4531.56, 4667.51, 4807.54], B: [5047.92, 5199.33, 5355.32],
+        C: [5623.11, 5790.73, 5965.55], D: [6263.82, 6451.75, 6645.28],
+        E: [6977.57, 7186.88, 7402.50], F: [7772.50, 8005.78, 8245.97]
+      },
+      CNM: {
+        nome: "Assistente Judiciário (Nível Médio — CNM)",
+        A: [6669.09, 6869.18, 7075.23], B: [7429.02, 7651.87, 7881.44],
+        C: [8275.49, 8523.75, 8779.49], D: [9218.44, 9495.01, 9779.84],
+        E: [10268.85, 10576.91, 10894.22], F: [11438.93, 11782.11, 12135.55]
+      },
+      CNS: {
+        nome: "Analista Judiciário (Nível Superior — CNS)",
+        A: [12989.75, 13379.43, 13780.83], B: [14469.86, 14903.96, 15351.06],
+        C: [16118.63, 16602.19, 17100.26], D: [17955.27, 18493.92, 19048.75],
+        E: [20001.18, 20601.21, 21219.25], F: [22280.18, 22948.62, 23637.06]
       }
     }
+  });
+
+  const NOMES_GAQ = Object.freeze({
+    "0": "Sem GAQ (0%)",
+    "0.05": "Graduação Correlata (5%)",
+    "0.10": "Pós-Graduação Lato Sensu (10%)",
+    "0.15": "Mestrado (15%)",
+    "0.20": "Doutorado — Teto (20%)"
+  });
+
+  const $ = (id) => document.getElementById(id);
+  const fmtBRL = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+  const fmtDt = new Intl.DateTimeFormat("pt-BR");
+
+  const paraC = (v) => Math.round((Number(v) + Number.EPSILON) * 100);
+  const deC = (c) => c / 100;
+  const moeda = (c) => fmtBRL.format(deC(c));
+  const calc14 = (c) => Math.round((c * ALIQUOTA_RPPS) + Number.EPSILON);
+  const txtPdf = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\x20-\x7E]/g, "");
+
+  const parseISO = (s) => {
+    if (!s) return null;
+    const [a, m, d] = s.split("-").map(Number);
+    const dt = new Date(a, m - 1, d, 12, 0, 0);
+    return Number.isNaN(dt.getTime()) ? null : dt;
   };
 
-  // Anexos II e III — Lei Ordinária nº 8.125, de 04 de março de 2026
-  var CATALOGO_COMISSOES = {
-    DAS1: { codigo: "DAS1", nome: "PJ-DAS I (Direção Superior I)", integral: 23724.08, pctOpcao: 0.65, ehFgAdicional: false },
-    DAS2: { codigo: "DAS2", nome: "PJ-DAS II (Direção Superior II / Secretários)", integral: 23069.67, pctOpcao: 0.55, ehFgAdicional: false },
-    DAS3: { codigo: "DAS3", nome: "PJ-DAS III (Direção Sup. III / DSV / DUPJ / AJJEF)", integral: 22449.91, pctOpcao: 0.55, ehFgAdicional: false },
-    DAI: { codigo: "DAI", nome: "PJ-DAI (Direção e Assessoramento Intermediário)", integral: 11724.20, pctOpcao: 0.55, ehFgAdicional: false },
-    PJ_ASV: { codigo: "PJ_ASV", nome: "PJ-ASV (Assessor de Juiz de Entrância Final)", integral: 13760.70, pctOpcao: 0, ehFgAdicional: false },
-    PJ_AG: { codigo: "PJ_AG", nome: "PJ-AG (Auxiliar de Gabinete)", integral: 6021.27, pctOpcao: 0, ehFgAdicional: false },
-    PJ_AJEI: { codigo: "PJ_AJEI", nome: "PJ-AJEI / PJ-ATJ / PJ-AC", integral: 4749.56, pctOpcao: 0, ehFgAdicional: false },
-    FG_5: { codigo: "FG_5", nome: "FG-5 (60% do PJ-DAS III)", integral: 13469.95, pctOpcao: 0, ehFgAdicional: true },
-    FG_CAI: { codigo: "FG_CAI", nome: "FG-CAI / FG-AI (50% do PJ-DAS III)", integral: 11224.95, pctOpcao: 0, ehFgAdicional: true },
-    FG_4: { codigo: "FG_4", nome: "FG-4 (65% do PJ-DAI)", integral: 7620.73, pctOpcao: 0, ehFgAdicional: true },
-    FG_SCP: { codigo: "FG_SCP", nome: "FG-SCP (Assistente de Cálculos Judiciais — 60% DAI)", integral: 7034.52, pctOpcao: 0, ehFgAdicional: true },
-    FG_PAC: { codigo: "FG_PAC", nome: "FG-PAC (Pregoeiro e Agente de Contratação)", integral: 6785.10, pctOpcao: 0, ehFgAdicional: true },
-    FG_3: { codigo: "FG_3", nome: "FG-3 (50% do PJ-DAI)", integral: 5862.10, pctOpcao: 0, ehFgAdicional: true },
-    FG_ATJEF: { codigo: "FG_ATJEF", nome: "FG-ATJEF (Assistente Técnico de Juiz Entrância Final)", integral: 5043.33, pctOpcao: 0, ehFgAdicional: true },
-    FG_CL2: { codigo: "FG_CL2", nome: "FG-CL2 (Membro da Equipe de Apoio)", integral: 4071.05, pctOpcao: 0, ehFgAdicional: true },
-    FG_2: { codigo: "FG_2", nome: "FG-2 / GFS-2 (Função Gratificada 2 / Social)", integral: 2904.21, pctOpcao: 0, ehFgAdicional: true },
-    FG_1: { codigo: "FG_1", nome: "FG-1 / GFO-3 (Função Gratificada 1 / Operacional)", integral: 1482.71, pctOpcao: 0, ehFgAdicional: true },
-    FG_MANUAL: { codigo: "FG_MANUAL", nome: "Substituição Proporcional ou Outra Gratificação", integral: 0, pctOpcao: 0, ehFgAdicional: true }
+  const addMeses = (dtBase, meses) => {
+    const d = new Date(dtBase.getFullYear(), dtBase.getMonth() + meses, dtBase.getDate(), 12, 0, 0);
+    if (d.getDate() !== dtBase.getDate()) d.setDate(0);
+    return d;
   };
 
-  var ORDEM_RANKING = [
-    "DAS1", "DAS2", "DAS3", "FG_5", "PJ_ASV", "FG_CAI",
-    "DAI", "FG_4", "FG_SCP", "FG_PAC", "PJ_AG", "FG_3",
-    "FG_ATJEF", "PJ_AJEI", "FG_CL2", "FG_2", "FG_1"
-  ];
+  const calcularIRRF2026 = (baseTribC, rppsDedutivelC, numDeps) => {
+    if (baseTribC <= 0) return 0;
+    const dedLegalC = rppsDedutivelC + (numDeps * paraC(189.59));
+    const dedSimpC = paraC(607.20);
+    const baseCalcC = Math.max(0, baseTribC - Math.max(dedLegalC, dedSimpC));
+    const b = deC(baseCalcC);
 
-  var formatadorMoeda = null;
-  var formatadorData = null;
-  try {
-    formatadorMoeda = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
-    formatadorData = new Intl.DateTimeFormat("pt-BR");
-  } catch (err) {
-    formatadorMoeda = null;
-  }
+    let ir = 0;
+    if (b <= 2428.80) ir = 0;
+    else if (b <= 2826.65) ir = (b * 0.075) - 182.16;
+    else if (b <= 3751.05) ir = (b * 0.15) - 394.16;
+    else if (b <= 4664.68) ir = (b * 0.225) - 675.49;
+    else ir = (b * 0.275) - 908.73;
 
-  function byId(id) {
-    return document.getElementById(id);
-  }
+    const bruto = deC(baseTribC);
+    if (bruto <= 5000.00) return 0;
+    if (bruto <= 7350.00) {
+      const redutor = Math.max(0, 978.62 - (0.133145 * bruto));
+      ir = Math.max(0, ir - redutor);
+    }
+    return Math.max(0, paraC(ir));
+  };
 
-  function paraCentavos(val) {
-    var n = Number(val);
-    if (Number.isNaN(n)) return 0;
-    return Math.round((n + Number.EPSILON) * 100);
-  }
+  const popularPosicoes = (selId, padrao) => {
+    const sel = $(selId);
+    const frag = document.createDocumentFragment();
+    CLASSES.forEach((cl) => {
+      ROMANOS.forEach((rom, idx) => {
+        const val = `${cl}-${idx}`;
+        frag.appendChild(new Option(`Classe ${cl} — Nível ${rom}`, val, val === padrao, val === padrao));
+      });
+    });
+    sel.replaceChildren(frag);
+  };
 
-  function deCentavos(c) {
-    return c / 100;
-  }
+  const atualizarLabelsVencimento = () => {
+    const tab = TABELAS[$("pl_tabela").value];
+    const car = $("pl_carreira").value;
+    const [clA, nvA] = $("pl_posAtual").value.split("-");
+    const [clF, nvF] = $("pl_posFutura").value.split("-");
+    const vA = paraC(tab[car][clA][Number(nvA)]);
+    const vF = paraC(tab[car][clF][Number(nvF)]);
+    $("pl_lblVencAtual").textContent = `Básico Atual: ${moeda(vA)} (+ GAJ: ${moeda(Math.round(vA * ALIQUOTA_GAJ))})`;
+    $("pl_lblVencFuturo").textContent = `Básico Alvo: ${moeda(vF)} (+ GAJ: ${moeda(Math.round(vF * ALIQUOTA_GAJ))})`;
+  };
 
-  function fmtCentavos(c) {
-    var valor = deCentavos(c);
-    if (formatadorMoeda) return formatadorMoeda.format(valor);
-    return SIMBOLO_BRL + valor.toFixed(2).replace(".", ",");
-  }
+  const adicionarLinhaCert = (dados = {}) => {
+    const row = document.createElement("div");
+    row.className = "cert-row";
 
-  function dataHojeFormatada() {
-    var d = new Date();
-    if (formatadorData) return formatadorData.format(d);
-    return String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear();
-  }
+    const inNome = document.createElement("input");
+    inNome.type = "text";
+    inNome.className = "c-nome";
+    inNome.placeholder = "Nome do curso EJUD ou Pós-Graduação";
+    inNome.value = dados.nome || "";
 
-  function calc14(centavosBase) {
-    return Math.round((centavosBase * ALIQUOTA_RPPS) + Number.EPSILON);
-  }
+    const selTipo = document.createElement("select");
+    selTipo.className = "c-tipo";
+    [
+      ["EJUD", "Curso EJUD / Capacitação"],
+      ["POS", "Pós Lato Sensu (≥360h)"],
+      ["MESTRADO", "Mestrado"],
+      ["DOUTORADO", "Doutorado"],
+      ["GRAD", "Graduação"]
+    ].forEach(([v, t]) => selTipo.add(new Option(t, v, v === dados.tipo, v === dados.tipo)));
 
-  function textoPDF(str) {
-    return String(str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  }
+    const inHoras = document.createElement("input");
+    inHoras.type = "number";
+    inHoras.className = "c-horas";
+    inHoras.min = "1";
+    inHoras.step = "1";
+    inHoras.placeholder = "Horas";
+    inHoras.value = dados.horas !== undefined ? String(dados.horas) : "20";
 
-  function setAlerta(msg) {
-    var box = byId("fin_alert");
-    if (!box) return;
-    box.textContent = msg || "";
-    box.style.display = msg ? "block" : "none";
-    if (msg) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }
+    const selCorrel = document.createElement("select");
+    selCorrel.className = "c-correl";
+    selCorrel.add(new Option("Correlato ao cargo", "SIM", dados.correl !== "NAO", dados.correl !== "NAO"));
+    selCorrel.add(new Option("Sem correlação", "NAO", dados.correl === "NAO", dados.correl === "NAO"));
 
-  function criarTd(texto, opcoes) {
-    var opts = opcoes || {};
-    var td = document.createElement("td");
-    if (opts.chip) {
-      var span = document.createElement("span");
-      span.className = opts.chip;
-      span.textContent = texto;
-      td.appendChild(span);
+    const selAloc = document.createElement("select");
+    selAloc.className = "c-aloc";
+    [
+      ["LIVRE_EJUD", "Livre p/ Progressão ou Promoção"],
+      ["USADO_GAQ", "Alocado na GAQ (Art. 32, I)"],
+      ["USADO_TAC", "Vinculado a TAC PJeCor (40h)"],
+      ["USADO_ANT", "Já usado em Promoção anterior"],
+      ["INGRESSO", "Escolaridade mínima de ingresso"]
+    ].forEach(([v, t]) => selAloc.add(new Option(t, v, v === dados.aloc, v === dados.aloc)));
+
+    const btnDel = document.createElement("button");
+    btnDel.type = "button";
+    btnDel.className = "btn-del";
+    btnDel.textContent = "✕";
+    btnDel.title = "Remover certificado";
+    btnDel.addEventListener("click", () => row.remove());
+
+    row.append(inNome, selTipo, inHoras, selCorrel, selAloc, btnDel);
+    $("pl_listaCerts").appendChild(row);
+  };
+
+  const carregarCertsPadrao = () => {
+    $("pl_listaCerts").replaceChildren();
+    adicionarLinhaCert({ nome: "Gestão Processual e Sistemas Judiciais (EJUD)", tipo: "EJUD", horas: 20, correl: "SIM", aloc: "LIVRE_EJUD" });
+    adicionarLinhaCert({ nome: "Especialização em Direito Público / Judiciário", tipo: "POS", horas: 360, correl: "SIM", aloc: "USADO_GAQ" });
+  };
+
+  const setAlerta = (msg = "") => {
+    const el = $("plan_alert");
+    el.textContent = msg;
+    el.style.display = msg ? "block" : "none";
+    if (msg) el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
+
+  const criarTd = (txt, opts = {}) => {
+    const td = document.createElement("td");
+    if (opts.pill) {
+      const sp = document.createElement("span");
+      sp.className = `pill ${opts.pill}`;
+      sp.style.marginTop = "0";
+      sp.textContent = txt;
+      td.appendChild(sp);
     } else if (opts.bold) {
-      var strong = document.createElement("strong");
-      strong.textContent = texto;
-      td.appendChild(strong);
+      const st = document.createElement("strong");
+      st.textContent = txt;
+      td.appendChild(st);
     } else {
-      td.textContent = texto;
+      td.textContent = txt;
     }
     return td;
-  }
+  };
 
-  function popularSelectClasseNivel() {
-    var sel = byId("fin_selClasse");
-    var frag = document.createDocumentFragment();
-    var padrao = "B-0";
-    for (var i = 0; i < ORDEM_CLASSES.length; i++) {
-      var cl = ORDEM_CLASSES[i];
-      for (var j = 0; j < ROMANOS.length; j++) {
-        var val = cl + "-" + j;
-        var label = "Classe " + cl + " — Nível " + ROMANOS[j];
-        frag.appendChild(new Option(label, val, val === padrao, val === padrao));
-      }
+  let estadoAtual = null;
+
+  const gerarTextoMinuta = () => {
+    if (!estadoAtual) return "";
+    const d = estadoAtual;
+    const modo = $("pl_tipoMinuta").value;
+
+    if (modo === "GAQ") {
+      return `EXCELENTÍSSIMO(A) SENHOR(A) DESEMBARGADOR(A) PRESIDENTE DO TRIBUNAL DE JUSTIÇA DO ESTADO DO AMAZONAS
+(Por intermédio da Secretaria de Gestão de Pessoas — SEGEP/TJAM, ouvida a Escola Judicial — EJUD/TJAM)
+
+ASSUNTO: Requerimento de Concessão / Atualização de Gratificação Adicional de Qualificação (GAQ — ${d.gaqMetaNome}) com Incorporação Permanente ao Cargo Efetivo — Art. 32, inciso I da Lei Estadual nº 3.226/2008.
+
+[NOME COMPLETO DO(A) SERVIDOR(A)], servidor(a) público(a) efetivo(a) deste Egrégio Tribunal de Justiça, ocupante do cargo de ${d.carreiraNome}, posicionado(a) na ${d.posAtualFmt}, matrícula nº [MATRÍCULA], lotado(a) na(o) [UNIDADE / VARA / COMARCA], vem, respeitosamente, requerer a VALIDAÇÃO DE TÍTULO E IMPLANTAÇÃO EM FOLHA DE GRATIFICAÇÃO ADICIONAL DE QUALIFICAÇÃO (GAQ):
+
+1. DO ENQUADRAMENTO E DO TÍTULO ACADÊMICO CORRELATO (ART. 32, I DA LEI Nº 3.226/2008)
+a) Qualificação Apresentada em Anexo: ${d.gaqMetaNome}, guardando pertinência temática e correlação direta com as atribuições do cargo efetivo e aproveitamento na estrutura do Poder Judiciário;
+b) Impacto Remuneratório Permanente (${d.tabelaRotulo}): Vencimento Básico atual de ${d.vencAtualFmt} -> Parcela mensal de GAQ apurada em ${d.gaqPlanAtualFmt} (integrante da base contributiva permanente do Quadro A — art. 50 da LC nº 30/2001).
+
+2. DA DECLARAÇÃO EXPRESSA DE NÃO BIS IN IDEM (ART. 27 DA LEI Nº 3.226/2008)
+Declara o(a) requerente, sob as penas da lei, que o diploma/certificado ora submetido não constitui requisito mínimo de escolaridade exigido para investidura no cargo efetivo (art. 4º e art. 16) e NÃO foi utilizado concomitantemente para fins de Promoção Vertical (art. 17, § 2º) ou cumprimento de Termo de Ajustamento de Conduta (TAC — Res. TJAM nº 24/2026).
+
+3. DOS PEDIDOS
+Requer a homologação do certificado pela EJUD/TJAM e a implantação definitiva da GAQ (${Math.round(d.gaqMetaPct * 100)}%) sobre o vencimento básico na folha ordinária de pagamento, resguardada sua incorporação previdenciária nos termos da lei.
+
+Nestes termos, pede deferimento.
+Manaus/AM, ${fmtDt.format(new Date())}.
+______________________________________________________
+[NOME COMPLETO DO(A) SERVIDOR(A)] — Matrícula nº [MATRÍCULA]`;
     }
-    sel.replaceChildren(frag);
-  }
 
-  function aplicarPresetTabela() {
+    const listaValidos = d.certsValidos.length > 0
+      ? d.certsValidos.map((c) => `   • ${c.nome} — Carga horária: ${c.horas}h;`).join("\n")
+      : "   • [Listar certificados emitidos/credenciados pela EJUD/TJAM em anexo];";
+
+    return `EXCELENTÍSSIMO(A) SENHOR(A) PRESIDENTE DA COMISSÃO PERMANENTE DE AVALIAÇÃO DO SERVIDOR (CPPF/TJAM) E SECRETARIA DE GESTÃO DE PESSOAS (SEGEP/TJAM)
+
+ASSUNTO: Juntada Tempestiva de Certificados de Capacitação Continuada (EJUD/TJAM) para Fins de Movimentação Funcional e Declaração de Não Bis in Idem — Arts. 17, 20, 22 e 27 da Lei Estadual nº 3.226/2008.
+
+[NOME COMPLETO DO(A) SERVIDOR(A)], servidor(a) público(a) efetivo(a) deste Tribunal, cargo ${d.carreiraNome} (${d.posAtualFmt}), matrícula nº [MATRÍCULA], lotado(a) na(o) [UNIDADE / COMARCA], vem apresentar para averbação antes do encerramento do ciclo avaliativo os seguintes comprovantes de capacitação (${d.horasLimpas}h válidas apuradas para a meta de ${d.metaHoras}h):
+
+${listaValidos}
+
+DECLARAÇÃO DE NÃO BIS IN IDEM (PASSO 5 DE CONFORMIDADE DOCUMENTAL E ART. 27 DO PCCS):
+Certifica e declara expressamente que nenhum dos comprovantes de capacitação acima listados foi utilizado concomitantemente para percepção da Gratificação Adicional de Qualificação (GAQ — art. 32, I da Lei nº 3.226/2008) nem para cumprimento de obrigação assumida em Termo de Ajustamento de Conduta correcional (Resolução TJAM nº 24/2026).
+
+Pede recepção, registro funcional e cômputo no respectivo ciclo aquisitivo.
+Manaus/AM, ${fmtDt.format(new Date())}.
+______________________________________________________
+[NOME COMPLETO DO(A) SERVIDOR(A)] — Matrícula nº [MATRÍCULA]`;
+  };
+
+  const calcularCenarios = (vencC, gaqPct, prodPctEfetiva, temAbono, depIR) => {
+    const gajC = Math.round((vencC * ALIQUOTA_GAJ) + Number.EPSILON);
+    const gaqC = Math.round((vencC * gaqPct) + Number.EPSILON);
+    const prodC = Math.round((vencC * (prodPctEfetiva / 100)) + Number.EPSILON);
+
+    const basePermC = vencC + gajC + gaqC;
+    const brutoSomaC = basePermC + prodC;
+    const tetoC = paraC(TETO_DESEMBARGADOR_2026);
+    const abateTetoC = Math.max(0, brutoSomaC - tetoC);
+    const brutoTribC = brutoSomaC - abateTetoC;
+
+    // Tema 163/STF: 14% incide unicamente sobre Vencimento + GAJ + GAQ (jamais sobre Produtividade)
+    const rppsC = calc14(Math.min(basePermC, brutoTribC));
+    const abonoC = temAbono ? rppsC : 0;
+    const irrfC = calcularIRRF2026(brutoTribC, rppsC, depIR);
+    const liquidoC = brutoTribC - rppsC + abonoC - irrfC;
+
+    return { vencC, gajC, gaqC, prodC, basePermC, abateTetoC, brutoTribC, rppsC, abonoC, irrfC, liquidoC };
+  };
+
+  const executarPlanejamento = () => {
     setAlerta("");
-    var car = byId("fin_selCarreira").value;
-    var partes = byId("fin_selClasse").value.split("-");
-    var cl = partes[0];
-    var nv = Number(partes[1]);
-    var pctGaq = Number.parseFloat(byId("fin_selQualif").value || "0");
+    $("pl_msgCopia").style.display = "none";
 
-    var venc = TABELA_VENCIMENTOS[car].classes[cl][nv];
-    var vencC = paraCentavos(venc);
-    var gajC = Math.round((vencC * ALIQUOTA_GAJ) + Number.EPSILON);
-    var gaqC = Math.round((vencC * pctGaq) + Number.EPSILON);
-
-    byId("fin_venc").value = deCentavos(vencC).toFixed(2);
-    byId("fin_gaj").value = deCentavos(gajC).toFixed(2);
-    if (pctGaq > 0) {
-      byId("fin_gaq").value = deCentavos(gaqC).toFixed(2);
-    }
-  }
-
-  function syncEstagioProbatorio() {
-    var emEstagio = byId("fin_estagioProb").checked;
-    var inputProd = byId("fin_prod");
-    if (emEstagio) {
-      inputProd.value = "0.00";
-      inputProd.disabled = true;
-    } else {
-      inputProd.disabled = false;
-    }
-  }
-
-  function syncTipoFuncao() {
-    var tipo = byId("fin_tipoFuncao").value;
-    var isManual = tipo === "FG_MANUAL";
-    var spec = CATALOGO_COMISSOES[tipo];
-    var semOpcaoPct = !spec || spec.pctOpcao === 0;
-
-    byId("fin_valorFgManual").disabled = !isManual;
-    byId("fin_modoOpcao").disabled = semOpcaoPct;
-    if (semOpcaoPct) {
-      byId("fin_modoOpcao").value = "AUTO";
-    }
-  }
-
-  function calcularIRRFMensal(baseTributavelC, rppsDedutivelC, numDeps, pensaoAlimC) {
-    if (baseTributavelC <= 0) return 0;
-    var deducaoLegalC = rppsDedutivelC + (numDeps * paraCentavos(189.59)) + pensaoAlimC;
-    var descontoSimplificadoC = paraCentavos(607.20);
-    var deducaoAplicadaC = Math.max(deducaoLegalC, descontoSimplificadoC);
-    var baseCalculoC = Math.max(0, baseTributavelC - deducaoAplicadaC);
-
-    var b = deCentavos(baseCalculoC);
-    var imposto = 0;
-    if (b <= 2428.80) {
-      imposto = 0;
-    } else if (b <= 2826.65) {
-      imposto = (b * 0.075) - 182.16;
-    } else if (b <= 3751.05) {
-      imposto = (b * 0.15) - 394.16;
-    } else if (b <= 4664.68) {
-      imposto = (b * 0.225) - 675.49;
-    } else {
-      imposto = (b * 0.275) - 908.73;
-    }
-
-    var brutoTrib = deCentavos(baseTributavelC);
-    if (brutoTrib <= 5000.00) {
-      return 0;
-    }
-    if (brutoTrib <= 7350.00) {
-      var redutor = Math.max(0, 978.62 - (0.133145 * brutoTrib));
-      imposto = Math.max(0, imposto - redutor);
-    }
-    return Math.max(0, paraCentavos(imposto));
-  }
-
-  function apurarBrutoComissao(tipoKey, modoOpcao, efetivoTotalBrutoC, fgManualC) {
-    var spec = CATALOGO_COMISSOES[tipoKey];
-    if (tipoKey === "FG_MANUAL") {
-      return {
-        brutoAntesTetoC: efetivoTotalBrutoC + fgManualC,
-        acrescimoComissaoC: fgManualC,
-        regraCurta: "Efetivo + FG (" + fmtCentavos(fgManualC) + ")",
-        regraDetalhada: "Cargo Efetivo + " + spec.nome + " (" + fmtCentavos(fgManualC) + ")"
-      };
-    }
-
-    if (spec.ehFgAdicional) {
-      var fgFixaC = paraCentavos(spec.integral);
-      return {
-        brutoAntesTetoC: efetivoTotalBrutoC + fgFixaC,
-        acrescimoComissaoC: fgFixaC,
-        regraCurta: "Efetivo + " + fmtCentavos(fgFixaC),
-        regraDetalhada: "Cargo Efetivo + " + spec.nome + " (" + fmtCentavos(fgFixaC) + ")"
-      };
-    }
-
-    var integralC = paraCentavos(spec.integral);
-    if (spec.pctOpcao === 0) {
-      if (integralC > efetivoTotalBrutoC) {
-        return {
-          brutoAntesTetoC: integralC,
-          acrescimoComissaoC: integralC - efetivoTotalBrutoC,
-          regraCurta: "100% Integral Comissão",
-          regraDetalhada: "Opção por 100% do Valor Integral de " + spec.nome + " (Art. 29 caput)"
-        };
-      }
-      return {
-        brutoAntesTetoC: efetivoTotalBrutoC,
-        acrescimoComissaoC: 0,
-        regraCurta: "Inferior ao Efetivo",
-        regraDetalhada: "Mantida Remuneração Efetiva (superior ao integral de " + spec.nome + ")"
-      };
-    }
-
-    var parcelaPctC = Math.round(integralC * spec.pctOpcao);
-    var somaEfetivoPctC = efetivoTotalBrutoC + parcelaPctC;
-    var pctStr = String(Math.round(spec.pctOpcao * 100)) + "%";
-
-    if (modoOpcao === "EFETIVO_PCT") {
-      return {
-        brutoAntesTetoC: somaEfetivoPctC,
-        acrescimoComissaoC: parcelaPctC,
-        regraCurta: "Efetivo + " + pctStr,
-        regraDetalhada: "Cargo Efetivo + " + pctStr + " de " + spec.nome + " (Art. 29)"
-      };
-    }
-
-    if (modoOpcao === "INTEGRAL_COM") {
-      return {
-        brutoAntesTetoC: integralC,
-        acrescimoComissaoC: integralC - efetivoTotalBrutoC,
-        regraCurta: "100% Integral (" + fmtCentavos(integralC) + ")",
-        regraDetalhada: "100% do Valor Integral de " + spec.nome + " (Art. 29 caput)"
-      };
-    }
-
-    if (somaEfetivoPctC >= integralC) {
-      return {
-        brutoAntesTetoC: somaEfetivoPctC,
-        acrescimoComissaoC: parcelaPctC,
-        regraCurta: "Efetivo + " + pctStr + " (Melhor)",
-        regraDetalhada: "Melhor Opção: Efetivo + " + pctStr + " de " + spec.nome + " (+" + fmtCentavos(somaEfetivoPctC - integralC) + " vs. integral)"
-      };
-    }
-
-    return {
-      brutoAntesTetoC: integralC,
-      acrescimoComissaoC: integralC - efetivoTotalBrutoC,
-      regraCurta: "100% Integral (Melhor)",
-      regraDetalhada: "Melhor Opção: 100% Integral de " + spec.nome + " (+" + fmtCentavos(integralC - somaEfetivoPctC) + " vs. Efetivo + " + pctStr + ")"
-    };
-  }
-
-  function gerarMinutaOpcaoSei(d) {
-    return "EXCELENTÍSSIMO(A) SENHOR(A) DESEMBARGADOR(A) PRESIDENTE DO TRIBUNAL DE JUSTIÇA DO ESTADO DO AMAZONAS\n" +
-      "(Por intermédio da Secretaria de Gestão de Pessoas — SEGEP/TJAM)\n\n" +
-      "ASSUNTO: Termo Formal de Opção Remuneratória pelo Exercício de Cargo em Comissão / Função de Confiança (Art. 29 da Lei nº 3.226/2008 e Lei nº 8.125/2026) e Observância Preventiva do Tema 163/STF (Imunidade Previdenciária de 14%).\n\n" +
-      "[NOME COMPLETO DO(A) SERVIDOR(A)], servidor(a) público(a) efetivo(a) deste Egrégio Tribunal de Justiça, ocupante do cargo de " + d.carreiraLabel + ", matrícula nº [MATRÍCULA], lotado(a) na(o) [UNIDADE / SECRETARIA / GABINETE], nomeado(a)/designado(a) por meio da Portaria nº [NÚMERO], publicada no DJe de [DATA DO DJE], vem, respeitosamente, formalizar sua OPÇÃO REMUNERATÓRIA E REQUERIMENTO DE CONFORMIDADE PREVIDENCIÁRIA:\n\n" +
-      "1. DA OPÇÃO REMUNERATÓRIA MAIS VANTAJOSA (LEI ESTADUAL Nº 3.226/2008 C/C LEI Nº 8.125/2026)\n" +
-      "Nos termos dos arts. 25, 26 e 29 (e Anexos I, II e III atualizados pela Lei nº 8.125/2026) da Lei Estadual nº 3.226/2008, manifesta opção expressa pelo seguinte regime:\n" +
-      "   • Modalidade Escolhida: " + d.regraDetalhada + ";\n" +
-      "   • Base Permanente Efetiva (Vencimento + GAJ + GAQ/VPNI): " + d.basePermFmt + ";\n" +
-      "   • Remuneração Tributável Total Apurada: " + d.tribBFmt + " (observado o teto remuneratório do art. 37, XI da CF/88 e preservados integralmente os auxílios indenizatórios do art. 32, § 4º).\n\n" +
-      "2. DA BLINDAGEM PREVIDENCIÁRIA SOBRE A COMISSÃO / FUNÇÃO (TEMA 163/STF)\n" +
-      "Em estrito cumprimento ao art. 39, § 9º da CF/88, ao art. 50, § 2º da LC Estadual nº 30/2001 e à tese vinculante fixada pelo Supremo Tribunal Federal no RE 593.068/SC (Tema 163), requer que a contribuição previdenciária de 14% (AMAZONPREV) incida unicamente sobre as parcelas permanentes incorporáveis do cargo efetivo (" + d.rppsFmt + "), abstendo-se de tributar a parcela transitória referente ao cargo em comissão ou função gratificada.\n\n" +
-      "Nestes termos, pede deferimento.\n" +
-      "Manaus/AM, " + dataHojeFormatada() + ".\n" +
-      "______________________________________________________\n" +
-      "[NOME COMPLETO DO(A) SERVIDOR(A)] — Matrícula nº [MATRÍCULA]";
-  }
-
-  var estadoRelatorio = null;
-
-  function executarAnalise() {
-    setAlerta("");
-    byId("fin_msgCopiado").style.display = "none";
-
-    var vencF = Number.parseFloat(byId("fin_venc").value || "0");
-    var gajF = Number.parseFloat(byId("fin_gaj").value || "0");
-    var gaqF = Number.parseFloat(byId("fin_gaq").value || "0");
-    var prodF = byId("fin_estagioProb").checked ? 0 : Number.parseFloat(byId("fin_prod").value || "0");
-
-    var tipoFunc = byId("fin_tipoFuncao").value;
-    var modoOpcao = byId("fin_modoOpcao").value;
-    var fgManualF = Number.parseFloat(byId("fin_valorFgManual").value || "0");
-
-    var auxAlimF = Number.parseFloat(byId("fin_auxAlim").value || "0");
-    var auxSaudeF = Number.parseFloat(byId("fin_auxSaude").value || "0");
-    var perdaExtrasF = Number.parseFloat(byId("fin_perdaExtras").value || "0");
-    var custosFuncaoF = Number.parseFloat(byId("fin_custosFuncao").value || "0");
-
-    var horasSem = Math.max(0, Number.parseFloat(byId("fin_horasExtrasSem").value || "0"));
-    var depIR = Math.max(0, Number.parseInt(byId("fin_depIR").value || "0", 10));
-    var pensaoAlimF = Number.parseFloat(byId("fin_pensaoAlim").value || "0");
-
-    var consigAtualF = Number.parseFloat(byId("fin_consigAtual").value || "0");
-    var consigNovoF = Number.parseFloat(byId("fin_consigNovo").value || "0");
-    var saldoDevedorF = Number.parseFloat(byId("fin_saldoDevedor").value || "0");
-    var despesasFixasF = Number.parseFloat(byId("fin_despesasFixas").value || "0");
-
-    if (Number.isNaN(vencF) || vencF <= 0) {
-      setAlerta("Informe o Vencimento Básico do seu cargo efetivo (ou clique em 'Recarregar Valores da Tabela').");
-      byId("fin_venc").focus();
+    const dtExerc = parseISO($("pl_dataExercicio").value);
+    if (!dtExerc) {
+      setAlerta("Informe a Data de Início de Exercício no TJAM no Bloco 1.");
+      $("pl_dataExercicio").focus();
       return;
     }
 
-    var listaNums = [gajF, gaqF, prodF, fgManualF, auxAlimF, auxSaudeF, perdaExtrasF, custosFuncaoF, pensaoAlimF, consigAtualF, consigNovoF, saldoDevedorF, despesasFixasF];
-    for (var k = 0; k < listaNums.length; k++) {
-      if (Number.isNaN(listaNums[k]) || listaNums[k] < 0) {
-        setAlerta("Verifique os campos numéricos: nenhum valor financeiro pode ser negativo.");
-        return;
-      }
+    const diasCessao = Math.max(0, Number.parseInt($("pl_diasCessao").value || "0", 10) || 0);
+    const depIR = Math.max(0, Number.parseInt($("pl_depIR").value || "0", 10) || 0);
+    const metaHoras = Math.max(1, Number.parseInt($("pl_metaEjudHoras").value || "30", 10) || 30);
+    const prodAtualPct = Math.min(35, Math.max(0, Number.parseFloat($("pl_prodAtual").value || "0") || 0));
+    const prodMetaPct = Math.min(35, Math.max(0, Number.parseFloat($("pl_prodMetaNum").value || "0") || 0));
+
+    $("pl_prodAtual").value = String(prodAtualPct);
+    $("pl_prodMetaNum").value = String(prodMetaPct);
+    $("pl_prodSlider").value = String(prodMetaPct);
+    $("pl_lblSliderProd").textContent = `${prodMetaPct.toFixed(1).replace(".", ",")}%`;
+
+    const tabKey = $("pl_tabela").value;
+    const tab = TABELAS[tabKey];
+    const car = $("pl_carreira").value;
+    const [clA, nvA] = $("pl_posAtual").value.split("-");
+    const [clF, nvF] = $("pl_posFutura").value.split("-");
+    const gaqAtualPct = Number.parseFloat($("pl_gaqAtual").value || "0");
+    const gaqMetaPct = Number.parseFloat($("pl_gaqMeta").value || "0");
+    const temAbono = $("pl_abonoPerm").checked;
+    const situacaoLot = $("pl_situacaoLotacao").value;
+    const dtAposent = parseISO($("pl_dataAposent").value);
+
+    const hoje = new Date();
+    hoje.setHours(12, 0, 0, 0);
+
+    // 1. Elegibilidade legal da Gratificação por Produtividade (Art. 32, §§ 1º a 3º — Lei 7.065/2024)
+    const dtFimEstagio = addMeses(dtExerc, 36);
+    const emEstagioHoje = hoje.getTime() < dtFimEstagio.getTime();
+    const cedidoHoje = situacaoLot === "CEDIDO";
+    const prodElegivelHoje = !emEstagioHoje && !cedidoHoje;
+
+    const inicioContagemProd = new Date(Math.max(MARCO_LEI_7065.getTime(), dtFimEstagio.getTime()));
+    let diasValidosProd = 0;
+    if (hoje.getTime() >= inicioContagemProd.getTime()) {
+      const diasBrutosPosMarco = Math.floor((hoje.getTime() - inicioContagemProd.getTime()) / 86400000) + 1;
+      diasValidosProd = Math.max(0, diasBrutosPosMarco - diasCessao);
     }
+    const mesesValidosProd = (diasValidosProd / 30.4375).toFixed(1).replace(".", ",");
 
-    if (tipoFunc === "FG_MANUAL" && fgManualF <= 0) {
-      setAlerta("Informe o valor bruto da Substituição ou Gratificação no campo correspondente do bloco 2.");
-      byId("fin_valorFgManual").focus();
-      return;
-    }
+    const vencAtualC = paraC(tab[car][clA][Number(nvA)]);
+    const vencFuturoC = paraC(tab[car][clF][Number(nvF)]);
 
-    var temAbono = byId("fin_abonoPerm").checked;
-    var emEstagio = byId("fin_estagioProb").checked;
+    // Na simulação do nível atual, se estiver em estágio ou cedido, a produtividade exigível hoje é 0% (lei estrita), mas projetada integralmente no nível futuro
+    const prodAplicadaHojeAtual = prodElegivelHoje ? prodAtualPct : 0;
+    const prodAplicadaHojePlan = prodElegivelHoje ? prodMetaPct : 0;
 
-    var basePermC = paraCentavos(vencF) + paraCentavos(gajF) + paraCentavos(gaqF);
-    var prodC = paraCentavos(prodF);
-    var efetivoTotalBrutoC = basePermC + prodC;
+    const cenHoje = calcularCenarios(vencAtualC, gaqAtualPct, prodAplicadaHojeAtual, temAbono, depIR);
+    const cenPlan = calcularCenarios(vencAtualC, gaqMetaPct, prodAplicadaHojePlan, temAbono, depIR);
+    const cenFut = calcularCenarios(vencFuturoC, gaqMetaPct, prodMetaPct, temAbono, depIR);
 
-    var auxTotalC = paraCentavos(auxAlimF) + paraCentavos(auxSaudeF);
-    var perdaExtrasC = paraCentavos(perdaExtrasF);
-    var custosFuncaoC = paraCentavos(custosFuncaoF);
-    var pensaoAlimC = paraCentavos(pensaoAlimF);
+    // 2. Auditoria de Certificados EJUD e Anti-Bis in Idem
+    let horasLimpas = 0;
+    let horasBloq = 0;
+    let horasTac = 0;
+    const certsAuditados = [];
+    const certsValidos = [];
 
-    var consigAtualC = paraCentavos(consigAtualF);
-    var consigNovoC = paraCentavos(consigNovoF);
-    var consigTotalC = consigAtualC + consigNovoC;
-    var saldoDevedorC = paraCentavos(saldoDevedorF);
-    var despesasFixasC = paraCentavos(despesasFixasF);
-    var tetoDesembC = paraCentavos(TETO_DESEMBARGADOR_2026);
+    document.querySelectorAll("#pl_listaCerts .cert-row").forEach((r, idx) => {
+      const nome = r.querySelector(".c-nome").value.trim() || `Certificado #${idx + 1}`;
+      const tipo = r.querySelector(".c-tipo").value;
+      const horas = Math.max(0, Number.parseInt(r.querySelector(".c-horas").value || "0", 10) || 0);
+      const correl = r.querySelector(".c-correl").value;
+      const aloc = r.querySelector(".c-aloc").value;
+      if (horas <= 0) return;
 
-    var brutoAComExtrasC = efetivoTotalBrutoC + perdaExtrasC;
-    var abateTetoAC = Math.max(0, brutoAComExtrasC - tetoDesembC);
-    var tribAC = brutoAComExtrasC - abateTetoAC;
-    var rppsAC = calc14(Math.min(basePermC, tribAC));
-    var abonoAC = temAbono ? rppsAC : 0;
-    var irrfAC = calcularIRRFMensal(tribAC, rppsAC, depIR, pensaoAlimC);
-    var liqFolhaAC = tribAC - rppsAC + abonoAC - irrfAC + auxTotalC;
+      let statusTxt = "Válido p/ Meta EJUD";
+      let pillCls = "p-green";
+      let contaNaMeta = false;
 
-    var tribEstritoEfetivoC = Math.min(efetivoTotalBrutoC, tetoDesembC);
-    var irrfEstritoEfetivoC = calcularIRRFMensal(tribEstritoEfetivoC, rppsAC, depIR, pensaoAlimC);
-    var baseLiquidaMargemAC = Math.max(0, tribEstritoEfetivoC - rppsAC + abonoAC - irrfEstritoEfetivoC);
-    var margemSegura35C = Math.round(baseLiquidaMargemAC * 0.35);
-    var liqEstritoExoneradoC = baseLiquidaMargemAC + auxTotalC - consigTotalC;
-
-    var fgManualC = paraCentavos(fgManualF);
-    var calcCom = apurarBrutoComissao(tipoFunc, modoOpcao, efetivoTotalBrutoC, fgManualC);
-    var brutoAntesTetoBC = calcCom.brutoAntesTetoC;
-    var abateTetoBC = Math.max(0, brutoAntesTetoBC - tetoDesembC);
-    var tribBC = brutoAntesTetoBC - abateTetoBC;
-
-    var rppsBC = rppsAC;
-    var abonoBC = temAbono ? rppsBC : 0;
-    var irrfBC = calcularIRRFMensal(tribBC, rppsBC, depIR, pensaoAlimC);
-    var liqFolhaBC = tribBC - rppsBC + abonoBC - irrfBC + auxTotalC;
-
-    var baseLiquidaMargemBC = Math.max(0, tribBC - rppsBC + abonoBC - irrfBC);
-    var margemAparente35C = Math.round(baseLiquidaMargemBC * 0.35);
-
-    var ganhoLiquidoFolhaC = liqFolhaBC - liqFolhaAC;
-    var ganhoRealLivreC = ganhoLiquidoFolhaC - custosFuncaoC;
-    var ganhoAnualRealC = Math.round(ganhoRealLivreC * 13.3333);
-    var irExtraC = irrfBC - irrfAC;
-    var deltaBrutoEfetivoVsFuncC = tribBC - tribEstritoEfetivoC;
-    var aliqEfetivaIrSobreFunc = deltaBrutoEfetivoVsFuncC > 0
-      ? Math.max(0, Math.round(((irrfBC - irrfEstritoEfetivoC) / deltaBrutoEfetivoVsFuncC) * 100))
-      : 0;
-
-    var horasExtrasMes = horasSem * 4.3333;
-    var valorHoraExtraRealC = horasExtrasMes > 0 ? Math.round(ganhoRealLivreC / horasExtrasMes) : 0;
-
-    var pctUsoMargemSegura = margemSegura35C > 0 ? (consigTotalC / margemSegura35C) * 100 : 0;
-    var pctRendaEfetivaComprometida = (baseLiquidaMargemAC + auxTotalC) > 0
-      ? (consigTotalC / (baseLiquidaMargemAC + auxTotalC)) * 100
-      : 0;
-    var sobraAposDespesasExonC = liqEstritoExoneradoC - despesasFixasC;
-    var sobraAposDespesasFuncC = (liqFolhaBC - consigTotalC - custosFuncaoC) - despesasFixasC;
-
-    var estouraMargemEfetiva = consigTotalC > margemSegura35C;
-    var alertaAmareloConsig = !estouraMargemEfetiva && pctUsoMargemSegura >= 80;
-
-    var textoQuitacao = "Informe o saldo devedor p/ simular";
-    if (saldoDevedorC > 0) {
-      if (ganhoRealLivreC > 0) {
-        var mesesQuita100 = Math.ceil(saldoDevedorC / ganhoRealLivreC);
-        var mesesQuita50 = Math.ceil(saldoDevedorC / (ganhoRealLivreC * 0.5));
-        textoQuitacao = String(mesesQuita100) + " meses (100% do ganho) ou " + String(mesesQuita50) + "m (50%)";
+      if (correl === "NAO") {
+        horasBloq += horas;
+        statusTxt = "Bloqueado (Sem correlação c/ cargo)";
+        pillCls = "p-red";
+      } else if (aloc === "USADO_GAQ") {
+        horasBloq += horas;
+        statusTxt = "Vedado Bis in Idem (Usado na GAQ — Art. 32, I)";
+        pillCls = "p-amber";
+      } else if (aloc === "USADO_TAC") {
+        horasTac += horas;
+        if ($("pl_metaEjudTipo").value === "40") {
+          horasLimpas += horas;
+          contaNaMeta = true;
+          statusTxt = "Válido exclusivamente p/ TAC (Vedado GAQ/Promoção)";
+          pillCls = "p-green";
+        } else {
+          horasBloq += horas;
+          statusTxt = "Vedado Bis in Idem (Vinculado a TAC 40h)";
+          pillCls = "p-red";
+        }
+      } else if (aloc === "USADO_ANT") {
+        horasBloq += horas;
+        statusTxt = "Exaurido em Promoção anterior";
+        pillCls = "p-amber";
+      } else if (aloc === "INGRESSO") {
+        horasBloq += horas;
+        statusTxt = "Inelegível (Requisito de ingresso — Art. 16)";
+        pillCls = "p-red";
       } else {
-        textoQuitacao = "Sem ganho líquido p/ amortizar";
+        horasLimpas += horas;
+        contaNaMeta = true;
       }
-    } else if (consigTotalC === 0) {
-      textoQuitacao = "Sem dívida consignada ativa";
-    }
 
-    var bannerEl = byId("fin_banner");
-    if (ganhoRealLivreC <= 0) {
-      bannerEl.className = "status-banner badge-red";
-      byId("fin_bannerTitulo").textContent = "NÃO VANTAJOSO FINANCEIRAMENTE: Ganho real nulo ou negativo!";
-      byId("fin_bannerSub").textContent = "Após descontar IRRF, eventuais perdas de plantão/extras e gastos adicionais, a função não aumenta sua renda disponível.";
-    } else if (estouraMargemEfetiva) {
-      bannerEl.className = "status-banner badge-yellow";
-      byId("fin_bannerTitulo").textContent = "FUNÇÃO VANTAJOSA, MAS COM ALERTA VERMELHO NOS CONSIGNADOS!";
-      byId("fin_bannerSub").textContent = calcCom.regraCurta + " gera ganho real, porém seus consignados superam a margem segura de 35% do cargo efetivo.";
+      const item = { nome, tipo, horas, aloc, statusTxt, pillCls, contaNaMeta };
+      certsAuditados.push(item);
+      if (contaNaMeta) certsValidos.push(item);
+    });
+
+    // 3. Medidores de Teto
+    const faltaGaqPct = Math.max(0, 0.20 - gaqMetaPct);
+    const gaqTeto20C = Math.round((vencAtualC * 0.20) + Number.EPSILON);
+    const potencialExtraGaqC = Math.max(0, gaqTeto20C - cenPlan.gaqC);
+
+    $("m_gaqStatus").textContent = `${Math.round(gaqAtualPct * 100)}% → ${Math.round(gaqMetaPct * 100)}% (Teto: 20%)`;
+    $("m_gaqBar").style.width = `${Math.min(100, (gaqMetaPct / 0.20) * 100)}%`;
+    $("m_gaqBar").style.background = gaqMetaPct >= 0.20 ? "#16a34a" : "#2563eb";
+    $("m_gaqValor").textContent = `${moeda(cenPlan.gaqC)}/mês (Futuro: ${moeda(cenFut.gaqC)})`;
+    $("m_gaqFalta").textContent = faltaGaqPct > 0 ? `Faltam ${Math.round(faltaGaqPct * 100)} p.p. p/ atingir 20%` : "Teto máximo de 20% atingido!";
+    $("m_gaqPotencial").textContent = potencialExtraGaqC > 0 ? `+ ${moeda(potencialExtraGaqC)}/mês até o teto` : "100% do potencial capturado";
+    $("m_gaqPill").className = "pill p-green";
+    $("m_gaqPill").textContent = "Incorpora na Aposentadoria (Quadro A)";
+
+    const faltaHorasEjud = Math.max(0, metaHoras - horasLimpas);
+    const pctEjud = Math.min(100, (horasLimpas / metaHoras) * 100);
+    $("m_ejudStatus").textContent = `${horasLimpas}h válidas de ${metaHoras}h`;
+    $("m_ejudBar").style.width = `${pctEjud}%`;
+    $("m_ejudBar").style.background = faltaHorasEjud === 0 ? "#16a34a" : "#d97706";
+    $("m_ejudBloq").textContent = `${horasBloq}h expurgadas (Anti-Bis in Idem)`;
+    $("m_ejudFalta").textContent = faltaHorasEjud === 0 ? "0h — Meta concluída!" : `Faltam ${faltaHorasEjud}h credenciadas`;
+    $("m_ejudVeredito").textContent = faltaHorasEjud === 0 ? "Apto p/ juntada no SEI" : "Concluir cursos antes do fim do semestre";
+    $("m_ejudPill").className = faltaHorasEjud === 0 ? "pill p-green" : "pill p-amber";
+    $("m_ejudPill").textContent = faltaHorasEjud === 0 ? "Carga Horária Blindada" : "Pendente Completar Horas";
+
+    const faltaProdPct = Math.max(0, 35 - prodMetaPct);
+    const valorPotencialProdC = Math.round((vencAtualC * (prodMetaPct / 100)) + Number.EPSILON);
+    $("m_prodStatus").textContent = `${prodAtualPct.toFixed(1).replace(".", ",")}% → ${prodMetaPct.toFixed(1).replace(".", ",")}% (Teto: 35%)`;
+    $("m_prodBar").style.width = `${Math.min(100, (prodMetaPct / 35) * 100)}%`;
+    $("m_prodBar").style.background = prodElegivelHoje ? "#16a34a" : "#dc2626";
+    $("m_prodTempo").textContent = emEstagioHoje
+      ? `Bloqueado até ${fmtDt.format(dtFimEstagio)} (Estágio)`
+      : (cedidoHoje ? "Contagem Suspensa (Cessão)" : `${diasValidosProd} dias (~${mesesValidosProd}m válidos)`);
+    $("m_prodFalta").textContent = faltaProdPct > 0 ? `Margem restante: +${faltaProdPct.toFixed(1).replace(".", ",")}% até os 35%` : "Teto legal de 35% simulado!";
+    $("m_prodValor").textContent = prodElegivelHoje
+      ? `${moeda(cenPlan.prodC)}/mês (Isento de 14%)`
+      : `R$ 0,00 hoje (Pós-trava: ${moeda(valorPotencialProdC)})`;
+    $("m_prodPill").className = prodElegivelHoje ? "pill p-green" : "pill p-red";
+    $("m_prodPill").textContent = prodElegivelHoje ? "Elegível • Imune a 14% (Tema 163)" : "Vedado no Estágio / Cessão (Art. 32, § 2º)";
+
+    // 4. Banner Principal
+    const ganhoLiqHojeC = cenPlan.liquidoC - cenHoje.liquidoC;
+    const ganhoLiqFuturoC = cenFut.liquidoC - cenHoje.liquidoC;
+    const ganhoAnualPlanC = Math.round(ganhoLiqHojeC * 13.3333);
+
+    const ban = $("res_banner");
+    if (!prodElegivelHoje && prodMetaPct > 0) {
+      ban.className = "status-banner b-amber";
+      $("res_banTitulo").textContent = emEstagioHoje
+        ? `ATENÇÃO: PRODUTIVIDADE VEDADA NO ESTÁGIO PROBATÓRIO (LIBERA EM ${fmtDt.format(dtFimEstagio)})`
+        : "ATENÇÃO: CESSÃO SUSPENDE A GRATIFICAÇÃO POR PRODUTIVIDADE (ART. 32, § 2º)";
+      $("res_banSub").textContent = `A GAQ planejada já pode elevar seu líquido hoje, enquanto a Produtividade (${prodMetaPct}%) entrará na projeção futura (${moeda(ganhoLiqFuturoC)}/mês líquidos no nível alvo).`;
     } else {
-      bannerEl.className = "status-banner badge-green";
-      byId("fin_bannerTitulo").textContent = "EXERCÍCIO FINANCEIRAMENTE VANTAJOSO — " + calcCom.regraCurta;
-      byId("fin_bannerSub").textContent = "Mordida de IRRF sobre o acréscimo: " + String(aliqEfetivaIrSobreFunc) + "% | Ganho líquido anual estimado (c/ 13º e férias): + " + fmtCentavos(ganhoAnualRealC);
+      ban.className = "status-banner b-green";
+      $("res_banTitulo").textContent = `PLANEJAMENTO VALIDADO • GANHO ANUALIZADO ESTIMADO: + ${moeda(ganhoAnualPlanC)}/ANO`;
+      $("res_banSub").textContent = `No nível alvo (${clF}-${ROMANOS[Number(nvF)]}), a combinação PCCS + GAQ (${Math.round(gaqMetaPct * 100)}%) + Produtividade (${prodMetaPct}%) elevará seu líquido em + ${moeda(ganhoLiqFuturoC)}/mês.`;
     }
-    byId("fin_bannerGanho").textContent = (ganhoRealLivreC >= 0 ? "+ " : "") + fmtCentavos(ganhoRealLivreC) + " / mês";
+    $("res_banGanhoLiq").textContent = `${ganhoLiqHojeC >= 0 ? "+ " : ""}${moeda(ganhoLiqHojeC)} / mês`;
 
-    byId("fin_resLiqA").textContent = fmtCentavos(liqFolhaAC - consigAtualC);
-    byId("fin_resLiqB").textContent = fmtCentavos(liqFolhaBC - consigTotalC - custosFuncaoC);
-    byId("fin_resIrExtra").textContent = (irExtraC >= 0 ? "- " : "+ ") + fmtCentavos(Math.abs(irExtraC)) + " (" + String(aliqEfetivaIrSobreFunc) + "% efetivo)";
-    byId("fin_resCustoOport").textContent = (perdaExtrasC + custosFuncaoC) > 0 ? "- " + fmtCentavos(perdaExtrasC + custosFuncaoC) : fmtCentavos(0);
-    byId("fin_resGanhoAnual").textContent = (ganhoAnualRealC >= 0 ? "+ " : "") + fmtCentavos(ganhoAnualRealC);
-    byId("fin_resGanhoReal").textContent = (ganhoRealLivreC >= 0 ? "+ " : "") + fmtCentavos(ganhoRealLivreC);
-    byId("fin_pillOpcao").textContent = calcCom.regraCurta;
-
-    var pillHora = byId("fin_pillHoraExtra");
-    if (horasSem > 0 && ganhoRealLivreC > 0) {
-      pillHora.textContent = fmtCentavos(valorHoraExtraRealC) + " por hora extra dedicada";
-      pillHora.className = valorHoraExtraRealC >= paraCentavos(80) ? "pill pill-green" : "pill pill-amber";
-    } else if (ganhoRealLivreC <= 0) {
-      pillHora.textContent = "Retorno por hora negativo";
-      pillHora.className = "pill pill-red";
-    } else {
-      pillHora.textContent = "Jornada padrão 30h";
-      pillHora.className = "pill pill-green";
-    }
-
-    var boxConsig = byId("fin_boxConsig");
-    var meterBar = byId("fin_meterBar");
-    var pillConsig = byId("fin_pillConsig");
-
-    byId("fin_resConsigTotal").textContent = fmtCentavos(consigTotalC) + (consigNovoC > 0 ? " (inclui novo)" : "");
-    byId("fin_resMargemEfetiva").textContent = fmtCentavos(margemSegura35C) + " (Livre: " + fmtCentavos(Math.max(0, margemSegura35C - consigTotalC)) + ")";
-    byId("fin_resMargemComissao").textContent = fmtCentavos(margemAparente35C) + " (Transitória)";
-    byId("fin_resUsoMargemPct").textContent = pctUsoMargemSegura.toFixed(1).replace(".", ",") + "% da margem segura (" + pctRendaEfetivaComprometida.toFixed(1).replace(".", ",") + "% do líquido)";
-    byId("fin_resSobraExonerado").textContent = fmtCentavos(despesasFixasC > 0 ? sobraAposDespesasExonC : liqEstritoExoneradoC);
-    byId("fin_resQuitacao").textContent = textoQuitacao;
-
-    var larguraBarra = Math.min(100, Math.max(0, pctUsoMargemSegura));
-    meterBar.style.width = larguraBarra.toFixed(1) + "%";
-
-    if (estouraMargemEfetiva) {
-      boxConsig.className = "box highlight-danger";
-      meterBar.style.backgroundColor = "#dc2626";
-      pillConsig.className = "pill pill-red";
-      pillConsig.textContent = "Risco Crítico na Exoneração (+ " + fmtCentavos(consigTotalC - margemSegura35C) + " acima dos 35%)";
-    } else if (alertaAmareloConsig || (despesasFixasC > 0 && sobraAposDespesasExonC < 0)) {
-      boxConsig.className = "box highlight-warn";
-      meterBar.style.backgroundColor = "#d97706";
-      pillConsig.className = "pill pill-amber";
-      pillConsig.textContent = "Atenção: Margem Efetiva Quase Esgotada";
-    } else {
-      boxConsig.className = "box highlight-ok";
-      meterBar.style.backgroundColor = "#16a34a";
-      pillConsig.className = "pill pill-green";
-      pillConsig.textContent = consigTotalC === 0 ? "Zero Dívida Consignada" : "Dentro da Margem Segura do Cargo Efetivo";
-    }
-
-    var diags = [];
-    diags.push("Escolha Ótima do Art. 29 (Lei nº 3.226/2008 e Lei nº 8.125/2026): " + calcCom.regraDetalhada + ".");
-
-    var economiaTema163C = calc14(Math.max(0, calcCom.acrescimoComissaoC));
-    diags.push("Imunidade Previdenciária Garantida (Tema 163/STF e Art. 50, § 2º da LC nº 30/2001): Sua contribuição de 14% fica travada em " + fmtCentavos(rppsBC) + " (economia mensal de " + fmtCentavos(economiaTema163C) + " que jamais deve ser descontada sobre a comissão/FG). Confira o 1º contracheque após a nomeação!");
-
-    diags.push("Reflexo Zero na Aposentadoria (CF/88, art. 39, § 9º): Cargos em comissão e funções gratificadas são transitórios (ad nutum) e não incorporam quintos/décimos nem entram na média da AMAZONPREV. Direcione parte do ganho líquido (" + fmtCentavos(Math.max(0, ganhoRealLivreC)) + "/mês) para reserva própria ou quitação de dívidas.");
-
-    if (estouraMargemEfetiva) {
-      diags.unshift("ARMADILHA DE CONSIGNADO DETECTADA: Suas parcelas totais (" + fmtCentavos(consigTotalC) + ") ultrapassam os 35% da sua renda efetiva estável (" + fmtCentavos(margemSegura35C) + "). NÃO contrate empréstimo contando com a margem da comissão: em caso de exoneração ad nutum (Art. 8º PCCS), o desconto consumirá sua renda alimentar!");
-    } else if (consigNovoC > 0) {
-      diags.push("Simulação de Novo Empréstimo (" + fmtCentavos(consigNovoC) + "/mês): Mesmo somando a nova parcela, você permanece dentro do limite seguro de 35% do cargo efetivo (" + fmtCentavos(margemSegura35C) + "). Ainda assim, se puder usar o ganho extra da função (" + fmtCentavos(Math.max(0, ganhoRealLivreC)) + "/mês) para evitar juros bancários, sua economia será muito maior.");
-    }
-
-    if (abateTetoBC > 0) {
-      diags.unshift("Abate-Teto Constitucional Aplicado (CF/88, art. 37, XI): A soma remuneratória bruta atingiu o subsídio de Desembargador (" + fmtCentavos(tetoDesembC) + "), sofrendo corte de " + fmtCentavos(abateTetoBC) + ". Seus Auxílios Alimentação e Saúde (" + fmtCentavos(auxTotalC) + ") permanecem 100% preservados fora do teto.");
-    }
-
-    if (despesasFixasC > 0) {
-      diags.push("Resiliência do Orçamento Familiar: Pagando consignados (" + fmtCentavos(consigTotalC) + ") e despesas fixas (" + fmtCentavos(despesasFixasC) + "), sua sobra livre mensal é de " + fmtCentavos(sobraAposDespesasFuncC) + " na função, caindo para " + fmtCentavos(sobraAposDespesasExonC) + " caso retorne apenas ao cargo efetivo.");
-    }
-
-    if (emEstagio) {
-      diags.push("Servidor em Estágio Probatório (Arts. 14 e 32, § 2º da Lei nº 3.226/2008): O exercício de comissão/FG no TJAM é plenamente permitido e avaliado na unidade de exercício, ficando suspensa apenas a elegibilidade à Gratificação por Produtividade até concluir os 36 meses.");
-    }
-
-    diags.push("Blindagem Funcional e Correcional (LC nº 17/1997, arts. 149, 404 e 405): Jamais inicie exercício ou substituição remunerada de chefia apenas por ajuste verbal — exija prévia publicação da Portaria nominal no DJe e atente aos prazos processuais sob sua supervisão.");
-
-    var fragDiag = document.createDocumentFragment();
-    for (var dIdx = 0; dIdx < diags.length; dIdx++) {
-      var li = document.createElement("li");
-      li.textContent = diags[dIdx];
-      fragDiag.appendChild(li);
-    }
-    byId("fin_listaDiag").replaceChildren(fragDiag);
-
-    var linhasComp = [
-      { rub: "Base Permanente (Vencimento + GAJ + GAQ)", a: basePermC, b: basePermC, dif: 0, reg: "Anexo I (Lei 8.125/26) + GAQ (10/15/20%)" },
-      { rub: "Gratificação por Produtividade (Art. 32, II)", a: prodC, b: prodC, dif: 0, reg: "Variável até 35% (Imune 14%)" },
-      { rub: "Acréscimo Bruto da Comissão / FG (Art. 29)", a: 0, b: brutoAntesTetoBC - efetivoTotalBrutoC, dif: brutoAntesTetoBC - efetivoTotalBrutoC, reg: calcCom.regraCurta },
-      { rub: "Plantões / Horas Extras / GAE Eventuais", a: perdaExtrasC, b: 0, dif: -perdaExtrasC, reg: "Perda por vedação na chefia/FG" },
-      { rub: "Abate-Teto Constitucional (Desembargador)", a: -abateTetoAC, b: -abateTetoBC, dif: -(abateTetoBC - abateTetoAC), reg: "CF/88, art. 37, XI (Exclui auxílios)" },
-      { rub: "Previdência AMAZONPREV (14%)", a: -rppsAC, b: -rppsBC, dif: 0, reg: "Travada no efetivo (Tema 163/STF)" },
-      { rub: "Abono de Permanência (Reembolso 14%)", a: abonoAC, b: abonoBC, dif: 0, reg: temAbono ? "LC 30/01, art. 50, § 4º" : "Não aplicado" },
-      { rub: "Imposto de Renda Retido (IRRF 2026)", a: -irrfAC, b: -irrfBC, dif: -(irrfBC - irrfAC), reg: "Progressivo até 27,5% s/ comissão" },
-      { rub: "Auxílio-Alimentação + Auxílio-Saúde", a: auxTotalC, b: auxTotalC, dif: 0, reg: "Anexo IV (Lei 8.125/26) • Isentos" },
-      { rub: "Empréstimos Consignados em Folha", a: -consigAtualC, b: -consigTotalC, dif: -(consigTotalC - consigAtualC), reg: consigNovoC > 0 ? "Inclui nova parcela simulada" : "Desconto fixo averbado" },
-      { rub: "Despesas Extras Pessoais da Função", a: 0, b: -custosFuncaoC, dif: -custosFuncaoC, reg: "Custo operacional pessoal estimado" },
-      { rub: "SALDO LÍQUIDO DISPONÍVEL MENSAL", a: liqFolhaAC - consigAtualC, b: liqFolhaBC - consigTotalC - custosFuncaoC, dif: (liqFolhaBC - consigTotalC - custosFuncaoC) - (liqFolhaAC - consigAtualC), reg: "Liquidez real efetiva em conta", bold: true }
+    // 5. Tabela Comparativa Bruto vs Líquido
+    const linhasFin = [
+      ["Vencimento Básico Efetivo (Art. 24)", moeda(cenHoje.vencC), moeda(cenPlan.vencC), moeda(cenFut.vencC), "SIM (100% — Quadro A)", "p-green"],
+      ["GAJ 20% sobre o Básico (Art. 26, § 1º)", moeda(cenHoje.gajC), moeda(cenPlan.gajC), moeda(cenFut.gajC), "SIM (100% — Incorporável)", "p-green"],
+      ["GAQ — Qualificação Permanente (Art. 32, I)", moeda(cenHoje.gaqC), moeda(cenPlan.gaqC), moeda(cenFut.gaqC), "SIM (Homologar antes de aposentar)", "p-green"],
+      ["Gratificação por Produtividade (Art. 32, II)", moeda(cenHoje.prodC), moeda(cenPlan.prodC), moeda(cenFut.prodC), "NÃO (Extingue na inativação)", "p-red"],
+      ["Base Permanente p/ Aposentadoria (Quadro A+GAJ)", moeda(cenHoje.basePermC), moeda(cenPlan.basePermC), moeda(cenFut.basePermC), "Núcleo dos Proventos RPPS", "p-blue"],
+      ["Previdência AMAZONPREV 14% (Só Permanente)", `- ${moeda(cenHoje.rppsC)}`, `- ${moeda(cenPlan.rppsC)}`, `- ${moeda(cenFut.rppsC)}`, "Produtividade é Imune (Tema 163)", "p-green"],
+      ["Abono de Permanência (Reembolso 14%)", `+ ${moeda(cenHoje.abonoC)}`, `+ ${moeda(cenPlan.abonoC)}`, `+ ${moeda(cenFut.abonoC)}`, temAbono ? "Ativo (Custeio TJAM)" : "Não ativado", "p-blue"],
+      ["IRRF Estimado 2026 (Tabela Progressiva)", `- ${moeda(cenHoje.irrfC)}`, `- ${moeda(cenPlan.irrfC)}`, `- ${moeda(cenFut.irrfC)}`, "Incide s/ permanente + produtiv.", "p-amber"],
+      ["REMUNERAÇÃO LÍQUIDA DISPONÍVEL (SEM AUXÍLIOS)", moeda(cenHoje.liquidoC), moeda(cenPlan.liquidoC), moeda(cenFut.liquidoC), `Diferença Alvo: + ${moeda(ganhoLiqFuturoC)}`, "p-green", true]
     ];
 
-    var fragComp = document.createDocumentFragment();
-    for (var cIdx = 0; cIdx < linhasComp.length; cIdx++) {
-      var item = linhasComp[cIdx];
-      if (item.a === 0 && item.b === 0 && !item.bold && item.rub.indexOf("Previdência") === -1) continue;
-      var tr = document.createElement("tr");
-      var difTexto = (item.dif > 0 ? "+ " : "") + fmtCentavos(item.dif);
-      var chipCls = item.dif > 0 ? "chip-green" : (item.dif < 0 ? "chip-red" : "chip-amber");
+    const fragFin = document.createDocumentFragment();
+    linhasFin.forEach(([rub, c1, c2, c3, c4, pill, isTot]) => {
+      if (rub.startsWith("Abono") && !temAbono) return;
+      const tr = document.createElement("tr");
+      if (isTot) tr.className = "row-total";
       tr.append(
-        criarTd(item.rub, { bold: Boolean(item.bold) }),
-        criarTd(fmtCentavos(item.a), { bold: Boolean(item.bold) }),
-        criarTd(fmtCentavos(item.b), { bold: Boolean(item.bold) }),
-        criarTd(difTexto, { chip: chipCls }),
-        criarTd(item.reg)
+        criarTd(rub, { bold: Boolean(isTot) }),
+        criarTd(c1, { bold: Boolean(isTot) }),
+        criarTd(c2, { bold: Boolean(isTot) }),
+        criarTd(c3, { bold: Boolean(isTot) }),
+        criarTd(c4, { pill })
       );
-      fragComp.appendChild(tr);
-    }
-    byId("fin_tabelaComp").replaceChildren(fragComp);
-
-    var fragRank = document.createDocumentFragment();
-    var listaRanking = ORDEM_RANKING.slice();
-    if (tipoFunc === "FG_MANUAL") listaRanking.unshift("FG_MANUAL");
-
-    for (var rIdx = 0; rIdx < listaRanking.length; rIdx++) {
-      var cod = listaRanking[rIdx];
-      var opRank = apurarBrutoComissao(cod, "AUTO", efetivoTotalBrutoC, fgManualC);
-      var tribRankC = Math.min(opRank.brutoAntesTetoC, tetoDesembC);
-      var irRankC = calcularIRRFMensal(tribRankC, rppsAC, depIR, pensaoAlimC);
-      var liqRankC = tribRankC - rppsAC + abonoAC - irRankC + auxTotalC;
-      var ganhoRankRealC = (liqRankC - liqFolhaAC) - custosFuncaoC;
-
-      var vereditoTxt = "Compensa (+ " + fmtCentavos(Math.round(ganhoRankRealC * 13.3333)) + "/ano)";
-      var vereditoChip = "chip-green";
-      if (ganhoRankRealC <= 0) {
-        vereditoTxt = "Não Compensa p/ seu Nível";
-        vereditoChip = "chip-red";
-      } else if (ganhoRankRealC < paraCentavos(1200)) {
-        vereditoTxt = "Ganho Modesto (Avaliar Carga)";
-        vereditoChip = "chip-amber";
-      }
-
-      var trRank = document.createElement("tr");
-      if (cod === tipoFunc) trRank.className = "row-selected";
-      trRank.append(
-        criarTd(CATALOGO_COMISSOES[cod].nome + (cod === tipoFunc ? " [Selecionado]" : ""), { bold: cod === tipoFunc }),
-        criarTd(opRank.regraCurta),
-        criarTd(fmtCentavos(tribRankC)),
-        criarTd("- " + fmtCentavos(irRankC)),
-        criarTd((ganhoRankRealC >= 0 ? "+ " : "") + fmtCentavos(ganhoRankRealC), { bold: true }),
-        criarTd(vereditoTxt, { chip: vereditoChip })
-      );
-      fragRank.appendChild(trRank);
-    }
-    byId("fin_tabelaRanking").replaceChildren(fragRank);
-
-    var carKey = byId("fin_selCarreira").value;
-    var clNv = byId("fin_selClasse").value.split("-");
-    var carreiraLabel = TABELA_VENCIMENTOS[carKey].nome + " (Classe " + clNv[0] + ", Nível " + ROMANOS[Number(clNv[1])] + ")";
-
-    byId("fin_textoSei").value = gerarMinutaOpcaoSei({
-      carreiraLabel: carreiraLabel,
-      regraDetalhada: calcCom.regraDetalhada,
-      basePermFmt: fmtCentavos(basePermC),
-      tribBFmt: fmtCentavos(tribBC),
-      rppsFmt: fmtCentavos(rppsBC)
+      fragFin.appendChild(tr);
     });
-    byId("fin_textoSei").style.display = "none";
-    byId("fin_btnToggleSei").textContent = "Ver / Editar Texto da Minuta";
+    $("res_tabFin").replaceChildren(fragFin);
 
-    estadoRelatorio = {
-      titulo: byId("fin_bannerTitulo").textContent,
-      sub: byId("fin_bannerSub").textContent,
-      carreiraLabel: carreiraLabel,
-      regraDetalhada: calcCom.regraDetalhada,
-      liqA: fmtCentavos(liqFolhaAC - consigAtualC),
-      liqB: fmtCentavos(liqFolhaBC - consigTotalC - custosFuncaoC),
-      ganhoReal: (ganhoRealLivreC >= 0 ? "+ " : "") + fmtCentavos(ganhoRealLivreC),
-      ganhoAnual: (ganhoAnualRealC >= 0 ? "+ " : "") + fmtCentavos(ganhoAnualRealC),
-      margemSegura: fmtCentavos(margemSegura35C),
-      consigTotal: fmtCentavos(consigTotalC),
-      quitacao: textoQuitacao,
-      linhasComp: linhasComp,
-      diags: diags
+    // 6. Tabela de Certificados Auditados
+    const fragCerts = document.createDocumentFragment();
+    if (certsAuditados.length === 0) {
+      const tr = document.createElement("tr");
+      const td = criarTd("Nenhum certificado listado. Adicione cursos no Bloco 3 para validar horas limpas da EJUD.");
+      td.colSpan = 5;
+      tr.appendChild(td);
+      fragCerts.appendChild(tr);
+    } else {
+      const mapAloc = {
+        LIVRE_EJUD: "Livre p/ Progressão/Promoção",
+        USADO_GAQ: "Alocado na GAQ (Art. 32, I)",
+        USADO_TAC: "Cumprimento de TAC (40h)",
+        USADO_ANT: "Já usado em Promoção anterior",
+        INGRESSO: "Requisito mínimo do cargo"
+      };
+      certsAuditados.forEach((c) => {
+        const tr = document.createElement("tr");
+        tr.append(
+          criarTd(c.nome, { bold: true }),
+          criarTd(c.tipo),
+          criarTd(`${c.horas}h`),
+          criarTd(mapAloc[c.aloc] || c.aloc),
+          criarTd(c.statusTxt, { pill: c.pillCls })
+        );
+        fragCerts.appendChild(tr);
+      });
+    }
+    $("res_tabCerts").replaceChildren(fragCerts);
+
+    // 7. Alertas Jurídicos Personalizados
+    const diags = [];
+    if (car === "CNS" && (gaqAtualPct === 0.05 || gaqMetaPct === 0.05)) {
+      diags.unshift("Alerta de Ingresso CNS (Art. 4º, III e Art. 16 PCCS): Para Analista Judiciário, a graduação universitária já é requisito mínimo de investidura e não gera GAQ, salvo hipótese expressa de segunda graduação admitida em regulamento.");
+    }
+    if (gaqMetaPct < gaqAtualPct) {
+      diags.unshift("Atenção: A GAQ planejada está menor que a sua GAQ atual. Como a GAQ é vantagem permanente incorporável (Quadro A), mantenha no mínimo o percentual já averbado.");
+    }
+    if (dtAposent) {
+      const diasAteAposent = Math.ceil((dtAposent.getTime() - hoje.getTime()) / 86400000);
+      if (diasAteAposent <= 180 && gaqMetaPct > gaqAtualPct) {
+        diags.unshift(`URGÊNCIA PRÉ-APOSENTADORIA (${diasAteAposent} dias restantes): Pelo Pressuposto 2 do Quadro A, protocole imediatamente a validação da nova GAQ na EJUD/SEGEP para que conste em folha ANTES da publicação do ato concessório de inativação!`);
+      }
+    }
+    diags.push(`Efeito Cascata Permanente (Quadro A): Sua GAQ de ${Math.round(gaqMetaPct * 100)}% rende ${moeda(cenPlan.gaqC)}/mês hoje e subirá automaticamente para ${moeda(cenFut.gaqC)}/mês na posição alvo (${clF}-${ROMANOS[Number(nvF)]}), integrando integralmente seus proventos de aposentadoria.`);
+    diags.push(`Blindagem Previdenciária na Produtividade (Tema 163/STF): Sobre a parcela simulada de Produtividade (${moeda(cenFut.prodC)}/mês no nível alvo), é VEDADO descontar 14% da AMAZONPREV (economia mensal de ${moeda(calc14(cenFut.prodC))}). Como essa rubrica cessa na aposentadoria, direcione parte dela para reserva própria.`);
+    diags.push("Regra Anti-Bis in Idem (Art. 27 PCCS e Passo 5 do Checklist SEI): Jamais protocole na CPPF para Promoção Vertical o mesmo certificado já averbado na GAQ ou utilizado para extinguir punibilidade em TAC de 40h.");
+    if (horasTac > 0 && horasTac < 40) {
+      diags.push(`Alerta TAC Correcional (Res. TJAM nº 24/2026, art. 29): Você alocou ${horasTac}h para TAC, mas a norma exige curso mínimo de 40 horas-aula na EJUD/TJAM (faltam ${40 - horasTac}h).`);
+    }
+
+    const fragDiag = document.createDocumentFragment();
+    diags.forEach((txt) => {
+      const li = document.createElement("li");
+      li.textContent = txt;
+      fragDiag.appendChild(li);
+    });
+    $("res_listaDiag").replaceChildren(fragDiag);
+
+    estadoAtual = {
+      tabelaRotulo: tab.rotulo,
+      carreiraNome: tab[car].nome,
+      posAtualFmt: `Classe ${clA} — Nível ${ROMANOS[Number(nvA)]}`,
+      posFuturaFmt: `Classe ${clF} — Nível ${ROMANOS[Number(nvF)]}`,
+      vencAtualFmt: moeda(vencAtualC),
+      gaqMetaPct,
+      gaqMetaNome: NOMES_GAQ[String(gaqMetaPct)] || `${Math.round(gaqMetaPct * 100)}%`,
+      gaqPlanAtualFmt: moeda(cenPlan.gaqC),
+      horasLimpas,
+      metaHoras,
+      certsValidos,
+      cenHoje,
+      cenPlan,
+      cenFut,
+      ganhoLiqHojeFmt: `${ganhoLiqHojeC >= 0 ? "+ " : ""}${moeda(ganhoLiqHojeC)}`,
+      ganhoLiqFuturoFmt: `+ ${moeda(ganhoLiqFuturoC)}`,
+      diags
     };
 
-    var secRes = byId("fin_resultado");
-    secRes.style.display = "block";
-    secRes.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
+    $("pl_txtSei").value = gerarTextoMinuta();
+    $("plan_res").style.display = "block";
+    $("plan_res").scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
-  function copiarMinutaSei() {
-    var ta = byId("fin_textoSei");
-    var fb = byId("fin_msgCopiado");
-    var texto = ta.value;
-    if (!texto) return;
-
-    function mostrarAviso(ok) {
-      fb.textContent = ok
-        ? "✓ Minuta copiada com sucesso! Cole (Ctrl+V) no editor do SEI/TJAM."
-        : "Texto selecionado abaixo. Pressione Ctrl+C (ou Copiar) para copiar.";
-      fb.style.display = "block";
-      if (ok) {
-        setTimeout(function () { fb.style.display = "none"; }, 5500);
-      }
-    }
-
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(texto).then(function () {
-        mostrarAviso(true);
-      }).catch(function () {
-        copiarLegado(ta, mostrarAviso);
-      });
-    } else {
-      copiarLegado(ta, mostrarAviso);
-    }
-  }
-
-  function copiarLegado(ta, callback) {
-    var estavaOculto = ta.style.display === "none" || !ta.style.display;
-    ta.style.display = "block";
-    ta.focus();
-    ta.select();
-    var ok = false;
-    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
-    if (estavaOculto && ok) ta.style.display = "none";
-    callback(ok);
-  }
-
-  var cacheLogo = null;
-  function obterLogoPDF() {
-    if (cacheLogo) return cacheLogo;
-    try {
-      var canvas = document.createElement("canvas");
-      canvas.width = 220;
-      canvas.height = 125;
-      var ctx = canvas.getContext("2d");
-      function arco(ini, fim, cor) {
-        ctx.beginPath();
-        ctx.arc(110, 115, 74, ini, fim, false);
-        ctx.strokeStyle = cor;
-        ctx.lineWidth = 14;
-        ctx.stroke();
-      }
-      arco(Math.PI, Math.PI * 1.29, "#00b87c");
-      arco(Math.PI * 1.33, Math.PI * 1.67, "#f5be2c");
-      arco(Math.PI * 1.71, Math.PI * 2, "#f0483e");
-
-      ctx.fillStyle = "#f5be2c";
-      ctx.beginPath();
-      ctx.moveTo(110, 46);
-      ctx.lineTo(103, 106);
-      ctx.lineTo(117, 106);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.arc(110, 107, 13, 0, Math.PI * 2);
-      ctx.fill();
-
-      cacheLogo = canvas.toDataURL("image/png");
-      return cacheLogo;
-    } catch (e) {
-      return null;
-    }
-  }
-
-  function exportarPDF(abrirNovaGuia) {
-    if (!estadoRelatorio) {
-      executarAnalise();
-      if (!estadoRelatorio) return;
-    }
-    if (!window.jspdf || !window.jspdf.jsPDF) {
-      setAlerta("A biblioteca de PDF ainda está carregando ou bloqueada pela rede. Tente novamente em instantes.");
+  const exportarPDF = () => {
+    if (!estadoAtual) executarPlanejamento();
+    if (!estadoAtual) return;
+    if (!window.jspdf?.jsPDF) {
+      window.print();
       return;
     }
 
-    var jsPDF = window.jspdf.jsPDF;
-    var doc = new jsPDF();
-    var d = estadoRelatorio;
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    const d = estadoAtual;
 
     doc.setFillColor(6, 26, 64);
-    doc.rect(0, 0, 210, 38, "F");
-    var logo = obterLogoPDF();
-    var x = logo ? 53 : 14;
-    if (logo) doc.addImage(logo, "PNG", 12, 7, 36, 21);
-
+    doc.rect(0, 0, 210, 34, "F");
     doc.setTextColor(255, 255, 255);
     doc.setFont("helvetica", "bold");
-    doc.setFontSize(12);
-    doc.text("SERVIDOMETRO", x, 13);
-
+    doc.setFontSize(13);
+    doc.text("SERVIDOMETRO - PLANEJADOR DE GAQ, EJUD E PRODUTIVIDADE", 14, 14);
     doc.setTextColor(245, 190, 44);
-    doc.setFontSize(8);
-    doc.text("PLANEJAMENTO FINANCEIRO, VIABILIDADE DE COMISSAO E CONSIGNADOS", x, 18);
-
-    doc.setTextColor(255, 255, 255);
-    doc.setFontSize(10);
-    doc.text("Estudo de Viabilidade de Funcao Comissionada / FG - Servidores TJAM", x, 26);
-
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(8.2);
+    doc.setFontSize(8.5);
+    doc.text(txtPdf(`${d.tabelaRotulo} | Lei Estadual n. 3.226/2008 Consolidada | Emitido em: ${fmtDt.format(new Date())}`), 14, 22);
     doc.setTextColor(203, 213, 225);
-    doc.text(textoPDF("Base: Lei 8.125/2026, Lei 3.226/2008, LC 30/2001 e Tema 163/STF | Emitido em: " + dataHojeFormatada()), x, 33);
-
-    doc.setFillColor(241, 245, 249);
-    doc.rect(14, 44, 182, 18, "F");
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(9.5);
-    doc.setTextColor(6, 26, 64);
-    doc.text(textoPDF(d.titulo).substring(0, 88), 18, 51);
     doc.setFont("helvetica", "normal");
-    doc.setFontSize(8.2);
-    doc.text(textoPDF(d.sub).substring(0, 96), 18, 57);
+    doc.text(txtPdf(`${d.carreiraNome} | Atual: ${d.posAtualFmt} -> Alvo: ${d.posFuturaFmt}`), 14, 28.5);
 
-    doc.setTextColor(30, 41, 59);
+    let y = 43;
+    doc.setTextColor(6, 26, 64);
     doc.setFont("helvetica", "bold");
     doc.setFontSize(10.5);
-    doc.text("1. Sintese de Liquidez e Saude de Consignados", 14, 71);
+    doc.text("1. Sintese Remuneratoria Bruta vs. Liquida", 14, y);
+    y += 6;
     doc.setFont("helvetica", "normal");
     doc.setFontSize(9);
-    doc.text(textoPDF("Enquadramento: " + d.carreiraLabel), 14, 78);
-    doc.text(textoPDF("Regime Analisado: " + d.regraDetalhada).substring(0, 92), 14, 84);
-    doc.text(textoPDF("Liquido Atual: " + d.liqA + " | Novo Liquido na Funcao: " + d.liqB), 14, 90);
-    doc.text(textoPDF("Margem Segura Efetiva (35%): " + d.margemSegura + " | Consignados: " + d.consigTotal + " | Quitacao: " + d.quitacao), 14, 96);
-    doc.setFont("helvetica", "bold");
-    doc.setTextColor(22, 101, 52);
-    doc.text(textoPDF("Resultado Real Livre: " + d.ganhoReal + "/mes (" + d.ganhoAnual + "/ano est.)"), 14, 103);
-
-    var y = 113;
     doc.setTextColor(30, 41, 59);
+    doc.text(txtPdf(`Liquido Atual: ${moeda(d.cenHoje.liquidoC)} | Planejado Hoje: ${moeda(d.cenPlan.liquidoC)} (${d.ganhoLiqHojeFmt})`), 14, y);
+    y += 5.5;
+    doc.text(txtPdf(`Liquido Projetado no Nivel Alvo (${d.posFuturaFmt}): ${moeda(d.cenFut.liquidoC)} (${d.ganhoLiqFuturoFmt})`), 14, y);
+    y += 5.5;
+    doc.text(txtPdf(`Base Incorporavel p/ Aposentadoria no Alvo (Base+GAJ+GAQ): ${moeda(d.cenFut.basePermC)} |EJUD Limpas: ${d.horasLimpas}h/${d.metaHoras}h`), 14, y);
+
+    y += 10;
     doc.setFont("helvetica", "bold");
     doc.setFontSize(10.5);
-    doc.text("2. Demonstrativo Comparativo Mensal", 14, y);
-    y += 6;
-    doc.setFillColor(241, 245, 249);
-    doc.rect(14, y - 4, 182, 6, "F");
-    doc.setFontSize(8);
-    doc.text("Rubrica / Indicador", 16, y);
-    doc.text("So Efetivo", 98, y);
-    doc.text("Com Funcao", 132, y);
-    doc.text("Variacao", 166, y);
-    y += 6;
-
-    for (var i = 0; i < d.linhasComp.length; i++) {
-      var l = d.linhasComp[i];
-      if (l.a === 0 && l.b === 0 && !l.bold) continue;
-      if (y > 265) { doc.addPage(); y = 20; }
-      doc.setFont("helvetica", l.bold ? "bold" : "normal");
-      doc.text(textoPDF(l.rub).substring(0, 46), 16, y);
-      doc.text(textoPDF(fmtCentavos(l.a)), 98, y);
-      doc.text(textoPDF(fmtCentavos(l.b)), 132, y);
-      doc.text(textoPDF((l.dif > 0 ? "+ " : "") + fmtCentavos(l.dif)), 166, y);
-      y += 5.5;
-    }
-
-    y += 4;
-    if (y > 245) { doc.addPage(); y = 20; }
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(10);
-    doc.text("3. Diretrizes Juridicas e Preventivas", 14, y);
+    doc.setTextColor(6, 26, 64);
+    doc.text("2. Diretrizes Legais e Salvaguardas Aplicadas", 14, y);
     y += 6;
     doc.setFont("helvetica", "normal");
-    doc.setFontSize(8.2);
-    for (var j = 0; j < d.diags.length; j++) {
-      var lin = doc.splitTextToSize(textoPDF("- " + d.diags[j]), 180);
-      if (y + lin.length * 4.2 > 274) { doc.addPage(); y = 20; }
+    doc.setFontSize(8.5);
+    doc.setTextColor(30, 41, 59);
+    d.diags.forEach((item) => {
+      const lin = doc.splitTextToSize(txtPdf(`- ${item}`), 182);
+      if (y + lin.length * 4.4 > 274) {
+        doc.addPage();
+        y = 20;
+      }
       doc.text(lin, 14, y);
-      y += lin.length * 4.2 + 1.5;
-    }
+      y += lin.length * 4.4 + 1.8;
+    });
 
-    var totalPags = doc.getNumberOfPages();
-    for (var p = 1; p <= totalPags; p++) {
-      doc.setPage(p);
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(7.5);
-      doc.setTextColor(100, 116, 139);
-      doc.text("Projeto Servidometro - Plataforma educativa independente (Sem vinculo institucional com TJAM, CGJ ou AMAZONPREV).", 14, 284);
-      doc.text("Cargos em comissao sao exoneraveis ad nutum e nao incorporam aos proventos | Pagina " + p + " de " + totalPags, 14, 289);
-    }
+    doc.setFontSize(7.5);
+    doc.setTextColor(100, 116, 139);
+    doc.text("Projeto Servidometro - Plataforma educativa independente (Sem vinculo institucional com TJAM, EJUD ou AMAZONPREV).", 14, 286);
 
-    var blob = doc.output("blob");
-    var url = URL.createObjectURL(blob);
-    if (abrirNovaGuia) {
-      window.open(url, "_blank", "noopener");
-    } else {
+    try {
+      doc.save("Planejamento_GAQ_EJUD_Produtividade_TJAM.pdf");
+    } catch {
+      window.open(doc.output("bloburl"), "_blank", "noopener");
+    }
+  };
+
+  // Inicialização e Eventos
+  popularPosicoes("pl_posAtual", "B-0");
+  popularPosicoes("pl_posFutura", "F-2");
+  atualizarLabelsVencimento();
+  carregarCertsPadrao();
+
+  ["pl_tabela", "pl_carreira", "pl_posAtual", "pl_posFutura"].forEach((id) => {
+    $(id).addEventListener("change", atualizarLabelsVencimento);
+  });
+
+  $("pl_metaEjudTipo").addEventListener("change", () => {
+    const v = $("pl_metaEjudTipo").value;
+    if (v !== "CUSTOM") $("pl_metaEjudHoras").value = v;
+  });
+
+  $("pl_prodSlider").addEventListener("input", () => {
+    const v = $("pl_prodSlider").value;
+    $("pl_prodMetaNum").value = v;
+    $("pl_lblSliderProd").textContent = `${Number(v).toFixed(1).replace(".", ",")}%`;
+  });
+
+  $("pl_prodMetaNum").addEventListener("input", () => {
+    const v = Math.min(35, Math.max(0, Number.parseFloat($("pl_prodMetaNum").value || "0") || 0));
+    $("pl_prodSlider").value = String(v);
+    $("pl_lblSliderProd").textContent = `${v.toFixed(1).replace(".", ",")}%`;
+  });
+
+  document.querySelectorAll(".pct-chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const p = btn.getAttribute("data-pct");
+      $("pl_prodMetaNum").value = p;
+      $("pl_prodSlider").value = p;
+      $("pl_lblSliderProd").textContent = `${Number(p).toFixed(1).replace(".", ",")}%`;
+    });
+  });
+
+  $("pl_btnAddCert").addEventListener("click", () => adicionarLinhaCert({ nome: "", tipo: "EJUD", horas: 20, correl: "SIM", aloc: "LIVRE_EJUD" }));
+
+  $("plan_form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    executarPlanejamento();
+  });
+
+  $("pl_tipoMinuta").addEventListener("change", () => {
+    if (estadoAtual) $("pl_txtSei").value = gerarTextoMinuta();
+  });
+
+  $("pl_btnVerSei").addEventListener("click", () => {
+    const ta = $("pl_txtSei");
+    const aberto = ta.style.display === "block";
+    ta.style.display = aberto ? "none" : "block";
+    $("pl_btnVerSei").textContent = aberto ? "Ver / Editar Texto da Minuta" : "Ocultar Texto da Minuta";
+  });
+
+  $("pl_btnCopiarSei").addEventListener("click", async () => {
+    const ta = $("pl_txtSei");
+    const msg = $("pl_msgCopia");
+    let ok = false;
+    if (navigator.clipboard && window.isSecureContext) {
       try {
-        var a = document.createElement("a");
-        a.href = url;
-        a.download = "Planejamento_Financeiro_Comissao_Servidometro_TJAM.pdf";
-        a.target = "_blank";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-      } catch (e) {
-        window.open(url, "_blank", "noopener");
+        await navigator.clipboard.writeText(ta.value);
+        ok = true;
+      } catch {
+        ok = false;
       }
     }
-    setTimeout(function () { URL.revokeObjectURL(url); }, 30000);
-  }
-
-  popularSelectClasseNivel();
-  aplicarPresetTabela();
-  syncTipoFuncao();
-  syncEstagioProbatorio();
-
-  byId("fin_selCarreira").addEventListener("change", aplicarPresetTabela);
-  byId("fin_selClasse").addEventListener("change", aplicarPresetTabela);
-  byId("fin_selQualif").addEventListener("change", aplicarPresetTabela);
-  byId("fin_btnPreset").addEventListener("click", aplicarPresetTabela);
-  byId("fin_estagioProb").addEventListener("change", syncEstagioProbatorio);
-  byId("fin_tipoFuncao").addEventListener("change", syncTipoFuncao);
-
-  byId("fin_btnCalcular").addEventListener("click", executarAnalise);
-  byId("fin_form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    executarAnalise();
+    if (!ok) {
+      const oculto = ta.style.display !== "block";
+      ta.style.display = "block";
+      ta.focus();
+      ta.select();
+      try { ok = document.execCommand("copy"); } catch { ok = false; }
+      if (oculto && ok) ta.style.display = "none";
+    }
+    msg.textContent = ok
+      ? "✓ Requerimento copiado! Cole (Ctrl+V) diretamente no SEI/TJAM."
+      : "Texto selecionado abaixo. Pressione Ctrl+C para copiar.";
+    msg.style.display = "block";
   });
 
-  byId("fin_btnLimpar").addEventListener("click", function () {
+  $("pl_btnLimpar").addEventListener("click", () => {
     setAlerta("");
-    byId("fin_form").reset();
-    popularSelectClasseNivel();
-    aplicarPresetTabela();
-    syncTipoFuncao();
-    syncEstagioProbatorio();
-    byId("fin_resultado").style.display = "none";
-    estadoRelatorio = null;
+    $("plan_form").reset();
+    popularPosicoes("pl_posAtual", "B-0");
+    popularPosicoes("pl_posFutura", "F-2");
+    atualizarLabelsVencimento();
+    carregarCertsPadrao();
+    $("pl_lblSliderProd").textContent = "20,0%";
+    $("plan_res").style.display = "none";
+    estadoAtual = null;
   });
 
-  byId("fin_btnCopiarSei").addEventListener("click", copiarMinutaSei);
-  byId("fin_btnToggleSei").addEventListener("click", function () {
-    var ta = byId("fin_textoSei");
-    var visivel = ta.style.display === "block";
-    ta.style.display = visivel ? "none" : "block";
-    byId("fin_btnToggleSei").textContent = visivel ? "Ver / Editar Texto da Minuta" : "Ocultar Texto da Minuta";
-  });
-
-  byId("fin_btnPdfTopo").addEventListener("click", function () { exportarPDF(false); });
-  byId("fin_btnPdfBase").addEventListener("click", function () { exportarPDF(false); });
-  byId("fin_btnPdfAba").addEventListener("click", function () { exportarPDF(true); });
+  $("pl_btnPdfTopo").addEventListener("click", exportarPDF);
+  $("pl_btnPdfBase").addEventListener("click", exportarPDF);
+  $("pl_btnPrint").addEventListener("click", () => window.print());
 })();
 </script>
-
-<!-- GA4 Servidômetro: Planejamento Financeiro e Consignados (Tela Cheia + Funil Anônimo LGPD) -->
+<!-- GA4 Servidômetro: Planejador de GAQ, EJUD e Produtividade (Tela Cheia + Iframe Looker + Funil Anônimo LGPD) -->
 <script>
   (function () {
     var GA_ID = 'G-M0BZ2X91R9';
@@ -2025,37 +1860,55 @@
     function gtag() { window.dataLayer.push(arguments); }
     window.gtag = gtag;
     gtag('js', new Date());
-    gtag('config', GA_ID, { send_page_view: emTelaCheia });
+
+    var gaConfig = { send_page_view: emTelaCheia };
+    if (window.location.protocol === 'https:') {
+      gaConfig.cookie_flags = 'SameSite=None;Secure';
+    }
+    gtag('config', GA_ID, gaConfig);
 
     function enviarEvento(nome) {
       try { gtag('event', nome); } catch (e) {}
     }
 
     var mapaCliques = {
-      'fin_btnCalcular': 'serv_fin_simular',
-      'fin_btnPdfTopo': 'serv_fin_pdf',
-      'fin_btnPdfBase': 'serv_fin_pdf',
-      'fin_btnPdfAba': 'serv_fin_pdf',
-      'fin_btnCopiarSei': 'serv_fin_sei_opcao',
-      'fin_btnCtaCampanha': 'serv_fin_cta_campanha'
+      'pl_btnPdfTopo':   'serv_plan_pdf',
+      'pl_btnPdfBase':   'serv_plan_pdf',
+      'pl_btnPrint':     'serv_plan_print',
+      'pl_btnVerSei':    'serv_plan_ver_sei',
+      'pl_btnAddCert':   'serv_plan_add_cert'
     };
 
     document.addEventListener('submit', function (e) {
-      if (e.target && e.target.id === 'fin_form') {
-        enviarEvento('serv_fin_simular');
-      }
-    }, true);
+      if (!e.target || e.target.id !== 'plan_form') return;
+      setTimeout(function () {
+        var boxRes = document.getElementById('plan_res');
+        var boxAlert = document.getElementById('plan_alert');
+        var semErro = !boxAlert || boxAlert.style.display !== 'block';
+        if (boxRes && boxRes.style.display === 'block' && semErro) {
+          enviarEvento('serv_plan_simular');
+        }
+      }, 60);
+    }, false);
 
     document.addEventListener('click', function (e) {
       var el = e.target.closest('button, a');
-      if (!el) return;
+      if (!el || !el.id) return;
+
+      if (el.id === 'pl_btnCopiarSei') {
+        var selMinuta = document.getElementById('pl_tipoMinuta');
+        var tipo = selMinuta && selMinuta.value === 'EJUD' ? 'serv_plan_sei_ejud' : 'serv_plan_sei_gaq';
+        enviarEvento('serv_plan_sei');
+        enviarEvento(tipo);
+        return;
+      }
+
       if (mapaCliques[el.id]) {
         enviarEvento(mapaCliques[el.id]);
       }
     });
   })();
 </script>
-
 <!-- PORTÃO DE ACESSO ROTATIVO + CAPTAÇÃO SERVIDÔMETRO (LGPD) -->
 <script>
 (function () {
