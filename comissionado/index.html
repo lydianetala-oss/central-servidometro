@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador de Rescisão, Renda Líquida e Previdência do Comissionado — Projeto Servidômetro</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --navy: #061a40;
+      --navy-light: #0e2d6b;
+      --gold: #f5be2c;
+      --slate-900: #1e293b;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --green-700: #166534;
+      --green-600: #16a34a;
+      --red-700: #b91c1c;
+      --red-600: #dc2626;
+      --amber-800: #92400e;
+      --amber-600: #d97706;
+      --blue-700: #1d4ed8;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 4px;
+      background-color: transparent;
+      color: var(--slate-900);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    a:focus-visible {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 3px 16px rgba(6, 26, 64, 0.12);
+      border: 1px solid var(--slate-200);
+      overflow: hidden;
+    }
+
+    .header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 20px 18px 16px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .logo-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .logo-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin: 4px 0 2px;
+      line-height: 1.1;
+    }
+
+    .logo-subtitle {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .header h1 {
+      margin: 0 0 4px;
+      font-size: 17.5px;
+      font-weight: 700;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      padding-top: 10px;
+    }
+
+    .header p {
+      margin: 0;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .privacy-bar {
+      background: #ecfdf5;
+      border-bottom: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 12px;
+      padding: 8px 16px;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .module-intro {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--slate-200);
+      padding: 12px 20px;
+      font-size: 12.5px;
+      color: var(--slate-700);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .module-badge {
+      background: var(--navy);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .form-section {
+      padding: 20px;
+    }
+
+    .alert-msg {
+      display: none;
+      background: #fee2e2;
+      color: #991b1b;
+      border-left: 4px solid var(--red-600);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      margin: 16px 0 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .group-header:first-of-type { margin-top: 0; }
+    .group-navy { background: #f1f5f9; color: var(--navy); border-left: 4px solid var(--navy); }
+    .group-blue { background: #eff6ff; color: #1e40af; border-left: 4px solid #2563eb; }
+    .group-amber { background: #fef3c7; color: var(--amber-800); border-left: 4px solid var(--amber-600); }
+    .group-green { background: #dcfce7; color: var(--green-700); border-left: 4px solid var(--green-600); }
+
+    .risk-tag {
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.9);
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .sub-panel {
+      background: #f8fafc;
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .sub-panel-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin: 0 0 10px;
+      letter-spacing: 0.3px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .field label {
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--navy);
+    }
+
+    .field small {
+      font-size: 11px;
+      color: var(--slate-500);
+      margin-top: 3px;
+    }
+
+    /* 16px no mobile evita zoom automático no iOS/WhatsApp WebView */
+    .field select,
+    .field input {
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 16px;
+      color: var(--slate-900);
+      background-color: #ffffff;
+    }
+
+    @media (min-width: 768px) {
+      .field select,
+      .field input {
+        font-size: 14px;
+      }
+    }
+
+    .field select:disabled,
+    .field input:disabled {
+      background-color: var(--slate-100);
+      color: var(--slate-500);
+      cursor: not-allowed;
+    }
+
+    .checks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 10px;
+      margin: 8px 0 16px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--slate-100);
+      padding: 11px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--slate-200);
+      font-size: 12.5px;
+    }
+
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 2px;
+      accent-color: var(--navy);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      flex: 1;
+      min-width: 165px;
+      padding: 12px 15px;
+      border: none;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary { background-color: var(--navy); color: #ffffff; }
+    .btn-primary:hover { background-color: var(--navy-light); }
+    .btn-secondary { background-color: var(--slate-200); color: var(--slate-900); }
+    .btn-secondary:hover { background-color: #cbd5e1; }
+    .btn-pdf { background-color: var(--red-700); color: #ffffff; }
+    .btn-pdf:hover { background-color: #991b1b; }
+    .btn-sei { background-color: var(--green-700); color: #ffffff; }
+    .btn-sei:hover { background-color: #14532d; }
+
+    /* Resultados */
+    .result-section {
+      display: none;
+      padding: 0 20px 24px;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--slate-200);
+      margin: 0 0 18px;
+    }
+
+    .status-banner {
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .badge-green { background: #dcfce7; color: var(--green-700); border-left: 5px solid var(--green-600); }
+    .badge-yellow { background: #fef3c7; color: var(--amber-800); border-left: 5px solid var(--amber-600); }
+    .badge-blue { background: #dbeafe; color: #1e40af; border-left: 5px solid #2563eb; }
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .box {
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 15px;
+      background: #f8fafc;
+    }
+
+    .box.highlight-blue { background: #eff6ff; border-color: #93c5fd; }
+    .box.highlight-ok { background: #f0fdf4; border-color: #86efac; }
+    .box.highlight-warn { background: #fffbeb; border-color: #fcd34d; }
+
+    .box h3 {
+      margin: 0 0 10px;
+      font-size: 12.8px;
+      text-transform: uppercase;
+      color: var(--navy);
+      letter-spacing: 0.4px;
+    }
+
+    .val-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 7px;
+      font-size: 13.2px;
+      gap: 8px;
+    }
+
+    .val-row.total {
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 8px;
+      margin-top: 8px;
+      font-weight: 700;
+      font-size: 14.2px;
+      color: var(--navy);
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11.8px;
+      font-weight: 700;
+      display: inline-block;
+      margin-top: 6px;
+    }
+
+    .pill-green { background: var(--green-600); color: #ffffff; }
+    .pill-amber { background: var(--amber-600); color: #ffffff; }
+    .pill-red { background: var(--red-600); color: #ffffff; }
+    .pill-blue { background: #2563eb; color: #ffffff; }
+
+    .section-subtitle {
+      margin: 18px 0 8px;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .scroll-hint {
+      display: block;
+      font-size: 11px;
+      color: var(--slate-500);
+      margin-bottom: 6px;
+    }
+
+    @media (min-width: 768px) {
+      .scroll-hint { display: none; }
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-bottom: 18px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.3px;
+    }
+
+    .data-table th,
+    .data-table td {
+      border: 1px solid var(--slate-200);
+      padding: 8px 9px;
+      text-align: left;
+    }
+
+    .data-table th {
+      background: var(--slate-100);
+      color: var(--navy);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .row-total {
+      background: #eff6ff;
+      font-weight: 700;
+    }
+
+    .chip-green { background: #dcfce7; color: var(--green-700); padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 11px; white-space: nowrap; }
+    .chip-amber { background: #fef3c7; color: var(--amber-800); padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 11px; white-space: nowrap; }
+    .chip-red { background: #fee2e2; color: var(--red-700); padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 11px; white-space: nowrap; }
+    .chip-blue { background: #dbeafe; color: #1e40af; padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 11px; white-space: nowrap; }
+
+    /* Gap Previdenciário RGPS */
+    .gap-card {
+      border: 1.5px solid #93c5fd;
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .gap-bar-track {
+      height: 16px;
+      border-radius: 99px;
+      background: #fee2e2;
+      overflow: hidden;
+      display: flex;
+      margin: 10px 0 8px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .gap-bar-covered {
+      background: #16a34a;
+      height: 100%;
+      transition: width 0.3s ease;
+    }
+
+    .gap-bar-uncovered {
+      background: #dc2626;
+      height: 100%;
+      transition: width 0.3s ease;
+    }
+
+    .gap-legend {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .proj-card {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-top: 3px solid var(--navy);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .proj-card .p-yr {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--slate-500);
+    }
+
+    .proj-card .p-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 4px 0 2px;
+    }
+
+    .proj-card .p-inc {
+      font-size: 11.5px;
+      color: var(--green-700);
+      font-weight: 600;
+    }
+
+    /* Semáforo de Risco Visual Law */
+    .semaforo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .sem-card {
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 12.5px;
+    }
+
+    .sem-card h4 {
+      margin: 0 0 8px;
+      font-size: 12.8px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .sem-card ul {
+      margin: 0;
+      padding-left: 17px;
+    }
+
+    .sem-card li { margin-bottom: 5px; }
+
+    .sem-green { background: #f0fdf4; border: 1px solid #86efac; border-left: 5px solid var(--green-600); color: #14532d; }
+    .sem-amber { background: #fffbeb; border: 1px solid #fcd34d; border-left: 5px solid var(--amber-600); color: #78350f; }
+    .sem-red { background: #fef2f2; border: 1px solid #fca5a5; border-left: 5px solid var(--red-600); color: #7f1d1d; }
+
+    /* Minuta SEI */
+    .sei-box {
+      background: #f0fdf4;
+      border: 2px solid #86efac;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .sei-box h4 { margin: 0 0 6px; font-size: 14px; color: var(--green-700); }
+    .sei-helper { font-size: 12px; color: var(--slate-700); margin: 0 0 12px; }
+
+    .sei-textarea {
+      display: none;
+      width: 100%;
+      min-height: 245px;
+      padding: 12px;
+      margin-top: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 12.2px;
+      line-height: 1.48;
+      color: var(--slate-900);
+      background: #ffffff;
+      resize: vertical;
+    }
+
+    .copy-feedback {
+      display: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--green-700);
+      margin-top: 8px;
+    }
+
+    .cta-campanha {
+      margin-top: 20px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 16px 18px;
+      border-left: 5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .cta-btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 11px 16px;
+      border-radius: 8px;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .cta-btn-gold:hover { background: #eab308; }
+
+    .footer-note {
+      font-size: 11px;
+      color: var(--slate-500);
+      text-align: center;
+      padding: 14px 20px;
+      background: var(--slate-100);
+      border-top: 1px solid var(--slate-200);
+    }
+
+    /* Portão de Acesso Rotativo + Captação Servidômetro (LGPD) */
+    .serv-gate-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: rgba(6, 26, 64, 0.88);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .serv-gate-card {
+      width: 100%;
+      max-width: 470px;
+      background: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      border: 1px solid #cbd5e1;
+      margin: auto;
+    }
+    .serv-gate-head {
+      background: #061a40;
+      color: #ffffff;
+      text-align: center;
+      padding: 20px 18px 16px;
+      border-bottom: 4px solid #f5be2c;
+    }
+    .serv-gate-badge {
+      display: inline-block;
+      background: rgba(245, 190, 44, 0.16);
+      color: #f5be2c;
+      border: 1px solid rgba(245, 190, 44, 0.45);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+    }
+    .serv-gate-head h2 { margin: 0 0 4px; font-size: 18px; font-weight: 800; color: #ffffff; }
+    .serv-gate-head p { margin: 0; font-size: 12.5px; color: #cbd5e1; line-height: 1.4; }
+    .serv-gate-body { padding: 20px; color: #1e293b; }
+    .serv-gate-block { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; }
+    .serv-gate-block-title { font-size: 13px; font-weight: 700; color: #061a40; margin: 0 0 6px; }
+    .serv-gate-hint { font-size: 12px; color: #475569; margin: 0 0 10px; line-height: 1.4; }
+    .serv-gate-input {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-align: center;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      color: #061a40;
+      background: #ffffff;
+    }
+    .serv-gate-input:focus { outline: none; border-color: #061a40; }
+    .serv-gate-btn-primary {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #061a40;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .serv-gate-btn-primary:hover { background: #0e2d6b; }
+    .serv-gate-error {
+      display: none;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #b91c1c;
+      background: #fee2e2;
+      border-left: 3px solid #dc2626;
+      padding: 7px 10px;
+      border-radius: 5px;
+    }
+    .serv-gate-divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 14px 0;
+      color: #64748b;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .serv-gate-divider::before,
+    .serv-gate-divider::after { content: ""; flex: 1; border-bottom: 1px solid #e2e8f0; }
+    .serv-gate-divider span { padding: 0 10px; }
+    .serv-gate-cta-box {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #fcd34d;
+      border-left: 4px solid #f5be2c;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .serv-gate-btn-gold {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 8px;
+      background: #f5be2c;
+      color: #061a40;
+      font-size: 13.5px;
+      font-weight: 800;
+      margin-top: 10px;
+    }
+    .serv-gate-btn-gold:hover { background: #eab308; }
+    .serv-gate-foot {
+      text-align: center;
+      font-size: 11px;
+      color: #64748b;
+      padding: 10px 18px 14px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    @media print {
+      *, *::before, *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body { background: #ffffff; padding: 0; }
+      .container { box-shadow: none; border: none; max-width: 100%; }
+      .privacy-bar, .btn-group, .cta-campanha, .scroll-hint, .serv-gate-overlay { display: none !important; }
+      body:has(#serv_gate_overlay) .container { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<main class="container">
+  <header class="header">
+    <div class="logo-wrapper">
+      <svg width="110" height="62" viewBox="0 0 220 125" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logotipo Projeto Servidômetro">
+        <path d="M 38 110 A 74 74 0 0 1 60 54" fill="none" stroke="#00b87c" stroke-width="13"/>
+        <path d="M 67 48 A 74 74 0 0 1 153 48" fill="none" stroke="#f5be2c" stroke-width="13"/>
+        <path d="M 160 54 A 74 74 0 0 1 182 110" fill="none" stroke="#f0483e" stroke-width="13"/>
+        <polygon points="110,43 103,104 117,104" fill="#f5be2c"/>
+        <circle cx="110" cy="105" r="13" fill="#f5be2c"/>
+      </svg>
+      <div class="logo-title">SERVIDÔMETRO</div>
+      <div class="logo-subtitle">INTELIGÊNCIA FINANCEIRA, RESCISÓRIA E PREVIDENCIÁRIA</div>
+    </div>
+    <h1>Simulador de Rescisão (Exoneração), Renda Líquida Real e Blindagem Previdenciária do Comissionado</h1>
+    <p>Lei nº 8.125/2026 (Anexos I, II e IV) • Lei nº 3.226/2008 (Arts. 7º, 8º, 13, 23, 29 e 30) • CF/88 (Art. 40, § 13) • Temas 163, 639 e 1010/STF</p>
+  </header>
+
+  <div class="privacy-bar">
+    <strong>Privacidade Garantida (LGPD):</strong> Nenhum valor, data de nomeação ou simulação rescisória sai do seu dispositivo. Processamento 100% local e anônimo.
+  </div>
+
+  <div class="module-intro">
+    <span>Calcule sua renda líquida real (INSS/RGPS ou Opção Art. 29), simule o acerto completo de exoneração <em>ad nutum</em> (com isenção de IR/INSS nas férias indenizadas) e dimensione sua reserva previdenciária acima do teto do INSS.</span>
+    <span class="module-badge">LEI 8.125/2026 • RGPS & ART. 29/30</span>
+  </div>
+
+  <form id="com_form" class="form-section" novalidate>
+    <div id="com_alert" class="alert-msg" role="alert"></div>
+
+    <!-- BLOCO 1: CONTRACHEQUE LÍQUIDO REAL -->
+    <div class="group-header group-navy">
+      <span>1. Vínculo, Cargo em Comissão e Benefícios Indenizatórios (Anexos II e IV — Lei nº 8.125/2026)</span>
+      <span class="risk-tag">INSS TETO 2026 OU TEMA 163/STF</span>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label for="com_vinculo">Tipo de Vínculo Funcional</label>
+        <select id="com_vinculo">
+          <option value="PURO" selected>Comissionado Puro (Sem Vínculo Efetivo — RGPS/INSS)</option>
+          <option value="EFETIVO">Servidor Efetivo do TJAM em Cargo Comissionado (Art. 29)</option>
+          <option value="CEDIDO">Servidor Cedido de Outro Órgão (Representação — Art. 30)</option>
+        </select>
+        <small>Define automaticamente o regime previdenciário (INSS vs. AMAZONPREV).</small>
+      </div>
+      <div class="field">
+        <label for="com_cargo">Cargo em Comissão (Anexo II — Lei nº 8.125/2026)</label>
+        <select id="com_cargo">
+          <option value="DAS1">PJ-DAS I — Direção Sup. I (R$ 23.724,08 | Opção 65%: R$ 15.420,65)</option>
+          <option value="DAS2">PJ-DAS II / Secretários (R$ 23.069,67 | Opção 55%: R$ 12.688,32)</option>
+          <option value="DAS3">PJ-DAS III / Diretores DSV/DUPJ/AJJEF (R$ 22.449,91 | Opção 55%: R$ 12.347,45)</option>
+          <option value="PJ_ASV">PJ-ASV — Assessor de Juiz Entrância Final (R$ 13.760,70)</option>
+          <option value="DAI" selected>PJ-DAI — Direção e Assessoram. Interm. (R$ 11.724,20 | Opção 55%: R$ 6.448,31)</option>
+          <option value="PJ_AG">PJ-AG — Auxiliar de Gabinete (R$ 6.021,27)</option>
+          <option value="PJ_AJEI">PJ-AJEI / PJ-ATJ / PJ-AC (R$ 4.749,56)</option>
+        </select>
+        <small>Valores oficiais vigentes da Tabela Anexa II (Data-Base 2026).</small>
+      </div>
+      <div class="field">
+        <label for="com_depIR">Dependentes no IRRF (R$ 189,59/dep.)</label>
+        <input type="number" id="com_depIR" min="0" max="15" step="1" value="0">
+        <small>Aplicado no cálculo do IRRF mensal e do 13º proporcional.</small>
+      </div>
+    </div>
+
+    <!-- PAINEL CONDICIONAL: APENAS PARA SERVIDOR EFETIVO DO TJAM -->
+    <div id="com_panelEfetivo" class="sub-panel" style="display:none;">
+      <div class="sub-panel-title">Dados do Cargo Efetivo (Apenas para Servidor Efetivo do TJAM — Art. 29 PCCS)</div>
+      <div class="grid" style="margin-bottom:0;">
+        <div class="field">
+          <label for="com_carreiraEf">Carreira Efetiva (Anexo I)</label>
+          <select id="com_carreiraEf">
+            <option value="CNS">Nível Superior (CNS) — Analista Judiciário</option>
+            <option value="CNM" selected>Nível Médio (CNM) — Assistente Judiciário</option>
+            <option value="CNB">Nível Básico (CNB) — Auxiliar Judiciário</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="com_classeEf">Classe e Nível Efetivo</label>
+          <select id="com_classeEf"></select>
+        </div>
+        <div class="field">
+          <label for="com_gaqEf">GAQ Averbada (Art. 32, I)</label>
+          <select id="com_gaqEf">
+            <option value="0" selected>Sem GAQ (0%)</option>
+            <option value="0.10">Pós-Graduação (10%)</option>
+            <option value="0.15">Mestrado (15%)</option>
+            <option value="0.20">Doutorado (20%)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="com_modoOpcao">Regime de Opção (Art. 29)</label>
+          <select id="com_modoOpcao">
+            <option value="AUTO" selected>Automático (Mais Vantajoso)</option>
+            <option value="EFETIVO_PCT">Efetivo + Percentual (65% ou 55%)</option>
+            <option value="INTEGRAL_COM">100% Integral da Comissão</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label for="com_auxSaude">Auxílio-Saúde por Faixa Etária (Anexo IV — Isento)</label>
+        <select id="com_auxSaude">
+          <option value="0">Não incluir Auxílio-Saúde</option>
+          <option value="1151.34">18 a 28 anos (R$ 1.151,34)</option>
+          <option value="1266.47">29 a 38 anos (R$ 1.266,47)</option>
+          <option value="1324.03" selected>39 a 48 anos (R$ 1.324,03)</option>
+          <option value="1381.60">49 a 58 anos — Padrão (R$ 1.381,60)</option>
+          <option value="2072.40">50 a 58 anos — Acréscimo +50% (R$ 2.072,40)</option>
+          <option value="1439.17">59 anos e acima — Padrão (R$ 1.439,17)</option>
+          <option value="2158.76">59 anos e acima — Acréscimo +50% (R$ 2.158,76)</option>
+        </select>
+        <small>Verba indenizatória 100% isenta de INSS e IRPF.</small>
+      </div>
+      <div class="field">
+        <label for="com_taxaReserva">Aporte Sugerido p/ Reserva Previdenciária (Bloco 3)</label>
+        <select id="com_taxaReserva">
+          <option value="0.10">10% sobre a parcela excedente ao teto do INSS</option>
+          <option value="0.12" selected>12% sobre a parcela excedente ao teto do INSS</option>
+          <option value="0.15">15% sobre a parcela excedente ao teto do INSS</option>
+        </select>
+        <small>Projeção de longo prazo (10, 15 e 20 anos a 0,5% a.m. real).</small>
+      </div>
+    </div>
+
+    <div class="checks-grid">
+      <div class="checkbox-row">
+        <input type="checkbox" id="com_incAlim" checked>
+        <label for="com_incAlim">
+          <strong>Incluir Auxílio-Alimentação (R$ 2.660,10 — Anexo IV):</strong> parcela indenizatória isenta de INSS e IRPF (Súmula Vinculante nº 55/STF).
+        </label>
+      </div>
+      <div class="checkbox-row">
+        <input type="checkbox" id="com_auxPropResc" checked>
+        <label for="com_auxPropResc">
+          <strong>Incluir Auxílios Proporcionais no Saldo do Mês de Exoneração:</strong> estima o proporcional de alimentação/saúde até o dia da saída (se aplicável).
+        </label>
+      </div>
+    </div>
+
+    <!-- BLOCO 2: PARÂMETROS DA EXONERAÇÃO AD NUTUM -->
+    <div class="group-header group-amber">
+      <span>2. Parâmetros do Acerto de Exoneração (Vínculo Ad Nutum — Art. 8º PCCS)</span>
+      <span class="risk-tag">FÉRIAS INDENIZADAS ISENTAS (TEMA 639/STF)</span>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label for="com_dataNomeacao">Data de Nomeação / Início de Exercício</label>
+        <input type="date" id="com_dataNomeacao" value="2024-03-01" required>
+        <small>Define o período aquisitivo das férias proporcionais e 13º.</small>
+      </div>
+      <div class="field">
+        <label for="com_dataExoneracao">Data Prevista de Exoneração</label>
+        <input type="date" id="com_dataExoneracao" required>
+        <small>Padrão: data de hoje (editável para planejar saída).</small>
+      </div>
+      <div class="field">
+        <label for="com_feriasVenc">Períodos de Férias Vencidas Não Gozadas</label>
+        <select id="com_feriasVenc">
+          <option value="0" selected>0 — Nenhum período vencido pendente</option>
+          <option value="1">1 período vencido (30 dias + 1/3 não usufruído)</option>
+          <option value="2">2 períodos vencidos (60 dias + 1/3 não usufruídos)</option>
+        </select>
+        <small>Indenização integral + 1/3 sem retenção de IR/INSS.</small>
+      </div>
+    </div>
+
+    <div class="checks-grid">
+      <div class="checkbox-row">
+        <input type="checkbox" id="com_adiant13">
+        <label for="com_adiant13">
+          <strong>Já recebi o adiantamento (1ª parcela — 50%) do 13º salário neste ano:</strong> desconta a parcela antecipada no acerto final do 13º proporcional.
+        </label>
+      </div>
+    </div>
+
+    <div class="btn-group">
+      <button type="submit" class="btn btn-primary">Calcular Renda Líquida, Rescisão e Gap do INSS</button>
+      <button type="button" id="com_btnLimpar" class="btn btn-secondary">Restaurar Padrão</button>
+      <button type="button" id="com_btnPdfTopo" class="btn btn-pdf">Gerar Demonstrativo (PDF)</button>
+    </div>
+  </form>
+
+  <!-- SEÇÃO DE RESULTADOS -->
+  <section id="com_resultado" class="result-section" aria-live="polite">
+    <div class="divider"></div>
+
+    <div id="com_banner" class="status-banner badge-blue">
+      <div>
+        <div id="com_banTitulo" style="font-size: 15px; font-weight: 800;">-</div>
+        <div id="com_banSub" style="font-size: 12.8px; font-weight: 400; margin-top: 2px;">-</div>
+      </div>
+      <div style="text-align: right;">
+        <span style="font-size: 11px; text-transform: uppercase; opacity: 0.85; display: block;">Líquido Mensal Real em Conta:</span>
+        <strong id="com_banLiq" style="font-size: 17px;">-</strong>
+      </div>
+    </div>
+
+    <!-- BLOCO 1 & BLOCO 2: CARDS LADO A LADO -->
+    <div class="comparison-grid">
+      <div class="box highlight-blue">
+        <h3>Bloco 1 — Contracheque Líquido Mensal Real</h3>
+        <div class="val-row"><span>Remuneração Bruta Tributável:</span><strong id="r1_bruto">-</strong></div>
+        <div class="val-row"><span>Benefícios Indenizatórios (Isentos):</span><strong id="r1_aux" style="color: var(--green-700);">-</strong></div>
+        <div class="val-row"><span id="r1_lblPrev">Previdência (INSS — Teto RGPS):</span><span id="r1_prev">-</span></div>
+        <div class="val-row"><span>Imposto de Renda Retido (IRRF 2026):</span><span id="r1_irrf">-</span></div>
+        <div class="val-row"><span>Comparativo vs. 14% Integral AMAZONPREV:</span><strong id="r1_compPrev">-</strong></div>
+        <div class="val-row total"><span>Renda Líquida Real em Conta:</span><span id="r1_liquido">-</span></div>
+        <div style="text-align: right;"><span id="r1_pill" class="pill pill-blue">-</span></div>
+      </div>
+
+      <div class="box highlight-ok">
+        <h3>Bloco 2 — Estimativa de Acerto de Exoneração</h3>
+        <div class="val-row"><span>Saldo de Salário (+ Aux. Prop.):</span><strong id="r2_saldo">-</strong></div>
+        <div class="val-row"><span>Férias Vencidas + 1/3 (Isentas):</span><strong id="r2_ferVenc">-</strong></div>
+        <div class="val-row"><span id="r2_lblFerProp">Férias Proporcionais + 1/3 (Isentas):</span><strong id="r2_ferProp">-</strong></div>
+        <div class="val-row"><span id="r2_lblDecimo">13º Salário Proporcional (Bruto):</span><span id="r2_decimo">-</span></div>
+        <div class="val-row"><span>Descontos (INSS/IRRF s/ Saldo e 13º + Adiant.):</span><span id="r2_descontos">-</span></div>
+        <div class="val-row total"><span>Total Líquido Estimado no Acerto:</span><span id="r2_totalLiq">-</span></div>
+        <div style="text-align: right;"><span id="r2_pill" class="pill pill-green">Férias Indenizadas 100% Isentas (Tema 639/STF)</span></div>
+      </div>
+    </div>
+
+    <!-- TABELA ANALÍTICA DO ACERTO RESCISÓRIO -->
+    <h3 class="section-subtitle">Memória Analítica do Acerto de Exoneração (Rubrica a Rubrica)</h3>
+    <span class="scroll-hint">← Deslize a tabela para o lado para ver todas as colunas →</span>
+    <div class="table-responsive">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Parcela Rescisória / Desconto</th>
+            <th>Referência / Avos</th>
+            <th>Tributação (IRRF / INSS)</th>
+            <th>Valor Apurado</th>
+          </tr>
+        </thead>
+        <tbody id="com_tabRescisao"></tbody>
+      </table>
+    </div>
+
+    <!-- BLOCO 3: GAP PREVIDENCIÁRIO INSS -->
+    <h3 class="section-subtitle">Bloco 3 — Planejamento Previdenciário no INSS (Gap Acima do Teto RGPS 2026)</h3>
+    <div class="gap-card">
+      <div class="val-row"><span>Remuneração Comissionada / Base Analisada:</span><strong id="r3_baseAnalise">-</strong></div>
+      <div class="val-row"><span>Parcela Coberta pelo Teto do INSS 2026 (R$ 8.475,55):</span><strong id="r3_coberto" style="color: var(--green-700);">-</strong></div>
+      <div class="val-row"><span>Gap Descoberto (Sem Cobertura na Aposentadoria Pública):</span><strong id="r3_gap" style="color: var(--red-700);">-</strong></div>
+
+      <div class="gap-bar-track" aria-hidden="true">
+        <div id="r3_barCov" class="gap-bar-covered" style="width:50%;"></div>
+        <div id="r3_barGap" class="gap-bar-uncovered" style="width:50%;"></div>
+      </div>
+      <div class="gap-legend">
+        <span style="color: var(--green-700); font-weight: 700;" id="r3_legCov">● Coberto pelo INSS</span>
+        <span style="color: var(--red-700); font-weight: 700;" id="r3_legGap">● Descoberto (Exige Reserva Própria)</span>
+      </div>
+
+      <div id="r3_explicacao" style="font-size: 12.6px; color: var(--slate-700); background: #ffffff; border: 1px solid var(--slate-200); border-radius: 8px; padding: 11px 13px;">-</div>
+
+      <div class="proj-grid">
+        <div class="proj-card">
+          <div class="p-yr">Em 10 Anos (120 aportes)</div>
+          <div id="r3_p10" class="p-val">-</div>
+          <div id="r3_r10" class="p-inc">-</div>
+        </div>
+        <div class="proj-card">
+          <div class="p-yr">Em 15 Anos (180 aportes)</div>
+          <div id="r3_p15" class="p-val">-</div>
+          <div id="r3_r15" class="p-inc">-</div>
+        </div>
+        <div class="proj-card">
+          <div class="p-yr">Em 20 Anos (240 aportes)</div>
+          <div id="r3_p20" class="p-val">-</div>
+          <div id="r3_r20" class="p-inc">-</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOCO 4: SEMÁFORO DE RISCO VISUAL LAW -->
+    <h3 class="section-subtitle">Bloco 4 — Semáforo de Risco Funcional & Blindagem Jurídica (Padrão Caderno Servidômetro)</h3>
+    <div class="semaforo-grid">
+      <div class="sem-card sem-green">
+        <h4>🟢 Baixo Risco • Direitos Consolidados</h4>
+        <ul>
+          <li><strong>Data-Base 1º de Março (Art. 23, § 2º PCCS):</strong> a revisão anual geral aplica-se expressamente aos cargos em comissão, representações e auxílios alimentação e saúde.</li>
+          <li><strong>Férias Indenizadas Isentas (Tema 639/STF):</strong> férias vencidas e proporcionais + 1/3 não gozadas até a exoneração devem ser pagas em pecúnia com isenção absoluta de IRPF e INSS.</li>
+          <li><strong>Auxílios Indenizatórios (Anexo IV):</strong> Auxílio-Alimentação e Auxílio-Saúde não sofrem desconto de INSS nem de Imposto de Renda.</li>
+        </ul>
+      </div>
+
+      <div class="sem-card sem-amber">
+        <h4>🟡 Médio Risco • Atenção Documental</h4>
+        <ul>
+          <li><strong>Vedação ao Nepotismo (Art. 13 PCCS e SV 13/STF):</strong> é absolutamente proibida a nomeação de parentes até 3º grau de magistrados ou de servidores comissionados (ressalvado efetivo concursado).</li>
+          <li><strong>Gestante e Licença Médica (RGPS):</strong> comissionada gestante goza de estabilidade provisória/indenização constitucional; em doença acima de 15 dias, o comissionado puro encaminha-se ao benefício do INSS.</li>
+          <li><strong>Livre Exoneração (Art. 8º PCCS):</strong> o vínculo é <em>ad nutum</em> — evite comprometer consignados ou dívidas fixas sem fundo de liquidez.</li>
+        </ul>
+      </div>
+
+      <div class="sem-card sem-red">
+        <h4>🔴 Alto Risco • Vedações Constitucionais (STF)</h4>
+        <ul>
+          <li><strong>Vedação de Incorporação (CF/88, art. 39, § 9º):</strong> nenhum período em cargo em comissão incorpora quintos/décimos nem compõe proventos de aposentadoria no RPPS.</li>
+          <li><strong>Mandados Externos / GAE (Art. 26, IV — Tema 1010/STF):</strong> designar comissionado puro para cumprir mandados judiciais padece de vício material (atribuição exclusiva de cargo efetivo concursado), sujeito a glosa do TCE/AM.</li>
+          <li><strong>Funções Operacionais (Art. 7º — Tema 1010/STF):</strong> cargos em comissão restringem-se a direção, chefia e assessoramento (CF/88, art. 37, V).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- GERADOR DE MINUTA SEI -->
+    <div class="sei-box">
+      <h4>Minuta Pronta para o SEI — Requerimento de Verbas Rescisórias (Exoneração)</h4>
+      <p class="sei-helper">Preenchida automaticamente com suas datas, avos e valores apurados no Bloco 2, invocando expressamente a isenção de IRPF e INSS sobre férias indenizadas (Tema 639/STF e Súmulas 125 e 386/STJ).</p>
+      <div class="btn-group">
+        <button type="button" id="com_btnCopiarSei" class="btn btn-sei">Copiar Requerimento para o SEI</button>
+        <button type="button" id="com_btnVerSei" class="btn btn-secondary">Ver / Editar Texto da Minuta</button>
+      </div>
+      <div id="com_msgCopia" class="copy-feedback" role="status"></div>
+      <textarea id="com_txtSei" class="sei-textarea" aria-label="Minuta SEI Verbas Rescisórias"></textarea>
+    </div>
+
+    <div class="btn-group">
+      <button type="button" id="com_btnPdfBase" class="btn btn-pdf">Baixar Demonstrativo Completo (PDF)</button>
+      <button type="button" id="com_btnPdfAba" class="btn btn-secondary">Abrir PDF em Nova Guia</button>
+    </div>
+
+    <div class="cta-campanha">
+      <div style="flex: 1; min-width: 230px;">
+        <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); margin-bottom: 3px;">Ecossistema Servidômetro • Central Unificada</div>
+        <div style="font-size: 14.5px; font-weight: 700; margin-bottom: 3px;">Conheça também o Consultor de Direitos/PAD, Termômetro da Data-Base e Simuladores</div>
+        <div style="font-size: 12px; color: #cbd5e1;">Acesse gratuitamente todas as ferramentas independentes de proteção funcional e planejamento financeiro.</div>
+      </div>
+      <a id="com_btnCtaCentral" class="cta-btn-gold" href="https://lydianetala-oss.github.io/central-servidometro/" target="_blank" rel="noopener noreferrer">
+        Abrir Central Completa →
+      </a>
+    </div>
+  </section>
+
+  <footer class="footer-note">
+    <strong>© 2026 Projeto Servidômetro • Monitoramento de Direitos, Normas, Defesa Funcional e Carreira</strong><br>
+    Ferramenta educativa independente (sem vínculo institucional com o TJAM, CGJ/AM, AMAZONPREV ou INSS). Base normativa: Lei nº 8.125/2026 (Anexos I, II e IV), Lei nº 3.226/2008, Lei nº 1.762/1986, LC nº 30/2001, CF/88 (arts. 37, 39, § 9º e 40, § 13) e Temas 163, 639 e 1010/STF.
+  </footer>
+</main>
+
+<script>
+(() => {
+  "use strict";
+
+  const ORDEM_CLASSES = Object.freeze(["A", "B", "C", "D", "E", "F"]);
+  const ROMANOS = Object.freeze(["I", "II", "III"]);
+  const ALIQUOTA_GAJ = 0.20;
+  const ALIQUOTA_RPPS = 0.14;
+  const AUX_ALIM_2026_C = 266010;        // R$ 2.660,10 (Anexo IV — Lei nº 8.125/2026)
+  const TETO_INSS_2026_C = 847555;       // R$ 8.475,55 (Teto RGPS 2026)
+  const TETO_DESEMBARGADOR_C = 4184549;  // R$ 41.845,49 (Teto Constitucional Estadual)
+  const JURO_REAL_MENSAL = 0.005;        // 0,5% a.m. real (~6,17% a.a. acima da inflação)
+
+  // Tabela Anexa I — Lei nº 8.125/2026 (para cálculo de opção de servidor efetivo)
+  const TABELA_EFETIVO = Object.freeze({
+    CNB: {
+      nome: "Auxiliar Judiciário (CNB)",
+      classes: {
+        A: [4967.99, 5117.02, 5270.54], B: [5534.07, 5700.07, 5871.08],
+        C: [6164.66, 6349.57, 6540.08], D: [6867.07, 7073.10, 7285.27],
+        E: [7649.56, 7879.03, 8115.42], F: [8521.05, 8776.79, 9040.12]
+      }
+    },
+    CNM: {
+      nome: "Assistente Judiciário (CNM)",
+      classes: {
+        A: [7311.37, 7530.74, 7756.63], B: [8144.49, 8388.80, 8640.49],
+        C: [9072.48, 9344.66, 9625.02], D: [10106.25, 10409.45, 10721.71],
+        E: [11257.82, 11595.54, 11943.42], F: [12540.59, 12916.82, 13304.29]
+      }
+    },
+    CNS: {
+      nome: "Analista Judiciário (CNS)",
+      classes: {
+        A: [14240.77, 14667.98, 15108.03], B: [15863.42, 16339.33, 16829.49],
+        C: [17670.98, 18201.11, 18747.15], D: [19684.51, 20275.03, 20883.29],
+        E: [21927.45, 22585.27, 23262.84], F: [24425.94, 25158.76, 25913.50]
+      }
+    }
+  });
+
+  // Tabela Anexa II — Cargos em Comissão (Lei nº 8.125/2026)
+  const CARGOS_COMISSAO = Object.freeze({
+    DAS1:   { nome: "PJ-DAS I — Direção Superior I", integralC: 2372408, pctOpcao: 0.65 },
+    DAS2:   { nome: "PJ-DAS II — Direção Superior II / Secretários", integralC: 2306967, pctOpcao: 0.55 },
+    DAS3:   { nome: "PJ-DAS III — Direção Sup. III / DSV / DUPJ / AJJEF", integralC: 2244991, pctOpcao: 0.55 },
+    PJ_ASV: { nome: "PJ-ASV — Assessor de Juiz de Entrância Final", integralC: 1376070, pctOpcao: 0 },
+    DAI:    { nome: "PJ-DAI — Direção e Assessoramento Intermediário", integralC: 1172420, pctOpcao: 0.55 },
+    PJ_AG:  { nome: "PJ-AG — Auxiliar de Gabinete", integralC: 602127, pctOpcao: 0 },
+    PJ_AJEI:{ nome: "PJ-AJEI / PJ-ATJ / PJ-AC", integralC: 474956, pctOpcao: 0 }
+  });
+
+  const $ = (id) => document.getElementById(id);
+  const fmtBRL = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+  const fmtData = new Intl.DateTimeFormat("pt-BR");
+
+  const paraCentavos = (v) => Math.round((Number(v) + Number.EPSILON) * 100);
+  const deCentavos = (c) => c / 100;
+  const fmtCentavos = (c) => fmtBRL.format(deCentavos(c));
+  const calc14 = (c) => Math.round((c * ALIQUOTA_RPPS) + Number.EPSILON);
+  const textoPDF = (str) => String(str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\x20-\x7E]/g, "");
+
+  const hojeISO = () => {
+    const h = new Date();
+    return `${h.getFullYear()}-${String(h.getMonth() + 1).padStart(2, "0")}-${String(h.getDate()).padStart(2, "0")}`;
+  };
+
+  const parseISO = (s) => {
+    if (!s) return null;
+    const [a, m, d] = s.split("-").map(Number);
+    const dt = new Date(a, m - 1, d, 12, 0, 0);
+    return Number.isNaN(dt.getTime()) ? null : dt;
+  };
+
+  const addAnos = (dt, anos) => {
+    const d = new Date(dt.getFullYear() + anos, dt.getMonth(), dt.getDate(), 12, 0, 0);
+    if (d.getDate() !== dt.getDate()) d.setDate(0);
+    return d;
+  };
+
+  const addMeses = (dt, meses) => {
+    const d = new Date(dt.getFullYear(), dt.getMonth() + meses, dt.getDate(), 12, 0, 0);
+    if (d.getDate() !== dt.getDate()) d.setDate(0);
+    return d;
+  };
+
+  // Tabela Progressiva INSS 2026 (Teto R$ 8.475,55 | Contribuição Máxima R$ 988,09)
+  const calcularINSS2026 = (baseC) => {
+    if (baseC <= 0) return 0;
+    const teto = Math.min(baseC, TETO_INSS_2026_C);
+    const faixas = [
+      { lim: 162100, aliq: 0.075 },
+      { lim: 290284, aliq: 0.09 },
+      { lim: 435427, aliq: 0.12 },
+      { lim: 847555, aliq: 0.14 }
+    ];
+    let anterior = 0;
+    let total = 0;
+    for (const f of faixas) {
+      if (teto <= anterior) break;
+      const parcela = Math.min(teto, f.lim) - anterior;
+      total += parcela * f.aliq;
+      anterior = f.lim;
+    }
+    return Math.round(total + Number.EPSILON);
+  };
+
+  // Tabela Progressiva IRRF 2026 (com isenção até R$ 5.000 e redutor até R$ 7.350)
+  const calcularIRRF2026 = (baseTribC, prevDedutivelC, numDeps) => {
+    if (baseTribC <= 0) return 0;
+    const dedLegalC = prevDedutivelC + (numDeps * paraCentavos(189.59));
+    const dedSimpC = paraCentavos(607.20);
+    const baseCalcC = Math.max(0, baseTribC - Math.max(dedLegalC, dedSimpC));
+    const b = deCentavos(baseCalcC);
+
+    let ir = 0;
+    if (b <= 2428.80) ir = 0;
+    else if (b <= 2826.65) ir = (b * 0.075) - 182.16;
+    else if (b <= 3751.05) ir = (b * 0.15) - 394.16;
+    else if (b <= 4664.68) ir = (b * 0.225) - 675.49;
+    else ir = (b * 0.275) - 908.73;
+
+    const bruto = deCentavos(baseTribC);
+    if (bruto <= 5000.00) return 0;
+    if (bruto <= 7350.00) {
+      const redutor = Math.max(0, 978.62 - (0.133145 * bruto));
+      ir = Math.max(0, ir - redutor);
+    }
+    return Math.max(0, paraCentavos(ir));
+  };
+
+  // Avos de Férias Proporcionais (1/12 por mês completo ou fração >= 15 dias desde o último aniversário)
+  const calcularAvosFerias = (dtNom, dtExon) => {
+    let k = 0;
+    while (addAnos(dtNom, k + 1).getTime() <= dtExon.getTime()) {
+      k++;
+    }
+    const iniAquis = addAnos(dtNom, k);
+    let m = 0;
+    while (addMeses(iniAquis, m + 1).getTime() <= dtExon.getTime()) {
+      m++;
+    }
+    const dtAposM = addMeses(iniAquis, m);
+    const diasRest = Math.floor((dtExon.getTime() - dtAposM.getTime()) / 86400000) + 1;
+    const avos = Math.min(12, m + (diasRest >= 15 ? 1 : 0));
+    return { avos, anosCompletos: k, iniAquis };
+  };
+
+  // Avos de 13º Proporcional no ano da exoneração (>= 15 dias trabalhados no mês)
+  const calcularAvos13 = (dtNom, dtExon) => {
+    const ano = dtExon.getFullYear();
+    let avos = 0;
+    for (let mes = 0; mes <= dtExon.getMonth(); mes++) {
+      const iniMes = new Date(ano, mes, 1, 12, 0, 0);
+      const fimMes = new Date(ano, mes + 1, 0, 12, 0, 0);
+      const dIni = dtNom.getTime() > iniMes.getTime() ? dtNom : iniMes;
+      const dFim = dtExon.getTime() < fimMes.getTime() ? dtExon : fimMes;
+      if (dFim.getTime() >= dIni.getTime()) {
+        const dias = Math.floor((dFim.getTime() - dIni.getTime()) / 86400000) + 1;
+        if (dias >= 15) avos++;
+      }
+    }
+    return Math.min(12, avos);
+  };
+
+  const valorFuturoC = (aporteMensalC, meses, taxaMensal) => {
+    if (aporteMensalC <= 0 || meses <= 0) return 0;
+    const fv = deCentavos(aporteMensalC) * ((Math.pow(1 + taxaMensal, meses) - 1) / taxaMensal);
+    return paraCentavos(fv);
+  };
+
+  const setAlerta = (msg = "") => {
+    const el = $("com_alert");
+    if (!el) return;
+    el.textContent = msg;
+    el.style.display = msg ? "block" : "none";
+    if (msg) el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
+
+  const criarTd = (texto, opts = {}) => {
+    const td = document.createElement("td");
+    if (opts.nowrap) td.style.whiteSpace = "nowrap";
+    if (opts.chip) {
+      const sp = document.createElement("span");
+      sp.className = opts.chip;
+      sp.textContent = texto;
+      td.appendChild(sp);
+    } else if (opts.bold) {
+      const st = document.createElement("strong");
+      st.textContent = texto;
+      td.appendChild(st);
+    } else {
+      td.textContent = texto;
+    }
+    return td;
+  };
+
+  const popularClassesEfetivo = () => {
+    const sel = $("com_classeEf");
+    const frag = document.createDocumentFragment();
+    ORDEM_CLASSES.forEach((cl) => {
+      ROMANOS.forEach((rom, idx) => {
+        const val = `${cl}-${idx}`;
+        frag.appendChild(new Option(`Classe ${cl} — Nível ${rom}`, val, val === "B-0", val === "B-0"));
+      });
+    });
+    sel.replaceChildren(frag);
+  };
+
+  const syncControlesVinculo = () => {
+    const vinc = $("com_vinculo").value;
+    $("com_panelEfetivo").style.display = vinc === "EFETIVO" ? "block" : "none";
+    const cargoSpec = CARGOS_COMISSAO[$("com_cargo").value];
+    const semOpPct = !cargoSpec || cargoSpec.pctOpcao === 0;
+    $("com_modoOpcao").disabled = semOpPct;
+    if (semOpPct) $("com_modoOpcao").value = "AUTO";
+  };
+
+  let estadoCom = null;
+
+  const gerarMinutaRescisao = (d) => {
+    const avisoVinculo = d.vinculo === "EFETIVO"
+      ? `na condição de servidor(a) efetivo(a) exonerado(a) exclusivamente do cargo em comissão (${d.cargoNome}), mantido o vínculo efetivo de origem`
+      : `na condição de ocupante de cargo de provimento em comissão (${d.cargoNome} — ${d.vinculoLabel})`;
+
+    return `EXCELENTÍSSIMO(A) SENHOR(A) DESEMBARGADOR(A) PRESIDENTE DO TRIBUNAL DE JUSTIÇA DO ESTADO DO AMAZONAS
+(Por intermédio da Secretaria de Gestão de Pessoas — SEGEP/TJAM)
+
+ASSUNTO: Requerimento de Liquidação e Pagamento de Verbas Rescisórias Decorrentes de Exoneração de Cargo em Comissão (Saldo, Férias Vencidas e Proporcionais Indenizadas + 1/3 Constitucional com Isenção de IRPF/INSS e 13º Proporcional) — Art. 8º da Lei nº 3.226/2008 e Tema 639/STF.
+
+[NOME COMPLETO DO(A) REQUERENTE], matrícula nº [MATRÍCULA], exonerado(a) em ${d.dtExonFmt} (Portaria nº [NÚMERO], DJe de [DATA]), ${avisoVinculo}, com exercício iniciado em ${d.dtNomFmt}, vem, respeitosamente, requerer a APURAÇÃO E O PAGAMENTO INTEGRAL DAS VERBAS RESCISÓRIAS DEVIDAS:
+
+1. DA MEMÓRIA DE CÁLCULO ESTIMATIVA (TABELA ANEXA II — LEI Nº 8.125/2026)
+   • Base Remuneratória de Cálculo: ${d.baseRescFmt};
+   • Saldo de Salário (${d.diasTrab}/${d.diasNoMes} dias no mês da saída${d.auxPropC > 0 ? " + auxílios proporcionais" : ""}): ${d.saldoTotalFmt};
+   • Férias Vencidas Não Gozadas (${d.qtdFerVenc} período(s) + 1/3 Constitucional — Indenizadas): ${d.ferVencFmt};
+   • Férias Proporcionais (${d.avosFerias}/12 avos + 1/3 Constitucional — Indenizadas): ${d.ferPropFmt};
+   • 13º Salário Proporcional (${d.avos13}/12 avos brutos): ${d.decimoBrutoFmt}${d.temAdiant13 ? ` (deduzido o adiantamento de ${d.adiant13Fmt})` : ""};
+   -> Estimativa Líquida Total do Acerto: ${d.totalLiqRescFmt}.
+
+2. DA ISENÇÃO ABSOLUTA DE IRPF E INSS SOBRE FÉRIAS INDENIZADAS (TEMA 639/STF E STJ)
+Nos termos da tese de repercussão geral firmada pelo STF no ARE 721.001 (Tema 639) e das Súmulas nº 125 e 386 do STJ, é assegurada ao servidor exonerado a conversão em pecúnia das férias vencidas e proporcionais (acrescidas do terço constitucional) não usufruídas durante o vínculo. Por revestirem-se de natureza estritamente indenizatória, sobre essas parcelas NÃO incide Imposto de Renda Retido na Fonte (IRPF) nem contribuição previdenciária (INSS/RGPS ou RPPS — Tema 163/STF).
+
+3. DOS PEDIDOS
+Requer a conferência dos assentamentos funcionais pela Divisão de Pessoal/SEGEP e o crédito em conta bancária cadastrada de todas as verbas rescisórias apuradas, observando-se rigorosamente a imunidade tributária sobre as parcelas indenizatórias de férias.
+
+Nestes termos, pede deferimento.
+Manaus/AM, ${fmtData.format(new Date())}.
+______________________________________________________
+[NOME COMPLETO DO(A) REQUERENTE] — Matrícula nº [MATRÍCULA]`;
+  };
+
+  const executarSimulacao = (e) => {
+    if (e) e.preventDefault();
+    setAlerta("");
+    $("com_msgCopia").style.display = "none";
+
+    const dtNom = parseISO($("com_dataNomeacao").value);
+    const dtExon = parseISO($("com_dataExoneracao").value);
+    if (!dtNom || !dtExon) {
+      setAlerta("Informe corretamente a Data de Nomeação e a Data Prevista de Exoneração no Bloco 2.");
+      return;
+    }
+    if (dtExon.getTime() < dtNom.getTime()) {
+      setAlerta("A Data de Exoneração não pode ser anterior à Data de Nomeação/Exercício.");
+      $("com_dataExoneracao").focus();
+      return;
+    }
+
+    const vinculo = $("com_vinculo").value;
+    const cargoKey = $("com_cargo").value;
+    const cargoSpec = CARGOS_COMISSAO[cargoKey];
+    const depIR = Math.max(0, Math.min(15, Number.parseInt($("com_depIR").value || "0", 10) || 0));
+    $("com_depIR").value = String(depIR);
+
+    const incAlim = $("com_incAlim").checked;
+    const auxSaudeC = paraCentavos(Number.parseFloat($("com_auxSaude").value || "0"));
+    const auxTotalC = (incAlim ? AUX_ALIM_2026_C : 0) + auxSaudeC;
+    const auxPropResc = $("com_auxPropResc").checked;
+    const taxaReserva = Number.parseFloat($("com_taxaReserva").value || "0.12");
+
+    const qtdFerVenc = Number.parseInt($("com_feriasVenc").value || "0", 10);
+    const temAdiant13 = $("com_adiant13").checked;
+
+    // 1. APURAÇÃO DO BLOCO 1 (CONTRACHEQUE LÍQUIDO REAL)
+    let brutoTribAntesTetoC = cargoSpec.integralC;
+    let baseEfetivaPermC = 0;
+    let acrescimoComissaoC = cargoSpec.integralC;
+    let regraOpcaoTxt = "100% Representação (Anexo II — Art. 30)";
+    let vinculoLabel = "Comissionado Puro — RGPS/INSS";
+
+    if (vinculo === "CEDIDO") {
+      vinculoLabel = "Cedido de Outro Órgão — Art. 30";
+      regraOpcaoTxt = "Somente Representação (Art. 30 PCCS)";
+    } else if (vinculo === "EFETIVO") {
+      vinculoLabel = "Efetivo do TJAM em Comissão — Art. 29";
+      const carEf = $("com_carreiraEf").value;
+      const [clEf, nvEf] = $("com_classeEf").value.split("-");
+      const pctGaq = Number.parseFloat($("com_gaqEf").value || "0");
+      const vencEfC = paraCentavos(TABELA_EFETIVO[carEf].classes[clEf][Number(nvEf)]);
+      const gajEfC = Math.round((vencEfC * ALIQUOTA_GAJ) + Number.EPSILON);
+      const gaqEfC = Math.round((vencEfC * pctGaq) + Number.EPSILON);
+      baseEfetivaPermC = vencEfC + gajEfC + gaqEfC;
+
+      const modoOp = $("com_modoOpcao").value;
+      if (cargoSpec.pctOpcao > 0) {
+        const parcPctC = Math.round((cargoSpec.integralC * cargoSpec.pctOpcao) + Number.EPSILON);
+        const somaEfPctC = baseEfetivaPermC + parcPctC;
+        const pctStr = `${Math.round(cargoSpec.pctOpcao * 100)}%`;
+
+        if (modoOp === "EFETIVO_PCT" || (modoOp === "AUTO" && somaEfPctC >= cargoSpec.integralC)) {
+          brutoTribAntesTetoC = somaEfPctC;
+          acrescimoComissaoC = parcPctC;
+          regraOpcaoTxt = `Efetivo + ${pctStr} da Comissão (Art. 29)`;
+        } else {
+          brutoTribAntesTetoC = cargoSpec.integralC;
+          acrescimoComissaoC = Math.max(0, cargoSpec.integralC - baseEfetivaPermC);
+          regraOpcaoTxt = "100% Integral da Comissão (Art. 29 caput)";
+        }
+      } else {
+        if (cargoSpec.integralC > baseEfetivaPermC) {
+          brutoTribAntesTetoC = cargoSpec.integralC;
+          acrescimoComissaoC = cargoSpec.integralC - baseEfetivaPermC;
+          regraOpcaoTxt = "100% Integral da Comissão (Superior ao Efetivo)";
+        } else {
+          brutoTribAntesTetoC = baseEfetivaPermC;
+          acrescimoComissaoC = 0;
+          regraOpcaoTxt = "Mantida Remuneração Efetiva (Superior à Comissão)";
+        }
+      }
+    }
+
+    const brutoTribC = Math.min(brutoTribAntesTetoC, TETO_DESEMBARGADOR_C);
+    const abateTetoC = Math.max(0, brutoTribAntesTetoC - TETO_DESEMBARGADOR_C);
+
+    let prevMensalC = 0;
+    let lblPrev = "Previdência (INSS — Teto RGPS):";
+    let compPrevTxt = "";
+    let pillB1Txt = "";
+
+    const seFosse14IntegralC = calc14(brutoTribC);
+
+    if (vinculo === "PURO") {
+      prevMensalC = calcularINSS2026(brutoTribC);
+      lblPrev = "Previdência (INSS Progressivo 2026):";
+      const econMensalC = Math.max(0, seFosse14IntegralC - prevMensalC);
+      compPrevTxt = econMensalC > 0
+        ? `Economia de ${fmtCentavos(econMensalC)}/mês vs. 14% integral`
+        : "Alíquota progressiva abaixo de 14%";
+      pillB1Txt = brutoTribC > TETO_INSS_2026_C
+        ? "INSS Travado no Teto RGPS (R$ 988,09)"
+        : "RGPS/INSS Progressivo (CF, art. 40, § 13)";
+    } else if (vinculo === "EFETIVO") {
+      prevMensalC = calc14(Math.min(baseEfetivaPermC, brutoTribC));
+      lblPrev = "AMAZONPREV 14% (Só Cargo Efetivo):";
+      const econTema163C = calc14(acrescimoComissaoC);
+      compPrevTxt = `Imunidade de ${fmtCentavos(econTema163C)}/mês (Tema 163/STF)`;
+      pillB1Txt = "0% de 14% sobre a Comissão (Tema 163/STF)";
+    } else {
+      prevMensalC = 0;
+      lblPrev = "Previdência no TJAM (Cedido — Art. 30):";
+      compPrevTxt = `0% s/ Representação (Recolhe no órgão de origem)`;
+      pillB1Txt = "Imune aos 14% sobre Representação (Tema 163)";
+    }
+
+    const irrfMensalC = calcularIRRF2026(brutoTribC, prevMensalC, depIR);
+    const liquidoMensalC = brutoTribC - prevMensalC - irrfMensalC + auxTotalC;
+
+    // 2. APURAÇÃO DO BLOCO 2 (ACERTO DE EXONERAÇÃO AD NUTUM)
+    // Para efetivo exonerado apenas da comissão, o acerto recai sobre o acréscimo da comissão
+    const baseRescC = vinculo === "EFETIVO" ? acrescimoComissaoC : brutoTribC;
+
+    const anoEx = dtExon.getFullYear();
+    const mesEx = dtExon.getMonth();
+    const diasNoMes = new Date(anoEx, mesEx + 1, 0).getDate();
+    const diaIniMes = (dtNom.getFullYear() === anoEx && dtNom.getMonth() === mesEx) ? dtNom.getDate() : 1;
+    const diasTrab = Math.max(1, dtExon.getDate() - diaIniMes + 1);
+
+    const saldoSalBrutoC = Math.round((baseRescC * diasTrab) / diasNoMes);
+    const auxPropC = (auxPropResc && vinculo !== "EFETIVO")
+      ? Math.round((auxTotalC * diasTrab) / diasNoMes)
+      : 0;
+
+    const inssSaldoC = vinculo === "PURO" ? calcularINSS2026(saldoSalBrutoC) : 0;
+    const irrfSaldoC = calcularIRRF2026(saldoSalBrutoC, inssSaldoC, depIR);
+
+    // Férias Vencidas + 1/3 (100% isentas de IR e INSS)
+    const ferVencBaseC = baseRescC * qtdFerVenc;
+    const ferVencTercoC = Math.round((ferVencBaseC / 3) + Number.EPSILON);
+    const ferVencTotalC = ferVencBaseC + ferVencTercoC;
+
+    // Férias Proporcionais + 1/3 (100% isentas de IR e INSS)
+    const infoFer = calcularAvosFerias(dtNom, dtExon);
+    const avosFerias = infoFer.avos;
+    const ferPropBaseC = Math.round(((baseRescC * avosFerias) / 12) + Number.EPSILON);
+    const ferPropTercoC = Math.round((ferPropBaseC / 3) + Number.EPSILON);
+    const ferPropTotalC = ferPropBaseC + ferPropTercoC;
+
+    // 13º Salário Proporcional (Tributação exclusiva na fonte)
+    const avos13 = calcularAvos13(dtNom, dtExon);
+    const decimoBrutoC = Math.round(((baseRescC * avos13) / 12) + Number.EPSILON);
+    const inss13C = vinculo === "PURO" ? calcularINSS2026(decimoBrutoC) : 0;
+    const irrf13C = calcularIRRF2026(decimoBrutoC, inss13C, depIR);
+    const adiant13C = temAdiant13 ? Math.round((baseRescC * 0.5) + Number.EPSILON) : 0;
+
+    const totalBrutoRescC = saldoSalBrutoC + auxPropC + ferVencTotalC + ferPropTotalC + decimoBrutoC;
+    const totalDescontosRescC = inssSaldoC + irrfSaldoC + inss13C + irrf13C + adiant13C;
+    const totalLiqRescC = Math.max(0, totalBrutoRescC - totalDescontosRescC);
+
+    // 3. APURAÇÃO DO BLOCO 3 (GAP PREVIDENCIÁRIO RGPS)
+    let baseGapAnaliseC = brutoTribC;
+    let cobertoC = Math.min(brutoTribC, TETO_INSS_2026_C);
+    let gapDescobertoC = Math.max(0, brutoTribC - TETO_INSS_2026_C);
+
+    if (vinculo === "EFETIVO") {
+      baseGapAnaliseC = brutoTribC;
+      cobertoC = Math.min(baseEfetivaPermC, brutoTribC);
+      gapDescobertoC = acrescimoComissaoC;
+    }
+
+    const pctCoberto = baseGapAnaliseC > 0 ? Math.min(100, (cobertoC / baseGapAnaliseC) * 100) : 100;
+    const pctGap = Math.max(0, 100 - pctCoberto);
+
+    // Se houver gap, sugere % sobre o gap; se salário <= teto INSS, sugere reserva de segurança sobre o líquido
+    const usaReservaEmergencia = gapDescobertoC <= 0;
+    const aporteMensalC = usaReservaEmergencia
+      ? Math.round((liquidoMensalC * taxaReserva) + Number.EPSILON)
+      : Math.round((gapDescobertoC * taxaReserva) + Number.EPSILON);
+
+    const fv10C = valorFuturoC(aporteMensalC, 120, JURO_REAL_MENSAL);
+    const fv15C = valorFuturoC(aporteMensalC, 180, JURO_REAL_MENSAL);
+    const fv20C = valorFuturoC(aporteMensalC, 240, JURO_REAL_MENSAL);
+
+    // 4. ATUALIZAÇÃO DA INTERFACE
+    $("com_banner").className = "status-banner " + (vinculo === "PURO" ? "badge-blue" : "badge-green");
+    $("com_banTitulo").textContent = `${cargoSpec.nome} • ${vinculoLabel}`;
+    $("com_banSub").textContent = `${regraOpcaoTxt}${abateTetoC > 0 ? " (Abate-teto aplicado: -" + fmtCentavos(abateTetoC) + ")" : ""} | Acerto Líquido Estimado na Exoneração: ${fmtCentavos(totalLiqRescC)}.`;
+    $("com_banLiq").textContent = `${fmtCentavos(liquidoMensalC)} / mês`;
+
+    $("r1_bruto").textContent = fmtCentavos(brutoTribC);
+    $("r1_aux").textContent = auxTotalC > 0 ? `+ ${fmtCentavos(auxTotalC)}` : "Não incluído";
+    $("r1_lblPrev").textContent = lblPrev;
+    $("r1_prev").textContent = prevMensalC > 0 ? `- ${fmtCentavos(prevMensalC)}` : "R$ 0,00";
+    $("r1_irrf").textContent = irrfMensalC > 0 ? `- ${fmtCentavos(irrfMensalC)}` : "Isento (R$ 0,00)";
+    $("r1_compPrev").textContent = compPrevTxt;
+    $("r1_liquido").textContent = fmtCentavos(liquidoMensalC);
+    $("r1_pill").textContent = pillB1Txt;
+
+    $("r2_saldo").textContent = fmtCentavos(saldoSalBrutoC + auxPropC);
+    $("r2_ferVenc").textContent = fmtCentavos(ferVencTotalC);
+    $("r2_lblFerProp").textContent = `Férias Proporcionais (${avosFerias}/12 + 1/3):`;
+    $("r2_ferProp").textContent = fmtCentavos(ferPropTotalC);
+    $("r2_lblDecimo").textContent = `13º Proporcional (${avos13}/12 Bruto):`;
+    $("r2_decimo").textContent = fmtCentavos(decimoBrutoC);
+    $("r2_descontos").textContent = `- ${fmtCentavos(totalDescontosRescC)}`;
+    $("r2_totalLiq").textContent = fmtCentavos(totalLiqRescC);
+
+    // Tabela Rescisória (criação segura via DOM)
+    const linhasResc = [
+      ["Saldo de Salário do Mês da Exoneração", `${diasTrab} de ${diasNoMes} dias`, "Incide INSS / IRRF", fmtCentavos(saldoSalBrutoC), "chip-amber"],
+      ["Auxílios Indenizatórios Proporcionais", auxPropC > 0 ? `${diasTrab} de ${diasNoMes} dias` : "Não aplicado", "Isento (SV 55/STF)", fmtCentavos(auxPropC), "chip-green"],
+      ["Férias Vencidas Indenizadas + 1/3 Constitucional", `${qtdFerVenc} período(s)`, "100% ISENTO (Tema 639/STF)", fmtCentavos(ferVencTotalC), "chip-green"],
+      ["Férias Proporcionais Indenizadas + 1/3 Constitucional", `${avosFerias}/12 avos`, "100% ISENTO (Tema 639/STF)", fmtCentavos(ferPropTotalC), "chip-green"],
+      ["13º Salário Proporcional (Bruto)", `${avos13}/12 avos (${anoEx})`, "Tributação Exclusiva", fmtCentavos(decimoBrutoC), "chip-amber"],
+      ["Descontos INSS + IRRF sobre Saldo de Salário", "Retenção na fonte", "Tabela Vigente 2026", `- ${fmtCentavos(inssSaldoC + irrfSaldoC)}`, "chip-red"],
+      ["Descontos INSS + IRRF Exclusivos sobre 13º", "Retenção exclusiva", "Tabela Vigente 2026", `- ${fmtCentavos(inss13C + irrf13C)}`, "chip-red"],
+      ["Ded. Adiantamento 1ª Parcela do 13º (50%)", temAdiant13 ? "Já recebido no ano" : "Não aplicado", "Compensação de folha", `- ${fmtCentavos(adiant13C)}`, "chip-red"],
+      ["TOTAL LÍQUIDO ESTIMADO NO ACERTO RESCISÓRIO", vinculo === "EFETIVO" ? "Parcela Comissionada" : "Rescisão Integral", "Livre em conta", fmtCentavos(totalLiqRescC), "chip-blue", true]
+    ];
+
+    const fragResc = document.createDocumentFragment();
+    linhasResc.forEach(([parc, ref, trib, val, chip, isTot]) => {
+      if (!isTot && (val === "R$ 0,00" || val === "- R$ 0,00") && parc.indexOf("Vencidas") === -1 && parc.indexOf("Proporcionais") === -1) return;
+      const tr = document.createElement("tr");
+      if (isTot) tr.className = "row-total";
+      tr.append(
+        criarTd(parc, { bold: Boolean(isTot) }),
+        criarTd(ref, { nowrap: true }),
+        criarTd(trib, { chip, nowrap: true }),
+        criarTd(val, { bold: true, nowrap: true })
+      );
+      fragResc.appendChild(tr);
+    });
+    $("com_tabRescisao").replaceChildren(fragResc);
+
+    // Bloco 3 — Gap Previdenciário
+    $("r3_baseAnalise").textContent = fmtCentavos(baseGapAnaliseC);
+    $("r3_coberto").textContent = `${fmtCentavos(cobertoC)} (${pctCoberto.toFixed(1).replace(".", ",")}%)`;
+    $("r3_gap").textContent = `${fmtCentavos(gapDescobertoC)} (${pctGap.toFixed(1).replace(".", ",")}%)`;
+    $("r3_barCov").style.width = `${pctCoberto.toFixed(1)}%`;
+    $("r3_barGap").style.width = `${pctGap.toFixed(1)}%`;
+    $("r3_legCov").textContent = vinculo === "EFETIVO"
+      ? `● Base Efetiva Coberta (AMAZONPREV): ${pctCoberto.toFixed(0)}%`
+      : `● Coberto pelo Teto do INSS: ${pctCoberto.toFixed(0)}%`;
+    $("r3_legGap").textContent = vinculo === "EFETIVO"
+      ? `● Comissão Não Incorporável (CF, art. 39, § 9º): ${pctGap.toFixed(0)}%`
+      : `● Gap Acima do Teto INSS (Sem Cobertura): ${pctGap.toFixed(0)}%`;
+
+    const pctResTxt = `${Math.round(taxaReserva * 100)}%`;
+    if (usaReservaEmergencia) {
+      $("r3_explicacao").textContent =
+        `Sua remuneração tributável está integralmente dentro do teto do INSS (${fmtCentavos(TETO_INSS_2026_C)}). Contudo, pelo vínculo ad nutum (Art. 8º PCCS), recomendamos direcionar ${pctResTxt} do seu líquido (${fmtCentavos(aporteMensalC)}/mês) para formar reserva própria de segurança e complementação (simulação a 0,5% a.m. acima da inflação):`;
+    } else {
+      $("r3_explicacao").textContent = vinculo === "EFETIVO"
+        ? `A parcela da comissão (${fmtCentavos(gapDescobertoC)}/mês) não sofre 14% e jamais incorpora aos proventos da AMAZONPREV (CF/88, art. 39, § 9º). Investindo ${pctResTxt} dessa diferença (${fmtCentavos(aporteMensalC)}/mês) a 0,5% a.m. real, você constrói sua própria aposentadoria complementar:`
+        : `Pelo art. 40, § 13 da CF/88, sua aposentadoria pelo INSS é limitada ao teto do RGPS (${fmtCentavos(TETO_INSS_2026_C)}). A parcela excedente de ${fmtCentavos(gapDescobertoC)}/mês não tem cobertura previdenciária pública! Investindo ${pctResTxt} desse excedente (${fmtCentavos(aporteMensalC)}/mês) a 0,5% a.m. real, veja o patrimônio acumulado:`;
+    }
+
+    $("r3_p10").textContent = fmtCentavos(fv10C);
+    $("r3_r10").textContent = `Renda est.: +${fmtCentavos(Math.round(fv10C * JURO_REAL_MENSAL))}/mês`;
+    $("r3_p15").textContent = fmtCentavos(fv15C);
+    $("r3_r15").textContent = `Renda est.: +${fmtCentavos(Math.round(fv15C * JURO_REAL_MENSAL))}/mês`;
+    $("r3_p20").textContent = fmtCentavos(fv20C);
+    $("r3_r20").textContent = `Renda est.: +${fmtCentavos(Math.round(fv20C * JURO_REAL_MENSAL))}/mês`;
+
+    estadoCom = {
+      vinculo,
+      vinculoLabel,
+      cargoNome: cargoSpec.nome,
+      regraOpcaoTxt,
+      dtNomFmt: fmtData.format(dtNom),
+      dtExonFmt: fmtData.format(dtExon),
+      brutoTribFmt: fmtCentavos(brutoTribC),
+      auxTotalFmt: fmtCentavos(auxTotalC),
+      prevMensalFmt: fmtCentavos(prevMensalC),
+      irrfMensalFmt: fmtCentavos(irrfMensalC),
+      liquidoMensalFmt: fmtCentavos(liquidoMensalC),
+      compPrevTxt,
+      baseRescFmt: fmtCentavos(baseRescC),
+      diasTrab,
+      diasNoMes,
+      auxPropC,
+      saldoTotalFmt: fmtCentavos(saldoSalBrutoC + auxPropC),
+      qtdFerVenc,
+      ferVencFmt: fmtCentavos(ferVencTotalC),
+      avosFerias,
+      ferPropFmt: fmtCentavos(ferPropTotalC),
+      avos13,
+      decimoBrutoFmt: fmtCentavos(decimoBrutoC),
+      temAdiant13,
+      adiant13Fmt: fmtCentavos(adiant13C),
+      totalDescRescFmt: fmtCentavos(totalDescontosRescC),
+      totalLiqRescFmt: fmtCentavos(totalLiqRescC),
+      linhasResc,
+      gapFmt: fmtCentavos(gapDescobertoC),
+      aporteFmt: fmtCentavos(aporteMensalC),
+      fv10Fmt: fmtCentavos(fv10C),
+      fv15Fmt: fmtCentavos(fv15C),
+      fv20Fmt: fmtCentavos(fv20C)
+    };
+
+    $("com_txtSei").value = gerarMinutaRescisao(estadoCom);
+    $("com_txtSei").style.display = "none";
+    $("com_btnVerSei").textContent = "Ver / Editar Texto da Minuta";
+
+    $("com_resultado").style.display = "block";
+    $("com_resultado").scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  // Logo Canvas para o PDF
+  let cacheLogo = null;
+  const obterLogoPDF = () => {
+    if (cacheLogo) return cacheLogo;
+    try {
+      const canvas = document.createElement("canvas");
+      canvas.width = 220;
+      canvas.height = 125;
+      const ctx = canvas.getContext("2d");
+      const arco = (ini, fim, cor) => {
+        ctx.beginPath();
+        ctx.arc(110, 115, 74, ini, fim, false);
+        ctx.strokeStyle = cor;
+        ctx.lineWidth = 14;
+        ctx.stroke();
+      };
+      arco(Math.PI, Math.PI * 1.29, "#00b87c");
+      arco(Math.PI * 1.33, Math.PI * 1.67, "#f5be2c");
+      arco(Math.PI * 1.71, Math.PI * 2, "#f0483e");
+      ctx.fillStyle = "#f5be2c";
+      ctx.beginPath();
+      ctx.moveTo(110, 46);
+      ctx.lineTo(103, 106);
+      ctx.lineTo(117, 106);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(110, 107, 13, 0, Math.PI * 2);
+      ctx.fill();
+      cacheLogo = canvas.toDataURL("image/png");
+      return cacheLogo;
+    } catch {
+      return null;
+    }
+  };
+
+  const exportarPDF = (abrirNovaGuia) => {
+    if (!estadoCom) {
+      executarSimulacao();
+      if (!estadoCom) return;
+    }
+    if (!window.jspdf || !window.jspdf.jsPDF) {
+      setAlerta("A biblioteca de PDF ainda está carregando. Tente novamente em instantes.");
+      return;
+    }
+
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    const d = estadoCom;
+
+    doc.setFillColor(6, 26, 64);
+    doc.rect(0, 0, 210, 38, "F");
+    const logo = obterLogoPDF();
+    const x = logo ? 53 : 14;
+    if (logo) doc.addImage(logo, "PNG", 12, 7, 36, 21);
+
+    doc.setTextColor(255, 255, 255);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(12);
+    doc.text("SERVIDOMETRO", x, 13);
+    doc.setTextColor(245, 190, 44);
+    doc.setFontSize(8);
+    doc.text("DEMONSTRATIVO FINANCEIRO, RESCISORIO E PREVIDENCIARIO DO COMISSIONADO", x, 18);
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(9.6);
+    doc.text(textoPDF(`${d.cargoNome}`).substring(0, 68), x, 26);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(8);
+    doc.setTextColor(203, 213, 225);
+    doc.text(textoPDF(`Base: Lei 8.125/2026, Lei 3.226/08, CF art. 40 par. 13 e Temas 163/639/1010 STF | ${fmtData.format(new Date())}`), x, 33);
+
+    let y = 46;
+    doc.setTextColor(6, 26, 64);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(10.5);
+    doc.text("1. Contracheque Liquido Real (Anexos II e IV - Lei 8.125/2026)", 14, y);
+    y += 6;
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(9);
+    doc.setTextColor(30, 41, 59);
+    doc.text(textoPDF(`Vinculo: ${d.vinculoLabel} | Regra: ${d.regraOpcaoTxt}`), 14, y);
+    y += 5.5;
+    doc.text(textoPDF(`Bruto Tributavel: ${d.brutoTribFmt} | Auxilios Isentos: ${d.auxTotalFmt} | Previdencia: - ${d.prevMensalFmt} | IRRF: - ${d.irrfMensalFmt}`), 14, y);
+    y += 5.5;
+    doc.setFont("helvetica", "bold");
+    doc.setTextColor(22, 101, 52);
+    doc.text(textoPDF(`Renda Liquida Real em Conta: ${d.liquidoMensalFmt}/mes (${d.compPrevTxt})`), 14, y);
+
+    y += 9;
+    doc.setTextColor(6, 26, 64);
+    doc.setFontSize(10.5);
+    doc.text(textoPDF(`2. Acerto de Exoneracao Ad Nutum (${d.dtNomFmt} a ${d.dtExonFmt})`), 14, y);
+    y += 6;
+    doc.setFillColor(241, 245, 249);
+    doc.rect(14, y - 4, 182, 6, "F");
+    doc.setFontSize(8);
+    doc.text("Parcela / Desconto", 16, y);
+    doc.text("Referencia", 96, y);
+    doc.text("Tributacao", 128, y);
+    doc.text("Valor", 168, y);
+    y += 6;
+
+    d.linhasResc.forEach(([parc, ref, trib, val, , isTot]) => {
+      if (!isTot && (val === "R$ 0,00" || val === "- R$ 0,00") && parc.indexOf("Vencidas") === -1) return;
+      if (y > 262) { doc.addPage(); y = 20; }
+      doc.setFont("helvetica", isTot ? "bold" : "normal");
+      doc.setTextColor(isTot ? 6 : 30, isTot ? 26 : 41, isTot ? 64 : 59);
+      doc.text(textoPDF(parc).substring(0, 44), 16, y);
+      doc.text(textoPDF(ref).substring(0, 18), 96, y);
+      doc.text(textoPDF(trib).substring(0, 22), 128, y);
+      doc.text(textoPDF(val), 168, y);
+      y += 5.4;
+    });
+
+    y += 6;
+    if (y > 235) { doc.addPage(); y = 20; }
+    doc.setTextColor(6, 26, 64);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(10.5);
+    doc.text("3. Gap Previdenciario (Teto INSS 2026: R$ 8.475,55) e Reserva Sugerida", 14, y);
+    y += 6;
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(8.8);
+    doc.setTextColor(30, 41, 59);
+    doc.text(textoPDF(`Parcela Descoberta Acima do Teto / Nao Incorporavel: ${d.gapFmt}/mes | Aporte Sugerido: ${d.aporteFmt}/mes`), 14, y);
+    y += 5.5;
+    doc.text(textoPDF(`Projecao Real (0,5% a.m.): 10 anos = ${d.fv10Fmt} | 15 anos = ${d.fv15Fmt} | 20 anos = ${d.fv20Fmt}`), 14, y);
+
+    y += 8;
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(9.5);
+    doc.setTextColor(185, 28, 28);
+    doc.text("Alertas de Blindagem: Vedada incorporacao de comissao (CF art. 39, par. 9o) e vedado designar comissionado puro", 14, y);
+    y += 4.6;
+    doc.text("para mandados externos (GAE - Art. 26, IV) ou funcoes puramente operacionais (Art. 7o - Tema 1010/STF).", 14, y);
+
+    // Anexo: Minuta SEI
+    doc.addPage();
+    y = 20;
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(10.5);
+    doc.setTextColor(6, 26, 64);
+    doc.text("ANEXO: MINUTA DE REQUERIMENTO DE VERBAS RESCISORIAS PARA O SEI", 14, y);
+    y += 7;
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(8.5);
+    doc.setTextColor(30, 41, 59);
+    const linhasMin = doc.splitTextToSize(textoPDF($("com_txtSei").value), 182);
+    linhasMin.forEach((l) => {
+      if (y > 274) { doc.addPage(); y = 20; }
+      doc.text(l, 14, y);
+      y += 4.3;
+    });
+
+    const totalPags = doc.getNumberOfPages();
+    for (let p = 1; p <= totalPags; p++) {
+      doc.setPage(p);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(7.5);
+      doc.setTextColor(100, 116, 139);
+      doc.text("Projeto Servidometro - Plataforma educativa independente (Sem vinculo institucional com TJAM, CGJ, AMAZONPREV ou INSS).", 14, 283);
+      doc.text(`Tema 639/STF (ferias indenizadas isentas de IR/INSS) e Tema 1010/STF | Pagina ${p} de ${totalPags}`, 14, 288);
+    }
+
+    const blob = doc.output("blob");
+    const url = URL.createObjectURL(blob);
+    if (abrirNovaGuia) {
+      window.open(url, "_blank", "noopener");
+    } else {
+      try {
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "Demonstrativo_Rescisao_Previdencia_Comissionado_Servidometro.pdf";
+        a.target = "_blank";
+        a.rel = "noopener";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      } catch {
+        window.open(url, "_blank", "noopener");
+      }
+    }
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  };
+
+  // Inicialização e Eventos
+  popularClassesEfetivo();
+  $("com_dataExoneracao").value = hojeISO();
+  syncControlesVinculo();
+
+  $("com_vinculo").addEventListener("change", syncControlesVinculo);
+  $("com_cargo").addEventListener("change", syncControlesVinculo);
+  $("com_form").addEventListener("submit", executarSimulacao);
+
+  $("com_btnVerSei").addEventListener("click", () => {
+    const ta = $("com_txtSei");
+    const vis = ta.style.display === "block";
+    ta.style.display = vis ? "none" : "block";
+    $("com_btnVerSei").textContent = vis ? "Ver / Editar Texto da Minuta" : "Ocultar Texto da Minuta";
+  });
+
+  $("com_btnCopiarSei").addEventListener("click", async () => {
+    const ta = $("com_txtSei");
+    const fb = $("com_msgCopia");
+    let ok = false;
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(ta.value);
+        ok = true;
+      } catch {
+        ok = false;
+      }
+    }
+    if (!ok) {
+      const oculto = ta.style.display !== "block";
+      ta.style.display = "block";
+      ta.focus();
+      ta.select();
+      try { ok = document.execCommand("copy"); } catch { ok = false; }
+      if (oculto && ok) ta.style.display = "none";
+    }
+    fb.textContent = ok
+      ? "✓ Requerimento copiado! Cole (Ctrl+V) diretamente no editor do SEI."
+      : "Texto selecionado abaixo. Pressione Ctrl+C para copiar.";
+    fb.style.display = "block";
+    if (ok) setTimeout(() => { fb.style.display = "none"; }, 5500);
+  });
+
+  $("com_btnLimpar").addEventListener("click", () => {
+    setAlerta("");
+    $("com_form").reset();
+    popularClassesEfetivo();
+    $("com_dataExoneracao").value = hojeISO();
+    syncControlesVinculo();
+    $("com_resultado").style.display = "none";
+    estadoCom = null;
+  });
+
+  $("com_btnPdfTopo").addEventListener("click", () => exportarPDF(false));
+  $("com_btnPdfBase").addEventListener("click", () => exportarPDF(false));
+  $("com_btnPdfAba").addEventListener("click", () => exportarPDF(true));
+})();
+</script>
+
+<!-- GA4 Servidômetro: Simulador do Comissionado (Iframe Cross-Domain + Eventos Anônimos LGPD) -->
+<script>
+  (function () {
+    var GA_ID = 'G-M0BZ2X91R9';
+    var emTelaCheia = false;
+    try { emTelaCheia = (window.self === window.top); } catch (e) { emTelaCheia = false; }
+
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    window.gtag = gtag;
+    gtag('js', new Date());
+
+    var gaCfg = { send_page_view: emTelaCheia };
+    if (window.location.protocol === 'https:') {
+      gaCfg.cookie_flags = 'SameSite=None;Secure';
+    }
+    gtag('config', GA_ID, gaCfg);
+
+    function enviarEvento(nome, params) {
+      try { gtag('event', nome, params || {}); } catch (e) {}
+    }
+
+    document.addEventListener('submit', function (e) {
+      if (!e.target || e.target.id !== 'com_form') return;
+      setTimeout(function () {
+        var res = document.getElementById('com_resultado');
+        var al = document.getElementById('com_alert');
+        var semErro = !al || al.style.display !== 'block';
+        if (res && res.style.display === 'block' && semErro) {
+          var vinc = document.getElementById('com_vinculo');
+          var carg = document.getElementById('com_cargo');
+          enviarEvento('serv_com_simular', {
+            vinculo: vinc ? vinc.value : 'indef',
+            cargo: carg ? carg.value : 'indef'
+          });
+        }
+      }, 60);
+    }, false);
+
+    var mapaCliques = {
+      'com_btnCopiarSei':  'serv_com_sei',
+      'com_btnPdfTopo':    'serv_com_pdf',
+      'com_btnPdfBase':    'serv_com_pdf',
+      'com_btnPdfAba':     'serv_com_pdf',
+      'com_btnCtaCentral': 'serv_com_cta_central'
+    };
+
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest('button, a');
+      if (el && el.id && mapaCliques[el.id]) {
+        enviarEvento(mapaCliques[el.id]);
+      }
+    });
+  })();
+</script>
+
+<!-- PORTÃO DE ACESSO ROTATIVO + CAPTAÇÃO SERVIDÔMETRO (LGPD) -->
+<script>
+(function () {
+  // === CONFIGURAÇÃO MENSAL (ALTERE APENAS ESTAS 3 LINHAS) ===
+  var CODIGO_VIGENTE = "TJAM-DEZ26";
+  var MES_VIGENTE = "Dezembro/2026";
+  var LINK_CONVITE_GRUPO = "https://chat.whatsapp.com/FOeSJMCV8E2CRctS3Lhfxs";
+  // ==========================================================
+
+  var CHAVE_STORAGE = "servidometro_codigo_ativo_v1";
+
+  function normalizar(str) {
+    return String(str || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+  }
+
+  function registrarEvento(nome) {
+    try {
+      if (typeof window.gtag === "function") {
+        window.gtag("event", nome);
+      }
+    } catch (e) {}
+  }
+
+  var codigoAlvo = normalizar(CODIGO_VIGENTE);
+  var jaLiberado = false;
+  try {
+    jaLiberado = (localStorage.getItem(CHAVE_STORAGE) === codigoAlvo);
+  } catch (e) {
+    jaLiberado = false;
+  }
+
+  if (jaLiberado) return;
+
+  var overlay = document.createElement("div");
+  overlay.id = "serv_gate_overlay";
+  overlay.className = "serv-gate-overlay";
+  overlay.setAttribute("role", "dialog");
+  overlay.setAttribute("aria-modal", "true");
+  overlay.setAttribute("aria-labelledby", "serv_gate_titulo");
+
+  overlay.innerHTML =
+    '<div class="serv-gate-card">' +
+      '<div class="serv-gate-head">' +
+        '<div class="serv-gate-badge">Acesso Exclusivo • ' + MES_VIGENTE + '</div>' +
+        '<h2 id="serv_gate_titulo">Comunidade Servidômetro</h2>' +
+        '<p>Simulador atualizado mensalmente pela Lei nº 8.125/2026 e disponibilizado aos participantes do grupo.</p>' +
+      '</div>' +
+      '<div class="serv-gate-body">' +
+        '<div class="serv-gate-block">' +
+          '<div class="serv-gate-block-title">Já faço parte do grupo no WhatsApp</div>' +
+          '<p class="serv-gate-hint">Digite o <strong>Código do Mês</strong> fixado na descrição do grupo para liberar o simulador imediatamente:</p>' +
+          '<form id="serv_gate_form" novalidate>' +
+            '<input type="text" id="serv_gate_input" class="serv-gate-input" placeholder="Digite o código (ex: TJAM-DEZ26)" autocomplete="off" />' +
+            '<button type="submit" class="serv-gate-btn-primary">Liberar Simulador Agora</button>' +
+          '</form>' +
+          '<div id="serv_gate_erro" class="serv-gate-error">Código inválido ou expirado. Confira o código vigente na descrição do grupo do WhatsApp.</div>' +
+        '</div>' +
+        '<div class="serv-gate-divider"><span>Ainda não participa?</span></div>' +
+        '<div class="serv-gate-cta-box">' +
+          '<div class="serv-gate-block-title">Recebeu este link de um colega?</div>' +
+          '<p class="serv-gate-hint" style="margin-bottom:0;">Entre na comunidade do Servidômetro para receber o <strong>código mensal atualizado</strong> e ter acesso a toda a Central (Progressão, Contracheque, Abono, Aposentadoria e PAD).</p>' +
+          '<a id="serv_gate_btnGrupo" class="serv-gate-btn-gold" href="' + LINK_CONVITE_GRUPO + '" target="_blank" rel="noopener noreferrer">Entrar no Grupo e Pegar o Código →</a>' +
+        '</div>' +
+      '</div>' +
+      '<div class="serv-gate-foot">Privacidade (LGPD): nenhum dado pessoal, salário ou simulação rescisória é coletado.</div>' +
+    '</div>';
+
+  document.body.appendChild(overlay);
+  document.body.style.overflow = "hidden";
+  registrarEvento("serv_gate_exibido");
+
+  var form = document.getElementById("serv_gate_form");
+  var input = document.getElementById("serv_gate_input");
+  var erro = document.getElementById("serv_gate_erro");
+  var btnGrupo = document.getElementById("serv_gate_btnGrupo");
+
+  btnGrupo.addEventListener("click", function () {
+    registrarEvento("serv_gate_cta_grupo");
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (normalizar(input.value) === codigoAlvo) {
+      try { localStorage.setItem(CHAVE_STORAGE, codigoAlvo); } catch (err) {}
+      document.body.style.overflow = "";
+      overlay.remove();
+      registrarEvento("serv_gate_desbloqueio");
+    } else {
+      erro.style.display = "block";
+      input.focus();
+      input.select();
+    }
+  });
+})();
+</script>
+</body>
+</html>
