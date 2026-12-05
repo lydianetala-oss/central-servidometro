@@ -1853,8 +1853,11 @@
     function gtag() { window.dataLayer.push(arguments); }
     window.gtag = gtag;
     gtag('js', new Date());
-    gtag('config', GA_ID, { send_page_view: emTelaCheia });
-
+    gtag('js', new Date());
+    gtag('config', GA_ID, {
+      send_page_view: emTelaCheia,
+      cookie_flags: 'SameSite=None;Secure'
+    });
     function enviarEvento(nome) {
       try { gtag('event', nome); } catch (e) {}
     }
