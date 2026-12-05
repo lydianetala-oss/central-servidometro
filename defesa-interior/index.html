@@ -1,0 +1,2137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Módulo de Defesa do Interior & Desvio de Função — Projeto Servidômetro</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --navy: #061a40;
+      --navy-light: #0e2d6b;
+      --gold: #f5be2c;
+      --slate-900: #1e293b;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --green-700: #166534;
+      --green-600: #16a34a;
+      --red-700: #b91c1c;
+      --red-600: #dc2626;
+      --amber-800: #92400e;
+      --amber-600: #d97706;
+      --blue-700: #1d4ed8;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 4px;
+      background-color: transparent;
+      color: var(--slate-900);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    a:focus-visible {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 3px 16px rgba(6, 26, 64, 0.12);
+      border: 1px solid var(--slate-200);
+      overflow: hidden;
+    }
+
+    .header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 20px 18px 16px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .logo-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .logo-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin: 4px 0 2px;
+      line-height: 1.1;
+    }
+
+    .logo-subtitle {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .header h1 {
+      margin: 0 0 4px;
+      font-size: 17.5px;
+      font-weight: 700;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      padding-top: 10px;
+    }
+
+    .header p {
+      margin: 0;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .privacy-bar {
+      background: #ecfdf5;
+      border-bottom: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 12px;
+      padding: 8px 16px;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .module-intro {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--slate-200);
+      padding: 12px 20px;
+      font-size: 12.5px;
+      color: var(--slate-700);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .module-badge {
+      background: var(--navy);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .form-section {
+      padding: 20px;
+    }
+
+    .alert-msg {
+      display: none;
+      background: #fee2e2;
+      color: #991b1b;
+      border-left: 4px solid var(--red-600);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      margin: 16px 0 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .group-header:first-of-type { margin-top: 0; }
+    .group-navy { background: #f1f5f9; color: var(--navy); border-left: 4px solid var(--navy); }
+    .group-red { background: #fee2e2; color: var(--red-700); border-left: 4px solid var(--red-600); }
+
+    .risk-tag {
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.9);
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .field label {
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--navy);
+    }
+
+    .field small {
+      font-size: 11px;
+      color: var(--slate-500);
+      margin-top: 3px;
+    }
+
+    /* 16px no mobile evita zoom involuntário no iOS/WhatsApp WebView */
+    .field select,
+    .field input {
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 16px;
+      color: var(--slate-900);
+      background-color: #ffffff;
+    }
+
+    @media (min-width: 768px) {
+      .field select,
+      .field input {
+        font-size: 14px;
+      }
+    }
+
+    .field select:disabled,
+    .field input:disabled {
+      background-color: var(--slate-100);
+      color: var(--slate-500);
+      cursor: not-allowed;
+    }
+
+    /* Cards de Cenários de Desvio */
+    .scenario-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .scenario-card {
+      border: 1.5px solid var(--slate-200);
+      border-radius: 10px;
+      background: #f8fafc;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+      overflow: hidden;
+    }
+
+    .scenario-card.active {
+      border-color: var(--navy);
+      background: #ffffff;
+      box-shadow: 0 2px 10px rgba(6, 26, 64, 0.08);
+    }
+
+    .scenario-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 13px 14px;
+      cursor: pointer;
+    }
+
+    .scenario-head input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 2px;
+      accent-color: var(--navy);
+    }
+
+    .scenario-title-wrap {
+      flex: 1;
+    }
+
+    .scenario-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .scenario-desc {
+      font-size: 12px;
+      color: var(--slate-700);
+      margin-top: 3px;
+    }
+
+    .scenario-opts {
+      display: none;
+      padding: 12px 14px 14px;
+      border-top: 1px dashed var(--slate-200);
+      background: #f8fafc;
+    }
+
+    .scenario-card.active .scenario-opts {
+      display: block;
+    }
+
+    .sem-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .sem-alto { background: #fee2e2; color: var(--red-700); }
+    .sem-medio { background: #fef3c7; color: var(--amber-800); }
+    .sem-baixo { background: #dcfce7; color: var(--green-700); }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      flex: 1;
+      min-width: 165px;
+      padding: 12px 15px;
+      border: none;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary { background-color: var(--navy); color: #ffffff; }
+    .btn-primary:hover { background-color: var(--navy-light); }
+    .btn-secondary { background-color: var(--slate-200); color: var(--slate-900); }
+    .btn-secondary:hover { background-color: #cbd5e1; }
+    .btn-pdf { background-color: var(--red-700); color: #ffffff; }
+    .btn-pdf:hover { background-color: #991b1b; }
+    .btn-sei { background-color: var(--green-700); color: #ffffff; }
+    .btn-sei:hover { background-color: #14532d; }
+    .btn-whats { background-color: #16a34a; color: #ffffff; }
+    .btn-whats:hover { background-color: #15803d; }
+
+    /* Resultados */
+    .result-section {
+      display: none;
+      padding: 0 20px 24px;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--slate-200);
+      margin: 0 0 18px;
+    }
+
+    .status-banner {
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .badge-green { background: #dcfce7; color: var(--green-700); border-left: 5px solid var(--green-600); }
+    .badge-yellow { background: #fef3c7; color: var(--amber-800); border-left: 5px solid var(--amber-600); }
+    .badge-red { background: #fee2e2; color: #991b1b; border-left: 5px solid var(--red-600); }
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .box {
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 15px;
+      background: #f8fafc;
+    }
+
+    .box.highlight-blue { background: #eff6ff; border-color: #93c5fd; }
+    .box.highlight-danger { background: #fef2f2; border-color: #fca5a5; }
+    .box.highlight-warn { background: #fffbeb; border-color: #fcd34d; }
+    .box.highlight-ok { background: #f0fdf4; border-color: #86efac; }
+
+    .box h3 {
+      margin: 0 0 10px;
+      font-size: 12.8px;
+      text-transform: uppercase;
+      color: var(--navy);
+      letter-spacing: 0.4px;
+    }
+
+    .val-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 7px;
+      font-size: 13.2px;
+      gap: 8px;
+    }
+
+    .val-row.total {
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 8px;
+      margin-top: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--navy);
+    }
+
+    .meter-wrap {
+      margin: 8px 0 10px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      height: 11px;
+      overflow: hidden;
+    }
+
+    .meter-bar {
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11.8px;
+      font-weight: 700;
+      display: inline-block;
+      margin-top: 6px;
+    }
+
+    .pill-green { background: var(--green-600); color: #ffffff; }
+    .pill-amber { background: var(--amber-600); color: #ffffff; }
+    .pill-red { background: var(--red-600); color: #ffffff; }
+    .pill-blue { background: #2563eb; color: #ffffff; }
+
+    .section-subtitle {
+      margin: 0 0 6px;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .scroll-hint {
+      display: block;
+      font-size: 11px;
+      color: var(--slate-500);
+      margin-bottom: 6px;
+    }
+
+    @media (min-width: 768px) {
+      .scroll-hint { display: none; }
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-bottom: 18px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.3px;
+    }
+
+    .data-table th,
+    .data-table td {
+      border: 1px solid var(--slate-200);
+      padding: 8px 9px;
+      text-align: left;
+    }
+
+    .data-table th {
+      background: var(--slate-100);
+      color: var(--navy);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .chip-green { background: #dcfce7; color: var(--green-700); padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 11px; white-space: nowrap; }
+    .chip-amber { background: #fef3c7; color: var(--amber-800); padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 11px; white-space: nowrap; }
+    .chip-red { background: #fee2e2; color: var(--red-700); padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 11px; white-space: nowrap; }
+
+    .req-list {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      font-size: 12.8px;
+    }
+
+    .req-list h4 { margin: 0 0 8px; color: var(--amber-800); font-size: 13.5px; }
+    .req-list ul { margin: 0; padding-left: 18px; color: #78350f; }
+    .req-list li { margin-bottom: 6px; }
+
+    /* Escuta Anônima */
+    .escuta-box {
+      background: #f0f9ff;
+      border: 1.5px solid #7dd3fc;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .escuta-box h4 { margin: 0 0 5px; font-size: 14px; color: var(--navy); }
+    .escuta-box p { margin: 0 0 10px; font-size: 12.3px; color: var(--slate-700); }
+
+    /* Minutas SEI */
+    .sei-box {
+      background: #f0fdf4;
+      border: 2px solid #86efac;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .sei-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .sei-box h4 { margin: 0; font-size: 14px; color: var(--green-700); }
+    .sei-helper { font-size: 12px; color: var(--slate-700); margin: 0 0 12px; }
+
+    .minuta-select {
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: 1px solid #86efac;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      background: #ffffff;
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .minuta-select {
+        width: auto;
+        font-size: 12.5px;
+      }
+    }
+
+    .sei-textarea {
+      display: none;
+      width: 100%;
+      min-height: 240px;
+      padding: 12px;
+      margin-top: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 12.2px;
+      line-height: 1.48;
+      color: var(--slate-900);
+      background: #ffffff;
+      resize: vertical;
+    }
+
+    .copy-feedback {
+      display: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--green-700);
+      margin-top: 8px;
+    }
+
+    .cta-campanha {
+      margin-top: 20px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 16px 18px;
+      border-left: 5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .cta-btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 11px 16px;
+      border-radius: 8px;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .cta-btn-gold:hover { background: #eab308; }
+
+    .footer-note {
+      font-size: 11px;
+      color: var(--slate-500);
+      text-align: center;
+      padding: 14px 20px;
+      background: var(--slate-100);
+      border-top: 1px solid var(--slate-200);
+    }
+
+    /* Portão de Acesso Rotativo + Captação Servidômetro (LGPD) */
+    .serv-gate-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: rgba(6, 26, 64, 0.88);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .serv-gate-card {
+      width: 100%;
+      max-width: 470px;
+      background: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      border: 1px solid #cbd5e1;
+      margin: auto;
+    }
+    .serv-gate-head {
+      background: #061a40;
+      color: #ffffff;
+      text-align: center;
+      padding: 20px 18px 16px;
+      border-bottom: 4px solid #f5be2c;
+    }
+    .serv-gate-badge {
+      display: inline-block;
+      background: rgba(245, 190, 44, 0.16);
+      color: #f5be2c;
+      border: 1px solid rgba(245, 190, 44, 0.45);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+    }
+    .serv-gate-head h2 { margin: 0 0 4px; font-size: 18px; font-weight: 800; color: #ffffff; }
+    .serv-gate-head p { margin: 0; font-size: 12.5px; color: #cbd5e1; line-height: 1.4; }
+    .serv-gate-body { padding: 20px; color: #1e293b; }
+    .serv-gate-block { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; }
+    .serv-gate-block-title { font-size: 13px; font-weight: 700; color: #061a40; margin: 0 0 6px; }
+    .serv-gate-hint { font-size: 12px; color: #475569; margin: 0 0 10px; line-height: 1.4; }
+    .serv-gate-input {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-align: center;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      color: #061a40;
+      background: #ffffff;
+    }
+    .serv-gate-input:focus { outline: none; border-color: #061a40; }
+    .serv-gate-btn-primary {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #061a40;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .serv-gate-btn-primary:hover { background: #0e2d6b; }
+    .serv-gate-error {
+      display: none;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #b91c1c;
+      background: #fee2e2;
+      border-left: 3px solid #dc2626;
+      padding: 7px 10px;
+      border-radius: 5px;
+    }
+    .serv-gate-divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 14px 0;
+      color: #64748b;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .serv-gate-divider::before,
+    .serv-gate-divider::after { content: ""; flex: 1; border-bottom: 1px solid #e2e8f0; }
+    .serv-gate-divider span { padding: 0 10px; }
+    .serv-gate-cta-box {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #fcd34d;
+      border-left: 4px solid #f5be2c;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .serv-gate-btn-gold {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 8px;
+      background: #f5be2c;
+      color: #061a40;
+      font-size: 13.5px;
+      font-weight: 800;
+      margin-top: 10px;
+    }
+    .serv-gate-btn-gold:hover { background: #eab308; }
+    .serv-gate-foot {
+      text-align: center;
+      font-size: 11px;
+      color: #64748b;
+      padding: 10px 18px 14px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    @media print {
+      *, *::before, *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body { background: #ffffff; padding: 0; }
+      .container { box-shadow: none; border: none; max-width: 100%; }
+      .privacy-bar, .btn-group, .cta-campanha, .scroll-hint, .serv-gate-overlay { display: none !important; }
+      body:has(#serv_gate_overlay) .container { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<main class="container">
+  <header class="header">
+    <div class="logo-wrapper">
+      <svg width="110" height="62" viewBox="0 0 220 125" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logotipo Projeto Servidômetro">
+        <path d="M 38 110 A 74 74 0 0 1 60 54" fill="none" stroke="#00b87c" stroke-width="13"/>
+        <path d="M 67 48 A 74 74 0 0 1 153 48" fill="none" stroke="#f5be2c" stroke-width="13"/>
+        <path d="M 160 54 A 74 74 0 0 1 182 110" fill="none" stroke="#f0483e" stroke-width="13"/>
+        <polygon points="110,43 103,104 117,104" fill="#f5be2c"/>
+        <circle cx="110" cy="105" r="13" fill="#f5be2c"/>
+      </svg>
+      <div class="logo-title">SERVIDÔMETRO</div>
+      <div class="logo-subtitle">INTELIGÊNCIA LEGISLATIVA, AUTOPROTEÇÃO E DEFESA FUNCIONAL</div>
+    </div>
+    <h1>Módulo de Defesa do Interior & Desvio de Função (GAE, Contadoria e Substituição)</h1>
+    <p>Lei nº 3.226/2008 (Arts. 26, IV, 29, 31 e 45) • Leis nº 6.897/2024 e 8.125/2026 • LC nº 17/1997 (Arts. 399-A e 407) • Súmula 378/STJ • SV 43 & Tema 1010/STF</p>
+  </header>
+
+  <div class="privacy-bar">
+    <strong>Privacidade Garantida (LGPD):</strong> Nenhum dado preenchido, relato ou cálculo é armazenado ou enviado a servidores externos. Processamento 100% local e anônimo no seu navegador.
+  </div>
+
+  <div class="module-intro">
+    <span>Diagnostique riscos disciplinares e nulidades, calcule diferenças indenizatórias (Súmula 378/STJ) por desvio de função ou substituição sem pagamento e gere minutas de autoproteção para o SEI e autos.</span>
+    <span class="module-badge">INTERIOR • UPJs • SÚMULA 378/STJ</span>
+  </div>
+
+  <form id="df_form" class="form-section" novalidate>
+    <div id="df_alert" class="alert-msg" role="alert"></div>
+
+    <!-- BLOCO 1: PERFIL E LOTAÇÃO -->
+    <div class="group-header group-navy">
+      <span>1. Perfil Funcional, Enquadramento Atual e Unidade de Lotação</span>
+      <span class="risk-tag">TABELA ANEXA I (LEI 8.125/2026) + ART. 45</span>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label for="df_vinculo">Vínculo Funcional</label>
+        <select id="df_vinculo">
+          <option value="EFETIVO_ESTAVEL" selected>Servidor Efetivo Estável</option>
+          <option value="EFETIVO_PROB">Servidor Efetivo em Estágio Probatório (Art. 14/16)</option>
+          <option value="COMISSIONADO">Comissionado Puro (Sem Vínculo Efetivo)</option>
+        </select>
+        <small>Verifica vedações do Art. 37, II e V da CF/88 (Tema 1010/STF).</small>
+      </div>
+      <div class="field">
+        <label for="df_carreira">Carreira Efetiva (Art. 4º PCCS)</label>
+        <select id="df_carreira">
+          <option value="CNB">Nível Básico (CNB) — Auxiliar Judiciário (Ext.) / Motorista</option>
+          <option value="CNM" selected>Nível Médio (CNM) — Assistente / Téc. Auxiliar / Programador</option>
+          <option value="CNS">Nível Superior (CNS) — Analista Judiciário / Secretários</option>
+        </select>
+        <small>Vencimento básico + GAJ automática de 20%.</small>
+      </div>
+      <div class="field">
+        <label for="df_classe">Classe e Nível Atual</label>
+        <select id="df_classe"></select>
+        <small id="df_lblVenc">Remuneração Base + GAJ: -</small>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label for="df_lotacao">Unidade / Entrância de Lotação (Art. 45 PCCS)</label>
+        <select id="df_lotacao">
+          <option value="INTERIOR_INICIAL" selected>Comarca do Interior — Entrância Inicial</option>
+          <option value="INTERIOR_INTERM">Comarca do Interior — Entrância Intermediária</option>
+          <option value="CAPITAL_UPJ">Capital — UPJ (Unidade de Processamento Judicial)</option>
+          <option value="CAPITAL_VARA">Capital — Vara Judicial / Secretaria / Administrativo</option>
+        </select>
+        <small>Habilita salvaguardas do Interior (Contadoria da Capital e Art. 45).</small>
+      </div>
+      <div class="field">
+        <label for="df_cargaExtra">Horas Extras / Acúmulo Semanal Além das 30h</label>
+        <select id="df_cargaExtra">
+          <option value="0">Sem horas extras habituais (dentro das 30h)</option>
+          <option value="5" selected>Até 5h/semana de sobrecarga não compensada</option>
+          <option value="10">Entre 6h e 10h/semana de sobrecarga habitual</option>
+          <option value="15">Mais de 10h/semana (sobrecarga severa / fim de semana)</option>
+        </select>
+        <small>Compõe o Termômetro de Sobrecarga da categoria.</small>
+      </div>
+    </div>
+
+    <!-- BLOCO 2: CHECKLIST DE DESVIO E SOBRECARGA -->
+    <div class="group-header group-red">
+      <span>2. Checklist de Desvio de Função, "Oficial Ad Hoc" e Substituição Não Paga</span>
+      <span class="risk-tag">MARQUE 1 OU MAIS CENÁRIOS VIVENCIADOS</span>
+    </div>
+
+    <div class="scenario-list">
+      <!-- CENÁRIO 1: MANDADOS EXTERNOS / GAE -->
+      <div class="scenario-card" id="card_c1">
+        <label class="scenario-head" for="df_c1_chk">
+          <input type="checkbox" id="df_c1_chk" data-card="card_c1">
+          <div class="scenario-title-wrap">
+            <div class="scenario-title">
+              <span>Cenário 1 — Cumprimento de Mandados Externos ("Oficial de Justiça Ad Hoc")</span>
+              <span class="sem-pill sem-alto">RISCO ALTO • ART. 26, IV & ART. 407 LODJ</span>
+            </div>
+            <div class="scenario-desc">
+              Cumpro mandados externos (citação, intimação pessoal, penhora, busca) sem ser Oficial de Justiça, sem receber a GAE (Lei nº 6.897/2024) ou sem ato formal da Presidência.
+            </div>
+          </div>
+        </label>
+        <div class="scenario-opts" id="df_c1_opts">
+          <div class="grid" style="margin-bottom:0;">
+            <div class="field">
+              <label for="df_c1_meses">Meses nessa atuação (limite 60m)</label>
+              <input type="number" id="df_c1_meses" min="1" max="60" step="1" value="12">
+              <small>Prescrição quinquenal (Dec. nº 20.910/1932).</small>
+            </div>
+            <div class="field">
+              <label for="df_c1_portaria">Ato Formal de Designação</label>
+              <select id="df_c1_portaria">
+                <option value="SEM_PORTARIA" selected>Ordem verbal / Portaria local sem ato da Presidência</option>
+                <option value="COM_PORTARIA_SEM_GAE">Tenho Portaria da Presidência, mas não recebo GAE</option>
+                <option value="COM_GAE_DESVIO">Recebo GAE, mas exerço rotina integral de Oficial</option>
+              </select>
+              <small>Art. 26, IV exige designação expressa por ato da Presidência.</small>
+            </div>
+            <div class="field">
+              <label for="df_c1_gae">Base Indenizatória (Súmula 378/STJ)</label>
+              <select id="df_c1_gae">
+                <option value="PARADIGMA_CNS" selected>Diferença p/ Analista — Oficial de Justiça (CNS A-I)</option>
+                <option value="VALOR_MANUAL">Informar valor mensal de GAE não paga (R$)</option>
+              </select>
+              <small>Oficial de Justiça Avaliador integra a carreira CNS (em extinção).</small>
+            </div>
+          </div>
+          <div class="grid" id="df_c1_manualWrap" style="display:none; margin-top:10px; margin-bottom:0;">
+            <div class="field">
+              <label for="df_c1_gaeManual">Valor Mensal Estimado da GAE / Diligências Não Pagas (R$)</label>
+              <input type="number" id="df_c1_gaeManual" min="0" step="0.01" value="1500.00">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CENÁRIO 2: CONTADORIA / CÁLCULOS JUDICIAIS -->
+      <div class="scenario-card" id="card_c2">
+        <label class="scenario-head" for="df_c2_chk">
+          <input type="checkbox" id="df_c2_chk" data-card="card_c2">
+          <div class="scenario-title-wrap">
+            <div class="scenario-title">
+              <span>Cenário 2 — Elaboração de Cálculos Judiciais Complexos / Contadoria no Interior</span>
+              <span class="sem-pill sem-alto">RISCO ALTO • ARTS. 399, § 2º E 399-A LODJ</span>
+            </div>
+            <div class="scenario-desc">
+              Elaboro liquidação de sentença, atualização de débitos, custas complexas ou planilhas periciais sem ser Analista Contador nem receber FG-SCP (R$ 7.034,52).
+            </div>
+          </div>
+        </label>
+        <div class="scenario-opts" id="df_c2_opts">
+          <div class="grid" style="margin-bottom:0;">
+            <div class="field">
+              <label for="df_c2_meses">Meses elaborando cálculos (limite 60m)</label>
+              <input type="number" id="df_c2_meses" min="1" max="60" step="1" value="12">
+              <small>Meses com produção habitual de cálculos nos autos.</small>
+            </div>
+            <div class="field">
+              <label for="df_c2_ref">Parâmetro de Referência Remuneratória</label>
+              <select id="df_c2_ref">
+                <option value="FG_SCP" selected>FG-SCP — Assistente de Cálculos Judiciais (R$ 7.034,52/mês)</option>
+                <option value="PARADIGMA_CNS">Diferença p/ Analista Judiciário — Contador (CNS A-I)</option>
+              </select>
+              <small>Anexo III da Lei nº 8.125/2026 ou paradigma CNS (Súmula 378/STJ).</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CENÁRIO 3: SUBSTITUIÇÃO DE CHEFIA SEM PAGAMENTO -->
+      <div class="scenario-card" id="card_c3">
+        <label class="scenario-head" for="df_c3_chk">
+          <input type="checkbox" id="df_c3_chk" data-card="card_c3">
+          <div class="scenario-title-wrap">
+            <div class="scenario-title">
+              <span>Cenário 3 — Substituição de Chefia / Direção de Secretaria ou UPJ sem Pagamento</span>
+              <span class="sem-pill sem-medio">RISCO MÉDIO/ALTO • ART. 51 ESTATUTO & ART. 29 PCCS</span>
+            </div>
+            <div class="scenario-desc">
+              Respondo pela Direção de Secretaria, UPJ ou Chefia em férias, licenças ou vacância do titular sem Portaria no DJe ou sem receber a diferença acima de 30 dias.
+            </div>
+          </div>
+        </label>
+        <div class="scenario-opts" id="df_c3_opts">
+          <div class="grid" style="margin-bottom:0;">
+            <div class="field">
+              <label for="df_c3_meses">Meses de substituição não paga (limite 60m)</label>
+              <input type="number" id="df_c3_meses" min="1" max="60" step="1" value="3">
+              <small>Art. 51 da Lei nº 1.762/86 assegura retribuição em substituição.</small>
+            </div>
+            <div class="field">
+              <label for="df_c3_cargo">Cargo / Chefia Substituída (Anexos II e III)</label>
+              <select id="df_c3_cargo">
+                <option value="DSV" selected>Diretor de Secretaria / UPJ — PJ-DSV/DUPJ (Opção +55%: R$ 12.347,45)</option>
+                <option value="DAI">Chefia Intermediária — PJ-DAI (Opção +55%: R$ 6.448,31)</option>
+                <option value="FG4">Função Gratificada de Chefia — FG-4 (R$ 7.620,73)</option>
+                <option value="FG3">Função Gratificada — FG-3 (R$ 5.862,10)</option>
+              </select>
+              <small>Calcula automaticamente a opção mais vantajosa do Art. 29.</small>
+            </div>
+            <div class="field">
+              <label for="df_c3_portaria">Formalização no DJe</label>
+              <select id="df_c3_portaria">
+                <option value="SEM_PORTARIA" selected>Sem Portaria no DJe (apenas ordem verbal / e-mail)</option>
+                <option value="COM_PORTARIA">Com Portaria publicada, mas sem pagamento em folha</option>
+              </select>
+              <small>Atuação sem portaria amplia risco de glosa e responsabilização.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CENÁRIO 4: DESVIO PARA TAREFAS DE NÍVEL SUPERIOR -->
+      <div class="scenario-card" id="card_c4">
+        <label class="scenario-head" for="df_c4_chk">
+          <input type="checkbox" id="df_c4_chk" data-card="card_c4">
+          <div class="scenario-title-wrap">
+            <div class="scenario-title">
+              <span>Cenário 4 — Acúmulo / Atribuições Privativas de Cargo Superior sem FG ou Comissão</span>
+              <span class="sem-pill sem-medio">RISCO MÉDIO • ART. 4º PCCS & SÚMULA 378/STJ</span>
+            </div>
+            <div class="scenario-desc">
+              Executo habitualmente minutas de sentenças/decisões, assessoramento jurídico ou tarefas de Analista/Assessor sem ocupar cargo CNS nem receber FG/comissão.
+            </div>
+          </div>
+        </label>
+        <div class="scenario-opts" id="df_c4_opts">
+          <div class="grid" style="margin-bottom:0;">
+            <div class="field">
+              <label for="df_c4_meses">Meses em desvio habitual (limite 60m)</label>
+              <input type="number" id="df_c4_meses" min="1" max="60" step="1" value="18">
+              <small>Exige provas documentais (assinaturas/logs no Projudi/SAJ/PJe).</small>
+            </div>
+            <div class="field">
+              <label for="df_c4_tipo">Tipo de Atividade Superior Exercida</label>
+              <select id="df_c4_tipo">
+                <option value="MINUTAS_CNS" selected>Minutas decisórias / Atribuições típicas de Analista (CNS A-I)</option>
+                <option value="ASSESSOR_FG">Assessoramento direto de Gabinete sem FG-ATJEF (R$ 5.043,33)</option>
+              </select>
+              <small>Confronta sua remuneração com o paradigma legal correspondente.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-group">
+      <button type="submit" class="btn btn-primary">Diagnosticar Desvio, Sobrecarga e Gerar Minutas</button>
+      <button type="button" id="df_btnLimpar" class="btn btn-secondary">Limpar Seleção</button>
+      <button type="button" id="df_btnPdfTopo" class="btn btn-pdf">Exportar Parecer (PDF)</button>
+    </div>
+  </form>
+
+  <!-- SEÇÃO DE RESULTADOS -->
+  <section id="df_resultado" class="result-section" aria-live="polite">
+    <div class="divider"></div>
+
+    <div id="df_banner" class="status-banner badge-red">
+      <div>
+        <div id="df_banTitulo" style="font-size: 15px; font-weight: 800;">-</div>
+        <div id="df_banSub" style="font-size: 12.8px; font-weight: 400; margin-top: 2px;">-</div>
+      </div>
+      <div style="text-align: right;">
+        <span style="font-size: 11px; text-transform: uppercase; opacity: 0.85; display: block;">Passivo Indenizatório Estimado:</span>
+        <strong id="df_banValor" style="font-size: 17px;">-</strong>
+      </div>
+    </div>
+
+    <!-- TERMÔMETRO DE SOBRECARGA + RESUMO FINANCEIRO -->
+    <div class="comparison-grid">
+      <div id="df_boxTerm" class="box highlight-danger">
+        <h3>1. Termômetro de Sobrecarga & Risco Funcional</h3>
+        <div class="val-row"><span>Índice de Desvio Funcional:</span><strong id="df_termNivel">-</strong></div>
+        <div class="meter-wrap" aria-hidden="true"><div id="df_termBar" class="meter-bar"></div></div>
+        <div class="val-row"><span>Pontuação de Pressão / Exposição:</span><strong id="df_termScore">-</strong></div>
+        <div class="val-row"><span>Risco Disciplinar / Correcional (PAD):</span><span id="df_termRiscoPad">-</span></div>
+        <div class="val-row total"><span>Risco de Nulidade / Glosa TCE:</span><span id="df_termNulidade">-</span></div>
+        <div style="text-align: right;"><span id="df_termPill" class="pill pill-red">-</span></div>
+      </div>
+
+      <div class="box highlight-blue">
+        <h3>2. Estimativa Indenizatória (Súmula 378/STJ)</h3>
+        <div class="val-row"><span>Sua Base Atual (Vencimento + GAJ 20%):</span><strong id="df_resBaseMensal">-</strong></div>
+        <div class="val-row"><span>Maior Diferença Mensal Apurada:</span><strong id="df_resDifMensal" style="color: var(--green-700);">-</strong></div>
+        <div class="val-row"><span>Reflexos Incluídos (13º + 1/3 Férias):</span><span>Fator 13,33x/ano (1,111x/mês)</span></div>
+        <div class="val-row"><span>Regra Anti-Cumulação (Art. 27 PCCS):</span><span id="df_resObsCumul">-</span></div>
+        <div class="val-row total"><span>Passivo Estimado (Limite 60m):</span><span id="df_resAcumulado">-</span></div>
+        <div style="text-align: right;"><span id="df_resPillCalc" class="pill pill-blue">Imune a 14% (Tema 163/STF)</span></div>
+      </div>
+    </div>
+
+    <!-- MEMÓRIA ANALÍTICA POR CENÁRIO -->
+    <h3 class="section-subtitle">Memória de Cálculo por Cenário Marcado (Centavos Inteiros • Prescrição Quinquenal)</h3>
+    <span class="scroll-hint">← Deslize a tabela para o lado para ver todas as colunas →</span>
+    <div class="table-responsive">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Cenário de Desvio / Sobrecarga</th>
+            <th>Semáforo</th>
+            <th>Paradigma Legal</th>
+            <th>Diferença / Mês</th>
+            <th>Meses</th>
+            <th>Subtotal c/ 13º e 1/3</th>
+          </tr>
+        </thead>
+        <tbody id="df_tabCenarios"></tbody>
+      </table>
+    </div>
+
+    <!-- ALERTAS JURÍDICOS E CONSTITUCIONAIS -->
+    <div class="req-list">
+      <h4>Diagnóstico Constitucional, Blindagem contra PAD e Recomendações (PCCS, LODJ e STF)</h4>
+      <ul id="df_listaAlertas"></ul>
+    </div>
+
+    <!-- CANAL DE ESCUTA ANÔNIMO -->
+    <div class="escuta-box">
+      <h4>Termômetro da Categoria — Relato Estruturado Anônimo (Interior & UPJs)</h4>
+      <p>Gere um relato 100% anônimo (sem nome, matrícula ou número de processo) para compartilhar na comunidade do Servidômetro e ajudar a mapear o déficit de pessoal nas comarcas do Interior e UPJs.</p>
+      <div class="btn-group">
+        <a id="df_btnWhatsRelato" class="btn btn-whats" href="#" target="_blank" rel="noopener noreferrer">Enviar Relato Anônimo no WhatsApp →</a>
+        <button type="button" id="df_btnCopiarRelato" class="btn btn-primary">Copiar Relato Estruturado Anônimo</button>
+      </div>
+      <div id="df_msgRelato" class="copy-feedback" role="status"></div>
+      <textarea id="df_txtRelato" class="sei-textarea" aria-label="Relato Anônimo de Sobrecarga"></textarea>
+    </div>
+
+    <!-- GERADOR DE 3 MINUTAS DE AUTOPROTEÇÃO -->
+    <div class="sei-box">
+      <div class="sei-box-head">
+        <h4>Gerador Automático de Minutas de Autoproteção (SEI / Autos Processuais)</h4>
+        <select id="df_tipoMinuta" class="minuta-select" aria-label="Selecionar modelo de minuta">
+          <option value="INDENIZACAO">Minuta 1: Requerimento de Indenização / Substituição (SEI/SEGEP — Súmula 378/STJ)</option>
+          <option value="CONTADORIA">Minuta 2: Certidão / Remessa à Contadoria da Capital (Autos — Art. 399-A LODJ)</option>
+          <option value="ESCUDO_PAD">Minuta 3: Formalização de Portaria / Cessação de Desvio (Escudo Preventivo PAD)</option>
+        </select>
+      </div>
+      <p class="sei-helper">Escolha o modelo adequado à sua estratégia: cobrar valores retroativos no SEI, certificar nos autos a remessa à Contadoria da Capital ou blindar-se preventivamente contra PAD por desvio sem portaria.</p>
+      <div class="btn-group">
+        <button type="button" id="df_btnCopiarMinuta" class="btn btn-sei">Copiar Minuta Pronta</button>
+        <button type="button" id="df_btnVerMinuta" class="btn btn-secondary">Ver / Editar Texto da Minuta</button>
+      </div>
+      <div id="df_msgMinuta" class="copy-feedback" role="status"></div>
+      <textarea id="df_txtMinuta" class="sei-textarea" aria-label="Texto da Minuta Jurídica"></textarea>
+    </div>
+
+    <div class="btn-group">
+      <button type="button" id="df_btnPdfBase" class="btn btn-pdf">Baixar Parecer Técnico Completo (PDF)</button>
+      <button type="button" id="df_btnPdfAba" class="btn btn-secondary">Abrir PDF em Nova Guia</button>
+    </div>
+
+    <div class="cta-campanha">
+      <div style="flex: 1; min-width: 230px;">
+        <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); margin-bottom: 3px;">Projeto Servidômetro • Central Completa</div>
+        <div style="font-size: 14.5px; font-weight: 700; margin-bottom: 3px;">Precisa de defesa em PAD, TAC ou auditoria do contracheque (14%)?</div>
+        <div style="font-size: 12px; color: #cbd5e1;">Acesse a Central Unificada de 5 módulos com Consultor de Direitos, peças para o PJeCor e simuladores previdenciários.</div>
+      </div>
+      <a id="df_btnCtaCentral" class="cta-btn-gold" href="https://lydianetala-oss.github.io/central-servidometro/" target="_blank" rel="noopener noreferrer">
+        Abrir Central Completa →
+      </a>
+    </div>
+  </section>
+
+  <footer class="footer-note">
+    <strong>© 2026 Projeto Servidômetro • Monitoramento de Direitos, Normas, Defesa Funcional e Carreira</strong><br>
+    Ferramenta educativa independente (sem vínculo institucional com o TJAM, CGJ/AM ou AMAZONPREV). Base normativa: Lei nº 3.226/2008 (Leis nº 6.897/2024 e 8.125/2026), LC nº 17/1997 (LC nº 210/2020), Lei nº 1.762/1986, Súmula 378/STJ, Súmula Vinculante 43/STF, Tema 163/STF e Tema 1010/STF.
+  </footer>
+</main>
+
+<script>
+(() => {
+  "use strict";
+
+  const ORDEM_CLASSES = Object.freeze(["A", "B", "C", "D", "E", "F"]);
+  const ROMANOS = Object.freeze(["I", "II", "III"]);
+  const ALIQUOTA_GAJ = 0.20;
+  const FATOR_MES_COM_REFLEXOS = 10 / 9; // 1 + 1/12 (13º) + 1/36 (1/3 férias) = 13,3333 / 12
+  const LINK_MODULO = "https://lydianetala-oss.github.io/central-servidometro/defesa-interior/";
+
+  // Tabela Anexa I vigente — Lei Ordinária nº 8.125, de 04/03/2026
+  const TABELA_2026 = Object.freeze({
+    CNB: {
+      nome: "Auxiliar Judiciário (CNB — Em Extinção)",
+      classes: {
+        A: [4967.99, 5117.02, 5270.54],
+        B: [5534.07, 5700.07, 5871.08],
+        C: [6164.66, 6349.57, 6540.08],
+        D: [6867.07, 7073.10, 7285.27],
+        E: [7649.56, 7879.03, 8115.42],
+        F: [8521.05, 8776.79, 9040.12]
+      }
+    },
+    CNM: {
+      nome: "Assistente Judiciário (CNM)",
+      classes: {
+        A: [7311.37, 7530.74, 7756.63],
+        B: [8144.49, 8388.80, 8640.49],
+        C: [9072.48, 9344.66, 9625.02],
+        D: [10106.25, 10409.45, 10721.71],
+        E: [11257.82, 11595.54, 11943.42],
+        F: [12540.59, 12916.82, 13304.29]
+      }
+    },
+    CNS: {
+      nome: "Analista Judiciário (CNS)",
+      classes: {
+        A: [14240.77, 14667.98, 15108.03],
+        B: [15863.42, 16339.33, 16829.49],
+        C: [17670.98, 18201.11, 18747.15],
+        D: [19684.51, 20275.03, 20883.29],
+        E: [21927.45, 22585.27, 23262.84],
+        F: [24425.94, 25158.76, 25913.50]
+      }
+    }
+  });
+
+  // Valores de referência — Anexos II e III da Lei nº 8.125/2026 (em centavos)
+  const REF_VALORES_C = Object.freeze({
+    FG_SCP: 703452,       // R$ 7.034,52 (Assistente de Cálculos Judiciais — 60% DAI)
+    FG_ATJEF: 504333,     // R$ 5.043,33 (Assistente Técnico de Juiz)
+    FG_4: 762073,         // R$ 7.620,73 (65% DAI)
+    FG_3: 586210,         // R$ 5.862,10 (50% DAI)
+    DSV_INT: 2244991,     // R$ 22.449,91 (PJ-DSV / PJ-DUPJ / PJ-DAS III)
+    DSV_OP55: 1234745,    // R$ 12.347,45 (55% de PJ-DSV/DUPJ)
+    DAI_INT: 1172420,     // R$ 11.724,20 (PJ-DAI)
+    DAI_OP55: 644831,     // R$ 6.448,31 (55% de PJ-DAI)
+    CNS_A1_TOTAL: 1708892 // CNS A-I (R$ 14.240,77) + GAJ 20% (R$ 2.848,15)
+  });
+
+  const LOTACOES_LABEL = Object.freeze({
+    INTERIOR_INICIAL: "Comarca do Interior (Entrância Inicial)",
+    INTERIOR_INTERM: "Comarca do Interior (Entrância Intermediária)",
+    CAPITAL_UPJ: "Capital — UPJ (Unidade de Processamento Judicial)",
+    CAPITAL_VARA: "Capital — Vara / Secretaria / Administrativo"
+  });
+
+  const $ = (id) => document.getElementById(id);
+  const fmtBRL = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+  const fmtData = new Intl.DateTimeFormat("pt-BR");
+
+  const paraCentavos = (v) => Math.round((Number(v) + Number.EPSILON) * 100);
+  const deCentavos = (c) => c / 100;
+  const fmtCentavos = (c) => fmtBRL.format(deCentavos(c));
+  const textoPDF = (str) => String(str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\x20-\x7E]/g, "");
+
+  const setAlerta = (msg = "") => {
+    const el = $("df_alert");
+    if (!el) return;
+    el.textContent = msg;
+    el.style.display = msg ? "block" : "none";
+    if (msg) el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
+
+  const criarTd = (texto, opts = {}) => {
+    const td = document.createElement("td");
+    if (opts.nowrap) td.style.whiteSpace = "nowrap";
+    if (opts.chip) {
+      const sp = document.createElement("span");
+      sp.className = opts.chip;
+      sp.textContent = texto;
+      td.appendChild(sp);
+    } else if (opts.bold) {
+      const st = document.createElement("strong");
+      st.textContent = texto;
+      td.appendChild(st);
+    } else {
+      td.textContent = texto;
+    }
+    return td;
+  };
+
+  const popularClasses = () => {
+    const sel = $("df_classe");
+    const frag = document.createDocumentFragment();
+    ORDEM_CLASSES.forEach((cl) => {
+      ROMANOS.forEach((rom, idx) => {
+        const val = `${cl}-${idx}`;
+        frag.appendChild(new Option(`Classe ${cl} — Nível ${rom}`, val, val === "B-0", val === "B-0"));
+      });
+    });
+    sel.replaceChildren(frag);
+  };
+
+  const atualizarLabelVencimento = () => {
+    const isCom = $("df_vinculo").value === "COMISSIONADO";
+    $("df_carreira").disabled = isCom;
+    $("df_classe").disabled = isCom;
+    if (isCom) {
+      $("df_lblVenc").textContent = "Comissionado Puro (Anexo II — RGPS/INSS; sem cargo efetivo).";
+      return;
+    }
+    const car = $("df_carreira").value;
+    const [cl, nv] = $("df_classe").value.split("-");
+    const vencC = paraCentavos(TABELA_2026[car].classes[cl][Number(nv)]);
+    const gajC = Math.round((vencC * ALIQUOTA_GAJ) + Number.EPSILON);
+    $("df_lblVenc").textContent = `Básico: ${fmtCentavos(vencC)} + GAJ 20%: ${fmtCentavos(gajC)} = ${fmtCentavos(vencC + gajC)}`;
+  };
+
+  // Toggle visual dos cards de cenário
+  ["df_c1_chk", "df_c2_chk", "df_c3_chk", "df_c4_chk"].forEach((chkId) => {
+    const chk = $(chkId);
+    chk.addEventListener("change", () => {
+      const card = $(chk.getAttribute("data-card"));
+      if (card) card.classList.toggle("active", chk.checked);
+    });
+  });
+
+  $("df_c1_gae").addEventListener("change", () => {
+    $("df_c1_manualWrap").style.display = $("df_c1_gae").value === "VALOR_MANUAL" ? "grid" : "none";
+  });
+
+  let estadoDF = null;
+
+  const gerarTextoMinuta = () => {
+    if (!estadoDF) return "";
+    const d = estadoDF;
+    const tipo = $("df_tipoMinuta").value;
+    const hojeStr = fmtData.format(new Date());
+    const listaCenariosTxt = d.cenarios
+      .map((c) => `   • ${c.titulo} (${c.meses} meses): paradigma ${c.paradigma} — diferença mensal estimada de ${fmtCentavos(c.difMensalC)} (subtotal c/ 13º e 1/3: ${fmtCentavos(c.subtotalC)});`)
+      .join("\n");
+
+    if (tipo === "CONTADORIA") {
+      return `CERTIDÃO CARTORÁRIA E PEDIDO DE REMESSA À CONTADORIA JUDICIAL DE 1º GRAU (CAPITAL)
+AUTOS Nº [NÚMERO DO PROCESSO]
+
+CERTIFICO, no uso das atribuições legais do cargo de ${d.cargoFmt}, lotado(a) na(o) [VARA / COMARCA — ${d.lotacaoLabel}], que os presentes autos demandam elaboração de cálculos judiciais complexos / liquidação de sentença / apuração contábil especializada.
+
+CERTIFICO, outrossim, que nesta Comarca/Unidade inexiste servidor investido no cargo de Analista Judiciário — Especialidade Contabilidade ou detentor de habilitação técnica contábil formalmente designado para tal mister.
+
+Nos termos expressos dos arts. 399, § 2º e 399-A da Lei Complementar Estadual nº 17/1997 (com a redação dada pela LC nº 210/2020), inexistindo contador concursado na comarca do Interior, compete obrigatoriamente à Contadoria Judicial de 1º Grau da Capital prestar auxílio técnico e confeccionar os cálculos judiciais e de custas, resguardando-se a regularidade processual, a legalidade estrita do cargo (Súmula Vinculante nº 43/STF) e a prevenção de erro técnico ou responsabilização funcional (art. 405 da LC nº 17/1997).
+
+Diante do exposto, submeto o feito à elevada apreciação de Vossa Excelência, solicitando respeitosamente autorização para remessa eletrônica dos autos à Contadoria Judicial de 1º Grau de Manaus para elaboração da planilha oficial.
+
+[Comarca/AM], ${hojeStr}.
+______________________________________________________
+[NOME COMPLETO DO(A) SERVIDOR(A)] — Matrícula nº [MATRÍCULA]
+${d.cargoFmt}`;
+    }
+
+    if (tipo === "ESCUDO_PAD") {
+      return `EXCELENTÍSSIMO(A) SENHOR(A) DESEMBARGADOR(A) PRESIDENTE DO TRIBUNAL DE JUSTIÇA DO ESTADO DO AMAZONAS
+(Com cópia respeitosa à Secretaria de Gestão de Pessoas — SEGEP/TJAM e à Chefia Imediata)
+
+ASSUNTO: Comunicação Administrativa Preventiva — Pedido de Formalização por Portaria da Presidência (Art. 26, IV da Lei nº 3.226/2008 / Art. 51 da Lei nº 1.762/1986) ou Cessação de Atribuições Estranhas ao Cargo Efetivo (Súmula Vinculante nº 43 e Tema 1010/STF).
+
+[NOME COMPLETO DO(A) SERVIDOR(A)], ocupante do cargo de ${d.cargoFmt}, matrícula nº [MATRÍCULA], lotado(a) na(o) [UNIDADE / COMARCA — ${d.lotacaoLabel}], vem, respeitosamente, com ânimo estritamente colaborativo e para resguardo da legalidade dos atos judiciais, requerer a REGULARIZAÇÃO FORMAL DE SUAS ATRIBUIÇÕES:
+
+1. DA SITUAÇÃO FÁTICA E DO DÉFICIT DE PESSOAL (ART. 45 DA LEI Nº 3.226/2008)
+Em razão da carência de servidores na unidade, o(a) requerente tem sido instado(a) a executar, além das atribuições ordinárias do cargo para o qual prestou concurso público, as seguintes atividades extraordinárias:
+${listaCenariosTxt}
+
+2. DA NECESSIDADE DE ATO FORMAL E DA PREVENÇÃO DE NULIDADES E RESPONSABILIZAÇÃO
+a) Cumprimento de Mandados (Art. 26, IV da Lei nº 3.226/2008 c/c Art. 407 da LC nº 17/1997): a atuação externa extraordinária por servidor efetivo exige prévia e expressa designação por Portaria da Presidência com pagamento da Gratificação de Atividade Externa (GAE), vedada a atuação informal sob pena de nulidade processual;
+b) Substituição de Chefia (Art. 51 da Lei nº 1.762/1986 e Art. 8º, § 2º do PCCS): exige publicação prévia de Portaria nominal no DJe para legitimar os atos praticados e assegurar a devida contraprestação;
+c) Limites Constitucionais (Art. 37, II da CF/88, SV nº 43 e Tema 1010/STF): a boa-fé e a disciplina hierárquica não autorizam a perpetuação de desvio de função sem lastro legal, o que expõe o servidor a risco indevido de responsabilização técnica ou disciplinar (art. 405 da LC nº 17/1997).
+
+3. DOS PEDIDOS
+Requer: (a) a expedição da respectiva Portaria pela Presidência no DJe com a implantação da gratificação/retribuição legal cabível; OU (b) caso inviável a formalização, a expressa dispensa e cessação das atribuições estranhas ao cargo efetivo, preservando-se o servidor contra qualquer imputação de insubordinação ou prevaricação.
+
+Nestes termos, pede deferimento.
+[Comarca/AM], ${hojeStr}.
+______________________________________________________
+[NOME COMPLETO DO(A) SERVIDOR(A)] — Matrícula nº [MATRÍCULA]`;
+    }
+
+    // Minuta 1: Indenização por Desvio / Substituição (SEI/SEGEP)
+    return `EXCELENTÍSSIMO(A) SENHOR(A) DESEMBARGADOR(A) PRESIDENTE DO TRIBUNAL DE JUSTIÇA DO ESTADO DO AMAZONAS
+(Por intermédio da Secretaria de Gestão de Pessoas — SEGEP/TJAM)
+
+ASSUNTO: Requerimento Administrativo de Indenização por Desvio de Função / Pagamento de Substituição e Gratificações Não Pagas — Súmula nº 378/STJ, Art. 37, V e XV da CF/88, Art. 26, IV da Lei nº 3.226/2008 e Art. 51 da Lei nº 1.762/1986.
+
+[NOME COMPLETO DO(A) SERVIDOR(A)], ocupante do cargo de ${d.cargoFmt}, matrícula nº [MATRÍCULA], lotado(a) na(o) [UNIDADE / COMARCA — ${d.lotacaoLabel}], vem requerer o RECONHECIMENTO E PAGAMENTO INDENIZATÓRIO DE DIFERENÇAS REMUNERATÓRIAS DECORRENTES DE DESVIO DE FUNÇÃO / SUBSTITUIÇÃO NÃO REMUNERADA:
+
+1. DOS FATOS E DA MEMÓRIA DE CÁLCULO (TABELA ANEXA I–III — LEI Nº 8.125/2026)
+No exercício regular de suas atividades, conforme comprovam certidões cartorárias, relatórios de produtividade, mandados cumpridos e logs dos sistemas processuais em anexo, o(a) requerente desempenhou habitualmente encargos estranhos e/ou superiores ao seu cargo efetivo (remuneração base + GAJ: ${d.baseAtualFmt}):
+${listaCenariosTxt}
+-> Estimativa consolidada (respeitada a prescrição quinquenal do Dec. nº 20.910/1932 e a vedação de bis in idem do art. 27 do PCCS): ${d.passivoPrincipalFmt} (incluindo reflexos sobre 13º salário e terço constitucional de férias).
+
+2. DO DIREITO CONSOLIDADO (VEDAÇÃO AO ENRIQUECIMENTO SEM CAUSA)
+Nos termos da Súmula nº 378 do Superior Tribunal de Justiça ("Reconhecido o desvio de função, o servidor faz jus às diferenças salariais decorrentes"), bem como do art. 26, IV e art. 29 da Lei Estadual nº 3.226/2008 e art. 51 da Lei Estadual nº 1.762/1986, embora o desvio não gere reenquadramento definitivo (SV nº 43/STF), impõe-se a indenização integral do trabalho efetivamente prestado em benefício da Administração Pública.
+
+3. DA IMUNIDADE PREVIDENCIÁRIA (TEMA 163/STF)
+Por possuírem natureza estritamente indenizatória / transitória não incorporável aos proventos, sobre os valores apurados NÃO deve incidir contribuição previdenciária de 14% à AMAZONPREV (RE 593.068/SC — Tema 163/STF e art. 50, § 2º da LC nº 30/2001).
+
+4. DOS PEDIDOS
+Requer a autuação no SEI, confirmação documental pela chefia imediata/SEGEP e o pagamento administrativo das diferenças indenizatórias apuradas nos últimos 05 (cinco) anos, atualizadas na forma legal, bem como a regularização formal para os meses vindouros.
+
+Nestes termos, pede deferimento.
+[Comarca/AM], ${hojeStr}.
+______________________________________________________
+[NOME COMPLETO DO(A) SERVIDOR(A)] — Matrícula nº [MATRÍCULA]`;
+  };
+
+  const executarDiagnostico = (e) => {
+    if (e) e.preventDefault();
+    setAlerta("");
+    $("df_msgRelato").style.display = "none";
+    $("df_msgMinuta").style.display = "none";
+
+    const c1 = $("df_c1_chk").checked;
+    const c2 = $("df_c2_chk").checked;
+    const c3 = $("df_c3_chk").checked;
+    const c4 = $("df_c4_chk").checked;
+
+    if (!c1 && !c2 && !c3 && !c4) {
+      setAlerta("Marque ao menos 1 (um) cenário de desvio de função, sobrecarga ou substituição no Bloco 2 para gerar o diagnóstico.");
+      return;
+    }
+
+    const vinculo = $("df_vinculo").value;
+    const isComissionado = vinculo === "COMISSIONADO";
+    const isProb = vinculo === "EFETIVO_PROB";
+    const carKey = $("df_carreira").value;
+    const [cl, nvStr] = $("df_classe").value.split("-");
+    const nv = Number(nvStr);
+    const lotacao = $("df_lotacao").value;
+    const isInterior = lotacao === "INTERIOR_INICIAL" || lotacao === "INTERIOR_INTERM";
+    const isUpj = lotacao === "CAPITAL_UPJ";
+    const cargaExtra = Number.parseInt($("df_cargaExtra").value || "0", 10);
+
+    let baseEfetivaC = 0;
+    let cargoFmt = "Cargo em Comissão (Sem Vínculo Efetivo — Anexo II)";
+    if (!isComissionado) {
+      const vencC = paraCentavos(TABELA_2026[carKey].classes[cl][nv]);
+      const gajC = Math.round((vencC * ALIQUOTA_GAJ) + Number.EPSILON);
+      baseEfetivaC = vencC + gajC;
+      cargoFmt = `${TABELA_2026[carKey].nome} — Classe ${cl}, Nível ${ROMANOS[nv]}`;
+    }
+
+    const cenarios = [];
+    let pontosRisco = 0;
+    let riscoPadAlto = false;
+    let riscoNulidadeAlto = false;
+    const alertas = [];
+
+    if (isInterior) pontosRisco += 15;
+    if (isUpj) pontosRisco += 10;
+    if (cargaExtra >= 10) pontosRisco += 15;
+    else if (cargaExtra >= 5) pontosRisco += 8;
+
+    const lerMeses = (id) => {
+      const v = Number.parseInt($(id).value || "1", 10);
+      const lim = Number.isNaN(v) ? 1 : Math.min(60, Math.max(1, v));
+      $(id).value = String(lim);
+      return lim;
+    };
+
+    // CENÁRIO 1: MANDADOS EXTERNOS / OFICIAL AD HOC
+    if (c1) {
+      const meses = lerMeses("df_c1_meses");
+      const portaria = $("df_c1_portaria").value;
+      const modoGae = $("df_c1_gae").value;
+      let difMensalC = 0;
+      let paradigma = "";
+
+      if (modoGae === "VALOR_MANUAL") {
+        const valM = Number.parseFloat($("df_c1_gaeManual").value || "0");
+        difMensalC = Math.max(0, paraCentavos(valM));
+        paradigma = "GAE Mensal Estimada (Art. 26, IV)";
+      } else {
+        if (!isComissionado && carKey !== "CNS") {
+          difMensalC = Math.max(0, REF_VALORES_C.CNS_A1_TOTAL - baseEfetivaC);
+          paradigma = "Paradigma Analista Oficial (CNS A-I + GAJ)";
+        } else {
+          difMensalC = paraCentavos(1500);
+          paradigma = "GAE / Encargo Especial Externo (Est.)";
+        }
+      }
+
+      const subtotalC = Math.round((difMensalC * meses * FATOR_MES_COM_REFLEXOS) + Number.EPSILON);
+      pontosRisco += (portaria === "SEM_PORTARIA" ? 35 : 22);
+      if (portaria === "SEM_PORTARIA" || isComissionado) {
+        riscoNulidadeAlto = true;
+        riscoPadAlto = true;
+      }
+
+      cenarios.push({
+        codigo: "C1",
+        titulo: "Mandados Externos (Oficial Ad Hoc)",
+        semaforo: "ALTO",
+        chip: "chip-red",
+        paradigma,
+        difMensalC,
+        meses,
+        subtotalC
+      });
+
+      if (isComissionado) {
+        alertas.unshift("ALERTA CONSTITUCIONAL CRÍTICO (Art. 26, IV PCCS vs. Art. 37, II e V CF/88 — Tema 1010/STF): A nota técnica do Caderno Consolidado aponta vício material na designação de comissionados puros para cumprir mandados judiciais, atividade típica de Estado restrita a cargos efetivos concursados. Risco elevado de nulidade dos atos e questionamento correcional.");
+      } else if (portaria === "SEM_PORTARIA") {
+        alertas.unshift("VÍCIO DE COMPETÊNCIA EM MANDADOS (Art. 26, IV PCCS e Art. 407 da LC nº 17/1997): Cumprir mandados externos apenas por ordem verbal ou portaria local sem ato da Presidência viola a privatividade do Oficial de Justiça e expõe os atos processuais à nulidade. Protocole a Minuta 3 (Escudo PAD) exigindo Portaria da Presidência e GAE ou dispensa formal.");
+      } else {
+        alertas.push("GAE e Extinção do Cargo de Oficial (Lei nº 6.897/2024, Art. 4º e Art. 26, IV): A designação de servidor efetivo de nível médio para diligências externas depende de ato da Presidência e contraprestação (GAE — Quadro C, imune aos 14% da AMAZONPREV pelo Tema 163/STF), vedada a transposição definitiva para CNS (SV 43/STF).");
+      }
+    }
+
+    // CENÁRIO 2: CONTADORIA / CÁLCULOS JUDICIAIS
+    if (c2) {
+      const meses = lerMeses("df_c2_meses");
+      const ref = $("df_c2_ref").value;
+      let difMensalC = 0;
+      let paradigma = "";
+
+      if (ref === "FG_SCP") {
+        difMensalC = REF_VALORES_C.FG_SCP;
+        paradigma = "FG-SCP (Assist. Cálculos — R$ 7.034,52)";
+      } else {
+        difMensalC = (!isComissionado && carKey !== "CNS")
+          ? Math.max(0, REF_VALORES_C.CNS_A1_TOTAL - baseEfetivaC)
+          : REF_VALORES_C.FG_SCP;
+        paradigma = (!isComissionado && carKey !== "CNS")
+          ? "Paradigma Analista Contador (CNS A-I + GAJ)"
+          : "FG-SCP (Assist. Cálculos — R$ 7.034,52)";
+      }
+
+      const subtotalC = Math.round((difMensalC * meses * FATOR_MES_COM_REFLEXOS) + Number.EPSILON);
+      pontosRisco += 30;
+      riscoPadAlto = true;
+
+      cenarios.push({
+        codigo: "C2",
+        titulo: "Cálculos Judiciais / Contadoria",
+        semaforo: "ALTO",
+        chip: "chip-red",
+        paradigma,
+        difMensalC,
+        meses,
+        subtotalC
+      });
+
+      alertas.push("ESCUDO DO SOCORRO CONTÁBIL NO INTERIOR (Arts. 399, § 2º e 399-A da LC nº 17/1997 — LC nº 210/2020): Inexistindo contador concursado na comarca, compete obrigatoriamente à Contadoria de 1º Grau de Manaus elaborar cálculos judiciais complexos. Assumir liquidações sem habilitação gera risco de responsabilização funcional (art. 405 LODJ). Use a Minuta 2 nos autos!");
+    }
+
+    // CENÁRIO 3: SUBSTITUIÇÃO DE CHEFIA SEM PAGAMENTO
+    if (c3) {
+      const meses = lerMeses("df_c3_meses");
+      const cargoSub = $("df_c3_cargo").value;
+      const portaria = $("df_c3_portaria").value;
+      let difMensalC = 0;
+      let paradigma = "";
+
+      if (cargoSub === "DSV") {
+        const difIntegralC = Math.max(0, REF_VALORES_C.DSV_INT - baseEfetivaC);
+        difMensalC = isComissionado ? REF_VALORES_C.DSV_OP55 : Math.max(REF_VALORES_C.DSV_OP55, difIntegralC);
+        paradigma = difMensalC > REF_VALORES_C.DSV_OP55
+          ? "PJ-DSV/DUPJ (Opção Integral Art. 29)"
+          : "PJ-DSV/DUPJ (Opção +55% = R$ 12.347,45)";
+      } else if (cargoSub === "DAI") {
+        const difIntegralC = Math.max(0, REF_VALORES_C.DAI_INT - baseEfetivaC);
+        difMensalC = isComissionado ? REF_VALORES_C.DAI_OP55 : Math.max(REF_VALORES_C.DAI_OP55, difIntegralC);
+        paradigma = "PJ-DAI (Opção +55% = R$ 6.448,31)";
+      } else if (cargoSub === "FG4") {
+        difMensalC = REF_VALORES_C.FG_4;
+        paradigma = "FG-4 — Chefia (R$ 7.620,73)";
+      } else {
+        difMensalC = REF_VALORES_C.FG_3;
+        paradigma = "FG-3 — Chefia (R$ 5.862,10)";
+      }
+
+      const subtotalC = Math.round((difMensalC * meses * FATOR_MES_COM_REFLEXOS) + Number.EPSILON);
+      pontosRisco += (portaria === "SEM_PORTARIA" ? 28 : 18);
+      if (portaria === "SEM_PORTARIA") riscoPadAlto = true;
+
+      cenarios.push({
+        codigo: "C3",
+        titulo: "Substituição de Chefia / Direção",
+        semaforo: portaria === "SEM_PORTARIA" ? "ALTO" : "MÉDIO",
+        chip: portaria === "SEM_PORTARIA" ? "chip-red" : "chip-amber",
+        paradigma,
+        difMensalC,
+        meses,
+        subtotalC
+      });
+
+      alertas.push(
+        portaria === "SEM_PORTARIA"
+          ? "SUBSTITUIÇÃO INFORMAL SEM PORTARIA (Art. 51 Lei nº 1.762/86 e Art. 8º, § 2º PCCS): Jamais responda pela Direção de Secretaria ou UPJ apenas por ajuste verbal — exija publicação de Portaria nominal no DJe para garantir a remuneração substitutiva (imune aos 14% pelo Tema 163/STF) e delimitar sua responsabilidade por prazos."
+          : "COBRANÇA DE SUBSTITUIÇÃO COM PORTARIA (Art. 51 Lei nº 1.762/86): Havendo portaria publicada e exercício comprovado da chefia sem crédito em folha, protocole a Minuta 1 no SEI/SEGEP exigindo a liquidação em folha suplementar."
+      );
+    }
+
+    // CENÁRIO 4: ATRIBUIÇÕES DE CARGO SUPERIOR SEM FG/COMISSÃO
+    if (c4) {
+      const meses = lerMeses("df_c4_meses");
+      const tipoSup = $("df_c4_tipo").value;
+      let difMensalC = 0;
+      let paradigma = "";
+
+      if (tipoSup === "ASSESSOR_FG") {
+        difMensalC = REF_VALORES_C.FG_ATJEF;
+        paradigma = "FG-ATJEF — Assessoramento (R$ 5.043,33)";
+      } else if (!isComissionado && carKey !== "CNS") {
+        difMensalC = Math.max(0, REF_VALORES_C.CNS_A1_TOTAL - baseEfetivaC);
+        paradigma = "Analista Judiciário (CNS A-I + GAJ)";
+      } else {
+        difMensalC = REF_VALORES_C.FG_ATJEF;
+        paradigma = "FG-ATJEF — Assessoramento (R$ 5.043,33)";
+      }
+
+      const subtotalC = Math.round((difMensalC * meses * FATOR_MES_COM_REFLEXOS) + Number.EPSILON);
+      pontosRisco += 20;
+
+      cenarios.push({
+        codigo: "C4",
+        titulo: "Atribuições de Cargo Superior / Minutas",
+        semaforo: "MÉDIO",
+        chip: "chip-amber",
+        paradigma,
+        difMensalC,
+        meses,
+        subtotalC
+      });
+
+      alertas.push("DESVIO FUNCIONAL HABITUAL (Súmula 378/STJ vs. Súmula Vinculante 43/STF): O exercício reiterado de atribuições privativas de nível superior por servidor de nível médio/básico não autoriza reenquadramento definitivo, mas assegura direito às diferenças indenizatórias (Súmula 378/STJ). Guarde provas documentais (relatórios de minutas e logs do sistema).");
+    }
+
+    if (isInterior) {
+      alertas.push("INTERIORIZAÇÃO E QUADRO PRÓPRIO (Art. 45 da Lei nº 3.226/2008): A lei determina que as Comarcas de Entrância Inicial e Intermediária possuam quadro próprio provido por concurso conforme a necessidade do serviço. O déficit crônico de pessoal deve ser documentado formalmente no SEI para afastar culpabilidade em eventuais correições.");
+    }
+    if (isProb) {
+      alertas.push("SERVIDOR EM ESTÁGIO PROBATÓRIO (Arts. 14 e 16 PCCS): Durante os 36 meses do probatório, o servidor pode exercer função/comissão formalmente designada, mas deve redobrar o cuidado contra desvios informais sem portaria para não comprometer sua avaliação de desempenho na CPPF.");
+    }
+    alertas.push("BLINDAGEM PREVIDENCIÁRIA (Tema 163/STF e Art. 50, § 2º LC nº 30/2001): Diferenças indenizatórias por desvio de função, GAE, FG e substituição de chefia NÃO incorporam aos proventos e são 100% imunes à alíquota de 14% da AMAZONPREV.");
+
+    // Cálculo consolidado observando Art. 27 (vedação de bis in idem / cumulação sobreposta)
+    const maiorDifMensalC = cenarios.reduce((m, c) => Math.max(m, c.difMensalC), 0);
+    const maiorPassivoIsoladoC = cenarios.reduce((m, c) => Math.max(m, c.subtotalC), 0);
+    const somaBrutaC = cenarios.reduce((acc, c) => acc + c.subtotalC, 0);
+    const multiplos = cenarios.length > 1;
+    // Critério técnico conservador: se há múltiplos cenários concomitantes, exibe o maior pedido principal e informa o teto da soma para períodos distintos
+    const passivoExibidoC = multiplos ? maiorPassivoIsoladoC : somaBrutaC;
+
+    // Termômetro de Sobrecarga (0 a 100)
+    const score = Math.min(100, pontosRisco);
+    let nivelTerm = "MODERADO";
+    let barColor = "#d97706";
+    let boxCls = "box highlight-warn";
+    let banCls = "status-banner badge-yellow";
+    let pillCls = "pill pill-amber";
+    let pillTxt = "Atenção: Formalizar no SEI";
+
+    if (score >= 60 || riscoNulidadeAlto) {
+      nivelTerm = "CRÍTICO (EXPOSIÇÃO ALTA)";
+      barColor = "#dc2626";
+      boxCls = "box highlight-danger";
+      banCls = "status-banner badge-red";
+      pillCls = "pill pill-red";
+      pillTxt = "Ação Urgente de Autoproteção";
+    } else if (score < 35) {
+      nivelTerm = "BAIXO / PONTUAL";
+      barColor = "#16a34a";
+      boxCls = "box highlight-ok";
+      banCls = "status-banner badge-green";
+      pillCls = "pill pill-green";
+      pillTxt = "Monitorar e Documentar";
+    }
+
+    $("df_banner").className = banCls;
+    $("df_banTitulo").textContent = `DIAGNÓSTICO CONCLUÍDO — ÍNDICE DE DESVIO: ${nivelTerm}`;
+    $("df_banSub").textContent = `${cenarios.length} cenário(s) identificado(s) em ${LOTACOES_LABEL[lotacao]}. ${multiplos ? "Por cautela (Art. 27 PCCS), destacamos o maior pedido principal (soma de períodos distintos: " + fmtCentavos(somaBrutaC) + ")." : "Base indenizatória calculada pela Súmula 378/STJ com reflexos de 13º e 1/3 de férias."}`;
+    $("df_banValor").textContent = fmtCentavos(passivoExibidoC);
+
+    $("df_boxTerm").className = boxCls;
+    $("df_termNivel").textContent = nivelTerm;
+    $("df_termScore").textContent = `${score} / 100 pontos`;
+    $("df_termBar").style.width = `${score}%`;
+    $("df_termBar").style.backgroundColor = barColor;
+    $("df_termRiscoPad").textContent = riscoPadAlto ? "ELEVADO (Atuação sem portaria / técnica)" : "MODERADO (Guardar provas de ordens)";
+    $("df_termNulidade").textContent = riscoNulidadeAlto ? "ALTO (Art. 407 LODJ / SV 43)" : "CONTROLÁVEL c/ formalização";
+    $("df_termPill").className = pillCls;
+    $("df_termPill").textContent = pillTxt;
+
+    $("df_resBaseMensal").textContent = isComissionado ? "Anexo II (Sem cargo efetivo)" : fmtCentavos(baseEfetivaC);
+    $("df_resDifMensal").textContent = `+ ${fmtCentavos(maiorDifMensalC)} / mês`;
+    $("df_resObsCumul").textContent = multiplos
+      ? `Pedido principal exibido (Soma não concomitante: ${fmtCentavos(somaBrutaC)})`
+      : "Cenário único (sem sobreposição)";
+    $("df_resAcumulado").textContent = fmtCentavos(passivoExibidoC);
+
+    // Renderizar Tabela Segura via DOM
+    const fragTab = document.createDocumentFragment();
+    cenarios.forEach((c) => {
+      const tr = document.createElement("tr");
+      tr.append(
+        criarTd(c.titulo, { bold: true }),
+        criarTd(c.semaforo, { chip: c.chip, nowrap: true }),
+        criarTd(c.paradigma),
+        criarTd(`+ ${fmtCentavos(c.difMensalC)}`, { nowrap: true }),
+        criarTd(`${c.meses}m`, { nowrap: true }),
+        criarTd(fmtCentavos(c.subtotalC), { bold: true, nowrap: true })
+      );
+      fragTab.appendChild(tr);
+    });
+    $("df_tabCenarios").replaceChildren(fragTab);
+
+    // Renderizar Alertas
+    const fragAl = document.createDocumentFragment();
+    alertas.forEach((txt) => {
+      const li = document.createElement("li");
+      li.textContent = txt;
+      fragAl.appendChild(li);
+    });
+    $("df_listaAlertas").replaceChildren(fragAl);
+
+    // Seleciona automaticamente a minuta mais relevante para os cenários marcados
+    if (c2 && !c1 && !c3 && !c4) {
+      $("df_tipoMinuta").value = "CONTADORIA";
+    } else if (riscoNulidadeAlto && (c1 || c3)) {
+      $("df_tipoMinuta").value = "ESCUDO_PAD";
+    } else {
+      $("df_tipoMinuta").value = "INDENIZACAO";
+    }
+
+    // Relato Estruturado Anônimo (Escuta da Categoria)
+    const cenariosResumo = cenarios.map((c) => `• ${c.titulo} (${c.meses} meses)`).join("\n");
+    const relatoAnonimo =
+      `🛡️ *TERMÔMETRO DE SOBRECARGA — ESCUTA ANÔNIMA SERVIDÔMETRO*\n\n` +
+      `📍 *Lotação:* ${LOTACOES_LABEL[lotacao]}\n` +
+      `👤 *Carreira:* ${isComissionado ? "Comissionado" : carKey} | *Sobrecarga extra:* +${cargaExtra}h/sem\n` +
+      `🚦 *Índice de Desvio Funcional:* ${nivelTerm} (${score}/100)\n\n` +
+      `*Situações registradas (sem identificação pessoal):*\n${cenariosResumo}\n\n` +
+      `⚖️ _Mapeamento independente do déficit de pessoal (Art. 45 e Art. 26, IV da Lei nº 3.226/2008)._\n` +
+      `🔗 Faça o seu diagnóstico e gere minutas de proteção:\n${LINK_MODULO}`;
+
+    $("df_txtRelato").value = relatoAnonimo;
+    $("df_btnWhatsRelato").href = `https://api.whatsapp.com/send?text=${encodeURIComponent(relatoAnonimo)}`;
+
+    estadoDF = {
+      cargoFmt,
+      lotacaoLabel: LOTACOES_LABEL[lotacao],
+      baseAtualFmt: isComissionado ? "Comissionado (Anexo II)" : fmtCentavos(baseEfetivaC),
+      nivelTerm,
+      score,
+      passivoPrincipalFmt: fmtCentavos(passivoExibidoC),
+      maiorDifMensalFmt: fmtCentavos(maiorDifMensalC),
+      cenarios,
+      alertas
+    };
+
+    $("df_txtMinuta").value = gerarTextoMinuta();
+    $("df_txtMinuta").style.display = "none";
+    $("df_btnVerMinuta").textContent = "Ver / Editar Texto da Minuta";
+
+    $("df_resultado").style.display = "block";
+    $("df_resultado").scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  // Logo Canvas para o PDF
+  let cacheLogo = null;
+  const obterLogoPDF = () => {
+    if (cacheLogo) return cacheLogo;
+    try {
+      const canvas = document.createElement("canvas");
+      canvas.width = 220;
+      canvas.height = 125;
+      const ctx = canvas.getContext("2d");
+      const arco = (ini, fim, cor) => {
+        ctx.beginPath();
+        ctx.arc(110, 115, 74, ini, fim, false);
+        ctx.strokeStyle = cor;
+        ctx.lineWidth = 14;
+        ctx.stroke();
+      };
+      arco(Math.PI, Math.PI * 1.29, "#00b87c");
+      arco(Math.PI * 1.33, Math.PI * 1.67, "#f5be2c");
+      arco(Math.PI * 1.71, Math.PI * 2, "#f0483e");
+      ctx.fillStyle = "#f5be2c";
+      ctx.beginPath();
+      ctx.moveTo(110, 46);
+      ctx.lineTo(103, 106);
+      ctx.lineTo(117, 106);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(110, 107, 13, 0, Math.PI * 2);
+      ctx.fill();
+      cacheLogo = canvas.toDataURL("image/png");
+      return cacheLogo;
+    } catch {
+      return null;
+    }
+  };
+
+  const exportarPDF = (abrirNovaGuia) => {
+    if (!estadoDF) {
+      executarDiagnostico();
+      if (!estadoDF) return;
+    }
+    if (!window.jspdf || !window.jspdf.jsPDF) {
+      setAlerta("A biblioteca de PDF ainda está carregando. Tente novamente em instantes.");
+      return;
+    }
+
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    const d = estadoDF;
+
+    doc.setFillColor(6, 26, 64);
+    doc.rect(0, 0, 210, 38, "F");
+    const logo = obterLogoPDF();
+    const x = logo ? 53 : 14;
+    if (logo) doc.addImage(logo, "PNG", 12, 7, 36, 21);
+
+    doc.setTextColor(255, 255, 255);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(12);
+    doc.text("SERVIDOMETRO", x, 13);
+    doc.setTextColor(245, 190, 44);
+    doc.setFontSize(8);
+    doc.text("MODULO DE DEFESA DO INTERIOR & DESVIO DE FUNCAO (GAE / CONTADORIA)", x, 18);
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(9.8);
+    doc.text("Parecer Tecnico de Desvio Funcional, Sobrecarga e Autoprotecao", x, 26);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(8);
+    doc.setTextColor(203, 213, 225);
+    doc.text(textoPDF(`Base: Lei 3.226/08, Lei 6.897/24, Lei 8.125/26, LC 17/97 e Sumula 378/STJ | Emitido: ${fmtData.format(new Date())}`), x, 33);
+
+    doc.setFillColor(241, 245, 249);
+    doc.rect(14, 44, 182, 18, "F");
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(9.5);
+    doc.setTextColor(6, 26, 64);
+    doc.text(textoPDF(`Indice de Desvio Funcional: ${d.nivelTerm} (${d.score}/100 pontos)`), 18, 51);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(8.3);
+    doc.text(textoPDF(`Perfil: ${d.cargoFmt} | Lotacao: ${d.lotacaoLabel}`).substring(0, 98), 18, 57);
+
+    let y = 70;
+    doc.setTextColor(30, 41, 59);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(10.5);
+    doc.text("1. Memoria de Calculo Indenizatorio (Sumula 378/STJ - Limite 60m)", 14, y);
+    y += 6;
+    doc.setFillColor(241, 245, 249);
+    doc.rect(14, y - 4, 182, 6, "F");
+    doc.setFontSize(8);
+    doc.text("Cenario", 16, y);
+    doc.text("Risco", 82, y);
+    doc.text("Dif./Mes", 104, y);
+    doc.text("Meses", 134, y);
+    doc.text("Subtotal (13,33x)", 156, y);
+    y += 6;
+
+    doc.setFont("helvetica", "normal");
+    d.cenarios.forEach((c) => {
+      if (y > 260) { doc.addPage(); y = 20; }
+      doc.text(textoPDF(c.titulo).substring(0, 36), 16, y);
+      doc.text(textoPDF(c.semaforo), 82, y);
+      doc.text(textoPDF(fmtCentavos(c.difMensalC)), 104, y);
+      doc.text(`${c.meses}m`, 134, y);
+      doc.text(textoPDF(fmtCentavos(c.subtotalC)), 156, y);
+      y += 5.5;
+    });
+
+    y += 2;
+    doc.setFont("helvetica", "bold");
+    doc.setTextColor(22, 101, 52);
+    doc.text(textoPDF(`Estimativa Principal Consolidada (Imune a 14% - Tema 163/STF): ${d.passivoPrincipalFmt}`), 14, y);
+
+    y += 9;
+    doc.setTextColor(6, 26, 64);
+    doc.setFontSize(10.5);
+    doc.text("2. Fundamentacao Constitucional e Salvaguardas contra PAD", 14, y);
+    y += 6;
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(8.2);
+    doc.setTextColor(30, 41, 59);
+    d.alertas.forEach((item) => {
+      const lin = doc.splitTextToSize(textoPDF(`- ${item}`), 182);
+      if (y + lin.length * 4.2 > 272) { doc.addPage(); y = 20; }
+      doc.text(lin, 14, y);
+      y += lin.length * 4.2 + 1.6;
+    });
+
+    // Anexo: Minuta Selecionada
+    doc.addPage();
+    y = 20;
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(10.5);
+    doc.setTextColor(6, 26, 64);
+    doc.text("ANEXO: MINUTA DE AUTOPROTECAO GERADA PARA PROTOCOLO", 14, y);
+    y += 7;
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(8.5);
+    doc.setTextColor(30, 41, 59);
+    const linhasMinuta = doc.splitTextToSize(textoPDF($("df_txtMinuta").value), 182);
+    linhasMinuta.forEach((linha) => {
+      if (y > 274) { doc.addPage(); y = 20; }
+      doc.text(linha, 14, y);
+      y += 4.3;
+    });
+
+    const totalPags = doc.getNumberOfPages();
+    for (let p = 1; p <= totalPags; p++) {
+      doc.setPage(p);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(7.5);
+      doc.setTextColor(100, 116, 139);
+      doc.text("Projeto Servidometro - Plataforma educativa independente (Sem vinculo institucional com TJAM, CGJ ou AMAZONPREV).", 14, 283);
+      doc.text(`Carater informativo (Sumula 378/STJ, SV 43 e Tema 1010/STF) | Pagina ${p} de ${totalPags}`, 14, 288);
+    }
+
+    const blob = doc.output("blob");
+    const url = URL.createObjectURL(blob);
+    if (abrirNovaGuia) {
+      window.open(url, "_blank", "noopener");
+    } else {
+      try {
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "Parecer_Desvio_Funcao_Defesa_Interior_Servidometro.pdf";
+        a.target = "_blank";
+        a.rel = "noopener";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      } catch {
+        window.open(url, "_blank", "noopener");
+      }
+    }
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  };
+
+  const copiarTextarea = async (taId, fbId, msgOk) => {
+    const ta = $(taId);
+    const fb = $(fbId);
+    let ok = false;
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(ta.value);
+        ok = true;
+      } catch {
+        ok = false;
+      }
+    }
+    if (!ok) {
+      const oculto = ta.style.display !== "block";
+      ta.style.display = "block";
+      ta.focus();
+      ta.select();
+      try { ok = document.execCommand("copy"); } catch { ok = false; }
+      if (oculto && ok) ta.style.display = "none";
+    }
+    fb.textContent = ok ? msgOk : "Texto selecionado abaixo. Pressione Ctrl+C para copiar.";
+    fb.style.display = "block";
+    if (ok) setTimeout(() => { fb.style.display = "none"; }, 5500);
+  };
+
+  // Inicialização e Listeners
+  popularClasses();
+  atualizarLabelVencimento();
+
+  $("df_vinculo").addEventListener("change", atualizarLabelVencimento);
+  $("df_carreira").addEventListener("change", atualizarLabelVencimento);
+  $("df_classe").addEventListener("change", atualizarLabelVencimento);
+  $("df_form").addEventListener("submit", executarDiagnostico);
+
+  $("df_tipoMinuta").addEventListener("change", () => {
+    if (estadoDF) $("df_txtMinuta").value = gerarTextoMinuta();
+  });
+
+  $("df_btnVerMinuta").addEventListener("click", () => {
+    const ta = $("df_txtMinuta");
+    const vis = ta.style.display === "block";
+    ta.style.display = vis ? "none" : "block";
+    $("df_btnVerMinuta").textContent = vis ? "Ver / Editar Texto da Minuta" : "Ocultar Texto da Minuta";
+  });
+
+  $("df_btnCopiarMinuta").addEventListener("click", () => {
+    copiarTextarea("df_txtMinuta", "df_msgMinuta", "✓ Minuta copiada! Cole (Ctrl+V) no editor do SEI ou nos autos.");
+  });
+
+  $("df_btnCopiarRelato").addEventListener("click", () => {
+    copiarTextarea("df_txtRelato", "df_msgRelato", "✓ Relato anônimo copiado! Cole no grupo da comunidade Servidômetro.");
+  });
+
+  $("df_btnLimpar").addEventListener("click", () => {
+    setAlerta("");
+    $("df_form").reset();
+    popularClasses();
+    atualizarLabelVencimento();
+    ["card_c1", "card_c2", "card_c3", "card_c4"].forEach((id) => $(id).classList.remove("active"));
+    $("df_c1_manualWrap").style.display = "none";
+    $("df_resultado").style.display = "none";
+    estadoDF = null;
+  });
+
+  $("df_btnPdfTopo").addEventListener("click", () => exportarPDF(false));
+  $("df_btnPdfBase").addEventListener("click", () => exportarPDF(false));
+  $("df_btnPdfAba").addEventListener("click", () => exportarPDF(true));
+})();
+</script>
+
+<!-- GA4 Servidômetro: Defesa do Interior & Desvio de Função (Iframe Cross-Domain + Eventos Anônimos LGPD) -->
+<script>
+  (function () {
+    var GA_ID = 'G-M0BZ2X91R9';
+    var emTelaCheia = false;
+    try { emTelaCheia = (window.self === window.top); } catch (e) { emTelaCheia = false; }
+
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    window.gtag = gtag;
+    gtag('js', new Date());
+
+    var gaCfg = { send_page_view: emTelaCheia };
+    if (window.location.protocol === 'https:') {
+      gaCfg.cookie_flags = 'SameSite=None;Secure';
+    }
+    gtag('config', GA_ID, gaCfg);
+
+    function enviarEvento(nome, params) {
+      try { gtag('event', nome, params || {}); } catch (e) {}
+    }
+
+    document.addEventListener('submit', function (e) {
+      if (!e.target || e.target.id !== 'df_form') return;
+      setTimeout(function () {
+        var res = document.getElementById('df_resultado');
+        var al = document.getElementById('df_alert');
+        var semErro = !al || al.style.display !== 'block';
+        if (res && res.style.display === 'block' && semErro) {
+          var lot = document.getElementById('df_lotacao');
+          var car = document.getElementById('df_carreira');
+          enviarEvento('serv_desvio_simular', {
+            lotacao: lot ? lot.value : 'indef',
+            carreira: car ? car.value : 'indef',
+            c1_mandados: Boolean(document.getElementById('df_c1_chk') && document.getElementById('df_c1_chk').checked),
+            c2_contadoria: Boolean(document.getElementById('df_c2_chk') && document.getElementById('df_c2_chk').checked),
+            c3_substituicao: Boolean(document.getElementById('df_c3_chk') && document.getElementById('df_c3_chk').checked),
+            c4_superior: Boolean(document.getElementById('df_c4_chk') && document.getElementById('df_c4_chk').checked)
+          });
+        }
+      }, 60);
+    }, false);
+
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest('button, a');
+      if (!el || !el.id) return;
+
+      if (el.id === 'df_btnCopiarMinuta') {
+        var sel = document.getElementById('df_tipoMinuta');
+        enviarEvento('serv_desvio_minuta', { tipo_minuta: sel ? sel.value : 'indef' });
+        return;
+      }
+      if (el.id === 'df_btnPdfTopo' || el.id === 'df_btnPdfBase' || el.id === 'df_btnPdfAba') {
+        enviarEvento('serv_desvio_pdf');
+        return;
+      }
+      if (el.id === 'df_btnCopiarRelato') {
+        enviarEvento('serv_desvio_relato');
+        return;
+      }
+      if (el.id === 'df_btnWhatsRelato') {
+        enviarEvento('serv_desvio_whatsapp');
+        return;
+      }
+      if (el.id === 'df_btnCtaCentral') {
+        enviarEvento('serv_desvio_cta_central');
+      }
+    });
+  })();
+</script>
+
+<!-- PORTÃO DE ACESSO ROTATIVO + CAPTAÇÃO SERVIDÔMETRO (LGPD) -->
+<script>
+(function () {
+  // === CONFIGURAÇÃO MENSAL (ALTERE APENAS ESTAS 3 LINHAS) ===
+  var CODIGO_VIGENTE = "TJAM-DEZ26";
+  var MES_VIGENTE = "Dezembro/2026";
+  var LINK_CONVITE_GRUPO = "https://chat.whatsapp.com/FOeSJMCV8E2CRctS3Lhfxs";
+  // ==========================================================
+
+  var CHAVE_STORAGE = "servidometro_codigo_ativo_v1";
+
+  function normalizar(str) {
+    return String(str || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+  }
+
+  function registrarEvento(nome) {
+    try {
+      if (typeof window.gtag === "function") {
+        window.gtag("event", nome);
+      }
+    } catch (e) {}
+  }
+
+  var codigoAlvo = normalizar(CODIGO_VIGENTE);
+  var jaLiberado = false;
+  try {
+    jaLiberado = (localStorage.getItem(CHAVE_STORAGE) === codigoAlvo);
+  } catch (e) {
+    jaLiberado = false;
+  }
+
+  if (jaLiberado) return;
+
+  var overlay = document.createElement("div");
+  overlay.id = "serv_gate_overlay";
+  overlay.className = "serv-gate-overlay";
+  overlay.setAttribute("role", "dialog");
+  overlay.setAttribute("aria-modal", "true");
+  overlay.setAttribute("aria-labelledby", "serv_gate_titulo");
+
+  overlay.innerHTML =
+    '<div class="serv-gate-card">' +
+      '<div class="serv-gate-head">' +
+        '<div class="serv-gate-badge">Acesso Exclusivo • ' + MES_VIGENTE + '</div>' +
+        '<h2 id="serv_gate_titulo">Comunidade Servidômetro</h2>' +
+        '<p>Módulo atualizado mensalmente pela Lei nº 8.125/2026 e disponibilizado aos participantes do grupo.</p>' +
+      '</div>' +
+      '<div class="serv-gate-body">' +
+        '<div class="serv-gate-block">' +
+          '<div class="serv-gate-block-title">Já faço parte do grupo no WhatsApp</div>' +
+          '<p class="serv-gate-hint">Digite o <strong>Código do Mês</strong> fixado na descrição do grupo para liberar a ferramenta imediatamente:</p>' +
+          '<form id="serv_gate_form" novalidate>' +
+            '<input type="text" id="serv_gate_input" class="serv-gate-input" placeholder="Digite o código (ex: TJAM-DEZ26)" autocomplete="off" />' +
+            '<button type="submit" class="serv-gate-btn-primary">Liberar Módulo Agora</button>' +
+          '</form>' +
+          '<div id="serv_gate_erro" class="serv-gate-error">Código inválido ou expirado. Confira o código vigente na descrição do grupo do WhatsApp.</div>' +
+        '</div>' +
+        '<div class="serv-gate-divider"><span>Ainda não participa?</span></div>' +
+        '<div class="serv-gate-cta-box">' +
+          '<div class="serv-gate-block-title">Recebeu este link de um colega?</div>' +
+          '<p class="serv-gate-hint" style="margin-bottom:0;">Entre na comunidade do Servidômetro para receber o <strong>código mensal atualizado</strong> e ter acesso a toda a Central (Progressão, Contracheque, Abono, Aposentadoria e PAD).</p>' +
+          '<a id="serv_gate_btnGrupo" class="serv-gate-btn-gold" href="' + LINK_CONVITE_GRUPO + '" target="_blank" rel="noopener noreferrer">Entrar no Grupo e Pegar o Código →</a>' +
+        '</div>' +
+      '</div>' +
+      '<div class="serv-gate-foot">Privacidade (LGPD): nenhum dado pessoal, comarca específica ou processo é coletado.</div>' +
+    '</div>';
+
+  document.body.appendChild(overlay);
+  document.body.style.overflow = "hidden";
+  registrarEvento("serv_gate_exibido");
+
+  var form = document.getElementById("serv_gate_form");
+  var input = document.getElementById("serv_gate_input");
+  var erro = document.getElementById("serv_gate_erro");
+  var btnGrupo = document.getElementById("serv_gate_btnGrupo");
+
+  btnGrupo.addEventListener("click", function () {
+    registrarEvento("serv_gate_cta_grupo");
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (normalizar(input.value) === codigoAlvo) {
+      try { localStorage.setItem(CHAVE_STORAGE, codigoAlvo); } catch (err) {}
+      document.body.style.overflow = "";
+      overlay.remove();
+      registrarEvento("serv_gate_desbloqueio");
+    } else {
+      erro.style.display = "block";
+      input.focus();
+      input.select();
+    }
+  });
+})();
+</script>
+</body>
+</html>
