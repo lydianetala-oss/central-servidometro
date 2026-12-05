@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acolhimento, Diagnóstico de Assédio e Blindagem Institucional — Projeto Servidômetro</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --navy: #061a40;
+      --navy-light: #0e2d6b;
+      --gold: #f5be2c;
+      --slate-900: #1e293b;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --green-700: #166534;
+      --green-600: #16a34a;
+      --red-700: #b91c1c;
+      --red-600: #dc2626;
+      --amber-800: #92400e;
+      --amber-600: #d97706;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 4px;
+      background-color: transparent;
+      color: var(--slate-900);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    a:focus-visible {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 3px 16px rgba(6, 26, 64, 0.12);
+      border: 1px solid var(--slate-200);
+      overflow: hidden;
+    }
+
+    /* Barra de Saída Rápida (Discrição no Ambiente de Trabalho) */
+    .quick-exit-bar {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 7px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11.8px;
+    }
+
+    .btn-quick-exit {
+      background: #dc2626;
+      color: #ffffff;
+      border: 1px solid #fca5a5;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-quick-exit:hover {
+      background: #991b1b;
+    }
+
+    .header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 20px 18px 16px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .logo-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .logo-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin: 4px 0 2px;
+      line-height: 1.1;
+    }
+
+    .logo-subtitle {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .header h1 {
+      margin: 0 0 4px;
+      font-size: 17.5px;
+      font-weight: 700;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      padding-top: 10px;
+    }
+
+    .header p {
+      margin: 0;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .privacy-bar {
+      background: #ecfdf5;
+      border-bottom: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 12px;
+      padding: 9px 16px;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .module-intro {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--slate-200);
+      padding: 12px 20px;
+      font-size: 12.5px;
+      color: var(--slate-700);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .module-badge {
+      background: var(--navy);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .form-section {
+      padding: 20px;
+    }
+
+    .alert-msg {
+      display: none;
+      background: #fee2e2;
+      color: #991b1b;
+      border-left: 4px solid var(--red-600);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .clean-toast {
+      display: none;
+      background: #dcfce7;
+      color: var(--green-700);
+      border-left: 4px solid var(--green-600);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 12.8px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      margin: 16px 0 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .group-header:first-of-type { margin-top: 0; }
+    .group-navy { background: #f1f5f9; color: var(--navy); border-left: 4px solid var(--navy); }
+    .group-red { background: #fee2e2; color: var(--red-700); border-left: 4px solid var(--red-600); }
+
+    .risk-tag {
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.9);
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .field label {
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--navy);
+    }
+
+    .field small {
+      font-size: 11px;
+      color: var(--slate-500);
+      margin-top: 3px;
+    }
+
+    /* 16px no mobile evita zoom automático no iOS/Android */
+    .field select,
+    .field input {
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 16px;
+      color: var(--slate-900);
+      background-color: #ffffff;
+    }
+
+    @media (min-width: 768px) {
+      .field select,
+      .field input {
+        font-size: 14px;
+      }
+    }
+
+    .vuln-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin: 4px 0 16px;
+    }
+
+    .vuln-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12.4px;
+      cursor: pointer;
+    }
+
+    .vuln-item input {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      cursor: pointer;
+      accent-color: var(--navy);
+    }
+
+    /* Cards de Condutas */
+    .conduct-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .conduct-card {
+      border: 1.5px solid var(--slate-200);
+      border-radius: 10px;
+      background: #f8fafc;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .conduct-card.active {
+      border-color: var(--navy);
+      background: #ffffff;
+      box-shadow: 0 2px 10px rgba(6, 26, 64, 0.08);
+    }
+
+    .conduct-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px 14px;
+      cursor: pointer;
+    }
+
+    .conduct-head input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 2px;
+      accent-color: var(--navy);
+    }
+
+    .conduct-body { flex: 1; }
+
+    .conduct-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .conduct-desc {
+      font-size: 12.2px;
+      color: var(--slate-700);
+      margin-top: 3px;
+    }
+
+    .sem-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .sem-alto { background: #fee2e2; color: var(--red-700); }
+    .sem-medio { background: #fef3c7; color: var(--amber-800); }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      flex: 1;
+      min-width: 165px;
+      padding: 12px 15px;
+      border: none;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary { background-color: var(--navy); color: #ffffff; }
+    .btn-primary:hover { background-color: var(--navy-light); }
+    .btn-secondary { background-color: var(--slate-200); color: var(--slate-900); }
+    .btn-secondary:hover { background-color: #cbd5e1; }
+    .btn-pdf { background-color: var(--red-700); color: #ffffff; }
+    .btn-pdf:hover { background-color: #991b1b; }
+    .btn-sei { background-color: var(--green-700); color: #ffffff; }
+    .btn-sei:hover { background-color: #14532d; }
+
+    /* Resultados */
+    .result-section {
+      display: none;
+      padding: 0 20px 24px;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--slate-200);
+      margin: 0 0 18px;
+    }
+
+    .status-banner {
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .badge-green { background: #dcfce7; color: var(--green-700); border-left: 5px solid var(--green-600); }
+    .badge-yellow { background: #fef3c7; color: var(--amber-800); border-left: 5px solid var(--amber-600); }
+    .badge-red { background: #fee2e2; color: #991b1b; border-left: 5px solid var(--red-600); }
+
+    .section-subtitle {
+      margin: 18px 0 8px;
+      color: var(--navy);
+      font-size: 14.2px;
+      font-weight: 800;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 13px;
+      margin-bottom: 18px;
+    }
+
+    .info-card {
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 14px 15px;
+      background: #f8fafc;
+      font-size: 12.6px;
+    }
+
+    .info-card h4 {
+      margin: 0 0 7px;
+      font-size: 13px;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .info-card p {
+      margin: 0;
+      color: var(--slate-700);
+    }
+
+    .info-card.card-blue { background: #eff6ff; border-color: #93c5fd; border-left: 4px solid #2563eb; }
+    .info-card.card-green { background: #f0fdf4; border-color: #86efac; border-left: 4px solid var(--green-600); }
+    .info-card.card-amber { background: #fffbeb; border-color: #fcd34d; border-left: 4px solid var(--amber-600); }
+    .info-card.card-red { background: #fef2f2; border-color: #fca5a5; border-left: 4px solid var(--red-600); }
+
+    .diag-panel {
+      background: #f8fafc;
+      border: 1px solid var(--slate-200);
+      border-left: 5px solid var(--navy);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      font-size: 12.8px;
+    }
+
+    .diag-panel h4 { margin: 0 0 8px; color: var(--navy); font-size: 13.6px; }
+    .diag-panel ul { margin: 0; padding-left: 18px; color: var(--slate-700); }
+    .diag-panel li { margin-bottom: 6px; }
+
+    .step-badge {
+      background: var(--navy);
+      color: var(--gold);
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    /* Minutas Confidenciais */
+    .sei-box {
+      background: #f0fdf4;
+      border: 2px solid #86efac;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .sei-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .sei-box h4 { margin: 0; font-size: 14px; color: var(--green-700); }
+    .sei-helper { font-size: 12px; color: var(--slate-700); margin: 0 0 12px; }
+
+    .minuta-select {
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: 1px solid #86efac;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      background: #ffffff;
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .minuta-select {
+        width: auto;
+        font-size: 12.5px;
+      }
+    }
+
+    .sei-textarea {
+      display: none;
+      width: 100%;
+      min-height: 250px;
+      padding: 12px;
+      margin-top: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 12.2px;
+      line-height: 1.48;
+      color: var(--slate-900);
+      background: #ffffff;
+      resize: vertical;
+    }
+
+    .copy-feedback {
+      display: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--green-700);
+      margin-top: 8px;
+    }
+
+    .bottom-exit-box {
+      margin-top: 16px;
+      padding: 12px 14px;
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.3px;
+      color: #7f1d1d;
+    }
+
+    .cta-campanha {
+      margin-top: 18px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 16px 18px;
+      border-left: 5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .cta-btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 11px 16px;
+      border-radius: 8px;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .cta-btn-gold:hover { background: #eab308; }
+
+    .footer-note {
+      font-size: 11px;
+      color: var(--slate-500);
+      text-align: center;
+      padding: 14px 20px;
+      background: var(--slate-100);
+      border-top: 1px solid var(--slate-200);
+    }
+
+    /* Portão de Acesso Rotativo + Captação Servidômetro (LGPD) */
+    .serv-gate-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: rgba(6, 26, 64, 0.88);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .serv-gate-card {
+      width: 100%;
+      max-width: 470px;
+      background: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      border: 1px solid #cbd5e1;
+      margin: auto;
+    }
+    .serv-gate-head {
+      background: #061a40;
+      color: #ffffff;
+      text-align: center;
+      padding: 20px 18px 16px;
+      border-bottom: 4px solid #f5be2c;
+    }
+    .serv-gate-badge {
+      display: inline-block;
+      background: rgba(245, 190, 44, 0.16);
+      color: #f5be2c;
+      border: 1px solid rgba(245, 190, 44, 0.45);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+    }
+    .serv-gate-head h2 { margin: 0 0 4px; font-size: 18px; font-weight: 800; color: #ffffff; }
+    .serv-gate-head p { margin: 0; font-size: 12.5px; color: #cbd5e1; line-height: 1.4; }
+    .serv-gate-body { padding: 20px; color: #1e293b; }
+    .serv-gate-block { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; }
+    .serv-gate-block-title { font-size: 13px; font-weight: 700; color: #061a40; margin: 0 0 6px; }
+    .serv-gate-hint { font-size: 12px; color: #475569; margin: 0 0 10px; line-height: 1.4; }
+    .serv-gate-input {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-align: center;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      color: #061a40;
+      background: #ffffff;
+    }
+    .serv-gate-input:focus { outline: none; border-color: #061a40; }
+    .serv-gate-btn-primary {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #061a40;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .serv-gate-btn-primary:hover { background: #0e2d6b; }
+    .serv-gate-error {
+      display: none;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #b91c1c;
+      background: #fee2e2;
+      border-left: 3px solid #dc2626;
+      padding: 7px 10px;
+      border-radius: 5px;
+    }
+    .serv-gate-divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 14px 0;
+      color: #64748b;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .serv-gate-divider::before,
+    .serv-gate-divider::after { content: ""; flex: 1; border-bottom: 1px solid #e2e8f0; }
+    .serv-gate-divider span { padding: 0 10px; }
+    .serv-gate-cta-box {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #fcd34d;
+      border-left: 4px solid #f5be2c;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .serv-gate-btn-gold {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 8px;
+      background: #f5be2c;
+      color: #061a40;
+      font-size: 13.5px;
+      font-weight: 800;
+      margin-top: 10px;
+    }
+    .serv-gate-btn-gold:hover { background: #eab308; }
+    .serv-gate-foot {
+      text-align: center;
+      font-size: 11px;
+      color: #64748b;
+      padding: 10px 18px 14px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    @media print {
+      *, *::before, *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body { background: #ffffff; padding: 0; }
+      .container { box-shadow: none; border: none; max-width: 100%; }
+      .quick-exit-bar, .privacy-bar, .btn-group, .bottom-exit-box, .cta-campanha, .serv-gate-overlay { display: none !important; }
+      body:has(#serv_gate_overlay) .container { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<main class="container">
+  <!-- BARRA DE DISCRIÇÃO / SAÍDA RÁPIDA NO TOPO -->
+  <div class="quick-exit-bar">
+    <span><strong>Modo Discreto:</strong> Se alguém se aproximar da sua mesa, clique ao lado (ou pressione <strong>ESC</strong>) para apagar tudo da tela na hora.</span>
+    <button type="button" id="ac_quickExitTop" class="btn-quick-exit">✕ SAÍDA RÁPIDA / LIMPAR TUDO AGORA</button>
+  </div>
+
+  <header class="header">
+    <div class="logo-wrapper">
+      <svg width="110" height="62" viewBox="0 0 220 125" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logotipo Projeto Servidômetro">
+        <path d="M 38 110 A 74 74 0 0 1 60 54" fill="none" stroke="#00b87c" stroke-width="13"/>
+        <path d="M 67 48 A 74 74 0 0 1 153 48" fill="none" stroke="#f5be2c" stroke-width="13"/>
+        <path d="M 160 54 A 74 74 0 0 1 182 110" fill="none" stroke="#f0483e" stroke-width="13"/>
+        <polygon points="110,43 103,104 117,104" fill="#f5be2c"/>
+        <circle cx="110" cy="105" r="13" fill="#f5be2c"/>
+      </svg>
+      <div class="logo-title">SERVIDÔMETRO</div>
+      <div class="logo-subtitle">ACOLHIMENTO, DIREITOS HUMANOS E BLINDAGEM INSTITUCIONAL</div>
+    </div>
+    <h1>Módulo de Acolhimento, Diagnóstico de Assédio, Discriminação e Blindagem Institucional</h1>
+    <p>Protocolo para Julgamento com Perspectiva de Gênero (CNJ) • Res. CNJ nº 351/2020 • Lei nº 3.226/2008 (Arts. 8º, 14, 16, 20 e 37) • Lei nº 1.762/1986 • Res. TJAM nº 24/2026</p>
+  </header>
+
+  <div class="privacy-bar">
+    <strong>Sigilo Absoluto (LGPD):</strong> Nenhuma marcação, relato ou diagnóstico deste formulário é salvo no navegador (zero armazenamento local de respostas) ou enviado a servidores externos.
+  </div>
+
+  <div class="module-intro">
+    <span>Avalie sigilosamente situações de assédio moral, assédio sexual, discriminação ou retaliação funcional, aprenda a preservar provas lícitas e gere minutas protetivas fundamentadas nas normas do CNJ e do PCCS.</span>
+    <span class="module-badge">RES. CNJ 351/2020 • PROTOCOLO DE GÊNERO</span>
+  </div>
+
+  <form id="ac_form" class="form-section" novalidate>
+    <div id="ac_cleanToast" class="clean-toast" role="status"></div>
+    <div id="ac_alert" class="alert-msg" role="alert"></div>
+
+    <!-- BLOCO 1: TRIAGEM SIGILOSA -->
+    <div class="group-header group-navy">
+      <span>1. Triagem Sigilosa de Vulnerabilidade Funcional e Contexto Hierárquico</span>
+      <span class="risk-tag">ASSIMETRIA DE PODER • PROTOCOLO CNJ</span>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label for="ac_vinculo">Vínculo Funcional Principal</label>
+        <select id="ac_vinculo">
+          <option value="EFETIVO_ESTAVEL" selected>Servidor(a) Efetivo(a) Estável</option>
+          <option value="ESTAGIO_PROB">Servidor(a) em Estágio Probatório (Art. 16, § 2º PCCS)</option>
+          <option value="COMISSIONADO_FG">Ocupante de Função Gratificada ou Cargo em Comissão (Art. 8º)</option>
+        </select>
+        <small>Mapeia risco de exoneração ad nutum ou retaliação avaliativa.</small>
+      </div>
+      <div class="field">
+        <label for="ac_lotacao">Unidade de Lotação</label>
+        <select id="ac_lotacao">
+          <option value="CAPITAL" selected>Capital (Vara / UPJ / Secretaria / Administrativo)</option>
+          <option value="INTERIOR">Comarca do Interior (Entrância Inicial ou Intermediária)</option>
+        </select>
+        <small>Adapta orientações sobre acolhimento sigiloso e relotação remota.</small>
+      </div>
+      <div class="field">
+        <label for="ac_relacao">Relação com o(a) Suposto(a) Agressor(a)</label>
+        <select id="ac_relacao">
+          <option value="CHEFIA" selected>Chefia Imediata / Magistrado(a) / Diretor(a) (Vertical Descendente)</option>
+          <option value="COLEGA">Colega de Mesmo Nível Hierárquico (Horizontal)</option>
+          <option value="SUBORDINADO">Subordinado(a) (Vertical Ascendente)</option>
+        </select>
+        <small>Na Res. CNJ nº 351/2020, o assédio independe de hierarquia formal.</small>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label for="ac_frequencia">Frequência / Padrão das Condutas</label>
+        <select id="ac_frequencia">
+          <option value="REITERADO" selected>Condutas reiteradas / sistemáticas ao longo de semanas ou meses</option>
+          <option value="GRAVE_UNICO">Episódio único de alta gravidade (humilhação grave, ameaça ou sexual)</option>
+          <option value="PONTUAL">Conflito pontual / episódio isolado recente sem ameaça</option>
+        </select>
+        <small>O Protocolo CNJ reconhece tanto a escalada sistêmica quanto atos únicos graves.</small>
+      </div>
+    </div>
+
+    <div class="vuln-grid">
+      <label class="vuln-item" for="ac_vGestante">
+        <input type="checkbox" id="ac_vGestante">
+        <span><strong>Gestante, Lactante ou Mãe/Cuidadora com Dupla Jornada:</strong> ativa proteções contra discriminação indireta e "teto de vidro" (Protocolo CNJ, págs. 26, 82 e 117).</span>
+      </label>
+      <label class="vuln-item" for="ac_vSaude">
+        <input type="checkbox" id="ac_vSaude">
+        <span><strong>Pessoa com Deficiência (PcD) ou Doença Crônica (ex: Fibromialgia):</strong> ativa salvaguardas do Art. 37-A da Lei nº 1.762/1986 (Lei nº 8.197/2026) e ergonomia individualizada.</span>
+      </label>
+    </div>
+
+    <div class="group-header group-red">
+      <span>2. Checklist de Condutas Vivenciadas (Marque Todas que se Aplicam)</span>
+      <span class="risk-tag">TIPOLOGIAS CNJ (PÁGS. 29, 32 E 114)</span>
+    </div>
+
+    <div class="conduct-list">
+      <div class="conduct-card" id="cc_1">
+        <label class="conduct-head" for="ac_c1">
+          <input type="checkbox" id="ac_c1" data-card="cc_1">
+          <div class="conduct-body">
+            <div class="conduct-title">
+              <span>Gestão por Humilhação (Violência Moral / Verbal)</span>
+              <span class="sem-pill sem-medio">PROTOCOLO CNJ PÁG. 32</span>
+            </div>
+            <div class="conduct-desc">Gritos, exposição vexatória em público ou grupos de WhatsApp do setor, ridicularização, interrupções sistemáticas (<em>manterrupting</em>) ou desqualificação profissional.</div>
+          </div>
+        </label>
+      </div>
+
+      <div class="conduct-card" id="cc_2">
+        <label class="conduct-head" for="ac_c2">
+          <input type="checkbox" id="ac_c2" data-card="cc_2">
+          <div class="conduct-body">
+            <div class="conduct-title">
+              <span>Isolamento e Sabotagem Funcional (Violência Psicológica / Gaslighting)</span>
+              <span class="sem-pill sem-medio">ART. 147-B CP • CNJ PÁG. 114</span>
+            </div>
+            <div class="conduct-desc">Retirada esvaziada de tarefas ("geladeira"), sonegação deliberada de informações, metas humanamente impossíveis ou manipulação de fatos para desacreditar sua sanidade (<em>gaslighting</em>).</div>
+          </div>
+        </label>
+      </div>
+
+      <div class="conduct-card" id="cc_3">
+        <label class="conduct-head" for="ac_c3">
+          <input type="checkbox" id="ac_c3" data-card="cc_3">
+          <div class="conduct-body">
+            <div class="conduct-title">
+              <span>Coação e Ameaça Institucional (Retaliação Funcional)</span>
+              <span class="sem-pill sem-alto">RISCO ALTO • VIOLÊNCIA INSTITUCIONAL</span>
+            </div>
+            <div class="conduct-desc">Ameaças de perda de FG/cargo em comissão, remoção punitiva para outra unidade/comarca, rebaixamento subjetivo de nota na avaliação/estágio probatório ou abertura de sindicância/PAD retaliatório.</div>
+          </div>
+        </label>
+      </div>
+
+      <div class="conduct-card" id="cc_4">
+        <label class="conduct-head" for="ac_c4">
+          <input type="checkbox" id="ac_c4" data-card="cc_4">
+          <div class="conduct-body">
+            <div class="conduct-title">
+              <span>Discriminação e Vieses de Gênero, Raça, Saúde ou Orientação Sexual</span>
+              <span class="sem-pill sem-alto">RISCO ALTO • IGUALDADE SUBSTANTIVA</span>
+            </div>
+            <div class="conduct-desc">Penalização, preterição em promoções/chefias ou comentários discriminatórios motivados por gestação, maternidade, cuidado familiar, adoecimento crônico (ex: fibromialgia), raça, idade, identidade de gênero ou orientação sexual.</div>
+          </div>
+        </label>
+      </div>
+
+      <div class="conduct-card" id="cc_5">
+        <label class="conduct-head" for="ac_c5">
+          <input type="checkbox" id="ac_c5" data-card="cc_5">
+          <div class="conduct-body">
+            <div class="conduct-title">
+              <span>Assédio ou Importunação Sexual (Chantagem ou Ambiental)</span>
+              <span class="sem-pill sem-alto">RISCO CRÍTICO • RES. CNJ 351/2020</span>
+            </div>
+            <div class="conduct-desc">Investidas não consentidas, insinuações sexuais, mensagens fora do expediente com conotação sexual, comentários sobre corpo/roupas ou contato físico não autorizado.</div>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <div class="btn-group">
+      <button type="submit" class="btn btn-primary">Gerar Diagnóstico Sigiloso, Plano de Provas e Minutas</button>
+      <button type="button" id="ac_btnPdfTopo" class="btn btn-pdf">Exportar Dossiê (PDF)</button>
+    </div>
+  </form>
+
+  <!-- SEÇÃO DE RESULTADOS -->
+  <section id="ac_resultado" class="result-section" aria-live="polite">
+    <div class="divider"></div>
+
+    <!-- SEMÁFORO DE RISCO CNJ -->
+    <div id="ac_banner" class="status-banner badge-red">
+      <div>
+        <div id="ac_banTitulo" style="font-size: 15px; font-weight: 800;">-</div>
+        <div id="ac_banSub" style="font-size: 12.8px; font-weight: 400; margin-top: 2px;">-</div>
+      </div>
+      <div style="text-align: right;">
+        <span style="font-size: 11px; text-transform: uppercase; opacity: 0.85; display: block;">Classificação CNJ / Visual Law:</span>
+        <strong id="ac_banNivel" style="font-size: 16px;">-</strong>
+      </div>
+    </div>
+
+    <div class="diag-panel">
+      <h4>Enquadramento Jurídico sob a Lente do Protocolo do CNJ e do PCCS</h4>
+      <ul id="ac_listaDiag"></ul>
+    </div>
+
+    <!-- BLOCO 2: PROTOCOLO DE PRESERVAÇÃO DE PROVAS -->
+    <h3 class="section-subtitle">Bloco 2 — Protocolo Seguro de Preservação de Provas (Passo a Passo sem Risco Disciplinar)</h3>
+    <div id="ac_gridProvas" class="cards-grid"></div>
+
+    <!-- BLOCO 3: MEDIDAS PROTETIVAS FUNCIONAIS -->
+    <h3 class="section-subtitle">Bloco 3 — Medidas Protetivas Funcionais (Escudo na Carreira e na Corregedoria)</h3>
+    <div id="ac_gridEscudo" class="cards-grid"></div>
+
+    <!-- BLOCO 4: MINUTAS CONFIDENCIAIS E EXPORTAÇÃO -->
+    <div class="sei-box">
+      <div class="sei-box-head">
+        <h4>Bloco 4 — Gerador de Minutas Confidenciais (SEI / Comissão de Assédio / Corregedoria)</h4>
+        <select id="ac_tipoMinuta" class="minuta-select" aria-label="Selecionar modelo de minuta confidencial">
+          <option value="ACOLHIMENTO">Minuta 1: Acolhimento Sigiloso e Relotação Protetiva (Res. CNJ nº 351/2020)</option>
+          <option value="IMPEDIMENTO">Minuta 2: Arguição de Impedimento/Suspeição (Avaliação / Sindicância Retaliatória)</option>
+        </select>
+      </div>
+      <p class="sei-helper">Minutas preenchidas automaticamente conforme seu vínculo funcional e as condutas selecionadas. Preencha os colchetes em local privado antes de protocolar com <strong>nível de acesso restrito/sigiloso</strong> no SEI.</p>
+      <div class="btn-group">
+        <button type="button" id="ac_btnCopiarMinuta" class="btn btn-sei">Copiar Minuta Pronta</button>
+        <button type="button" id="ac_btnVerMinuta" class="btn btn-secondary">Ver / Editar Texto da Minuta</button>
+      </div>
+      <div id="ac_msgCopia" class="copy-feedback" role="status"></div>
+      <textarea id="ac_txtMinuta" class="sei-textarea" aria-label="Texto da Minuta Confidencial"></textarea>
+    </div>
+
+    <div class="btn-group">
+      <button type="button" id="ac_btnPdfBase" class="btn btn-pdf">Baixar Dossiê Preventivo Completo (PDF)</button>
+      <button type="button" id="ac_btnPdfAba" class="btn btn-secondary">Abrir Dossiê em Nova Guia</button>
+    </div>
+
+    <!-- BOTÃO DE SAÍDA RÁPIDA NO RODAPÉ -->
+    <div class="bottom-exit-box">
+      <span><strong>Terminou a consulta ou alguém se aproximou?</strong> Apague imediatamente todas as seleções, resultados e minutas da memória da tela.</span>
+      <button type="button" id="ac_quickExitBottom" class="btn-quick-exit">✕ SAÍDA RÁPIDA / LIMPAR TUDO AGORA</button>
+    </div>
+
+    <div class="cta-campanha">
+      <div style="flex: 1; min-width: 230px;">
+        <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); margin-bottom: 3px;">Projeto Servidômetro • Central Completa</div>
+        <div style="font-size: 14.5px; font-weight: 700; margin-bottom: 3px;">Precisa consultar regras de PAD, TAC, PJeCor ou Desvio de Função?</div>
+        <div style="font-size: 12px; color: #cbd5e1;">Acesse a Central Unificada de defesa funcional, direitos da carreira e planejamento previdenciário.</div>
+      </div>
+      <a id="ac_btnCtaCentral" class="cta-btn-gold" href="https://lydianetala-oss.github.io/central-servidometro/" target="_blank" rel="noopener noreferrer">
+        Abrir Central Completa →
+      </a>
+    </div>
+  </section>
+
+  <footer class="footer-note">
+    <strong>© 2026 Projeto Servidômetro • Monitoramento de Direitos, Normas, Defesa Funcional e Carreira</strong><br>
+    Ferramenta educativa independente de acolhimento e orientação (sem vínculo institucional com o TJAM, CGJ/AM ou CNJ). Base normativa: Protocolo para Julgamento com Perspectiva de Gênero (CNJ), Resolução CNJ nº 351/2020, Resolução Conjunta CNJ/CNMP nº 13/2025, Resolução TJAM nº 24/2026, Lei nº 3.226/2008, Lei nº 1.762/1986 (Art. 37-A — Lei nº 8.197/2026) e STF (Tema 237 / RE 583.937).
+  </footer>
+</main>
+
+<script>
+(() => {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+  const fmtData = new Intl.DateTimeFormat("pt-BR");
+  const textoPDF = (str) => String(str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\x20-\x7E]/g, "");
+
+  const LABELS_VINCULO = Object.freeze({
+    EFETIVO_ESTAVEL: "Servidor(a) Efetivo(a) Estável",
+    ESTAGIO_PROB: "Servidor(a) Efetivo(a) em Estágio Probatório (Art. 16, § 2º PCCS)",
+    COMISSIONADO_FG: "Ocupante de Função Gratificada ou Cargo em Comissão (Art. 8º PCCS)"
+  });
+
+  const LABELS_LOTACAO = Object.freeze({
+    CAPITAL: "Capital (Vara / UPJ / Secretaria / Administrativo)",
+    INTERIOR: "Comarca do Interior do Amazonas"
+  });
+
+  const LABELS_RELACAO = Object.freeze({
+    CHEFIA: "Chefia Imediata / Magistrado(a) / Diretor(a) (Assimetria Vertical)",
+    COLEGA: "Colega de Mesmo Nível Hierárquico (Relação Horizontal)",
+    SUBORDINADO: "Subordinado(a) (Relação Vertical Ascendente)"
+  });
+
+  const setAlerta = (msg = "") => {
+    const el = $("ac_alert");
+    if (!el) return;
+    el.textContent = msg;
+    el.style.display = msg ? "block" : "none";
+    if (msg) el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
+
+  // Toggle visual dos cards de conduta
+  ["ac_c1", "ac_c2", "ac_c3", "ac_c4", "ac_c5"].forEach((id) => {
+    const chk = $(id);
+    chk.addEventListener("change", () => {
+      const card = $(chk.getAttribute("data-card"));
+      if (card) card.classList.toggle("active", chk.checked);
+    });
+  });
+
+  const criarCardInfo = (titulo, badgeTxt, texto, classeCor) => {
+    const div = document.createElement("div");
+    div.className = `info-card ${classeCor || ""}`;
+    const h4 = document.createElement("h4");
+    const spanTit = document.createElement("span");
+    spanTit.textContent = titulo;
+    h4.appendChild(spanTit);
+    if (badgeTxt) {
+      const sp = document.createElement("span");
+      sp.className = "step-badge";
+      sp.textContent = badgeTxt;
+      h4.appendChild(sp);
+    }
+    const p = document.createElement("p");
+    p.textContent = texto;
+    div.append(h4, p);
+    return div;
+  };
+
+  let estadoAC = null;
+
+  const montarMinutaAcolhimento = (d) => {
+    const hoje = fmtData.format(new Date());
+    const condutasTxt = d.condutas.map((c) => `   • ${c.rotulo}: ${c.detalhe};`).join("\n");
+    const vulnExtras = d.vulnerabilidades.length
+      ? `\nRegistram-se, ademais, marcadores de vulnerabilidade que demandam olhar interseccional e cautela reforçada: ${d.vulnerabilidades.join("; ")}.`
+      : "";
+
+    return `À COMISSÃO DE PREVENÇÃO E ENFRENTAMENTO DO ASSÉDIO MORAL, DO ASSÉDIO SEXUAL E DA DISCRIMINAÇÃO DO TRIBUNAL DE JUSTIÇA DO ESTADO DO AMAZONAS
+(Protocolo com NÍVEL DE ACESSO SIGILOSO — Res. CNJ nº 351/2020)
+
+ASSUNTO: Requerimento de Acolhimento Sigiloso, Medidas Cautelares e Relotação Protetiva sem Perda Remuneratória — Resolução CNJ nº 351/2020 (Art. 17) e Protocolo para Julgamento com Perspectiva de Gênero do CNJ.
+
+[NOME COMPLETO DO(A) REQUERENTE], matrícula nº [MATRÍCULA], ${d.vinculoLabel}, lotado(a) na(o) [UNIDADE / COMARCA — ${d.lotacaoLabel}], vem, com fundamento na Resolução CNJ nº 351/2020, na Constituição Federal (arts. 1º, III, 3º, IV e 5º, I) e no Protocolo para Julgamento com Perspectiva de Gênero do CNJ, requerer ACOLHIMENTO SIGILOSO E ADOÇÃO IMEDIATA DE MEDIDAS PROTETIVAS:
+
+1. SÍNTESE OBJETIVA DOS FATOS E DA ASSIMETRIA DE PODER
+No exercício de suas funções na unidade de lotação, envolvendo relação com ${d.relacaoLabel}, o(a) requerente tem vivenciado condutas incompatíveis com a dignidade humana e o ambiente de trabalho saudável, caracterizadas por:
+${condutasTxt}
+[Descrever sucintamente datas, episódios objetivos e eventuais provas/testemunhas anexadas, sem necessidade de exposição íntima desnecessária].${vulnExtras}
+
+2. DO ENQUADRAMENTO NORMATIVO E DA NÃO REVITIMIZAÇÃO (CNJ)
+a) Classificação Preliminar: ${d.nivelTexto} (${d.enquadramentoResumo});
+b) Valor Probatório e Prova Indiciária (Protocolo CNJ, págs. 48, 85 e 114): dado o caráter frequentemente clandestino do assédio e o temor de retaliação por parte de testemunhas, requer-se a valoração da palavra coerente da vítima em conjunto com os indícios documentais, registros cronológicos, laudos clínicos e eventuais gravações próprias de conversa da qual participou (prova lícita conforme STF — Tema 237 / RE 583.937);
+c) Vedação à Revitimização e a Estereótipos (Protocolo CNJ, págs. 29 e 47): requer-se a tramitação sigilosa e humanizada, vedada qualquer inversão de culpabilidade ("in dubio pro stereotypo") ou exposição desnecessária perante o(a) suposto(a) agressor(a).
+
+3. DOS PEDIDOS CAUTELARES E PROTETIVOS
+Requer, com urgência:
+(a) O acolhimento sigiloso e o acompanhamento multidisciplinar (psicológico/social) perante a Comissão, preservando-se a identidade do(a) requerente na fase inicial;
+(b) A concessão de RELOTAÇÃO PROTETIVA IMEDIATA (Art. 17 da Resolução CNJ nº 351/2020) para outra unidade${d.lotacao === "INTERIOR" ? " (ou autorização de teletrabalho protetivo/lotação provisória compatível com a comarca)" : ""}, sem caráter punitivo e sem qualquer prejuízo remuneratório ou funcional;
+(c) A expedição de cautela administrativa vedando qualquer ato retaliatório, exoneração arbitrária (Protocolo CNJ, pág. 97), remoção punitiva ou avaliação de desempenho conduzida pelo(a) representado(a).
+
+Nestes termos, pede deferimento e sigilo absoluto.
+Manaus/AM, ${hoje}.
+______________________________________________________
+[NOME COMPLETO DO(A) REQUERENTE] — Matrícula nº [MATRÍCULA]`;
+  };
+
+  const montarMinutaImpedimento = (d) => {
+    const hoje = fmtData.format(new Date());
+    const focoEstagio = d.vinculo === "ESTAGIO_PROB"
+      ? "em especial no que tange às avaliações periódicas de Estágio Probatório (Art. 16, §§ 2º a 4º da Lei nº 3.226/2008)"
+      : "em especial no que tange às avaliações de desempenho/merecimento (Arts. 17 e 20, § 2º da Lei nº 3.226/2008) e eventuais procedimentos apuratórios/sindicâncias";
+
+    return `EXCELENTÍSSIMO(A) SENHOR(A) CORREGEDOR(A)-GERAL DE JUSTIÇA / PRESIDENTE DA COMISSÃO PERMANENTE DE AVALIAÇÃO DO SERVIDOR DO TJAM
+(Protocolo com NÍVEL DE ACESSO RESTRITO/SIGILOSO)
+
+ASSUNTO: Arguição Preventiva/Incidental de Impedimento e Suspeição em Avaliação de Desempenho ou Procedimento Disciplinar Retaliatório — Arts. 16, § 4º e 37, § 3º da Lei Estadual nº 3.226/2008, Art. 181 da Lei nº 1.762/1986, Art. 16 da Resolução TJAM nº 24/2026 e Protocolo de Gênero do CNJ.
+
+[NOME COMPLETO DO(A) REQUERENTE], matrícula nº [MATRÍCULA], ${d.vinculoLabel}, lotado(a) na(o) [UNIDADE / COMARCA — ${d.lotacaoLabel}], vem, respeitosamente, arguir o IMPEDIMENTO / SUSPEIÇÃO de [NOME E CARGO DA CHEFIA / AUTORIDADE], pelos fundamentos fáticos e jurídicos a seguir:
+
+1. DA QUEBRA DE IMPARCIALIDADE E RISCO DE VIOLÊNCIA INSTITUCIONAL
+Existe notório conflito funcional / notícia formal de assédio ou discriminação (SEI nº [NÚMERO DO PROTOCOLO DE ACOLHIMENTO, SE HOUVER]) envolvendo o(a) arguido(a), configurando inimizade capital / interesse direto incompatível com a impessoalidade exigida pelo art. 37, caput, da CF/88, ${focoEstagio}.
+
+2. DOS FUNDAMENTOS LEGAIS VINCULANTES
+a) Art. 37, § 3º da Lei Estadual nº 3.226/2008 (PCCS): veda expressamente a participação de chefia diretamente envolvida na apreciação avaliativa do servidor submetido ao processo;
+b) Art. 16, § 4º da Lei nº 3.226/2008 e Precedentes do STF (RE 598.099/MS e AI 722.490 AgR): a avaliação funcional exige supervisão colegiada, critérios objetivos e motivação sindicável, sendo nula a atribuição de notas baixas ou punitivas lastreadas em subjetivismo, retaliação ou estereótipos de gênero/saúde (Protocolo CNJ, págs. 29 e 115);
+c) Art. 181 da Lei Estadual nº 1.762/1986 e Art. 16 da Resolução TJAM nº 24/2026: impõem o imediato afastamento de autoridade ou membro de comissão em situação de impedimento ou suspeição na condução de sindicância ou PAD;
+d) Prerrogativa de Registro Audiovisual (Res. Conjunta CNJ/CNMP nº 13/2025): registra-se desde já a intenção de exercer a prerrogativa legal de gravação de eventuais oitivas ou audiências administrativas mediante prévia comunicação.
+
+3. DOS PEDIDOS
+Requer:
+(a) O reconhecimento imediato do impedimento/suspeição do(a) arguido(a) para lançar notas avaliativas, homologar metas ou praticar atos instrutórios/disciplinares contra o(a) requerente;
+(b) A designação de avaliador(a) ou comissão imparcial sob supervisão direta da Comissão Permanente de Avaliação do Servidor / CGJ, assegurando-se contraditório, ampla defesa e apreciação sob a lente do Protocolo para Julgamento com Perspectiva de Gênero do CNJ.
+
+Nestes termos, pede deferimento.
+Manaus/AM, ${hoje}.
+______________________________________________________
+[NOME COMPLETO DO(A) REQUERENTE] — Matrícula nº [MATRÍCULA]`;
+  };
+
+  const atualizarMinutaVisivel = () => {
+    if (!estadoAC) return;
+    const tipo = $("ac_tipoMinuta").value;
+    $("ac_txtMinuta").value = tipo === "IMPEDIMENTO"
+      ? estadoAC.minutaImpedimento
+      : estadoAC.minutaAcolhimento;
+  };
+
+  const executarTriagem = (e) => {
+    if (e) e.preventDefault();
+    setAlerta("");
+    $("ac_cleanToast").style.display = "none";
+    $("ac_msgCopia").style.display = "none";
+
+    const c1 = $("ac_c1").checked;
+    const c2 = $("ac_c2").checked;
+    const c3 = $("ac_c3").checked;
+    const c4 = $("ac_c4").checked;
+    const c5 = $("ac_c5").checked;
+
+    if (!c1 && !c2 && !c3 && !c4 && !c5) {
+      setAlerta("Marque ao menos 1 (uma) conduta vivenciada no Bloco 2 para gerar o diagnóstico sigiloso e as minutas protetivas.");
+      return;
+    }
+
+    const vinculo = $("ac_vinculo").value;
+    const lotacao = $("ac_lotacao").value;
+    const relacao = $("ac_relacao").value;
+    const freq = $("ac_frequencia").value;
+    const vGestante = $("ac_vGestante").checked;
+    const vSaude = $("ac_vSaude").checked;
+
+    const condutas = [];
+    if (c1) condutas.push({ id: "C1", rotulo: "Gestão por Humilhação (Violência Moral/Verbal)", detalhe: "gritos, exposição vexatória em público ou grupos de trabalho, ridicularização ou desqualificação reiterada" });
+    if (c2) condutas.push({ id: "C2", rotulo: "Isolamento e Sabotagem Funcional (Violência Psicológica)", detalhe: "esvaziamento de funções ('geladeira'), sonegação de informações, metas inatingíveis ou manipulação de fatos (gaslighting)" });
+    if (c3) condutas.push({ id: "C3", rotulo: "Coação e Ameaça Institucional (Retaliação)", detalhe: "ameaças de perda de FG/comissão, remoção punitiva, rebaixamento subjetivo de avaliação ou abertura de sindicância/PAD retaliatório" });
+    if (c4) condutas.push({ id: "C4", rotulo: "Discriminação por Gênero, Maternidade, Saúde ou Marcadores Sociais", detalhe: "tratamento desigual, vieses ou penalização relacionados a gestação/cuidado, doença crônica, raça, idade ou identidade/orientação sexual" });
+    if (c5) condutas.push({ id: "C5", rotulo: "Assédio ou Importunação Sexual", detalhe: "investidas, insinuações, mensagens com conotação sexual ou contato físico não consentido" });
+
+    const vulnerabilidades = [];
+    if (vinculo === "ESTAGIO_PROB") vulnerabilidades.push("servidor(a) em Estágio Probatório de 36 meses (Art. 16, § 2º PCCS)");
+    if (vinculo === "COMISSIONADO_FG") vulnerabilidades.push("ocupante de FG/Cargo em Comissão sujeito(a) à exoneração ad nutum (Art. 8º PCCS)");
+    if (lotacao === "INTERIOR") vulnerabilidades.push("lotação em Comarca do Interior (maior exposição e proximidade física na unidade)");
+    if (vGestante) vulnerabilidades.push("condição de gestante, lactante ou cuidadora em dupla jornada (Protocolo CNJ, págs. 26 e 117)");
+    if (vSaude) vulnerabilidades.push("Pessoa com Deficiência (PcD) ou doença crônica/fibromialgia (Art. 37-A da Lei nº 1.762/1986 — Lei nº 8.197/2026)");
+
+    // Classificação no Semáforo de Risco Visual Law (CNJ)
+    let nivel = "BAIXO";
+    let nivelTexto = "🟢 RISCO BAIXO — CONFLITO PONTUAL / PREVENÇÃO";
+    let bannerCls = "status-banner badge-green";
+    let enquadramentoResumo = "Sinal de alerta inicial sem tipificação consolidada de assédio grave; exige registro preventivo e diálogo institucional mediado.";
+
+    const temGrave = c3 || c4 || c5;
+    const qtd = condutas.length;
+
+    if (c5 || (c3 && (relacao === "CHEFIA" || vinculo !== "EFETIVO_ESTAVEL")) || (c4 && (vGestante || vSaude || freq !== "PONTUAL")) || (qtd >= 2 && freq !== "PONTUAL") || (freq === "GRAVE_UNICO" && temGrave)) {
+      nivel = "ALTO";
+      nivelTexto = "🔴 RISCO ALTO — ASSÉDIO GRAVE / VIOLÊNCIA INSTITUCIONAL";
+      bannerCls = "status-banner badge-red";
+      enquadramentoResumo = c5
+        ? "Indícios graves de Assédio Sexual (por chantagem ou ambiental — Res. CNJ nº 351/2020) e violação à dignidade humana; requer ação protetiva imediata."
+        : "Indícios robustos de Assédio Moral, Discriminação ou Violência Institucional com assimetria de poder (Res. CNJ nº 351/2020 e Protocolo de Gênero); exige blindagem imediata na carreira.";
+    } else if (qtd >= 2 || freq === "REITERADO" || c1 || c2 || c3 || c4) {
+      if (!(freq === "PONTUAL" && qtd === 1 && (c1 || c2) && relacao !== "CHEFIA" && !vGestante && !vSaude)) {
+        nivel = "MEDIO";
+        nivelTexto = "🟡 RISCO MÉDIO — AMBIENTE TÓXICO / ALERTA DE VIOLÊNCIA PSICOLÓGICA";
+        bannerCls = "status-banner badge-yellow";
+        enquadramentoResumo = "Padrão de ambiente laboral hostil ou microagressões reiteradas (Protocolo CNJ, pág. 114 e Art. 147-B CP); exige preservação ativa de provas e monitoramento.";
+      }
+    }
+
+    $("ac_banner").className = bannerCls;
+    $("ac_banTitulo").textContent = nivelTexto;
+    $("ac_banSub").textContent = enquadramentoResumo;
+    $("ac_banNivel").textContent = nivel === "ALTO" ? "ALTO (AÇÃO URGENTE)" : (nivel === "MEDIO" ? "MÉDIO (ALERTA ATIVO)" : "BAIXO (PREVENTIVO)");
+
+    // Diagnóstico Jurídico Dinâmico
+    const diagItens = [
+      `Assimetria de Poder e Silenciamento (Protocolo CNJ, págs. 33, 65 e 112-113): o assédio se estrutura em relações hierárquicas e vulnerabilidade econômica. A eventual demora em denunciar ou a ausência de reação imediata por medo de retaliação jamais podem ser interpretadas como concordância.`,
+      `Resolução CNJ nº 351/2020 (Política Nacional de Prevenção): abrange assédio moral, assédio sexual (por chantagem ou ambiental/intimidação, prescindindo de superioridade hierárquica) e qualquer forma de discriminação no âmbito do Poder Judiciário.`
+    ];
+
+    if (c1 || c2) {
+      diagItens.push("Violência Psicológica e Moral (Protocolo CNJ, págs. 29, 32 e 114; Art. 147-B CP): humilhação pública, esvaziamento funcional ('geladeira'), metas impossíveis e gaslighting configuram violação à saúde mental. O protocolo veda o descrédito estereotipado à vítima ('in dubio pro stereotypo').");
+    }
+    if (c3) {
+      diagItens.push("Violência Institucional e Retaliação (Protocolo CNJ, págs. 32 e 97): utilizar remoção punitiva, ameaça de exoneração de FG/comissão ou sindicância/PAD retaliatório para silenciar o servidor constitui desvio de finalidade e ilícito administrativo grave.");
+    }
+    if (c4 || vGestante || vSaude) {
+      diagItens.push("Igualdade Substantiva, Maternidade e Saúde (Protocolo CNJ, págs. 26, 82, 110 e 115-117; STF RE 1.058.333 e ADI 1.946): normas ou cobranças aparentemente neutras que penalizam gestantes, lactantes, cuidadoras ('teto de vidro') ou pessoas com doenças crônicas/fibromialgia (Art. 37-A da Lei nº 1.762/1986 — Lei nº 8.197/2026) configuram discriminação indireta vedada pela Constituição.");
+    }
+    if (c5) {
+      diagItens.push("Assédio / Importunação Sexual (Protocolo CNJ, págs. 32, 91 e 113): na esfera administrativa (Res. CNJ nº 351/2020), basta a ausência de consentimento e a criação de ambiente intimidativo ou chantagem; a conduta da vítima, vestimenta ou histórico nunca justificam ou relativizam o abuso.");
+    }
+    diagItens.push("Valoração da Palavra da Vítima e Prova Indiciária (Protocolo CNJ, págs. 48, 85 e 114): como o assédio costuma ocorrer de forma clandestina e testemunhas temem depor, o relato coerente da vítima aliado a indícios documentais tem elevado valor probatório.");
+
+    const fragDiag = document.createDocumentFragment();
+    diagItens.forEach((txt) => {
+      const li = document.createElement("li");
+      li.textContent = txt;
+      fragDiag.appendChild(li);
+    });
+    $("ac_listaDiag").replaceChildren(fragDiag);
+
+    // BLOCO 2: Protocolo de Preservação de Provas
+    const provas = [
+      {
+        titulo: "1. Backup Externo Seguro (Preservação Digital)",
+        badge: "URGENTE",
+        cor: "card-blue",
+        texto: "Salve prints de WhatsApp (mostrando número/data), e-mails institucionais e despachos/históricos do SEI ou PJeCor em conta pessoal externa (nunca dependa apenas do PC da unidade). Atenção: ao copiar peças de processos judiciais com segredo de justiça, tarje dados de partes terceiras para não infringir sigilo funcional."
+      },
+      {
+        titulo: "2. Diário de Bordo Cronológico",
+        badge: "PROVA INDICIÁRIA",
+        cor: "card-blue",
+        texto: "Mantenha um registro objetivo fora do computador do trabalho com: data, hora exata, local, frases literais ou ordens recebidas, impacto na rotina e nomes de colegas presentes (ou a quem você relatou o episódio logo depois — testemunha por ouvida)."
+      },
+      {
+        titulo: "3. Gravação Ambiental e de Audiências",
+        badge: "TEMA 237/STF",
+        cor: "card-green",
+        texto: "A gravação de conversa, telefonema ou reunião da qual VOCÊ MESMO(A) participa é prova lícita e válida (STF — RE 583.937 / Tema 237), mesmo sem ciência do interlocutor. Em audiências correcionais/administrativas, você pode gravar por meios próprios comunicando previamente (Res. Conjunta CNJ/CNMP nº 13/2025)."
+      },
+      {
+        titulo: "4. Laudo Clínico e Nexo Ocupacional",
+        badge: "SAÚDE & PROVA",
+        cor: "card-amber",
+        texto: vSaude || vGestante
+          ? "Procure atendimento médico/psicológico e peça registro expresso no prontuário/laudo relacionando crises (ansiedade, burnout, agravamento de fibromialgia ou risco gestacional) ao estresse/assédio no trabalho. Isso embasa licença, ergonomia e relotação protetiva."
+          : "Documente consultas médicas ou psicológicas relatando sintomas como insônia, ansiedade, crises de pânico ou burnout associados ao ambiente de trabalho. O nexo temporal entre os episódios e o adoecimento fortalece decisivamente o pedido cautelar."
+      }
+    ];
+
+    const fragProvas = document.createDocumentFragment();
+    provas.forEach((p) => fragProvas.appendChild(criarCardInfo(p.titulo, p.badge, p.texto, p.cor)));
+    $("ac_gridProvas").replaceChildren(fragProvas);
+
+    // BLOCO 3: Medidas Protetivas Funcionais (Adaptadas ao Perfil)
+    const escudos = [
+      {
+        titulo: "Relotação Protetiva sem Perda Salarial",
+        badge: "ART. 17 RES. CNJ 351",
+        cor: "card-green",
+        texto: lotacao === "INTERIOR"
+          ? "Você tem direito de requerer relotação protetiva imediata ou regime de trabalho remoto protetivo para cessar o contato diário com o(a) agressor(a), sem caráter punitivo e sem perda de vencimentos ou vantagens ordinárias."
+          : "O art. 17 da Res. CNJ nº 351/2020 assegura à vítima o direito de solicitar mudança imediata de lotação para interromper o ciclo de violência, sem natureza punitiva e sem perda de vantagens ordinárias do cargo."
+      },
+      {
+        titulo: "Bloqueio de Avaliação ou PAD Retaliatório",
+        badge: "ART. 37, § 3º PCCS",
+        cor: "card-red",
+        texto: "Pelo art. 16, § 4º e art. 37, § 3º da Lei nº 3.226/2008, art. 181 da Lei nº 1.762/1986 e art. 16 da Res. TJAM nº 24/2026, a chefia representada por assédio é absolutamente impedida de avaliar seu desempenho/merecimento (STF RE 598.099/MS) ou conduzir sindicância contra você."
+      },
+      {
+        titulo: "Acolhimento Sigiloso na Comissão de Assédio",
+        badge: "SIGILO INICIAL",
+        cor: "card-blue",
+        texto: "Acione a Comissão de Prevenção e Enfrentamento do Assédio Moral, Sexual e da Discriminação (e a Ouvidoria da Mulher, se aplicável) com pedido expresso de sigilo de identidade na fase inicial de acolhimento e escuta humanizada."
+      }
+    ];
+
+    if (vinculo === "ESTAGIO_PROB") {
+      escudos.push({
+        titulo: "Escudo no Estágio Probatório (36 Meses)",
+        badge: "ARTS. 14 E 16 PCCS",
+        cor: "card-amber",
+        texto: "Sua avaliação de probatório segue 10 critérios objetivos (Art. 16, § 3º) sob supervisão da Comissão Permanente de Avaliação. Havendo conflito ou assédio, protocolo prévio de acolhimento e a Minuta 2 impedem reprovação subjetiva ou retaliatória."
+      });
+    } else if (vinculo === "COMISSIONADO_FG") {
+      escudos.push({
+        titulo: "Proteção contra Exoneração Retaliatória",
+        badge: "PROTOCOLO CNJ P. 97",
+        cor: "card-amber",
+        texto: "Embora o cargo em comissão/FG seja ad nutum (Art. 8º), o Protocolo do CNJ (pág. 97) reconhece a ilegalidade de dispensas/exonerações praticadas em retaliação à recusa a assédio ou denúncia de abuso, cabendo reparação e responsabilização administrativa."
+      });
+    }
+
+    if (vGestante) {
+      escudos.push({
+        titulo: "Blindagem à Gestante, Lactante e Maternidade",
+        badge: "STF RE 1.058.333",
+        cor: "card-green",
+        texto: "É inconstitucional penalizar a maternidade em avaliações, metas, horários ou acesso a funções de liderança (ADI 1.946 e RE 1.058.333/STF). Comissionada gestante goza ainda de proteção constitucional contra exoneração arbitrária."
+      });
+    }
+    if (vSaude) {
+      escudos.push({
+        titulo: "Salvaguarda para PcD / Fibromialgia",
+        badge: "ART. 37-A LEI 1.762/86",
+        cor: "card-green",
+        texto: "Pelo Art. 37-A do Estatuto (Lei nº 8.197/2026) e Protocolo CNJ (pág. 116), pessoas com deficiência ou doenças crônicas como fibromialgia têm direito a adequação ergonômica/horário especial e proteção contra discriminação por produtividade (Súmula 443/TST por analogia)."
+      });
+    }
+
+    const fragEscudo = document.createDocumentFragment();
+    escudos.forEach((es) => fragEscudo.appendChild(criarCardInfo(es.titulo, es.badge, es.texto, es.cor)));
+    $("ac_gridEscudo").replaceChildren(fragEscudo);
+
+    const dados = {
+      vinculo,
+      vinculoLabel: LABELS_VINCULO[vinculo],
+      lotacao,
+      lotacaoLabel: LABELS_LOTACAO[lotacao],
+      relacao,
+      relacaoLabel: LABELS_RELACAO[relacao],
+      nivel,
+      nivelTexto,
+      enquadramentoResumo,
+      condutas,
+      vulnerabilidades,
+      diagItens,
+      provas,
+      escudos
+    };
+
+    dados.minutaAcolhimento = montarMinutaAcolhimento(dados);
+    dados.minutaImpedimento = montarMinutaImpedimento(dados);
+    estadoAC = dados;
+
+    // Seleciona automaticamente a minuta mais alinhada ao cenário
+    $("ac_tipoMinuta").value = (c3 && !c5 && (vinculo === "ESTAGIO_PROB" || relacao === "CHEFIA"))
+      ? "IMPEDIMENTO"
+      : "ACOLHIMENTO";
+    atualizarMinutaVisivel();
+    $("ac_txtMinuta").style.display = "none";
+    $("ac_btnVerMinuta").textContent = "Ver / Editar Texto da Minuta";
+
+    $("ac_resultado").style.display = "block";
+    $("ac_resultado").scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  // SAÍDA RÁPIDA / LIMPAR TUDO AGORA (1 clique ou tecla ESC)
+  const limparTudoAgora = (mostrarConfirmacaoDiscreta) => {
+    setAlerta("");
+    $("ac_form").reset();
+    ["cc_1", "cc_2", "cc_3", "cc_4", "cc_5"].forEach((id) => {
+      const el = $(id);
+      if (el) el.classList.remove("active");
+    });
+    $("ac_listaDiag").replaceChildren();
+    $("ac_gridProvas").replaceChildren();
+    $("ac_gridEscudo").replaceChildren();
+    $("ac_txtMinuta").value = "";
+    $("ac_txtMinuta").style.display = "none";
+    $("ac_msgCopia").style.display = "none";
+    $("ac_resultado").style.display = "none";
+    estadoAC = null;
+
+    if (mostrarConfirmacaoDiscreta) {
+      const t = $("ac_cleanToast");
+      t.textContent = "✓ Tela limpa com segurança. Nenhuma informação permaneceu armazenada.";
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 3500);
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  // Logo Canvas para o PDF
+  let cacheLogo = null;
+  const obterLogoPDF = () => {
+    if (cacheLogo) return cacheLogo;
+    try {
+      const canvas = document.createElement("canvas");
+      canvas.width = 220;
+      canvas.height = 125;
+      const ctx = canvas.getContext("2d");
+      const arco = (ini, fim, cor) => {
+        ctx.beginPath();
+        ctx.arc(110, 115, 74, ini, fim, false);
+        ctx.strokeStyle = cor;
+        ctx.lineWidth = 14;
+        ctx.stroke();
+      };
+      arco(Math.PI, Math.PI * 1.29, "#00b87c");
+      arco(Math.PI * 1.33, Math.PI * 1.67, "#f5be2c");
+      arco(Math.PI * 1.71, Math.PI * 2, "#f0483e");
+      ctx.fillStyle = "#f5be2c";
+      ctx.beginPath();
+      ctx.moveTo(110, 46);
+      ctx.lineTo(103, 106);
+      ctx.lineTo(117, 106);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(110, 107, 13, 0, Math.PI * 2);
+      ctx.fill();
+      cacheLogo = canvas.toDataURL("image/png");
+      return cacheLogo;
+    } catch {
+      return null;
+    }
+  };
+
+  const exportarPDF = (abrirNovaGuia) => {
+    if (!estadoAC) {
+      executarTriagem();
+      if (!estadoAC) return;
+    }
+    if (!window.jspdf || !window.jspdf.jsPDF) {
+      setAlerta("A biblioteca de PDF ainda está carregando. Tente novamente em instantes.");
+      return;
+    }
+
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    const d = estadoAC;
+
+    doc.setFillColor(6, 26, 64);
+    doc.rect(0, 0, 210, 38, "F");
+    const logo = obterLogoPDF();
+    const x = logo ? 53 : 14;
+    if (logo) doc.addImage(logo, "PNG", 12, 7, 36, 21);
+
+    doc.setTextColor(255, 255, 255);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(12);
+    doc.text("SERVIDOMETRO", x, 13);
+    doc.setTextColor(245, 190, 44);
+    doc.setFontSize(8);
+    doc.text("DOSSIE PREVENTIVO DE ACOLHIMENTO E BLINDAGEM CONTRA ASSEDIO", x, 18);
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(9.5);
+    doc.text("Diagnostico Sigiloso, Preservacao de Provas e Minutas Protetivas", x, 26);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(8);
+    doc.setTextColor(203, 213, 225);
+    doc.text(textoPDF(`Base: Protocolo de Genero CNJ, Res. CNJ 351/2020, Lei 3.226/08 e Res. TJAM 24/2026 | ${fmtData.format(new Date())}`), x, 33);
+
+    const corBox = d.nivel === "ALTO" ? [254, 226, 226] : (d.nivel === "MEDIO" ? [254, 243, 199] : [220, 252, 231]);
+    const corTxt = d.nivel === "ALTO" ? [153, 27, 27] : (d.nivel === "MEDIO" ? [146, 64, 14] : [22, 101, 52]);
+    doc.setFillColor(corBox[0], corBox[1], corBox[2]);
+    doc.rect(14, 44, 182, 18, "F");
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(9.5);
+    doc.setTextColor(corTxt[0], corTxt[1], corTxt[2]);
+    doc.text(textoPDF(d.nivelTexto).substring(0, 88), 18, 51);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(8.2);
+    doc.setTextColor(30, 41, 59);
+    doc.text(textoPDF(`Perfil: ${d.vinculoLabel} | ${d.lotacaoLabel}`).substring(0, 96), 18, 57);
+
+    let y = 70;
+    const escreverSecao = (titulo, listaStr) => {
+      if (y > 248) { doc.addPage(); y = 20; }
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(10.2);
+      doc.setTextColor(6, 26, 64);
+      doc.text(textoPDF(titulo), 14, y);
+      y += 5.8;
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8.3);
+      doc.setTextColor(30, 41, 59);
+      listaStr.forEach((txt) => {
+        const lin = doc.splitTextToSize(textoPDF(`- ${txt}`), 182);
+        if (y + lin.length * 4.1 > 272) { doc.addPage(); y = 20; }
+        doc.text(lin, 14, y);
+        y += lin.length * 4.1 + 1.6;
+      });
+      y += 3;
+    };
+
+    escreverSecao("1. Fundamentos do Protocolo de Genero (CNJ) e Enquadramento", d.diagItens);
+    escreverSecao("2. Checklist Seguro de Preservacao de Provas", d.provas.map((p) => `${p.titulo}: ${p.texto}`));
+    escreverSecao("3. Medidas Protetivas Funcionais (Escudo na Carreira)", d.escudos.map((e) => `${e.titulo}: ${e.texto}`));
+
+    const anexarMinuta = (tituloAnexo, textoMinuta) => {
+      doc.addPage();
+      let ym = 20;
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(10.2);
+      doc.setTextColor(6, 26, 64);
+      doc.text(textoPDF(tituloAnexo), 14, ym);
+      ym += 7;
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8.4);
+      doc.setTextColor(30, 41, 59);
+      const linhas = doc.splitTextToSize(textoPDF(textoMinuta), 182);
+      linhas.forEach((l) => {
+        if (ym > 274) { doc.addPage(); ym = 20; }
+        doc.text(l, 14, ym);
+        ym += 4.2;
+      });
+    };
+
+    anexarMinuta("ANEXO I: MINUTA DE ACOLHIMENTO SIGILOSO E RELOTACAO PROTETIVA (RES. CNJ 351/2020)", d.minutaAcolhimento);
+    anexarMinuta("ANEXO II: ARGUICAO DE IMPEDIMENTO / SUSPEICAO (AVALIACAO OU SINDICANCIA)", d.minutaImpedimento);
+
+    const totalPags = doc.getNumberOfPages();
+    for (let p = 1; p <= totalPags; p++) {
+      doc.setPage(p);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(7.5);
+      doc.setTextColor(100, 116, 139);
+      doc.text("Documento Sigiloso de Apoio Preventivo - Projeto Servidometro (Sem vinculo institucional com TJAM, CGJ ou CNJ).", 14, 283);
+      doc.text(`Protocolo de Genero CNJ, Res. CNJ 351/2020 e Lei 3.226/08 | Pagina ${p} de ${totalPags}`, 14, 288);
+    }
+
+    const blob = doc.output("blob");
+    const url = URL.createObjectURL(blob);
+    if (abrirNovaGuia) {
+      window.open(url, "_blank", "noopener");
+    } else {
+      try {
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "Dossie_Preventivo_Acolhimento_Blindagem_Servidometro.pdf";
+        a.target = "_blank";
+        a.rel = "noopener";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      } catch {
+        window.open(url, "_blank", "noopener");
+      }
+    }
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  };
+
+  // Listeners
+  $("ac_form").addEventListener("submit", executarTriagem);
+  $("ac_tipoMinuta").addEventListener("change", atualizarMinutaVisivel);
+
+  $("ac_btnVerMinuta").addEventListener("click", () => {
+    const ta = $("ac_txtMinuta");
+    const vis = ta.style.display === "block";
+    ta.style.display = vis ? "none" : "block";
+    $("ac_btnVerMinuta").textContent = vis ? "Ver / Editar Texto da Minuta" : "Ocultar Texto da Minuta";
+  });
+
+  $("ac_btnCopiarMinuta").addEventListener("click", async () => {
+    const ta = $("ac_txtMinuta");
+    const fb = $("ac_msgCopia");
+    let ok = false;
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(ta.value);
+        ok = true;
+      } catch {
+        ok = false;
+      }
+    }
+    if (!ok) {
+      const oculto = ta.style.display !== "block";
+      ta.style.display = "block";
+      ta.focus();
+      ta.select();
+      try { ok = document.execCommand("copy"); } catch { ok = false; }
+      if (oculto && ok) ta.style.display = "none";
+    }
+    fb.textContent = ok
+      ? "✓ Minuta copiada! Cole (Ctrl+V) em local privado e protocole com acesso sigiloso no SEI."
+      : "Texto selecionado abaixo. Pressione Ctrl+C para copiar.";
+    fb.style.display = "block";
+    if (ok) setTimeout(() => { fb.style.display = "none"; }, 5500);
+  });
+
+  $("ac_quickExitTop").addEventListener("click", () => limparTudoAgora(true));
+  $("ac_quickExitBottom").addEventListener("click", () => limparTudoAgora(true));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !$("serv_gate_overlay")) {
+      limparTudoAgora(true);
+    }
+  });
+
+  $("ac_btnPdfTopo").addEventListener("click", () => exportarPDF(false));
+  $("ac_btnPdfBase").addEventListener("click", () => exportarPDF(false));
+  $("ac_btnPdfAba").addEventListener("click", () => exportarPDF(true));
+})();
+</script>
+
+<!-- GA4 Servidômetro: Acolhimento & Blindagem (Eventos estritamente genéricos — ZERO dados sensíveis) -->
+<script>
+  (function () {
+    var GA_ID = 'G-M0BZ2X91R9';
+    var emTelaCheia = false;
+    try { emTelaCheia = (window.self === window.top); } catch (e) { emTelaCheia = false; }
+
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    window.gtag = gtag;
+    gtag('js', new Date());
+
+    var gaCfg = { send_page_view: emTelaCheia };
+    if (window.location.protocol === 'https:') {
+      gaCfg.cookie_flags = 'SameSite=None;Secure';
+    }
+    gtag('config', GA_ID, gaCfg);
+
+    function enviarEvento(nome) {
+      try { gtag('event', nome); } catch (e) {}
+    }
+
+    document.addEventListener('submit', function (e) {
+      if (!e.target || e.target.id !== 'ac_form') return;
+      setTimeout(function () {
+        var res = document.getElementById('ac_resultado');
+        var al = document.getElementById('ac_alert');
+        var semErro = !al || al.style.display !== 'block';
+        if (res && res.style.display === 'block' && semErro) {
+          enviarEvento('serv_assedio_diagnostico');
+        }
+      }, 60);
+    }, false);
+
+    var mapaCliques = {
+      'ac_btnCopiarMinuta': 'serv_assedio_minuta',
+      'ac_btnPdfTopo':      'serv_assedio_pdf',
+      'ac_btnPdfBase':      'serv_assedio_pdf',
+      'ac_btnPdfAba':       'serv_assedio_pdf'
+    };
+
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest('button, a');
+      if (el && el.id && mapaCliques[el.id]) {
+        enviarEvento(mapaCliques[el.id]);
+      }
+    });
+  })();
+</script>
+
+<!-- PORTÃO DE ACESSO ROTATIVO + CAPTAÇÃO SERVIDÔMETRO (LGPD) -->
+<script>
+(function () {
+  // === CONFIGURAÇÃO MENSAL (ALTERE APENAS ESTAS 3 LINHAS) ===
+  var CODIGO_VIGENTE = "TJAM-DEZ26";
+  var MES_VIGENTE = "Dezembro/2026";
+  var LINK_CONVITE_GRUPO = "https://chat.whatsapp.com/FOeSJMCV8E2CRctS3Lhfxs";
+  // ==========================================================
+
+  var CHAVE_STORAGE = "servidometro_codigo_ativo_v1";
+
+  function normalizar(str) {
+    return String(str || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+  }
+
+  function registrarEvento(nome) {
+    try {
+      if (typeof window.gtag === "function") {
+        window.gtag("event", nome);
+      }
+    } catch (e) {}
+  }
+
+  var codigoAlvo = normalizar(CODIGO_VIGENTE);
+  var jaLiberado = false;
+  try {
+    jaLiberado = (localStorage.getItem(CHAVE_STORAGE) === codigoAlvo);
+  } catch (e) {
+    jaLiberado = false;
+  }
+
+  if (jaLiberado) return;
+
+  var overlay = document.createElement("div");
+  overlay.id = "serv_gate_overlay";
+  overlay.className = "serv-gate-overlay";
+  overlay.setAttribute("role", "dialog");
+  overlay.setAttribute("aria-modal", "true");
+  overlay.setAttribute("aria-labelledby", "serv_gate_titulo");
+
+  overlay.innerHTML =
+    '<div class="serv-gate-card">' +
+      '<div class="serv-gate-head">' +
+        '<div class="serv-gate-badge">Acesso Exclusivo • ' + MES_VIGENTE + '</div>' +
+        '<h2 id="serv_gate_titulo">Comunidade Servidômetro</h2>' +
+        '<p>Módulo sigiloso atualizado mensalmente e disponibilizado aos participantes do grupo.</p>' +
+      '</div>' +
+      '<div class="serv-gate-body">' +
+        '<div class="serv-gate-block">' +
+          '<div class="serv-gate-block-title">Já faço parte do grupo no WhatsApp</div>' +
+          '<p class="serv-gate-hint">Digite o <strong>Código do Mês</strong> fixado na descrição do grupo para liberar a ferramenta imediatamente:</p>' +
+          '<form id="serv_gate_form" novalidate>' +
+            '<input type="text" id="serv_gate_input" class="serv-gate-input" placeholder="Digite o código (ex: TJAM-DEZ26)" autocomplete="off" />' +
+            '<button type="submit" class="serv-gate-btn-primary">Liberar Módulo Agora</button>' +
+          '</form>' +
+          '<div id="serv_gate_erro" class="serv-gate-error">Código inválido ou expirado. Confira o código vigente na descrição do grupo do WhatsApp.</div>' +
+        '</div>' +
+        '<div class="serv-gate-divider"><span>Ainda não participa?</span></div>' +
+        '<div class="serv-gate-cta-box">' +
+          '<div class="serv-gate-block-title">Recebeu este link de um colega?</div>' +
+          '<p class="serv-gate-hint" style="margin-bottom:0;">Entre na comunidade do Servidômetro para receber o <strong>código mensal atualizado</strong> e ter acesso a toda a Central (Progressão, Contracheque, Abono, Aposentadoria e PAD).</p>' +
+          '<a id="serv_gate_btnGrupo" class="serv-gate-btn-gold" href="' + LINK_CONVITE_GRUPO + '" target="_blank" rel="noopener noreferrer">Entrar no Grupo e Pegar o Código →</a>' +
+        '</div>' +
+      '</div>' +
+      '<div class="serv-gate-foot">Privacidade (LGPD): nenhuma resposta deste formulário é gravada ou enviada.</div>' +
+    '</div>';
+
+  document.body.appendChild(overlay);
+  document.body.style.overflow = "hidden";
+  registrarEvento("serv_gate_exibido");
+
+  var form = document.getElementById("serv_gate_form");
+  var input = document.getElementById("serv_gate_input");
+  var erro = document.getElementById("serv_gate_erro");
+  var btnGrupo = document.getElementById("serv_gate_btnGrupo");
+
+  btnGrupo.addEventListener("click", function () {
+    registrarEvento("serv_gate_cta_grupo");
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (normalizar(input.value) === codigoAlvo) {
+      try { localStorage.setItem(CHAVE_STORAGE, codigoAlvo); } catch (err) {}
+      document.body.style.overflow = "";
+      overlay.remove();
+      registrarEvento("serv_gate_desbloqueio");
+    } else {
+      erro.style.display = "block";
+      input.focus();
+      input.select();
+    }
+  });
+})();
+</script>
+</body>
+</html>
