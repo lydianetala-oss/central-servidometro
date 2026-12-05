@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Termômetro da Data-Base (Art. 23) — Projeto Servidômetro TJAM</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --navy: #061a40;
+      --navy-light: #0e2d6b;
+      --gold: #f5be2c;
+      --slate-900: #1e293b;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --green-700: #166534;
+      --green-600: #16a34a;
+      --red-700: #b91c1c;
+      --red-600: #dc2626;
+      --amber-800: #92400e;
+      --blue-700: #1d4ed8;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 4px;
+      background-color: transparent;
+      color: var(--slate-900);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    a:focus-visible {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 3px 16px rgba(6, 26, 64, 0.12);
+      border: 1px solid var(--slate-200);
+      overflow: hidden;
+    }
+
+    .header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 20px 18px 16px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .logo-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .logo-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin: 4px 0 2px;
+      line-height: 1.1;
+    }
+
+    .logo-subtitle {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .header h1 {
+      margin: 0 0 4px;
+      font-size: 17.5px;
+      font-weight: 700;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      padding-top: 10px;
+    }
+
+    .header p {
+      margin: 0;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .privacy-bar {
+      background: #ecfdf5;
+      border-bottom: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 12px;
+      padding: 8px 16px;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .module-intro {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--slate-200);
+      padding: 12px 20px;
+      font-size: 12.5px;
+      color: var(--slate-700);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .module-badge {
+      background: var(--navy);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .form-section {
+      padding: 20px;
+    }
+
+    .alert-msg {
+      display: none;
+      background: #fee2e2;
+      color: #991b1b;
+      border-left: 4px solid var(--red-600);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      margin: 0 0 14px;
+      font-size: 13px;
+      font-weight: 700;
+      background: #eff6ff;
+      color: #1e40af;
+      border-left: 4px solid #2563eb;
+    }
+
+    .risk-tag {
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.88);
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .field label {
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--navy);
+    }
+
+    .field small {
+      font-size: 11px;
+      color: var(--slate-500);
+      margin-top: 3px;
+    }
+
+    /* 16px no mobile evita zoom automático no iOS/WhatsApp WebView */
+    .field select,
+    .field input {
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 16px;
+      color: var(--slate-900);
+      background-color: #ffffff;
+    }
+
+    @media (min-width: 768px) {
+      .field select,
+      .field input {
+        font-size: 14px;
+      }
+    }
+
+    .field select:disabled,
+    .field input:disabled {
+      background-color: var(--slate-100);
+      color: var(--slate-500);
+      cursor: not-allowed;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 12px 0 18px;
+      background: var(--slate-100);
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--slate-200);
+      font-size: 12.8px;
+    }
+
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      flex: 1;
+      min-width: 165px;
+      padding: 12px 15px;
+      border: none;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary { background-color: var(--navy); color: #ffffff; }
+    .btn-primary:hover { background-color: var(--navy-light); }
+    .btn-secondary { background-color: var(--slate-200); color: var(--slate-900); }
+    .btn-secondary:hover { background-color: #cbd5e1; }
+    .btn-pdf { background-color: var(--red-700); color: #ffffff; }
+    .btn-pdf:hover { background-color: #991b1b; }
+    .btn-sei { background-color: var(--green-700); color: #ffffff; }
+    .btn-sei:hover { background-color: #14532d; }
+    .btn-whats { background-color: #16a34a; color: #ffffff; }
+    .btn-whats:hover { background-color: #15803d; }
+
+    .result-section {
+      display: none;
+      padding: 0 20px 24px;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--slate-200);
+      margin: 0 0 18px;
+    }
+
+    .status-banner {
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .badge-green { background: #dcfce7; color: var(--green-700); border-left: 5px solid var(--green-600); }
+    .badge-yellow { background: #fef3c7; color: var(--amber-800); border-left: 5px solid #d97706; }
+    .badge-red { background: #fee2e2; color: #991b1b; border-left: 5px solid var(--red-600); }
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .box {
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 15px;
+      background: #f8fafc;
+    }
+
+    .box.highlight-danger { background: #fef2f2; border-color: #fca5a5; }
+    .box.highlight-ok { background: #f0fdf4; border-color: #86efac; }
+    .box.highlight-blue { background: #eff6ff; border-color: #93c5fd; }
+
+    .box h3 {
+      margin: 0 0 10px;
+      font-size: 12.8px;
+      text-transform: uppercase;
+      color: var(--navy);
+      letter-spacing: 0.4px;
+    }
+
+    .box.highlight-danger h3 { color: var(--red-700); }
+    .box.highlight-ok h3 { color: var(--green-700); }
+
+    .val-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 7px;
+      font-size: 13.3px;
+      gap: 8px;
+    }
+
+    .val-row.total {
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 8px;
+      margin-top: 8px;
+      font-weight: 700;
+      font-size: 14.2px;
+      color: var(--navy);
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-block;
+      margin-top: 6px;
+    }
+
+    .pill-red { background: var(--red-600); color: #ffffff; }
+    .pill-green { background: var(--green-600); color: #ffffff; }
+    .pill-amber { background: #d97706; color: #ffffff; }
+
+    .req-list {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      font-size: 12.8px;
+    }
+
+    .req-list h4 { margin: 0 0 8px; color: var(--amber-800); font-size: 13.5px; }
+    .req-list ul { margin: 0; padding-left: 18px; color: #78350f; }
+    .req-list li { margin-bottom: 6px; }
+
+    .section-subtitle {
+      margin: 0 0 6px;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .scroll-hint {
+      display: block;
+      font-size: 11px;
+      color: var(--slate-500);
+      margin-bottom: 6px;
+    }
+
+    @media (min-width: 768px) {
+      .scroll-hint { display: none; }
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-bottom: 18px;
+    }
+
+    .timeline-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.3px;
+    }
+
+    .timeline-table th,
+    .timeline-table td {
+      border: 1px solid var(--slate-200);
+      padding: 8px 9px;
+      text-align: left;
+    }
+
+    .timeline-table th {
+      background: var(--slate-100);
+      color: var(--navy);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .chip-green { background: #dcfce7; color: var(--green-700); padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 11px; white-space: nowrap; }
+    .chip-amber { background: #fef3c7; color: var(--amber-800); padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 11px; white-space: nowrap; }
+    .chip-red { background: #fee2e2; color: var(--red-700); padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 11px; white-space: nowrap; }
+
+    .sei-box {
+      background: #f0fdf4;
+      border: 2px solid #86efac;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .sei-box h4 { margin: 0 0 6px; font-size: 14px; color: var(--green-700); }
+    .sei-helper { font-size: 12px; color: var(--slate-700); margin: 0 0 12px; }
+
+    .sei-textarea {
+      display: none;
+      width: 100%;
+      min-height: 220px;
+      padding: 12px;
+      margin-top: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 12.3px;
+      line-height: 1.48;
+      color: var(--slate-900);
+      background: #ffffff;
+      resize: vertical;
+    }
+
+    .copy-feedback {
+      display: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--green-700);
+      margin-top: 8px;
+    }
+
+    .cta-campanha {
+      margin-top: 20px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 16px 18px;
+      border-left: 5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .cta-btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 11px 16px;
+      border-radius: 8px;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .cta-btn-gold:hover { background: #eab308; }
+
+    .footer-note {
+      font-size: 11px;
+      color: var(--slate-500);
+      text-align: center;
+      padding: 14px 20px;
+      background: var(--slate-100);
+      border-top: 1px solid var(--slate-200);
+    }
+
+    /* Portão de Acesso Rotativo + Captação Servidômetro (LGPD) */
+    .serv-gate-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: rgba(6, 26, 64, 0.88);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .serv-gate-card {
+      width: 100%;
+      max-width: 470px;
+      background: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      border: 1px solid #cbd5e1;
+      margin: auto;
+    }
+    .serv-gate-head {
+      background: #061a40;
+      color: #ffffff;
+      text-align: center;
+      padding: 20px 18px 16px;
+      border-bottom: 4px solid #f5be2c;
+    }
+    .serv-gate-badge {
+      display: inline-block;
+      background: rgba(245, 190, 44, 0.16);
+      color: #f5be2c;
+      border: 1px solid rgba(245, 190, 44, 0.45);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+    }
+    .serv-gate-head h2 {
+      margin: 0 0 4px;
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .serv-gate-head p {
+      margin: 0;
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+    .serv-gate-body {
+      padding: 20px;
+      color: #1e293b;
+    }
+    .serv-gate-block {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .serv-gate-block-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #061a40;
+      margin: 0 0 6px;
+    }
+    .serv-gate-hint {
+      font-size: 12px;
+      color: #475569;
+      margin: 0 0 10px;
+      line-height: 1.4;
+    }
+    .serv-gate-input {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-align: center;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      color: #061a40;
+      background: #ffffff;
+    }
+    .serv-gate-input:focus {
+      outline: none;
+      border-color: #061a40;
+    }
+    .serv-gate-btn-primary {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #061a40;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .serv-gate-btn-primary:hover { background: #0e2d6b; }
+    .serv-gate-error {
+      display: none;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #b91c1c;
+      background: #fee2e2;
+      border-left: 3px solid #dc2626;
+      padding: 7px 10px;
+      border-radius: 5px;
+    }
+    .serv-gate-divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 14px 0;
+      color: #64748b;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .serv-gate-divider::before,
+    .serv-gate-divider::after {
+      content: "";
+      flex: 1;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .serv-gate-divider span { padding: 0 10px; }
+    .serv-gate-cta-box {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #fcd34d;
+      border-left: 4px solid #f5be2c;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .serv-gate-btn-gold {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 8px;
+      background: #f5be2c;
+      color: #061a40;
+      font-size: 13.5px;
+      font-weight: 800;
+      margin-top: 10px;
+    }
+    .serv-gate-btn-gold:hover { background: #eab308; }
+    .serv-gate-foot {
+      text-align: center;
+      font-size: 11px;
+      color: #64748b;
+      padding: 10px 18px 14px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    @media print {
+      *, *::before, *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body { background: #ffffff; padding: 0; }
+      .container { box-shadow: none; border: none; max-width: 100%; }
+      .privacy-bar, .btn-group, .cta-campanha, .scroll-hint, .serv-gate-overlay { display: none !important; }
+      body:has(#serv_gate_overlay) .container { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<main class="container">
+  <header class="header">
+    <div class="logo-wrapper">
+      <svg width="110" height="62" viewBox="0 0 220 125" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logotipo Projeto Servidômetro">
+        <path d="M 38 110 A 74 74 0 0 1 60 54" fill="none" stroke="#00b87c" stroke-width="13"/>
+        <path d="M 67 48 A 74 74 0 0 1 153 48" fill="none" stroke="#f5be2c" stroke-width="13"/>
+        <path d="M 160 54 A 74 74 0 0 1 182 110" fill="none" stroke="#f0483e" stroke-width="13"/>
+        <polygon points="110,43 103,104 117,104" fill="#f5be2c"/>
+        <circle cx="110" cy="105" r="13" fill="#f5be2c"/>
+      </svg>
+      <div class="logo-title">SERVIDÔMETRO</div>
+      <div class="logo-subtitle">MONITORAMENTO DE DIREITOS, NORMAS, DEFESA FUNCIONAL E CARREIRA</div>
+    </div>
+    <h1>Termômetro da Data-Base (1º de Março) e Defasagem Salarial — TJAM</h1>
+    <p>Art. 23, §§ 1º a 5º, Art. 31 e Art. 44 da Lei nº 3.226/2008 • Lei nº 5.721/2021 • Lei nº 8.125/2026 • Série IPCA/IBGE</p>
+  </header>
+
+  <div class="privacy-bar">
+    <strong>Privacidade Garantida (LGPD):</strong> Nenhum dado salarial é gravado ou enviado. Todo o cálculo da sua perda inflacionária ocorre 100% no seu dispositivo.
+  </div>
+
+  <div class="module-intro">
+    <span>Compare a evolução do seu cargo (Anexo I) frente ao IPCA/IBGE desde 2021, meça a corrosão no poder de compra (com 13º e 1/3 de férias) e calcule o índice cheio de pauta para 1º de Março de 2027.</span>
+    <span class="module-badge">DATA-BASE 1º DE MARÇO • ART. 23</span>
+  </div>
+
+  <form id="db_form" class="form-section" novalidate>
+    <div id="db_alert" class="alert-msg" role="alert"></div>
+
+    <div class="group-header">
+      <span>1. Perfil Funcional e Enquadramento Atual (Tabela Anexa I — Lei nº 8.125/2026)</span>
+      <span class="risk-tag">ATIVOS • EXTINÇÃO (ART. 31) • PARIDADE (ART. 44)</span>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label for="db_perfil">Situação Funcional</label>
+        <select id="db_perfil">
+          <option value="ATIVO" selected>Servidor Ativo (Efetivo / Cargo em Extinção)</option>
+          <option value="INATIVO_PARIDADE">Aposentado / Pensionista com Paridade (Art. 44 PCCS)</option>
+        </select>
+        <small>Inativos sem paridade (pós-2003) seguem o INPC (AMAZONPREV).</small>
+      </div>
+      <div class="field">
+        <label for="db_carreira">Carreira / Cargo Efetivo</label>
+        <select id="db_carreira">
+          <option value="CNS">Nível Superior (CNS) — Analista / Oficial (Ext.) / Secretários</option>
+          <option value="CNM" selected>Nível Médio (CNM) — Assistente / Téc. Auxiliar / Programador</option>
+          <option value="CNB">Nível Básico (CNB) — Auxiliar Judiciário (Ext.) / Motorista</option>
+        </select>
+        <small>Art. 31 assegura a Tabela Anexa I aos cargos em extinção.</small>
+      </div>
+      <div class="field">
+        <label for="db_classe">Classe e Nível Atual</label>
+        <select id="db_classe"></select>
+        <small id="db_lblVenc">Vencimento Básico Vigente: -</small>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label for="db_gaq">Adicional de Qualificação — GAQ (Art. 32, I)</label>
+        <select id="db_gaq">
+          <option value="0" selected>Sem GAQ (0%)</option>
+          <option value="0.05">Graduação Correlata (5% — CNB/CNM, se aplicável)</option>
+          <option value="0.10">Pós-Graduação Lato Sensu (10% do Básico)</option>
+          <option value="0.15">Mestrado (15% do Básico)</option>
+          <option value="0.20">Doutorado — Teto (20% do Básico)</option>
+        </select>
+        <small>Parcela permanente incorporável (Quadro A).</small>
+      </div>
+      <div class="field">
+        <label for="db_inicio">Marco Inicial da Análise Histórica</label>
+        <select id="db_inicio">
+          <option value="2021" selected>Desde Março/2021 (Inclui congelamento LC 173/2020 e Lei 5.721/21)</option>
+          <option value="2022">Desde Março/2022 (Pós-Lei nº 5.721/2021 — Nova Data-Base)</option>
+          <option value="2023">Desde Março/2023 (Últimos 4 ciclos anuais)</option>
+        </select>
+        <small>Considera o IPCA acumulado nos 12 meses anteriores a cada ciclo.</small>
+      </div>
+      <div class="field">
+        <label for="db_proj2027">Projeção IPCA p/ Data-Base Março/2027 (%)</label>
+        <input type="number" id="db_proj2027" min="0" max="50" step="0.01" value="4.63">
+        <small>Estimativa IPCA 12m (editável para simular cenários).</small>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label for="db_auxSaude">Auxílio-Saúde Mensal — Anexo IV (Opcional p/ Ativos)</label>
+        <select id="db_auxSaude">
+          <option value="0" selected>Não incluir Auxílio-Saúde no comparativo</option>
+          <option value="1151.34">Faixa 18 a 28 anos (R$ 1.151,34)</option>
+          <option value="1266.47">Faixa 29 a 38 anos (R$ 1.266,47)</option>
+          <option value="1324.03">Faixa 39 a 48 anos (R$ 1.324,03)</option>
+          <option value="1381.60">Faixa 49 a 58 anos — Padrão (R$ 1.381,60)</option>
+          <option value="2072.40">Faixa 50 a 58 anos — Acréscimo +50% (R$ 2.072,40)</option>
+          <option value="1439.17">Faixa 59 anos e acima — Padrão (R$ 1.439,17)</option>
+          <option value="2158.76">Faixa 59 anos e acima — Acréscimo +50% (R$ 2.158,76)</option>
+        </select>
+        <small>Art. 23, § 2º e Art. 32, § 4º, II (extingue na aposentadoria).</small>
+      </div>
+    </div>
+
+    <div class="checkbox-row">
+      <input type="checkbox" id="db_incAlim" checked>
+      <label for="db_incAlim">
+        <strong>Incluir Auxílio-Alimentação vigente (R$ 2.660,10) no comparativo mensal:</strong> o Art. 23, § 2º da Lei nº 3.226/2008 estende a data-base aos auxílios (exige jornada 30h pelo Art. 32, § 7º; vedado a inativos pela Súmula Vinculante nº 55/STF).
+      </label>
+    </div>
+
+    <div class="btn-group">
+      <button type="submit" class="btn btn-primary">Calcular Minha Defasagem Salarial</button>
+      <button type="button" id="db_btnLimpar" class="btn btn-secondary">Restaurar Padrão</button>
+      <button type="button" id="db_btnPdfTopo" class="btn btn-pdf">Baixar Extrato (PDF)</button>
+    </div>
+  </form>
+
+  <section id="db_resultado" class="result-section" aria-live="polite">
+    <div class="divider"></div>
+
+    <div id="db_banner" class="status-banner badge-red">
+      <div>
+        <div id="db_bannerTitulo" style="font-size: 15px; font-weight: 800;">-</div>
+        <div id="db_bannerSub" style="font-size: 13px; font-weight: 400; margin-top: 2px;">-</div>
+      </div>
+      <div style="text-align: right;">
+        <span style="font-size: 11px; text-transform: uppercase; opacity: 0.85; display: block;">Defasagem Acumulada:</span>
+        <strong id="db_bannerPct" style="font-size: 17px;">-</strong>
+      </div>
+    </div>
+
+    <div class="comparison-grid">
+      <div class="box">
+        <h3>Remuneração Vigente Hoje (Lei nº 8.125/2026)</h3>
+        <div class="val-row"><span>Vencimento Básico Atual:</span><strong id="db_atualBase">-</strong></div>
+        <div class="val-row"><span>GAJ (20%) + GAQ:</span><span id="db_atualAdic">-</span></div>
+        <div class="val-row"><span>Auxílios Indenizatórios (Alim./Saúde):</span><span id="db_atualAlim">-</span></div>
+        <div class="val-row total"><span>Total Bruto Recebido Hoje:</span><span id="db_atualTotal">-</span></div>
+      </div>
+
+      <div id="db_boxIdeal" class="box highlight-danger">
+        <h3>Poder de Compra Real (Corrigido pelo IPCA)</h3>
+        <div class="val-row"><span>Vencimento Básico Recomposição:</span><strong id="db_idealBase">-</strong></div>
+        <div class="val-row"><span>GAJ (20%) + GAQ Corrigidos:</span><span id="db_idealAdic">-</span></div>
+        <div class="val-row"><span>Auxílios Corrigidos (Projeção § 2º):</span><span id="db_idealAlim">-</span></div>
+        <div class="val-row total"><span>Total Ideal Hoje (Sem Perdas):</span><span id="db_idealTotal">-</span></div>
+        <div style="text-align: right;"><span id="db_pillPerda" class="pill pill-red">-</span></div>
+      </div>
+    </div>
+
+    <div class="comparison-grid">
+      <div class="box highlight-blue">
+        <h3>Defasagem Econômica Acumulada no Período</h3>
+        <div class="val-row"><span>Inflação Acumulada (IPCA/IBGE):</span><strong id="db_infAcum">-</strong></div>
+        <div class="val-row"><span>Reajustes Concedidos (Acumulado):</span><strong id="db_reajAcum">-</strong></div>
+        <div class="val-row"><span>Perda Econômica nos Últimos 5 Anos:</span><strong id="db_passivoQuinq">-</strong></div>
+        <div class="val-row total"><span>Perda Histórica Total (12m + 13º + 1/3):</span><span id="db_passivoTotal">-</span></div>
+      </div>
+
+      <div class="box">
+        <h3>Horizonte Data-Base: 1º de Março de 2027</h3>
+        <div class="val-row"><span>Reposição IPCA 2026/2027 (Est.):</span><strong id="db_pauta2027Inf">-</strong></div>
+        <div class="val-row"><span>+ Resíduo Histórico Acumulado:</span><strong id="db_pauta2027Res">-</strong></div>
+        <div class="val-row"><span>Impacto Bruto Mensal (Básico+GAJ+GAQ):</span><strong id="db_pauta2027Ganho">-</strong></div>
+        <div class="val-row total"><span>Índice Cheio de Recomposição 2027:</span><span id="db_pauta2027Total">-</span></div>
+      </div>
+    </div>
+
+    <div class="req-list">
+      <h4>Fundamento Legal e Salvaguardas Jurídicas (Lei nº 3.226/2008, LC nº 30/2001 e STF)</h4>
+      <ul id="db_listaLegal"></ul>
+    </div>
+
+    <h3 class="section-subtitle">Memória Histórica Ciclo a Ciclo (Taxa Real Composta • Data-Base 1º de Março)</h3>
+    <span class="scroll-hint">← Deslize a tabela para o lado para ver todas as colunas →</span>
+    <div class="table-responsive">
+      <table class="timeline-table">
+        <thead>
+          <tr>
+            <th>Ciclo</th>
+            <th>Norma / Contexto TJAM</th>
+            <th>IPCA 12m</th>
+            <th>Reajuste</th>
+            <th>Saldo Real</th>
+            <th>Básico Praticado</th>
+            <th>Básico Corrigido</th>
+            <th>Perda no Ciclo (13,33x)</th>
+          </tr>
+        </thead>
+        <tbody id="db_tabela"></tbody>
+      </table>
+    </div>
+
+    <div class="sei-box">
+      <h4>Mobilização da Categoria e Compartilhamento Rápido (Art. 23, § 5º)</h4>
+      <p class="sei-helper">Envie seu diagnóstico direto no grupo da sua vara/comarca ou copie o resumo fundamentado para subsidiar a pauta da data-base de 1º de março.</p>
+      <div class="btn-group">
+        <a id="db_btnWhats" class="btn btn-whats" href="#" target="_blank" rel="noopener noreferrer">Enviar Resultado no WhatsApp →</a>
+        <button type="button" id="db_btnCopiar" class="btn btn-sei">Copiar Resumo (WhatsApp / SEI)</button>
+        <button type="button" id="db_btnToggle" class="btn btn-secondary">Ver / Editar Texto</button>
+      </div>
+      <div id="db_msgCopiado" class="copy-feedback" role="status"></div>
+      <textarea id="db_textoShare" class="sei-textarea" aria-label="Resumo da Defasagem Data-Base"></textarea>
+    </div>
+
+    <div class="btn-group">
+      <button type="button" id="db_btnPdfBase" class="btn btn-pdf">Baixar Extrato Individual (PDF)</button>
+      <button type="button" id="db_btnPdfAba" class="btn btn-secondary">Abrir PDF em Nova Guia</button>
+    </div>
+
+    <div class="cta-campanha">
+      <div style="flex: 1; min-width: 230px;">
+        <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); margin-bottom: 3px;">Ecossistema Servidômetro • Central Completa</div>
+        <div style="font-size: 14.5px; font-weight: 700; margin-bottom: 3px;">Audite também Progressão, Contracheque (14% Tema 163), Abono e Aposentadoria</div>
+        <div style="font-size: 12px; color: #cbd5e1;">Acesse gratuitamente a Central Unificada de 5 módulos com minutas prontas para o SEI e PJeCor.</div>
+      </div>
+      <a id="db_btnCtaCentral" class="cta-btn-gold" href="https://lydianetala-oss.github.io/central-servidometro/" target="_blank" rel="noopener noreferrer">
+        Abrir Central Completa →
+      </a>
+    </div>
+  </section>
+
+  <footer class="footer-note">
+    <strong>© 2026 Projeto Servidômetro • Monitoramento de Direitos, Normas, Defesa Funcional e Carreira</strong><br>
+    Ferramenta educativa independente (sem vínculo institucional com o TJAM, CGJ/AM ou AMAZONPREV). Nota Metodológica: série baseada nos índices oficiais IPCA/IBGE confrontados com os reajustes das Leis nº 5.721/21, 5.771/22, 6.214/23, 6.897/24, 7.609/25 e 8.125/26, considerando manutenção do enquadramento atual na retroação.
+  </footer>
+</main>
+
+<script>
+(() => {
+  "use strict";
+
+  const ORDEM_CLASSES = Object.freeze(["A", "B", "C", "D", "E", "F"]);
+  const ROMANOS = Object.freeze(["I", "II", "III"]);
+  const ALIQUOTA_GAJ = 0.20;
+  const ALIQUOTA_RPPS = 0.14;
+  const AUX_ALIM_2026_C = 266010; // R$ 2.660,10 (Anexo IV — Lei nº 8.125/2026)
+  const FATOR_ANUAL_COM_FERIAS = 13 + (1 / 3); // 12 meses + 13º + 1/3 constitucional
+  const LINK_CENTRAL = "https://lydianetala-oss.github.io/central-servidometro/";
+  const LINK_DATABASE = "https://lydianetala-oss.github.io/central-servidometro/data-base/";
+
+  // Tabela Anexa I vigente — Lei nº 8.125, de 04/03/2026
+  const TABELA_2026 = Object.freeze({
+    CNB: {
+      nome: "Auxiliar Judiciário (CNB — Em Extinção)",
+      classes: {
+        A: [4967.99, 5117.02, 5270.54],
+        B: [5534.07, 5700.07, 5871.08],
+        C: [6164.66, 6349.57, 6540.08],
+        D: [6867.07, 7073.10, 7285.27],
+        E: [7649.56, 7879.03, 8115.42],
+        F: [8521.05, 8776.79, 9040.12]
+      }
+    },
+    CNM: {
+      nome: "Assistente Judiciário (CNM)",
+      classes: {
+        A: [7311.37, 7530.74, 7756.63],
+        B: [8144.49, 8388.80, 8640.49],
+        C: [9072.48, 9344.66, 9625.02],
+        D: [10106.25, 10409.45, 10721.71],
+        E: [11257.82, 11595.54, 11943.42],
+        F: [12540.59, 12916.82, 13304.29]
+      }
+    },
+    CNS: {
+      nome: "Analista Judiciário / Oficial (Ext.) / Secretários (CNS)",
+      classes: {
+        A: [14240.77, 14667.98, 15108.03],
+        B: [15863.42, 16339.33, 16829.49],
+        C: [17670.98, 18201.11, 18747.15],
+        D: [19684.51, 20275.03, 20883.29],
+        E: [21927.45, 22585.27, 23262.84],
+        F: [24425.94, 25158.76, 25913.50]
+      }
+    }
+  });
+
+  // Série histórica dos ciclos de Data-Base (IPCA/IBGE 12m vs. Reajustes TJAM)
+  const CICLOS_HISTORICOS = Object.freeze([
+    { ano: 2021, lei: "LC 173/2020 + Lei nº 5.721/21 (Congelamento / Mudança p/ 1º Mar)", ipca: 5.20, reajuste: 0.00 },
+    { ano: 2022, lei: "Lei nº 5.771/2022 (Recomposição Parcial — Data-Base Mar/22)", ipca: 10.54, reajuste: 11.00 },
+    { ano: 2023, lei: "Lei nº 6.214/2023 (Data-Base Março/2023)", ipca: 5.60, reajuste: 5.60 },
+    { ano: 2024, lei: "Lei nº 6.897/2024 (Data-Base Março/2024)", ipca: 4.50, reajuste: 4.50 },
+    { ano: 2025, lei: "Lei nº 7.609/2025 (Data-Base Março/2025)", ipca: 5.06, reajuste: 4.47 },
+    { ano: 2026, lei: "Lei nº 8.125/2026 (Data-Base Março/2026)", ipca: 4.26, reajuste: 4.94 }
+  ]);
+
+  const $ = (id) => document.getElementById(id);
+  const fmtBRL = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+  const fmtData = new Intl.DateTimeFormat("pt-BR");
+
+  const paraCentavos = (v) => Math.round((Number(v) + Number.EPSILON) * 100);
+  const deCentavos = (c) => c / 100;
+  const fmtCentavos = (c) => fmtBRL.format(deCentavos(c));
+  const fmtPct = (v) => `${Number(v).toFixed(2).replace(".", ",")}%`;
+  const textoPDF = (str) => String(str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\x20-\x7E]/g, "");
+
+  const setAlerta = (msg = "") => {
+    const el = $("db_alert");
+    if (!el) return;
+    el.textContent = msg;
+    el.style.display = msg ? "block" : "none";
+    if (msg) el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
+
+  const criarTd = (texto, opts = {}) => {
+    const td = document.createElement("td");
+    if (opts.nowrap) td.style.whiteSpace = "nowrap";
+    if (opts.chip) {
+      const sp = document.createElement("span");
+      sp.className = opts.chip;
+      sp.textContent = texto;
+      td.appendChild(sp);
+    } else if (opts.bold) {
+      const st = document.createElement("strong");
+      st.textContent = texto;
+      td.appendChild(st);
+    } else {
+      td.textContent = texto;
+    }
+    return td;
+  };
+
+  const popularClasses = () => {
+    const selCl = $("db_classe");
+    const frag = document.createDocumentFragment();
+    ORDEM_CLASSES.forEach((cl) => {
+      ROMANOS.forEach((rom, idx) => {
+        const val = `${cl}-${idx}`;
+        frag.appendChild(new Option(`Classe ${cl} — Nível ${rom}`, val, val === "B-1", val === "B-1"));
+      });
+    });
+    selCl.replaceChildren(frag);
+  };
+
+  const atualizarLabelVencimento = () => {
+    const car = $("db_carreira").value;
+    const [cl, nv] = $("db_classe").value.split("-");
+    const vencC = paraCentavos(TABELA_2026[car].classes[cl][Number(nv)]);
+    const gajC = Math.round((vencC * ALIQUOTA_GAJ) + Number.EPSILON);
+    $("db_lblVenc").textContent = `Básico 2026: ${fmtCentavos(vencC)} (+ GAJ 20%: ${fmtCentavos(gajC)})`;
+  };
+
+  const syncPerfilFuncional = () => {
+    const inativo = $("db_perfil").value === "INATIVO_PARIDADE";
+    const chkAlim = $("db_incAlim");
+    const selSaude = $("db_auxSaude");
+    if (inativo) {
+      chkAlim.checked = false;
+      chkAlim.disabled = true;
+      selSaude.value = "0";
+      selSaude.disabled = true;
+    } else {
+      chkAlim.disabled = false;
+      selSaude.disabled = false;
+    }
+  };
+
+  // Calcula a fração de um ciclo (Mar/ano a Mar/(ano+1)) dentro dos últimos 5 anos (Dec. 20.910/32)
+  const fracaoDentroQuinquenio = (anoCiclo, hoje) => {
+    const marcoPresc = new Date(hoje.getFullYear() - 5, hoje.getMonth(), hoje.getDate(), 12, 0, 0);
+    const iniCiclo = new Date(anoCiclo, 2, 1, 12, 0, 0); // 1º de Março
+    const fimCiclo = new Date(anoCiclo + 1, 2, 1, 12, 0, 0);
+    if (fimCiclo.getTime() <= marcoPresc.getTime()) return 0;
+    if (iniCiclo.getTime() >= marcoPresc.getTime()) return 1;
+    const duracaoTotal = fimCiclo.getTime() - iniCiclo.getTime();
+    const duracaoValida = fimCiclo.getTime() - marcoPresc.getTime();
+    return Math.max(0, Math.min(1, duracaoValida / duracaoTotal));
+  };
+
+  let estadoDB = null;
+
+  const calcularDefasagem = (e) => {
+    if (e) e.preventDefault();
+    setAlerta("");
+    $("db_msgCopiado").style.display = "none";
+
+    const perfil = $("db_perfil").value;
+    const isInativo = perfil === "INATIVO_PARIDADE";
+    const carKey = $("db_carreira").value;
+    const [cl, nvStr] = $("db_classe").value.split("-");
+    const nv = Number(nvStr);
+    const pctGaq = Number.parseFloat($("db_gaq").value || "0");
+    const anoInicio = Number.parseInt($("db_inicio").value, 10);
+
+    const projRaw = Number.parseFloat($("db_proj2027").value);
+    if (Number.isNaN(projRaw) || projRaw < 0 || projRaw > 50) {
+      setAlerta("Informe uma projeção de IPCA para 2027 entre 0% e 50%.");
+      $("db_proj2027").focus();
+      return;
+    }
+    const proj2027 = projRaw;
+
+    const incAlim = !isInativo && $("db_incAlim").checked;
+    const auxSaudeC = isInativo ? 0 : paraCentavos(Number.parseFloat($("db_auxSaude").value || "0"));
+    const auxPratC = (incAlim ? AUX_ALIM_2026_C : 0) + auxSaudeC;
+
+    const base2026C = paraCentavos(TABELA_2026[carKey].classes[cl][nv]);
+    const ciclosAtivos = CICLOS_HISTORICOS.filter((c) => c.ano >= anoInicio);
+
+    const fatorReajTotal = ciclosAtivos.reduce((acc, c) => acc * (1 + c.reajuste / 100), 1);
+    const fatorIpcaTotal = ciclosAtivos.reduce((acc, c) => acc * (1 + c.ipca / 100), 1);
+
+    const hoje = new Date();
+    hoje.setHours(12, 0, 0, 0);
+
+    let basePratAnt = deCentavos(base2026C) / fatorReajTotal;
+    let baseCorrAnt = basePratAnt;
+    let passivoTotalC = 0;
+    let passivoQuinquenalC = 0;
+    let houveCicloPrescrito = false;
+    const linhasTabela = [];
+
+    const multRem = 1 + ALIQUOTA_GAJ + pctGaq;
+
+    ciclosAtivos.forEach((ciclo) => {
+      const basePrat = basePratAnt * (1 + ciclo.reajuste / 100);
+      const baseCorr = baseCorrAnt * (1 + ciclo.ipca / 100);
+      const basePratC = paraCentavos(basePrat);
+      const baseCorrC = paraCentavos(baseCorr);
+
+      const remPratC = Math.round((basePratC * multRem) + Number.EPSILON);
+      const remCorrC = Math.round((baseCorrC * multRem) + Number.EPSILON);
+      const difMensalC = Math.max(0, remCorrC - remPratC);
+      const perdaCicloC = Math.round((difMensalC * FATOR_ANUAL_COM_FERIAS) + Number.EPSILON);
+
+      const fracQuinq = fracaoDentroQuinquenio(ciclo.ano, hoje);
+      if (fracQuinq < 1 && perdaCicloC > 0) houveCicloPrescrito = true;
+
+      passivoTotalC += perdaCicloC;
+      passivoQuinquenalC += Math.round((perdaCicloC * fracQuinq) + Number.EPSILON);
+
+      // Saldo real multiplicativo (não subtração linear)
+      const saldoReal = (((1 + ciclo.reajuste / 100) / (1 + ciclo.ipca / 100)) - 1) * 100;
+
+      linhasTabela.push({
+        ano: ciclo.ano,
+        lei: ciclo.lei,
+        ipca: ciclo.ipca,
+        reajuste: ciclo.reajuste,
+        saldoReal,
+        basePratC,
+        baseCorrC,
+        perdaCicloC,
+        fracQuinq
+      });
+
+      basePratAnt = basePrat;
+      baseCorrAnt = baseCorr;
+    });
+
+    const baseFinalPratC = base2026C;
+    const baseFinalCorrC = Math.round(((base2026C / fatorReajTotal) * fatorIpcaTotal) + Number.EPSILON);
+    const defasagemBrutaPct = ((baseFinalCorrC / baseFinalPratC) - 1) * 100;
+    const defasagemPct = Math.max(0, defasagemBrutaPct);
+
+    const adicPratC = Math.round((baseFinalPratC * (ALIQUOTA_GAJ + pctGaq)) + Number.EPSILON);
+    const adicCorrC = Math.round((baseFinalCorrC * (ALIQUOTA_GAJ + pctGaq)) + Number.EPSILON);
+
+    const auxCorrC = auxPratC > 0 ? Math.round((auxPratC * (1 + defasagemPct / 100)) + Number.EPSILON) : 0;
+
+    const remPermPratC = baseFinalPratC + adicPratC;
+    const remPermCorrC = baseFinalCorrC + adicCorrC;
+    const totalPratC = remPermPratC + auxPratC;
+    const totalCorrC = remPermCorrC + auxCorrC;
+    const perdaMensalHojeC = Math.max(0, totalCorrC - totalPratC);
+
+    // Pauta cheia para 1º de Março de 2027 (IPCA projetado composto com resíduo histórico)
+    const indiceCheio2027 = (((1 + defasagemPct / 100) * (1 + proj2027 / 100)) - 1) * 100;
+    const impactoPauta2027C = Math.round((remPermPratC * (indiceCheio2027 / 100)) + Number.EPSILON);
+    const rppsSobreImpactoC = Math.round((impactoPauta2027C * ALIQUOTA_RPPS) + Number.EPSILON);
+
+    const temDefasagem = defasagemPct > 0.1;
+    const perfilLbl = isInativo ? "Inativo c/ Paridade (Art. 44)" : "Servidor Ativo";
+    const infoCar = `${TABELA_2026[carKey].nome} — Classe ${cl}, Nível ${ROMANOS[nv]} (${perfilLbl})`;
+
+    const bannerEl = $("db_banner");
+    const boxIdeal = $("db_boxIdeal");
+    const pillPerda = $("db_pillPerda");
+
+    if (temDefasagem) {
+      bannerEl.className = "status-banner badge-red";
+      boxIdeal.className = "box highlight-danger";
+      pillPerda.className = "pill pill-red";
+      $("db_bannerTitulo").textContent = `DEFASAGEM INFLACIONÁRIA DETECTADA: - ${fmtPct(defasagemPct)} NO PODER DE COMPRA`;
+      $("db_bannerSub").textContent = `Corrosão mensal bruta estimada: ${fmtCentavos(perdaMensalHojeC)}/mês (${infoCar}).`;
+      pillPerda.textContent = `- ${fmtCentavos(perdaMensalHojeC)} / mês de corrosão`;
+    } else {
+      bannerEl.className = "status-banner badge-green";
+      boxIdeal.className = "box highlight-ok";
+      pillPerda.className = "pill pill-green";
+      $("db_bannerTitulo").textContent = "REMUNERAÇÃO ALINHADA AO IPCA NO RECORTE SELECIONADO";
+      $("db_bannerSub").textContent = `De Março/${anoInicio} a 2026, os reajustes acumulados igualaram ou superaram o IPCA (${infoCar}). Teste desde Março/2021 para visualizar o resíduo da LC 173/2020.`;
+      pillPerda.textContent = "Sem resíduo no período escolhido";
+    }
+    $("db_bannerPct").textContent = fmtPct(defasagemPct);
+
+    $("db_atualBase").textContent = fmtCentavos(baseFinalPratC);
+    $("db_atualAdic").textContent = fmtCentavos(adicPratC);
+    $("db_atualAlim").textContent = auxPratC > 0
+      ? fmtCentavos(auxPratC)
+      : (isInativo ? "Vedado a Inativos (SV 55)" : "Não incluído");
+    $("db_atualTotal").textContent = fmtCentavos(totalPratC);
+
+    $("db_idealBase").textContent = fmtCentavos(baseFinalCorrC);
+    $("db_idealAdic").textContent = fmtCentavos(adicCorrC);
+    $("db_idealAlim").textContent = auxPratC > 0
+      ? fmtCentavos(auxCorrC)
+      : (isInativo ? "Vedado a Inativos (SV 55)" : "Não incluído");
+    $("db_idealTotal").textContent = fmtCentavos(totalCorrC);
+
+    $("db_infAcum").textContent = fmtPct((fatorIpcaTotal - 1) * 100);
+    $("db_reajAcum").textContent = fmtPct((fatorReajTotal - 1) * 100);
+    $("db_passivoQuinq").textContent = fmtCentavos(passivoQuinquenalC);
+    $("db_passivoTotal").textContent = fmtCentavos(passivoTotalC);
+
+    $("db_pauta2027Inf").textContent = fmtPct(proj2027);
+    $("db_pauta2027Res").textContent = fmtPct(defasagemPct);
+    $("db_pauta2027Ganho").textContent = `+ ${fmtCentavos(impactoPauta2027C)}/mês`;
+    $("db_pauta2027Total").textContent = fmtPct(indiceCheio2027);
+
+    // Fundamentos legais dinâmicos baseados no Caderno Consolidado PCCS + STF
+    const itensLegais = [
+      "Obrigação Anual de Novembro (Art. 23, § 5º da Lei nº 3.226/2008 — Lei nº 5.721/2021): Até o final de novembro de cada ano, deve ser encaminhado projeto de lei contendo a inflação dos últimos 12 meses e a apuração dos eventuais prejuízos.",
+      "Resíduo de Parcelamento e Abrangência (Art. 23, §§ 1º, 2º e 3º): A data-base de 1º de março aplica-se aos vencimentos, cargos em comissão, FGs, plantões e auxílios alimentação e saúde; em caso de aplicação fracionada, o ato deve explicitar o impacto total e o residual devido.",
+      `Natureza de Pauta Institucional (Tema 19/STF — RE 565.089): A recomposição da data-base depende de iniciativa legislativa do Tribunal (CF/88, arts. 37, X e 96, II), respeitando a LRF, sem gerar indenização judicial automática.${houveCicloPrescrito ? " Atenção: parcelas anteriores a 5 anos (Dec. nº 20.910/1932) figuram separadas no demonstrativo." : ""}`,
+      `Reflexo Bruto vs. Líquido (Quadro A/B/C e Tema 163/STF): A recomposição sobre Básico + GAJ + GAQ (${fmtCentavos(impactoPauta2027C)}/mês em 2027) sofre 14% de AMAZONPREV (~${fmtCentavos(rppsSobreImpactoC)}/mês) e IRRF, mas incorpora aos proventos. Já a reposição sobre Auxílios é 100% isenta.`
+    ];
+
+    if (isInativo) {
+      itensLegais.unshift("Regime dos Inativos com Paridade (Art. 44 PCCS c/c Súmula Vinculante nº 55/STF): A revisão de 1º de março estende-se integralmente aos proventos paritários (EC 41/03, EC 47/05, EC 70/12 e Art. 20 EC 103/19), mas Auxílio-Alimentação e Auxílio-Saúde cessam automaticamente na aposentadoria.");
+    } else if (carKey === "CNB" || carKey === "CNS") {
+      itensLegais.push("Cargos em Extinção (Art. 31 PCCS e Lei nº 6.897/2024): Auxiliares Judiciários (CNB) e Oficiais de Justiça Avaliadores (CNS) mantêm integralmente a Tabela Anexa I e todos os reajustes da data-base de 1º de março.");
+    }
+
+    const fragLegal = document.createDocumentFragment();
+    itensLegais.forEach((txt) => {
+      const li = document.createElement("li");
+      li.textContent = txt;
+      fragLegal.appendChild(li);
+    });
+    $("db_listaLegal").replaceChildren(fragLegal);
+
+    // Renderização segura da tabela via DOM (Zero innerHTML)
+    const fragTab = document.createDocumentFragment();
+    linhasTabela.forEach((l) => {
+      const tr = document.createElement("tr");
+      const saldoNeg = l.saldoReal < -0.05;
+      const saldoStr = `${l.saldoReal >= 0 ? "+" : ""}${fmtPct(l.saldoReal)}`;
+      const notaQuinq = l.fracQuinq < 1 ? " *" : "";
+
+      tr.append(
+        criarTd(`Mar/${l.ano}${notaQuinq}`, { bold: true, nowrap: true }),
+        criarTd(l.lei),
+        criarTd(fmtPct(l.ipca), { nowrap: true }),
+        criarTd(fmtPct(l.reajuste), { nowrap: true }),
+        criarTd(saldoStr, { chip: saldoNeg ? "chip-red" : "chip-green", nowrap: true }),
+        criarTd(fmtCentavos(l.basePratC), { nowrap: true }),
+        criarTd(fmtCentavos(l.baseCorrC), { nowrap: true }),
+        criarTd(fmtCentavos(l.perdaCicloC), { bold: true, nowrap: true })
+      );
+      fragTab.appendChild(tr);
+    });
+    $("db_tabela").replaceChildren(fragTab);
+
+    // Texto de compartilhamento (WhatsApp / Mobilização)
+    const textoShare =
+      `📊 *TERMÔMETRO DA DATA-BASE (ART. 23) — PROJETO SERVIDÔMETRO*\n\n` +
+      `Simulei meu enquadramento desde Março/${anoInicio} (${infoCar}):\n` +
+      `• *Inflação acumulada (IPCA):* ${fmtPct((fatorIpcaTotal - 1) * 100)}\n` +
+      `• *Reajustes concedidos:* ${fmtPct((fatorReajTotal - 1) * 100)}\n` +
+      `• *Defasagem atual estimada:* -${fmtCentavos(perdaMensalHojeC)}/mês (${fmtPct(defasagemPct)})\n` +
+      `• *Perda econômica acumulada (12m + 13º + 1/3):* ${fmtCentavos(passivoTotalC)} (últimos 5 anos: ${fmtCentavos(passivoQuinquenalC)})\n` +
+      `• *Índice cheio de pauta p/ Março/2027 (IPCA + Resíduo):* ${fmtPct(indiceCheio2027)}\n\n` +
+      `⚖️ _Base legal: Art. 23, §§ 1º a 5º da Lei Estadual nº 3.226/2008 (Lei nº 5.721/2021) c/c Lei nº 8.125/2026._`;
+
+    $("db_textoShare").value = textoShare;
+    $("db_textoShare").style.display = "none";
+    $("db_btnToggle").textContent = "Ver / Editar Texto";
+
+    const msgWhats = `${textoShare}\n\n🔗 Simule também a sua defasagem no Servidômetro:\n${LINK_DATABASE}`;
+    $("db_btnWhats").href = `https://api.whatsapp.com/send?text=${encodeURIComponent(msgWhats)}`;
+
+    estadoDB = {
+      infoCar,
+      anoInicio,
+      defasagemPct: fmtPct(defasagemPct),
+      perdaMensal: fmtCentavos(perdaMensalHojeC),
+      passivoTotal: fmtCentavos(passivoTotalC),
+      passivoQuinq: fmtCentavos(passivoQuinquenalC),
+      totalPrat: fmtCentavos(totalPratC),
+      totalCorr: fmtCentavos(totalCorrC),
+      pauta2027: fmtPct(indiceCheio2027),
+      impacto2027: fmtCentavos(impactoPauta2027C),
+      temDefasagem,
+      linhasTabela,
+      itensLegais
+    };
+
+    $("db_resultado").style.display = "block";
+    $("db_resultado").scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  // Geração de PDF resiliente (compatível com WebView WhatsApp / Google Sites iframe)
+  const gerarPDF = (abrirNovaGuia) => {
+    if (!estadoDB) {
+      calcularDefasagem();
+      if (!estadoDB) return;
+    }
+    if (!window.jspdf || !window.jspdf.jsPDF) {
+      setAlerta("A biblioteca de PDF ainda está carregando ou bloqueada pela rede. Tente novamente em instantes.");
+      return;
+    }
+
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    const d = estadoDB;
+
+    doc.setFillColor(6, 26, 64);
+    doc.rect(0, 0, 210, 34, "F");
+    doc.setTextColor(255, 255, 255);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(12.5);
+    doc.text("SERVIDOMETRO - TERMOMETRO DA DATA-BASE (ART. 23, LEI 3.226/2008)", 14, 14);
+    doc.setFontSize(8.5);
+    doc.setTextColor(245, 190, 44);
+    doc.text(textoPDF(`${d.infoCar} | Serie: Marco/${d.anoInicio} a 2026`), 14, 22);
+    doc.setFont("helvetica", "normal");
+    doc.setTextColor(203, 213, 225);
+    doc.text(textoPDF(`Base: Lei 8.125/2026, Lei 5.721/2021 e IPCA/IBGE | Emitido em: ${fmtData.format(new Date())}`), 14, 28.5);
+
+    doc.setTextColor(30, 41, 59);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(10.5);
+    doc.text("1. Diagnostico Individual de Corrosao Inflacionaria", 14, 44);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(9.2);
+    doc.text(textoPDF(`Remuneracao Bruta Vigente (Lei 8.125/2026): ${d.totalPrat}`), 14, 51);
+    doc.text(textoPDF(`Remuneracao Corrigida pelo IPCA/IBGE: ${d.totalCorr}`), 14, 57);
+    doc.setFont("helvetica", "bold");
+    doc.setTextColor(d.temDefasagem ? 185 : 22, d.temDefasagem ? 28 : 101, d.temDefasagem ? 28 : 52);
+    doc.text(textoPDF(`Defasagem Mensal Atual: - ${d.perdaMensal} (${d.defasagemPct})`), 14, 64);
+    doc.text(textoPDF(`Perda Economica Acumulada (12m + 13o + 1/3): ${d.passivoTotal} | Ultimos 5 anos: ${d.passivoQuinq}`), 14, 70);
+    doc.setTextColor(6, 26, 64);
+    doc.text(textoPDF(`Indice Cheio de Pauta para Marco/2027 (IPCA + Residuo): ${d.pauta2027} (+ ${d.impacto2027}/mes)`), 14, 77);
+
+    let y = 88;
+    doc.setTextColor(30, 41, 59);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(10.5);
+    doc.text("2. Memoria Historica Ciclo a Ciclo (Taxa Real Composta)", 14, y);
+    y += 6;
+    doc.setFillColor(241, 245, 249);
+    doc.rect(14, y - 4, 182, 6, "F");
+    doc.setFontSize(8);
+    doc.text("Ciclo", 16, y);
+    doc.text("IPCA", 36, y);
+    doc.text("Reajuste", 54, y);
+    doc.text("Saldo Real", 74, y);
+    doc.text("Basico Prat.", 98, y);
+    doc.text("Basico Corr.", 130, y);
+    doc.text("Perda (13,33x)", 164, y);
+    y += 6;
+
+    doc.setFont("helvetica", "normal");
+    d.linhasTabela.forEach((l) => {
+      if (y > 265) { doc.addPage(); y = 20; }
+      const saldoStr = `${l.saldoReal >= 0 ? "+" : ""}${l.saldoReal.toFixed(2).replace(".", ",")}%`;
+      doc.text(`Mar/${l.ano}`, 16, y);
+      doc.text(`${l.ipca.toFixed(2).replace(".", ",")}%`, 36, y);
+      doc.text(`${l.reajuste.toFixed(2).replace(".", ",")}%`, 54, y);
+      doc.text(saldoStr, 74, y);
+      doc.text(textoPDF(fmtCentavos(l.basePratC)), 98, y);
+      doc.text(textoPDF(fmtCentavos(l.baseCorrC)), 130, y);
+      doc.text(textoPDF(fmtCentavos(l.perdaCicloC)), 164, y);
+      y += 5.5;
+    });
+
+    y += 5;
+    if (y > 235) { doc.addPage(); y = 20; }
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(10);
+    doc.text("3. Fundamentos Normativos e Salvaguardas (Art. 23 PCCS e STF)", 14, y);
+    y += 6;
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(8.2);
+    d.itensLegais.forEach((item) => {
+      const lin = doc.splitTextToSize(textoPDF(`- ${item}`), 182);
+      if (y + lin.length * 4.2 > 274) { doc.addPage(); y = 20; }
+      doc.text(lin, 14, y);
+      y += lin.length * 4.2 + 1.6;
+    });
+
+    const totalPags = doc.getNumberOfPages();
+    for (let p = 1; p <= totalPags; p++) {
+      doc.setPage(p);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(7.5);
+      doc.setTextColor(100, 116, 139);
+      doc.text("Projeto Servidometro - Plataforma educativa independente (Sem vinculo institucional com TJAM, CGJ ou AMAZONPREV).", 14, 283);
+      doc.text(`Carater informativo (Tema 19/STF - pauta legislativa Art. 23, par. 5o) | Pagina ${p} de ${totalPags}`, 14, 288);
+    }
+
+    const blob = doc.output("blob");
+    const url = URL.createObjectURL(blob);
+    if (abrirNovaGuia) {
+      window.open(url, "_blank", "noopener");
+    } else {
+      try {
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "Extrato_Defasagem_DataBase_Servidometro_TJAM.pdf";
+        a.target = "_blank";
+        a.rel = "noopener";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      } catch {
+        window.open(url, "_blank", "noopener");
+      }
+    }
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  };
+
+  // Inicialização e Eventos
+  popularClasses();
+  atualizarLabelVencimento();
+  syncPerfilFuncional();
+
+  $("db_carreira").addEventListener("change", atualizarLabelVencimento);
+  $("db_classe").addEventListener("change", atualizarLabelVencimento);
+  $("db_perfil").addEventListener("change", syncPerfilFuncional);
+  $("db_form").addEventListener("submit", calcularDefasagem);
+
+  $("db_btnLimpar").addEventListener("click", () => {
+    setAlerta("");
+    $("db_form").reset();
+    popularClasses();
+    syncPerfilFuncional();
+    atualizarLabelVencimento();
+    $("db_resultado").style.display = "none";
+    estadoDB = null;
+  });
+
+  $("db_btnToggle").addEventListener("click", () => {
+    const ta = $("db_textoShare");
+    const vis = ta.style.display === "block";
+    ta.style.display = vis ? "none" : "block";
+    $("db_btnToggle").textContent = vis ? "Ver / Editar Texto" : "Ocultar Texto";
+  });
+
+  $("db_btnCopiar").addEventListener("click", async () => {
+    const ta = $("db_textoShare");
+    const fb = $("db_msgCopiado");
+    let ok = false;
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(ta.value);
+        ok = true;
+      } catch {
+        ok = false;
+      }
+    }
+    if (!ok) {
+      const oculto = ta.style.display !== "block";
+      ta.style.display = "block";
+      ta.focus();
+      ta.select();
+      try { ok = document.execCommand("copy"); } catch { ok = false; }
+      if (oculto && ok) ta.style.display = "none";
+    }
+    fb.textContent = ok
+      ? "✓ Resumo copiado! Cole (Ctrl+V) no grupo da sua comarca ou no SEI."
+      : "Texto selecionado abaixo. Pressione Ctrl+C para copiar.";
+    fb.style.display = "block";
+    if (ok) setTimeout(() => { fb.style.display = "none"; }, 5500);
+  });
+
+  $("db_btnPdfTopo").addEventListener("click", () => gerarPDF(false));
+  $("db_btnPdfBase").addEventListener("click", () => gerarPDF(false));
+  $("db_btnPdfAba").addEventListener("click", () => gerarPDF(true));
+})();
+</script>
+
+<!-- GA4 Servidômetro: Termômetro da Data-Base (Tela Cheia + Iframe Cross-Domain + Parâmetros Anônimos LGPD) -->
+<script>
+  (function () {
+    var GA_ID = 'G-M0BZ2X91R9';
+    var emTelaCheia = false;
+    try { emTelaCheia = (window.self === window.top); } catch (e) { emTelaCheia = false; }
+
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    window.gtag = gtag;
+    gtag('js', new Date());
+
+    var gaCfg = { send_page_view: emTelaCheia };
+    if (window.location.protocol === 'https:') {
+      gaCfg.cookie_flags = 'SameSite=None;Secure';
+    }
+    gtag('config', GA_ID, gaCfg);
+
+    function enviarEvento(nome, params) {
+      try { gtag('event', nome, params || {}); } catch (e) {}
+    }
+
+    document.addEventListener('submit', function (e) {
+      if (!e.target || e.target.id !== 'db_form') return;
+      setTimeout(function () {
+        var res = document.getElementById('db_resultado');
+        var al = document.getElementById('db_alert');
+        var semErro = !al || al.style.display !== 'block';
+        if (res && res.style.display === 'block' && semErro) {
+          var car = document.getElementById('db_carreira');
+          var perf = document.getElementById('db_perfil');
+          var ini = document.getElementById('db_inicio');
+          enviarEvento('serv_db_simular', {
+            carreira: car ? car.value : 'indef',
+            perfil: perf ? perf.value : 'indef',
+            marco_inicio: ini ? ini.value : 'indef'
+          });
+        }
+      }, 60);
+    }, false);
+
+    var mapaCliques = {
+      'db_btnPdfTopo':    'serv_db_pdf',
+      'db_btnPdfBase':    'serv_db_pdf',
+      'db_btnPdfAba':     'serv_db_pdf',
+      'db_btnCopiar':     'serv_db_copiar',
+      'db_btnWhats':      'serv_db_whatsapp',
+      'db_btnCtaCentral': 'serv_db_cta_central'
+    };
+
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest('button, a');
+      if (el && el.id && mapaCliques[el.id]) {
+        enviarEvento(mapaCliques[el.id]);
+      }
+    });
+  })();
+</script>
+
+<!-- PORTÃO DE ACESSO ROTATIVO + CAPTAÇÃO SERVIDÔMETRO (LGPD) -->
+<script>
+(function () {
+  // === CONFIGURAÇÃO MENSAL (ALTERE APENAS ESTAS 3 LINHAS) ===
+  var CODIGO_VIGENTE = "TJAM-DEZ26";
+  var MES_VIGENTE = "Dezembro/2026";
+  var LINK_CONVITE_GRUPO = "https://chat.whatsapp.com/FOeSJMCV8E2CRctS3Lhfxs";
+  // ==========================================================
+
+  var CHAVE_STORAGE = "servidometro_codigo_ativo_v1";
+
+  function normalizar(str) {
+    return String(str || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+  }
+
+  function registrarEvento(nome) {
+    try {
+      if (typeof window.gtag === "function") {
+        window.gtag("event", nome);
+      }
+    } catch (e) {}
+  }
+
+  var codigoAlvo = normalizar(CODIGO_VIGENTE);
+  var jaLiberado = false;
+  try {
+    jaLiberado = (localStorage.getItem(CHAVE_STORAGE) === codigoAlvo);
+  } catch (e) {
+    jaLiberado = false;
+  }
+
+  if (jaLiberado) return;
+
+  var overlay = document.createElement("div");
+  overlay.id = "serv_gate_overlay";
+  overlay.className = "serv-gate-overlay";
+  overlay.setAttribute("role", "dialog");
+  overlay.setAttribute("aria-modal", "true");
+  overlay.setAttribute("aria-labelledby", "serv_gate_titulo");
+
+  overlay.innerHTML =
+    '<div class="serv-gate-card">' +
+      '<div class="serv-gate-head">' +
+        '<div class="serv-gate-badge">Acesso Exclusivo • ' + MES_VIGENTE + '</div>' +
+        '<h2 id="serv_gate_titulo">Comunidade Servidômetro TJAM</h2>' +
+        '<p>Simulador atualizado mensalmente pela Lei nº 8.125/2026 e disponibilizado aos participantes do grupo.</p>' +
+      '</div>' +
+      '<div class="serv-gate-body">' +
+        '<div class="serv-gate-block">' +
+          '<div class="serv-gate-block-title">Já faço parte do grupo no WhatsApp</div>' +
+          '<p class="serv-gate-hint">Digite o <strong>Código do Mês</strong> fixado na descrição do grupo para liberar o simulador imediatamente:</p>' +
+          '<form id="serv_gate_form" novalidate>' +
+            '<input type="text" id="serv_gate_input" class="serv-gate-input" placeholder="Digite o código (ex: TJAM-DEZ26)" autocomplete="off" />' +
+            '<button type="submit" class="serv-gate-btn-primary">Liberar Simulador Agora</button>' +
+          '</form>' +
+          '<div id="serv_gate_erro" class="serv-gate-error">Código inválido ou expirado. Confira o código vigente na descrição do grupo do WhatsApp.</div>' +
+        '</div>' +
+        '<div class="serv-gate-divider"><span>Ainda não participa?</span></div>' +
+        '<div class="serv-gate-cta-box">' +
+          '<div class="serv-gate-block-title">Recebeu este link de um colega?</div>' +
+          '<p class="serv-gate-hint" style="margin-bottom:0;">Entre na comunidade do Servidômetro para receber o <strong>código mensal atualizado</strong> e ter acesso a toda a Central (Progressão, Contracheque, Abono, Aposentadoria e PAD).</p>' +
+          '<a id="serv_gate_btnGrupo" class="serv-gate-btn-gold" href="' + LINK_CONVITE_GRUPO + '" target="_blank" rel="noopener noreferrer">Entrar no Grupo e Pegar o Código →</a>' +
+        '</div>' +
+      '</div>' +
+      '<div class="serv-gate-foot">Privacidade (LGPD): nenhum dado pessoal, salário ou defasagem é coletado.</div>' +
+    '</div>';
+
+  document.body.appendChild(overlay);
+  document.body.style.overflow = "hidden";
+  registrarEvento("serv_gate_exibido");
+
+  var form = document.getElementById("serv_gate_form");
+  var input = document.getElementById("serv_gate_input");
+  var erro = document.getElementById("serv_gate_erro");
+  var btnGrupo = document.getElementById("serv_gate_btnGrupo");
+
+  btnGrupo.addEventListener("click", function () {
+    registrarEvento("serv_gate_cta_grupo");
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (normalizar(input.value) === codigoAlvo) {
+      try { localStorage.setItem(CHAVE_STORAGE, codigoAlvo); } catch (err) {}
+      document.body.style.overflow = "";
+      overlay.remove();
+      registrarEvento("serv_gate_desbloqueio");
+    } else {
+      erro.style.display = "block";
+      input.focus();
+      input.select();
+    }
+  });
+})();
+</script>
+</body>
+</html>
