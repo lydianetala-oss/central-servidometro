@@ -498,7 +498,36 @@
       background: var(--slate-100);
       border-top: 1px solid var(--slate-200);
     }
+.prev-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-left: 5px solid var(--navy);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      font-size: 12.8px;
+      color: var(--slate-900);
+    }
 
+    .prev-box h4 {
+      margin: 0 0 8px;
+      color: var(--navy);
+      font-size: 13.8px;
+    }
+
+    .prev-box p {
+      margin: 0 0 10px;
+      color: var(--slate-700);
+    }
+
+    .prev-box ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .prev-box li {
+      margin-bottom: 6px;
+    }
     /* Portão de Acesso Rotativo + Captação Servidômetro (LGPD) */
     .serv-gate-overlay {
       position: fixed;
@@ -692,7 +721,7 @@
       <div class="logo-title">SERVIDÔMETRO</div>
       <div class="logo-subtitle">MONITORAMENTO DE DIREITOS, NORMAS, DEFESA FUNCIONAL E CARREIRA</div>
     </div>
-    <h1>Termômetro da Data-Base (1º de Março) e Defasagem Salarial — TJAM</h1>
+    <h1>Termômetro da Data-Base (1º de Março) e Defasagem Salarial</h1>
     <p>Art. 23, §§ 1º a 5º, Art. 31 e Art. 44 da Lei nº 3.226/2008 • Lei nº 5.721/2021 • Lei nº 8.125/2026 • Série IPCA/IBGE</p>
   </header>
 
@@ -717,7 +746,8 @@
       <div class="field">
         <label for="db_perfil">Situação Funcional</label>
         <select id="db_perfil">
-          <option value="ATIVO" selected>Servidor Ativo (Efetivo / Cargo em Extinção)</option>
+          <option value="ATIVO_POS03" selected>Servidor Ativo — Ingresso após 31/12/2003 (Regra da Média)</option>
+          <option value="ATIVO_PRE03">Servidor Ativo — Ingresso até 31/12/2003 (Integralidade/Paridade)</option>
           <option value="INATIVO_PARIDADE">Aposentado / Pensionista com Paridade (Art. 44 PCCS)</option>
         </select>
         <small>Inativos sem paridade (pós-2003) seguem o INPC (AMAZONPREV).</small>
@@ -790,6 +820,13 @@
       </label>
     </div>
 
+    <div class="checkbox-row">
+      <input type="checkbox" id="db_abonoPerm">
+      <label for="db_abonoPerm">
+        <strong>Recebo Abono de Permanência (LC nº 30/2001, art. 50, §§ 4º a 6º):</strong> reembolsa 100% dos 14% da AMAZONPREV na folha ativa (efeito neutro no desconto quando a data-base é paga, mas há perda no crédito do abono durante o atraso).
+      </label>
+    </div>
+
     <div class="btn-group">
       <button type="submit" class="btn btn-primary">Calcular Minha Defasagem Salarial</button>
       <button type="button" id="db_btnLimpar" class="btn btn-secondary">Restaurar Padrão</button>
@@ -843,11 +880,22 @@
         <h3>Horizonte Data-Base: 1º de Março de 2027</h3>
         <div class="val-row"><span>Reposição IPCA 2026/2027 (Est.):</span><strong id="db_pauta2027Inf">-</strong></div>
         <div class="val-row"><span>+ Resíduo Histórico Acumulado:</span><strong id="db_pauta2027Res">-</strong></div>
-        <div class="val-row"><span>Impacto Bruto Mensal (Básico+GAJ+GAQ):</span><strong id="db_pauta2027Ganho">-</strong></div>
-        <div class="val-row total"><span>Índice Cheio de Recomposição 2027:</span><span id="db_pauta2027Total">-</span></div>
+        <div class="val-row"><span>Índice Cheio de Recomposição 2027:</span><strong id="db_pauta2027Total">-</strong></div>
+        <div class="val-row"><span>Impacto Bruto (Básico+GAJ+GAQ):</span><span id="db_pauta2027Ganho">-</span></div>
+        <div class="val-row"><span id="db_lblRpps2027">Reflexo AMAZONPREV (14%):</span><span id="db_pauta2027Rpps">-</span></div>
+        <div class="val-row"><span>Acréscimo Isento nos Auxílios (§ 2º):</span><span id="db_pauta2027Aux">-</span></div>
+        <div class="val-row total"><span>Ganho Líquido Pós-14% (Pré-IRRF):</span><span id="db_pauta2027Liq">-</span></div>
+      </div>
+      <div class="val-row total"><span>Ganho Líquido Pós-14% (Pré-IRRF):</span><span id="db_pauta2027Liq">-</span></div>
       </div>
     </div>
 
+    <div id="db_prevBox" class="prev-box">
+<div id="db_prevBox" class="prev-box">
+      <h4 id="db_prevTitulo">Impacto Mensal em Cascata e Reflexo Previdenciário (14% AMAZONPREV)</h4>
+      <p id="db_prevResumo">-</p>
+      <ul id="db_prevLista"></ul>
+    </div>
     <div class="req-list">
       <h4>Fundamento Legal e Salvaguardas Jurídicas (Lei nº 3.226/2008, LC nº 30/2001 e STF)</h4>
       <ul id="db_listaLegal"></ul>
@@ -916,6 +964,8 @@
   const ROMANOS = Object.freeze(["I", "II", "III"]);
   const ALIQUOTA_GAJ = 0.20;
   const ALIQUOTA_RPPS = 0.14;
+  const TETO_RGPS_2026_C = 847555; // R$ 8.475,55 (Teto RGPS estimado 2026 — base inativos)
+const calc14 = (c) => Math.round((c * ALIQUOTA_RPPS) + Number.EPSILON);
   const AUX_ALIM_2026_C = 266010; // R$ 2.660,10 (Anexo IV — Lei nº 8.125/2026)
   const FATOR_ANUAL_COM_FERIAS = 13 + (1 / 3); // 12 meses + 13º + 1/3 constitucional
   const LINK_CENTRAL = "https://lydianetala-oss.github.io/central-servidometro/";
@@ -1028,14 +1078,18 @@
     const inativo = $("db_perfil").value === "INATIVO_PARIDADE";
     const chkAlim = $("db_incAlim");
     const selSaude = $("db_auxSaude");
+    const chkAbono = $("db_abonoPerm");
     if (inativo) {
       chkAlim.checked = false;
       chkAlim.disabled = true;
       selSaude.value = "0";
       selSaude.disabled = true;
+      chkAbono.checked = false;
+      chkAbono.disabled = true;
     } else {
       chkAlim.disabled = false;
       selSaude.disabled = false;
+      chkAbono.disabled = false;
     }
   };
 
@@ -1149,12 +1203,49 @@
     const perdaMensalHojeC = Math.max(0, totalCorrC - totalPratC);
 
     // Pauta cheia para 1º de Março de 2027 (IPCA projetado composto com resíduo histórico)
+    const isPre03 = perfil === "ATIVO_PRE03";
+    const temAbono = !isInativo && $("db_abonoPerm").checked;
+
+    // Pauta cheia para 1º de Março de 2027 (IPCA projetado composto com resíduo histórico)
     const indiceCheio2027 = (((1 + defasagemPct / 100) * (1 + proj2027 / 100)) - 1) * 100;
     const impactoPauta2027C = Math.round((remPermPratC * (indiceCheio2027 / 100)) + Number.EPSILON);
-    const rppsSobreImpactoC = Math.round((impactoPauta2027C * ALIQUOTA_RPPS) + Number.EPSILON);
+    const impactoAux2027C = auxPratC > 0 ? Math.round((auxPratC * (indiceCheio2027 / 100)) + Number.EPSILON) : 0;
+
+    // Cálculo exato do reflexo de 14% AMAZONPREV conforme o perfil consultado
+    let rppsSobreImpactoC = 0;
+    let rppsDescontoEfetivo2027C = 0;
+    let lblRpps2027 = "Desconto AMAZONPREV (14%):";
+    let valRpps2027Txt = "";
+
+    if (isInativo) {
+      const rppsAtualInatC = calc14(Math.max(0, remPermPratC - TETO_RGPS_2026_C));
+      const rppsNovoInatC = calc14(Math.max(0, (remPermPratC + impactoPauta2027C) - TETO_RGPS_2026_C));
+      rppsSobreImpactoC = Math.max(0, rppsNovoInatC - rppsAtualInatC);
+      rppsDescontoEfetivo2027C = rppsSobreImpactoC;
+      lblRpps2027 = "AMAZONPREV 14% (> Teto RGPS):";
+      valRpps2027Txt = rppsDescontoEfetivo2027C > 0
+        ? `- ${fmtCentavos(rppsDescontoEfetivo2027C)}/mês`
+        : "Isento (abaixo do teto RGPS)";
+    } else if (temAbono) {
+      rppsSobreImpactoC = calc14(impactoPauta2027C);
+      rppsDescontoEfetivo2027C = 0; // Abono reembolsa 100% dos 14%
+      lblRpps2027 = "AMAZONPREV 14% (c/ Abono):";
+      valRpps2027Txt = `R$ 0,00 líq. (reembolsa +${fmtCentavos(rppsSobreImpactoC)})`;
+    } else {
+      rppsSobreImpactoC = calc14(impactoPauta2027C);
+      rppsDescontoEfetivo2027C = rppsSobreImpactoC;
+      lblRpps2027 = "Desconto AMAZONPREV (14%):";
+      valRpps2027Txt = `- ${fmtCentavos(rppsDescontoEfetivo2027C)}/mês`;
+    }
+
+    const ganhoLiqPosRpps2027C = (impactoPauta2027C - rppsDescontoEfetivo2027C) + impactoAux2027C;
+    const perdaPermMensalHojeC = Math.max(0, remPermCorrC - remPermPratC);
+    const perdaAbonoHojeC = temAbono ? calc14(perdaPermMensalHojeC) : 0;
 
     const temDefasagem = defasagemPct > 0.1;
-    const perfilLbl = isInativo ? "Inativo c/ Paridade (Art. 44)" : "Servidor Ativo";
+    const perfilLbl = isInativo
+      ? "Inativo c/ Paridade (Art. 44)"
+      : (isPre03 ? "Ativo Pré-2003 (Integralidade)" : "Ativo Pós-2003 (Média)") + (temAbono ? " • c/ Abono" : "");
     const infoCar = `${TABELA_2026[carKey].nome} — Classe ${cl}, Nível ${ROMANOS[nv]} (${perfilLbl})`;
 
     const bannerEl = $("db_banner");
@@ -1199,8 +1290,62 @@
 
     $("db_pauta2027Inf").textContent = fmtPct(proj2027);
     $("db_pauta2027Res").textContent = fmtPct(defasagemPct);
-    $("db_pauta2027Ganho").textContent = `+ ${fmtCentavos(impactoPauta2027C)}/mês`;
     $("db_pauta2027Total").textContent = fmtPct(indiceCheio2027);
+    $("db_pauta2027Ganho").textContent = `+ ${fmtCentavos(impactoPauta2027C)}/mês`;
+    $("db_lblRpps2027").textContent = lblRpps2027;
+    $("db_pauta2027Rpps").textContent = valRpps2027Txt;
+    $("db_pauta2027Aux").textContent = impactoAux2027C > 0
+      ? `+ ${fmtCentavos(impactoAux2027C)}/mês (Isento)`
+      : (isInativo ? "Não aplicável (SV 55)" : "Não incluído");
+    $("db_pauta2027Liq").textContent = `+ ${fmtCentavos(ganhoLiqPosRpps2027C)}/mês`;
+
+    // Análise Dinâmica de Impacto em Cascata e 14% AMAZONPREV (Personalizada à Hipótese Consultada)
+    const gaqTxt = pctGaq > 0 ? ` + GAQ (${Math.round(pctGaq * 100)}%)` : "";
+    $("db_prevResumo").textContent =
+      `Diagnóstico para ${perfilLbl}: o atraso na data-base (Art. 23) gera compressão mensal imediata em cascata sobre Vencimento Básico + GAJ (20%)${gaqTxt} e reflete diretamente nos 14% da AMAZONPREV e no valor dos proventos.`;
+
+    const analisePrev = [
+      `1. Impacto Mensal em Cascata: cada ponto percentual não reposto na Tabela Anexa I reduz simultaneamente o Vencimento Básico, a GAJ (20%)${gaqTxt}, o 13º salário e o terço constitucional de férias (fator 13,33x ao ano). No cenário de 2027 (${fmtPct(indiceCheio2027)}), o acréscimo bruto sobre sua base permanente é de + ${fmtCentavos(impactoPauta2027C)}/mês.`
+    ];
+
+    if (isInativo) {
+      analisePrev.push(
+        `2. Reflexo dos 14% na Folha Inativa (Art. 44 PCCS c/c Art. 50 LC 30/01): seus proventos acompanham integralmente a data-base de 1º de março, porém a contribuição de 14% incide apenas sobre o que exceder o teto do RGPS (${fmtCentavos(TETO_RGPS_2026_C)}). Na projeção de 2027, o acréscimo de retenção previdenciária será de ${fmtCentavos(rppsDescontoEfetivo2027C)}/mês, resultando em + ${fmtCentavos(ganhoLiqPosRpps2027C)}/mês pós-14% (antes do IRRF).`
+      );
+      analisePrev.push(
+        "3. Auxílios Indenizatórios (Súmula Vinculante nº 55/STF): Auxílio-Alimentação e Auxílio-Saúde não se estendem a aposentados e pensionistas, razão pela qual foram automaticamente excluídos deste demonstrativo."
+      );
+    } else {
+      if (temAbono) {
+        analisePrev.push(
+          `2. Abono de Permanência Ativo (Art. 50, §§ 4º a 6º da LC nº 30/2001): como o abono reembolsa 100% dos 14% descontados, o efeito previdenciário líquido no pagamento da data-base é NEUTRO (você mantém os + ${fmtCentavos(impactoPauta2027C)}/mês brutos pré-IRRF na base permanente, elevando seu crédito de abono em + ${fmtCentavos(rppsSobreImpactoC)}/mês). Em contrapartida, enquanto a defasagem atual persiste, você deixa de receber cerca de ${fmtCentavos(perdaAbonoHojeC)}/mês extras de abono.`
+        );
+      } else {
+        analisePrev.push(
+          `2. No Bolso Hoje — Desconto de 14% AMAZONPREV (Quadro A + GAJ, Art. 50 da LC nº 30/2001): sobre a recomposição de + ${fmtCentavos(impactoPauta2027C)}/mês incide retenção de 14% (- ${fmtCentavos(rppsDescontoEfetivo2027C)}/mês, além do IRRF) — o mesmo ocorre em eventual pagamento retroativo fracionado (Art. 23, § 1º). O valor líquido estimado pós-14% (pré-IRRF) é de + ${fmtCentavos(ganhoLiqPosRpps2027C)}/mês.`
+        );
+      }
+
+      analisePrev.push(
+        auxPratC > 0
+          ? `3. Imunidade Total nos Auxílios (Art. 23, § 2º e Tema 163/STF): a reposição sobre seus auxílios selecionados (+ ${fmtCentavos(impactoAux2027C)}/mês em 2027) tem natureza indenizatória (Quadro C), é 100% isenta dos 14% da AMAZONPREV e de IRRF, entrando integralmente no seu líquido.`
+          : "3. Imunidade Total nos Auxílios (Art. 23, § 2º e Tema 163/STF): marque o Auxílio-Alimentação ou selecione sua faixa de Auxílio-Saúde acima para visualizar a parcela de reposição 100% isenta de 14% e de IRRF."
+      );
+
+      analisePrev.push(
+        isPre03
+          ? "4. Impacto na Aposentadoria Futura (Ingresso até 31/12/2003 — Integralidade/Paridade): cumprindo as regras de transição (EC 41/03, EC 47/05 ou Art. 20 EC 103/19), toda recomposição da Tabela Anexa I valoriza integral e perpetuamente o seu último vencimento contributivo e acompanha seus proventos na inatividade (Art. 44)."
+          : "4. Impacto na Aposentadoria Futura (Ingresso pós-2003 — Média Aritmética): cada mês pago com tabela defasada significa uma remuneração de contribuição menor vertida à AMAZONPREV naquele mês, o que rebaixa permanentemente a média histórica (100% desde 07/1994) usada no cálculo dos seus futuros proventos."
+      );
+    }
+
+    const fragPrev = document.createDocumentFragment();
+    analisePrev.forEach((txt) => {
+      const li = document.createElement("li");
+      li.textContent = txt;
+      fragPrev.appendChild(li);
+    });
+    $("db_prevLista").replaceChildren(fragPrev);
 
     // Fundamentos legais dinâmicos baseados no Caderno Consolidado PCCS + STF
     const itensLegais = [
@@ -1275,6 +1420,9 @@
       totalCorr: fmtCentavos(totalCorrC),
       pauta2027: fmtPct(indiceCheio2027),
       impacto2027: fmtCentavos(impactoPauta2027C),
+      ganhoLiq2027: fmtCentavos(ganhoLiqPosRpps2027C),
+      rpps2027Txt: valRpps2027Txt,
+      analisePrev,
       temDefasagem,
       linhasTabela,
       itensLegais
@@ -1326,6 +1474,9 @@
     doc.text(textoPDF(`Perda Economica Acumulada (12m + 13o + 1/3): ${d.passivoTotal} | Ultimos 5 anos: ${d.passivoQuinq}`), 14, 70);
     doc.setTextColor(6, 26, 64);
     doc.text(textoPDF(`Indice Cheio de Pauta para Marco/2027 (IPCA + Residuo): ${d.pauta2027} (+ ${d.impacto2027}/mes)`), 14, 77);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(8.8);
+    doc.text(textoPDF(`Reflexo AMAZONPREV 14%: ${d.rpps2027Txt} | Ganho Liquido Pos-14% (Pre-IRRF): + ${d.ganhoLiq2027}/mes`), 14, 82.5);
 
     let y = 88;
     doc.setTextColor(30, 41, 59);
@@ -1363,7 +1514,25 @@
     if (y > 235) { doc.addPage(); y = 20; }
     doc.setFont("helvetica", "bold");
     doc.setFontSize(10);
-    doc.text("3. Fundamentos Normativos e Salvaguardas (Art. 23 PCCS e STF)", 14, y);
+    doc.setTextColor(6, 26, 64);
+    doc.text("3. Impacto em Cascata e Reflexo Previdenciario (14% AMAZONPREV)", 14, y);
+    y += 6;
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(8.2);
+    doc.setTextColor(30, 41, 59);
+    d.analisePrev.forEach((item) => {
+      const lin = doc.splitTextToSize(textoPDF(`- ${item}`), 182);
+      if (y + lin.length * 4.2 > 274) { doc.addPage(); y = 20; }
+      doc.text(lin, 14, y);
+      y += lin.length * 4.2 + 1.6;
+    });
+
+    y += 5;
+    if (y > 235) { doc.addPage(); y = 20; }
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(10);
+    doc.setTextColor(6, 26, 64);
+    doc.text("4. Fundamentos Normativos e Salvaguardas (Art. 23 PCCS e STF)", 14, y);
     y += 6;
     doc.setFont("helvetica", "normal");
     doc.setFontSize(8.2);
