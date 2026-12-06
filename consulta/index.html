@@ -1,21 +1,1084 @@
-pedidoMinuta: "a) A imediata ADEQUAÇÃO DA BASE DE CÁLCULO da contribuição previdenciária de 14% (AMAZONPREV) na folha de pagamento, restringindo-a unicamente ao Vencimento Básico, à GAJ (20%) e às vantagens permanentes incorporáveis (GAQ), com exclusão definitiva de quaisquer parcelas comissionadas, funções gratificadas, plantões, terço de férias, produtividade ou auxílios indenizatórios (Tema 163/STF);\nb) O levantamento contábil das fichas financeiras dos últimos 05 (cinco) anos (Súmula 85/STJ) e a RESTITUIÇÃO ADMINISTRATIVA de todos os valores retidos indevidamente sobre parcelas não incorporáveis, devidamente atualizados pela taxa SELIC (Tema 810/STF)."
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projeto Servidômetro (TJAM) — Consulta Normativa, SMART-Tele e PlantãoJuris</title>
+  <style>
+    :root {
+      --navy: #0F294A;
+      --navy-dark: #08192E;
+      --navy-light: #1B3F6E;
+      --gold: #C9972B;
+      --gold-soft: #FBF5E6;
+      --bg: #F4F7FA;
+      --card: #FFFFFF;
+      --text: #1E293B;
+      --muted: #526075;
+      --border: #D8E1EB;
+      --green-bg: #E6F6EC;
+      --green-tx: #14532D;
+      --green-bd: #16A34A;
+      --amber-bg: #FEF6E0;
+      --amber-tx: #7C4A03;
+      --amber-bd: #D97706;
+      --red-bg: #FEECEC;
+      --red-tx: #7F1D1D;
+      --red-bd: #DC2626;
+      --shadow: 0 4px 18px rgba(15, 41, 74, 0.08);
+      --radius: 12px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, var(--navy-light) 100%);
+      color: #FFFFFF;
+      border-bottom: 4px solid var(--gold);
+      padding: 22px 18px 18px;
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-block { display: flex; align-items: center; gap: 14px; }
+    .brand-gauge {
+      flex-shrink: 0;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 10px;
+      padding: 7px 9px;
+    }
+    .brand-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #F3C969;
+      display: block;
+    }
+    .brand-title { margin: 2px 0; font-size: 21px; font-weight: 800; }
+    .brand-sub { margin: 0; font-size: 12.5px; color: #CBD5E1; }
+
+    .lgpd-pill {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(243,201,105,0.45);
+      color: #F8FAFC;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      max-width: 300px;
+    }
+    .lgpd-pill strong { color: #F3C969; }
+
+    .main-shell { max-width: 1080px; margin: 20px auto 36px; padding: 0 16px; }
+
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: #E5ECF3;
+      padding: 6px;
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+    }
+    @media (max-width: 700px) { .tabs-bar { grid-template-columns: 1fr; } }
+
+    .tab-trigger {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 11px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .tab-trigger:hover { background: rgba(255,255,255,0.65); color: var(--navy); }
+    .tab-trigger.active {
+      background: var(--card);
+      color: var(--navy);
+      border-color: var(--border);
+      box-shadow: 0 2px 8px rgba(15,41,74,0.08);
+    }
+    .t-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13.8px; font-weight: 800; }
+    .t-desc { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+    .tag-active {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 99px;
+      text-transform: uppercase;
+      background: var(--green-bg);
+      color: var(--green-tx);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.18s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .card-header h2 { margin: 0; font-size: 17px; color: var(--navy); font-weight: 800; }
+    .card-header p { margin: 3px 0 0; font-size: 12.8px; color: var(--muted); }
+
+    .section-label {
+      font-size: 11.8px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--navy);
+      background: #EDF2F7;
+      border-left: 4px solid var(--navy);
+      padding: 7px 11px;
+      border-radius: 6px;
+      margin: 16px 0 12px;
+    }
+    .section-label:first-of-type { margin-top: 0; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 13px; margin-bottom: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 13px; margin-bottom: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 12px; }
+
+    .field { display: flex; flex-direction: column; }
+    .field label { font-size: 12.3px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .field small { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .field input, .field select, .field textarea {
+      padding: 9px 11px;
+      border: 1px solid #C5D2E0;
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--text);
+      background: #FFFFFF;
+    }
+    .field select:disabled, .field input:disabled { background: #EEF2F6; color: var(--muted); }
+    .field textarea { min-height: 86px; resize: vertical; }
+
+    .alert-error {
+      display: none;
+      background: var(--red-bg);
+      color: var(--red-tx);
+      border-left: 4px solid var(--red-bd);
+      padding: 10px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 13.2px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--navy); color: #FFFFFF; flex: 1; min-width: 210px; }
+    .btn-primary:hover { background: var(--navy-light); }
+    .btn-gold { background: var(--gold); color: #FFFFFF; }
+    .btn-gold:hover { background: #B38420; }
+    .btn-green { background: #15803D; color: #FFFFFF; }
+    .btn-green:hover { background: #166534; }
+    .btn-outline { background: #FFFFFF; color: var(--navy); border: 1px solid #B8C7D9; }
+    .btn-outline:hover { background: #EDF2F7; }
+
+    .out-wrap { display: none; }
+    .nt-document {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--navy);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+    .nt-doc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--navy);
+      margin-bottom: 16px;
+    }
+    .nt-doc-kicker { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.9px; color: var(--gold); }
+    .nt-doc-title { margin: 3px 0; font-size: 18px; font-weight: 800; color: var(--navy); }
+    .nt-doc-meta { font-size: 12px; color: var(--muted); }
+
+    .semaforo-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      border-left: 6px solid transparent;
+    }
+    .sem-baixo { background: var(--green-bg); color: var(--green-tx); border-left-color: var(--green-bd); }
+    .sem-medio { background: var(--amber-bg); color: var(--amber-tx); border-left-color: var(--amber-bd); }
+    .sem-alto { background: var(--red-bg); color: var(--red-tx); border-left-color: var(--red-bd); }
+    .sem-title { font-size: 14px; font-weight: 800; display: block; }
+    .sem-desc { font-size: 12.5px; margin-top: 2px; display: block; }
+
+    .ident-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 12.5px;
+    }
+    .ident-item span { display: block; font-size: 10.5px; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+    .ident-item strong { color: var(--navy); font-size: 13px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .kpi-card span { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-card strong { display: block; font-size: 18px; font-weight: 800; color: var(--navy); margin-top: 3px; }
+    .kpi-card small { font-size: 11.5px; color: var(--muted); }
+
+    .layers-stack { display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+    .layer-card { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; background: #FFFFFF; }
+    .layer-card.l-1 { border-left: 4px solid #1D4ED8; }
+    .layer-card.l-2 { border-left: 4px solid var(--navy); }
+    .layer-card.l-3 { border-left: 4px solid var(--gold); }
+    .layer-card.l-4 { border-left: 4px solid #15803D; background: #F9FEFB; }
+    .layer-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: #EDF2F7;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+    .layer-card h3 { margin: 0 0 5px; font-size: 14px; color: var(--navy); }
+    .layer-card p { margin: 0; font-size: 13.2px; white-space: pre-line; }
+
+    .audit-warning {
+      margin-top: 9px;
+      padding: 9px 12px;
+      border-radius: 7px;
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      color: #92400E;
+      font-size: 12.4px;
+    }
+    .audit-warning.critical { background: #FEF2F2; border-color: #FECACA; color: #991B1B; font-weight: 600; }
+
+    .minuta-box { background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 10px; padding: 15px; }
+    .minuta-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 9px; }
+    .minuta-top h4 { margin: 0; font-size: 13.8px; color: var(--navy); }
+    .minuta-textarea {
+      width: 100%;
+      min-height: 270px;
+      padding: 12px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 12.3px;
+      line-height: 1.48;
+      background: #FFFFFF;
+      color: #0F172A;
+      resize: vertical;
+    }
+    .minuta-print-view {
+      display: none;
+      white-space: pre-wrap;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 11.5pt;
+      line-height: 1.55;
+      color: #000000;
+      border-top: 1px solid #CBD5E1;
+      padding-top: 12px;
+      margin-top: 8px;
+    }
+    .copy-feedback { display: none; font-size: 12.3px; font-weight: 700; color: #15803D; margin-top: 7px; }
+
+    .app-footer { text-align: center; font-size: 11.5px; color: var(--muted); padding: 18px 16px 30px; max-width: 1080px; margin: 0 auto; }
+
+    @media print {
+      *, *::before, *::after { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body { background: #FFFFFF !important; font-size: 11pt; }
+      .app-header, .tabs-bar, .no-print, .btn-row, .minuta-top button, .minuta-textarea, .copy-feedback, .app-footer { display: none !important; }
+      .tab-panel:not(.active) { display: none !important; }
+      .main-shell { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
+      .tab-panel.active .out-wrap { display: block !important; }
+      .nt-document { box-shadow: none !important; border: none !important; padding: 0 !important; }
+      .layer-card, .semaforo-banner, .ident-grid, .kpi-grid { break-inside: avoid; }
+      .minuta-box { background: #FFFFFF !important; border: none !important; padding: 0 !important; page-break-before: always; }
+      .minuta-print-view { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="brand-gauge" aria-hidden="true">
+          <svg width="60" height="38" viewBox="0 0 220 125" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 38 110 A 74 74 0 0 1 60 54" fill="none" stroke="#16A34A" stroke-width="15"/>
+            <path d="M 67 48 A 74 74 0 0 1 153 48" fill="none" stroke="#F5BE2C" stroke-width="15"/>
+            <path d="M 160 54 A 74 74 0 0 1 182 110" fill="none" stroke="#DC2626" stroke-width="15"/>
+            <polygon points="110,42 102,104 118,104" fill="#F5BE2C"/>
+            <circle cx="110" cy="105" r="13" fill="#F5BE2C"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-kicker">Projeto Servidômetro • Poder Judiciário do Amazonas</span>
+          <h1 class="brand-title">Central de Consulta Normativa, SMART-Tele e PlantãoJuris</h1>
+          <p class="brand-sub">STF & STJ • Lei nº 3.226/2008 (PCCS) • Lei nº 1.762/1986 • LC nº 30/2001 • Resoluções do TJAM</p>
+        </div>
+      </div>
+      <div class="lgpd-pill">
+        <strong>Privacidade Total (LGPD):</strong> Simulações e minutas geradas 100% localmente no seu navegador.
+      </div>
+    </div>
+  </header>
+
+  <main class="main-shell">
+    <nav class="tabs-bar" role="tablist" aria-label="Motores do Servidômetro">
+      <button type="button" class="tab-trigger active" role="tab" aria-selected="true" aria-controls="tab-consulta" id="btn-tab-consulta" data-tab="tab-consulta">
+        <span class="t-top"><span>1. Consulta Normativa</span><span class="tag-active">4 Eixos</span></span>
+        <span class="t-desc">Nota Técnica em 4 Camadas + Minuta SEI</span>
+      </button>
+      <button type="button" class="tab-trigger" role="tab" aria-selected="false" aria-controls="tab-tele" id="btn-tab-tele" data-tab="tab-tele">
+        <span class="t-top"><span>2. SMART-Tele</span><span class="tag-active">Res. 23/22</span></span>
+        <span class="t-desc">Metas, PCD (Res. 45/21) e Risco no Teletrabalho</span>
+      </button>
+      <button type="button" class="tab-trigger" role="tab" aria-selected="false" aria-controls="tab-plantao" id="btn-tab-plantao" data-tab="tab-plantao">
+        <span class="t-top"><span>3. PlantãoJuris</span><span class="tag-active">Res. 51/23</span></span>
+        <span class="t-desc">Auditoria de Escala, Folga 2x e Imunidade 14%</span>
+      </button>
+    </nav>
+
+    <!-- ===================================================================
+         ABA 1: CONSULTA NORMATIVA TEMÁTICA
+         =================================================================== -->
+    <section id="tab-consulta" class="tab-panel active" role="tabpanel" aria-labelledby="btn-tab-consulta">
+      <div class="card no-print">
+        <div class="card-header">
+          <div>
+            <h2>1. Simulador de Consulta Normativa por Temas (Motor em 4 Camadas)</h2>
+            <p>Cruze jurisprudência vinculante do STF/STJ, leis estaduais e resoluções do TJAM para emitir Nota Técnica pronta para o SEI/PJeCor.</p>
+          </div>
+          <button type="button" id="c1_btnExemplo" class="btn btn-outline">Preencher Exemplo</button>
+        </div>
+
+        <form id="c1_form" novalidate>
+          <div id="c1_alert" class="alert-error" role="alert"></div>
+
+          <div class="section-label">Passo 1 • Seleção em Cascata na Árvore Funcional (4 Eixos / 15 Nós)</div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="sel_eixo">Eixo Temático Estruturante *</label>
+              <select id="sel_eixo" required></select>
+            </div>
+            <div class="field">
+              <label for="sel_no">Nó Normativo Específico *</label>
+              <select id="sel_no" required></select>
+            </div>
+          </div>
+
+          <div class="section-label">Passo 2 • Dados do Servidor (Sincronizados com as Abas 2 e 3)</div>
+          <div class="grid-3">
+            <div class="field">
+              <label for="in_nome">Nome Completo *</label>
+              <input type="text" id="in_nome" data-sync="nome" placeholder="Ex.: Maria de Nazaré Souza" required>
+            </div>
+            <div class="field">
+              <label for="in_matricula">Matrícula Funcional *</label>
+              <input type="text" id="in_matricula" data-sync="mat" placeholder="Ex.: 004.812-5A" required>
+            </div>
+            <div class="field">
+              <label for="in_cargo">Cargo / Carreira (Lei nº 3.226/08) *</label>
+              <select id="in_cargo" required>
+                <option value="Auxiliar Judiciário (CNB — Nível Básico)">Auxiliar Judiciário (CNB — Nível Básico)</option>
+                <option value="Assistente Judiciário (CNM — Nível Médio)" selected>Assistente Judiciário (CNM — Nível Médio)</option>
+                <option value="Analista Judiciário (CNS — Nível Superior)">Analista Judiciário (CNS — Nível Superior)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="in_lotacao">Unidade de Lotação / Comarca *</label>
+              <input type="text" id="in_lotacao" data-sync="lot" placeholder="Ex.: 2ª Vara Cível de Manaus" required>
+            </div>
+            <div class="field">
+              <label for="in_processo">Processo SEI ou PJeCor (Opcional)</label>
+              <input type="text" id="in_processo" data-sync="proc" placeholder="Ex.: 2026.000014892-00">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="in_relato">Breve Relato / Situação Fática *</label>
+            <textarea id="in_relato" placeholder="Descreva objetivamente os fatos, datas, portarias ou descontos que fundamentam a consulta..." required></textarea>
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary">Gerar Nota Técnica Fundamentada</button>
+            <button type="button" id="c1_btnLimpar" class="btn btn-outline">Limpar Campos</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="c1_out" class="out-wrap" aria-live="polite">
+        <article class="nt-document">
+          <div class="nt-doc-head">
+            <div>
+              <span class="nt-doc-kicker">Projeto Servidômetro • Nota Técnica de Conformidade Normativa</span>
+              <h2 class="nt-doc-title" id="out_titulo">-</h2>
+              <div class="nt-doc-meta" id="out_submeta">-</div>
+            </div>
+            <div class="btn-row no-print" style="margin-top:0;">
+              <button type="button" id="c1_btnCopyTop" class="btn btn-green">Copiar Texto para o SEI</button>
+              <button type="button" class="btn btn-gold js-print">Imprimir / Salvar Nota Técnica em PDF</button>
+            </div>
+          </div>
+
+          <div id="out_semaforo" class="semaforo-banner sem-baixo">
+            <div>
+              <span class="sem-title" id="out_sem_titulo">-</span>
+              <span class="sem-desc" id="out_sem_desc">-</span>
+            </div>
+            <strong id="out_no_codigo" style="font-size:12px;">-</strong>
+          </div>
+
+          <div class="ident-grid">
+            <div class="ident-item"><span>Servidor(a)</span><strong id="out_id_nome">-</strong></div>
+            <div class="ident-item"><span>Matrícula</span><strong id="out_id_mat">-</strong></div>
+            <div class="ident-item"><span>Cargo / Carreira</span><strong id="out_id_cargo">-</strong></div>
+            <div class="ident-item"><span>Lotação</span><strong id="out_id_lot">-</strong></div>
+            <div class="ident-item"><span>Processo SEI / PJeCor</span><strong id="out_id_proc">-</strong></div>
+            <div class="ident-item"><span>Emissão</span><strong id="out_id_data">-</strong></div>
+          </div>
+
+          <div class="layers-stack">
+            <section class="layer-card l-1">
+              <span class="layer-badge">Camada 1 • Precedentes Vinculantes (STF & Súmulas do STJ)</span>
+              <h3 id="out_c1_ref">-</h3>
+              <p id="out_c1_txt">-</p>
+            </section>
+            <section class="layer-card l-2">
+              <span class="layer-badge">Camada 2 • Legislação Estadual Primária</span>
+              <h3 id="out_c2_ref">-</h3>
+              <p id="out_c2_txt">-</p>
+            </section>
+            <section class="layer-card l-3">
+              <span class="layer-badge">Camada 3 • Auditoria das Resoluções do TJAM</span>
+              <h3 id="out_c3_ref">-</h3>
+              <p id="out_c3_txt">-</p>
+              <div id="out_c3_alerta" class="audit-warning"></div>
+            </section>
+            <section class="layer-card l-4">
+              <span class="layer-badge">Síntese Fática & Destinatário</span>
+              <h3 id="out_dest">-</h3>
+              <p id="out_relato">-</p>
+            </section>
+          </div>
+
+          <div class="minuta-box">
+            <div class="minuta-top">
+              <h4>Camada 4 • Minuta Pronta para Juntada no SEI / PJeCor</h4>
+              <div class="no-print" style="display:flex; gap:8px;">
+                <button type="button" id="c1_btnCopyBase" class="btn btn-green">Copiar Texto para o SEI</button>
+                <button type="button" class="btn btn-outline js-print">Imprimir / PDF</button>
+              </div>
+            </div>
+            <textarea id="c1_ta" class="minuta-textarea" aria-label="Minuta SEI Consulta Normativa"></textarea>
+            <div id="c1_print" class="minuta-print-view"></div>
+            <div id="c1_copied" class="copy-feedback" role="status"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ABA 2: SMART-TELE (CONFORMIDADE E RISCO NO TELETRABALHO)
+         =================================================================== -->
+    <section id="tab-tele" class="tab-panel" role="tabpanel" aria-labelledby="btn-tab-tele">
+      <div class="card no-print">
+        <div class="card-header">
+          <div>
+            <h2>2. SMART-Tele — Calculadora de Conformidade e Risco no Teletrabalho</h2>
+            <p>Blinde sua folha e carreira apurando deduções proporcionais (SETIC / DVSIS), isenção de sobretaxa PCD (Res. 45/2021) e risco disciplinar (Res. 23/2022).</p>
+          </div>
+          <button type="button" id="t2_btnExemplo" class="btn btn-outline">Preencher Caso de Teste</button>
+        </div>
+
+        <form id="t2_form" novalidate>
+          <div id="t2_alert" class="alert-error" role="alert"></div>
+
+          <div class="section-label">1. Identificação Funcional (Opcional p/ Personalizar a Minuta SEI)</div>
+          <div class="grid-4">
+            <div class="field"><label for="t2_nome">Servidor(a)</label><input type="text" id="t2_nome" data-sync="nome" placeholder="Nome completo"></div>
+            <div class="field"><label for="t2_mat">Matrícula</label><input type="text" id="t2_mat" data-sync="mat" placeholder="Ex.: 004.812-5A"></div>
+            <div class="field"><label for="t2_lot">Unidade / Vara</label><input type="text" id="t2_lot" data-sync="lot" placeholder="Lotação atual"></div>
+            <div class="field"><label for="t2_proc">Processo SEI / Chamado SETIC</label><input type="text" id="t2_proc" data-sync="proc" placeholder="Ex.: Chamado #84920"></div>
+          </div>
+
+          <div class="section-label">2. Regime, Condição Especial (Res. CNJ 343/20) e Parâmetros da Meta</div>
+          <div class="grid-3">
+            <div class="field">
+              <label for="t2_regime">Regime de Teletrabalho *</label>
+              <select id="t2_regime">
+                <option value="Teletrabalho Integral" selected>Teletrabalho Integral</option>
+                <option value="Teletrabalho Híbrido / Parcial">Teletrabalho Híbrido / Parcial</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="t2_pcd">Condição Especial (Res. CNJ 343/20 e TJAM 45/21) *</label>
+              <select id="t2_pcd">
+                <option value="NAO" selected>Não (Teletrabalho Ordinário)</option>
+                <option value="SIM">Sim — PCD / Doença Grave / Cuidador Legal</option>
+              </select>
+              <small>Se "Sim", expurga automaticamente a sobretaxa de produtividade.</small>
+            </div>
+            <div class="field">
+              <label for="t2_sobretaxa">Sobretaxa Estipulada na Unidade (%)</label>
+              <select id="t2_sobretaxa">
+                <option value="0">0% (Meta informada já é a final)</option>
+                <option value="15">15% de acréscimo</option>
+                <option value="20">20% de acréscimo</option>
+                <option value="30" selected>30% de acréscimo (Teto ordinário)</option>
+              </select>
+              <small>Acréscimo sobre a média presencial (Res. 11/21 e 23/22).</small>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="field">
+              <label for="t2_metaBase">Média da Meta Mensal da Unidade (Atos) *</label>
+              <input type="number" id="t2_metaBase" min="1" step="1" value="200" required>
+              <small>Meta base mensal antes de sobretaxa e deduções.</small>
+            </div>
+            <div class="field">
+              <label for="t2_cumprido">Volume Efetivamente Cumprido no Mês (Atos) *</label>
+              <input type="number" id="t2_cumprido" min="0" step="1" value="175" required>
+              <small>Total de processos/tarefas computados no sistema.</small>
+            </div>
+            <div class="field">
+              <label for="t2_diasUteis">Dias Úteis Totais do Mês de Referência *</label>
+              <input type="number" id="t2_diasUteis" min="1" max="31" step="1" value="22" required>
+              <small>Base para abatimento proporcional diário.</small>
+            </div>
+          </div>
+
+          <div class="section-label">3. Ocorrências Técnicas / Saúde no Mês e Histórico de 12 Meses</div>
+          <div class="grid-4">
+            <div class="field">
+              <label for="t2_diasSetic">Dias c/ Indisponibilidade (SETIC)</label>
+              <input type="number" id="t2_diasSetic" min="0" max="31" step="0.5" value="3">
+              <small>PROJUDI, SAJ ou Solar BPM instáveis.</small>
+            </div>
+            <div class="field">
+              <label for="t2_diasDvsis">Dias de Afastamento Médico (DVSIS)</label>
+              <input type="number" id="t2_diasDvsis" min="0" max="31" step="0.5" value="2">
+              <small>Licenças/atestados homologados ou férias.</small>
+            </div>
+            <div class="field">
+              <label for="t2_histConsec">Meses Anteriores Seguidos c/ Déficit</label>
+              <input type="number" id="t2_histConsec" min="0" max="12" step="1" value="0">
+              <small>Imediatamente anteriores a este mês.</small>
+            </div>
+            <div class="field">
+              <label for="t2_histAltern">Total de Meses c/ Déficit nos Últimos 12m</label>
+              <input type="number" id="t2_histAltern" min="0" max="12" step="1" value="0">
+              <small>Consecutivos ou alternados em 12m.</small>
+            </div>
+          </div>
+
+          <div class="field" style="max-width: 340px;">
+            <label for="t2_salario">Remuneração Bruta Mensal p/ Estimativa de Risco de Glosa — R$ (Opcional)</label>
+            <input type="number" id="t2_salario" min="0" step="0.01" value="10500.00">
+            <small>Estima o valor salarial protegido contra desconto indevido.</small>
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary">Auditar Meta e Gerar Justificativa SEI</button>
+            <button type="button" id="t2_btnLimpar" class="btn btn-outline">Restaurar Padrão</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="t2_out" class="out-wrap" aria-live="polite">
+        <article class="nt-document">
+          <div class="nt-doc-head">
+            <div>
+              <span class="nt-doc-kicker">SMART-Tele • Diagnóstico de Conformidade e Blindagem Funcional</span>
+              <h2 class="nt-doc-title">Relatório Técnico de Apuração Proporcional de Meta (Res. TJAM nº 23/2022)</h2>
+              <div class="nt-doc-meta" id="t2_metaDoc">-</div>
+            </div>
+            <div class="btn-row no-print" style="margin-top:0;">
+              <button type="button" id="t2_btnCopyTop" class="btn btn-green">Copiar Justificativa SEI</button>
+              <button type="button" class="btn btn-gold js-print">Imprimir / Salvar em PDF</button>
+            </div>
+          </div>
+
+          <div id="t2_semaforo" class="semaforo-banner sem-baixo">
+            <div>
+              <span class="sem-title" id="t2_semTit">-</span>
+              <span class="sem-desc" id="t2_semDesc">-</span>
+            </div>
+            <strong id="t2_pctBadge" style="font-size:16px;">-</strong>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card"><span>Meta Bruta Aplicável</span><strong id="t2_kBruta">-</strong><small id="t2_kBrutaSub">-</small></div>
+            <div class="kpi-card"><span>Meta Líquida Exigível (Art. 21, § 5º)</span><strong id="t2_kLiquida">-</strong><small id="t2_kLiquidaSub">-</small></div>
+            <div class="kpi-card"><span>Volume Cumprido vs. Saldo</span><strong id="t2_kSaldo">-</strong><small id="t2_kSaldoSub">-</small></div>
+            <div class="kpi-card"><span>Impacto Financeiro / Glosa Evitada</span><strong id="t2_kGlosa">-</strong><small id="t2_kGlosaSub">-</small></div>
+          </div>
+
+          <div class="layers-stack">
+            <section class="layer-card l-3">
+              <span class="layer-badge">Enquadramento Regulamentar Apurado</span>
+              <h3>Resoluções TJAM nº 11/2021, nº 23/2022 (Arts. 21, § 5º, 22 e 24) e nº 45/2021 (CNJ nº 343/2020)</h3>
+              <p id="t2_parecerTxt">-</p>
+            </section>
+          </div>
+
+          <div class="minuta-box">
+            <div class="minuta-top">
+              <h4>Minuta Automática de Justificativa Funcional e Recálculo de Meta (SEI/TJAM)</h4>
+              <div class="no-print" style="display:flex; gap:8px;">
+                <button type="button" id="t2_btnCopyBase" class="btn btn-green">Copiar Texto para o SEI</button>
+                <button type="button" class="btn btn-outline js-print">Imprimir / PDF</button>
+              </div>
+            </div>
+            <textarea id="t2_ta" class="minuta-textarea" aria-label="Minuta SEI SMART-Tele"></textarea>
+            <div id="t2_print" class="minuta-print-view"></div>
+            <div id="t2_copied" class="copy-feedback" role="status"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ABA 3: PLANTÃOJURIS (ESCALAS, BANCO DE HORAS E RETRIBUIÇÃO)
+         =================================================================== -->
+    <section id="tab-plantao" class="tab-panel" role="tabpanel" aria-labelledby="btn-tab-plantao">
+      <div class="card no-print">
+        <div class="card-header">
+          <div>
+            <h2>3. PlantãoJuris — Auditoria de Escalas, Folgas em Dobro e Imunidade 14%</h2>
+            <p>Fiscalize os limites de proteção à saúde (Res. TJAM nº 51/2023), calcule folgas em dobro ou pecúnia e blinde seu contracheque pelo Tema 163/STF.</p>
+          </div>
+          <button type="button" id="p3_btnExemplo" class="btn btn-outline">Testar Alerta Oficial de Justiça</button>
+        </div>
+
+        <form id="p3_form" novalidate>
+          <div id="p3_alert" class="alert-error" role="alert"></div>
+
+          <div class="section-label">1. Identificação Funcional e Portaria da Escala (Opcional p/ Minuta SEI)</div>
+          <div class="grid-4">
+            <div class="field"><label for="p3_nome">Servidor(a)</label><input type="text" id="p3_nome" data-sync="nome" placeholder="Nome completo"></div>
+            <div class="field"><label for="p3_mat">Matrícula</label><input type="text" id="p3_mat" data-sync="mat" placeholder="Ex.: 004.812-5A"></div>
+            <div class="field"><label for="p3_lot">Comarca / Unidade</label><input type="text" id="p3_lot" data-sync="lot" placeholder="Ex.: Central de Mandados"></div>
+            <div class="field"><label for="p3_portaria">Portaria DJe / Processo SEI</label><input type="text" id="p3_portaria" data-sync="proc" placeholder="Ex.: Portaria nº 412/2026-PTJ"></div>
+          </div>
+
+          <div class="section-label">2. Parâmetros da Escala Cumprida e Opção de Retribuição</div>
+          <div class="grid-3">
+            <div class="field">
+              <label for="p3_cargo">1. Cargo / Especialidade *</label>
+              <select id="p3_cargo">
+                <option value="CNB">Auxiliar Judiciário (CNA / CNB)</option>
+                <option value="CNM" selected>Assistente Judiciário (CNM)</option>
+                <option value="CNS">Analista Judiciário (CNS)</option>
+                <option value="OJA">Oficial de Justiça Avaliador (Trava Art. 5º, V Res. 51/23)</option>
+                <option value="TI">Servidor Técnico de TI / Manutenção / Infraestrutura</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="p3_tipo">2. Tipo de Plantão Realizado *</label>
+              <select id="p3_tipo">
+                <option value="Plantão Judiciário de 1º Grau" selected>Plantão Judiciário de 1º Grau</option>
+                <option value="Plantão Judiciário de 2º Grau">Plantão Judiciário de 2º Grau</option>
+                <option value="Audiência de Custódia (Res. nº 06/2019 e nº 28/2021)">Audiência de Custódia (Res. 06/19 e 28/21)</option>
+                <option value="Plantão Administrativo (Compras, Infraestrutura ou TIC)">Plantão Administrativo (Compras, Infra ou TIC)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="p3_mod">3. Modalidade da Escala *</label>
+              <select id="p3_mod">
+                <option value="FDS" selected>Finais de Semana / Feriados / Pontos Facultativos (Integral)</option>
+                <option value="UTEIS">Dias Úteis (Noturno / Vespertino)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-4">
+            <div class="field">
+              <label for="p3_escalas">Nº de Plantões/Escalas no Mês *</label>
+              <input type="number" id="p3_escalas" min="1" max="15" step="1" value="1" required>
+              <small>Audita o limite mensal por servidor.</small>
+            </div>
+            <div class="field">
+              <label for="p3_dias">4. Volume de Dias Trabalhados no Mês *</label>
+              <input type="number" id="p3_dias" min="1" max="31" step="1" value="2" required>
+              <small>Total de dias efetivamente cumpridos.</small>
+            </div>
+            <div class="field">
+              <label for="p3_opcao">5. Opção de Retribuição *</label>
+              <select id="p3_opcao">
+                <option value="FOLGA" selected>Folga Compensatória em Dobro (Banco de Horas)</option>
+                <option value="PECUNIA">Indenização Pecuniária (Gratificação em Folha)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="p3_valCota">Valor Ref. por Escala/Cota — R$</label>
+              <input type="number" id="p3_valCota" min="0" step="0.01" value="1773.11">
+              <small>Ref. Anexo IV Lei nº 8.125/2026.</small>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary">Auditar Escala e Calcular Retribuição</button>
+            <button type="button" id="p3_btnLimpar" class="btn btn-outline">Restaurar Padrão</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="p3_out" class="out-wrap" aria-live="polite">
+        <article class="nt-document">
+          <div class="nt-doc-head">
+            <div>
+              <span class="nt-doc-kicker">PlantãoJuris • Parecer de Escala, Compensação e Blindagem Tributária</span>
+              <h2 class="nt-doc-title">Demonstrativo de Retribuição de Plantão e Auditoria da Resolução nº 51/2023</h2>
+              <div class="nt-doc-meta" id="p3_metaDoc">-</div>
+            </div>
+            <div class="btn-row no-print" style="margin-top:0;">
+              <button type="button" id="p3_btnCopyTop" class="btn btn-green">Copiar Requerimento SEI</button>
+              <button type="button" class="btn btn-gold js-print">Imprimir / Salvar em PDF</button>
+            </div>
+          </div>
+
+          <div id="p3_semaforo" class="semaforo-banner sem-baixo">
+            <div>
+              <span class="sem-title" id="p3_semTit">-</span>
+              <span class="sem-desc" id="p3_semDesc">-</span>
+            </div>
+            <strong id="p3_badgeDir" style="font-size:15px;">-</strong>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card"><span>Folgas Compensatórias (Em Dobro)</span><strong id="p3_kFolgas">-</strong><small id="p3_kFolgasSub">-</small></div>
+            <div class="kpi-card"><span>Indenização Pecuniária Estimada</span><strong id="p3_kPecunia">-</strong><small id="p3_kPecuniaSub">-</small></div>
+            <div class="kpi-card"><span>Economia Tema 163/STF (Imune 14%)</span><strong id="p3_kImune">-</strong><small>Vedado desconto p/ AMAZONPREV</small></div>
+            <div class="kpi-card"><span>Modalidade Selecionada p/ SEI</span><strong id="p3_kOpcao">-</strong><small id="p3_kOpcaoSub">-</small></div>
+          </div>
+
+          <div class="layers-stack">
+            <section class="layer-card l-1">
+              <span class="layer-badge">Alerta Obrigatório de Imunidade Previdenciária (Tema 163/STF)</span>
+              <h3>RE 593.068/SC (Tema 163/STF) • Art. 39, § 9º da CF/88 • Art. 50, § 2º da LC Estadual nº 30/2001</h3>
+              <p id="p3_imunidadeTxt">-</p>
+              <div id="p3_alertaEscala" class="audit-warning" style="display:none;"></div>
+            </section>
+          </div>
+
+          <div class="minuta-box">
+            <div class="minuta-top">
+              <h4>Minuta Padronizada SEI — Fruição de Folgas / Indenização Pecuniária (Art. 205 da Lei nº 1.762/86)</h4>
+              <div class="no-print" style="display:flex; gap:8px;">
+                <button type="button" id="p3_btnCopyBase" class="btn btn-green">Copiar Texto para o SEI</button>
+                <button type="button" class="btn btn-outline js-print">Imprimir / PDF</button>
+              </div>
+            </div>
+            <textarea id="p3_ta" class="minuta-textarea" aria-label="Minuta SEI PlantãoJuris"></textarea>
+            <div id="p3_print" class="minuta-print-view"></div>
+            <div id="p3_copied" class="copy-feedback" role="status"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <strong>© 2026 Projeto Servidômetro • Inteligência Legislativa, Transparência e Valorização da Carreira Judiciária</strong><br>
+    Ferramenta educativa independente voltada aos servidores do TJAM (sem vínculo institucional com o TJAM, CGJ/AM ou Fundação AMAZONPREV).
+  </footer>
+
+  <script>
+  (() => {
+    "use strict";
+
+    /* =======================================================================
+       BASE NORMATIVA COMPLETA — 4 EIXOS E TODOS OS 15 NÓS DO DOCUMENTO
+       ======================================================================= */
+    const BASE_NORMATIVA_TJAM = Object.freeze({
+      EIXO_1: {
+        id: "EIXO_1",
+        titulo: "Eixo 1 — Carreira, Provimento e Desenvolvimento",
+        nos: {
+          "1.1": {
+            codigo: "Nó 1.1",
+            titulo: "Estágio Probatório e Estabilidade Funcional",
+            semaforo: "MEDIO",
+            semaforoRotulo: "🟡 RISCO MÉDIO • ATENÇÃO AO TRIÊNIO DE 36 MESES E AVALIAÇÃO FORMAL",
+            semaforoResumo: "Vedada movimentação durante os 36 meses; findo o estágio com aprovação, garante-se estabilidade e progressão imediata de A-I para A-II.",
+            destinatario: "EXCELENTÍSSIMO(A) SENHOR(A) DESEMBARGADOR(A) PRESIDENTE DO TRIBUNAL DE JUSTIÇA DO ESTADO DO AMAZONAS (Via SEGEP e CPPF/TJAM)",
+            camada1_ref: "CF/88, art. 41 • Súmula 21/STF • MS 24.543/STF • Súmula 346/STJ",
+            camada1_txt: "A estabilidade adquire-se após 3 anos de efetivo exercício mediante avaliação obrigatória (CF, art. 41, § 4º). A exoneração por inaptidão exige contraditório (Súmula 21/STF), garantida recondução ao servidor já estável (MS 24.543/STF) e vedada contagem ficta de férias/licenças não gozadas (Súmula 346/STJ).",
+            camada2_ref: "Lei Estadual nº 3.226/2008 (Arts. 14, 16, §§ 1º a 6º, e 17, § 3º) • LC nº 30/2001 (Art. 12, § 2º)",
+            camada2_txt: "Fixa 36 meses de estágio probatório avaliado sob 10 critérios objetivos pela chefia e CPPF. Permite ocupar comissão/FG no órgão (art. 14), vedando progressão/promoção até o término do triênio, quando avança automaticamente para Classe A — Nível II (art. 17, § 3º).",
+            camada3_ref: "Resolução TJAM nº 39/2022 e Regulamentos da CPPF/TJAM",
+            camada3_txt: "Disciplina o ciclo avaliativo periódico e a homologação da estabilidade funcional.",
+            alertaCritico: false,
+            camada3_alerta: "Controle de Legalidade: Mora administrativa da SEGEP/CPPF na homologação final dos 36 meses não pode suprimir os efeitos financeiros retroativos (ex tunc) da passagem de A-I para A-II (art. 17, § 3º do PCCS).",
+            pedidoMinuta: "a) A declaração formal de estabilidade constitucional (CF, art. 41) e o enquadramento imediato na Classe A, Nível II, nos termos do art. 17, § 3º da Lei nº 3.226/2008, com efeitos financeiros retroativos (ex tunc) ao implemento dos 36 meses;\nb) O pagamento em folha suplementar das diferenças vencidas de Vencimento Básico e reflexo de 20% na GAJ."
+          },
+          "1.2": {
+            codigo: "Nó 1.2",
+            titulo: "Progressão Horizontal e Promoção Vertical na Carreira",
+            semaforo: "BAIXO",
+            semaforoRotulo: "🟢 RISCO BAIXO • DIREITO CONSOLIDADO (EFEITO EX TUNC NA PROGRESSÃO)",
+            semaforoResumo: "Progressão horizontal (18 meses) independe de vagas; promoção vertical (24 meses no Nível III) exige vaga, edital e cursos EJUD sem bis in idem.",
+            destinatario: "EXCELENTÍSSIMO(A) SENHOR(A) DESEMBARGADOR(A) PRESIDENTE DO TRIBUNAL DE JUSTIÇA DO ESTADO DO AMAZONAS (Via SEGEP e CPPF/TJAM)",
+            camada1_ref: "CF/88, art. 39, § 1º e art. 169, § 1º • Súmula Vinculante 43/STF • RE 598.099/MS (STF) • AC 1.033 AgR-QO/STF • Súmula 85/STJ",
+            camada1_txt: "Nenhum ato infralegal pode restringir direito outorgado em lei formal (AC 1.033 AgR-QO/STF). A aferição de merecimento exige critérios objetivos e motivados (RE 598.099/MS), aplicando-se às diferenças vencidas a prescrição quinquenal de trato sucessivo (Súmula 85/STJ).",
+            camada2_ref: "Lei Estadual nº 3.226/2008 (Arts. 17 a 21 e Art. 27) • Lei Estadual nº 1.762/1986 (Art. 20)",
+            camada2_txt: "A Progressão Horizontal ocorre a cada 18 meses dentro da mesma classe e INDEPENDE DE VAGAS (art. 18, I). A Promoção Vertical ocorre do Nível III para o Nível I da classe superior após 24 meses, condicionada a vagas, alternância antiguidade/merecimento e capacitação EJUD (vedado reuso de títulos da GAQ — art. 27).",
+            camada3_ref: "Resolução TJAM nº 39/2022 (Regulamento de Movimentação na Carreira)",
+            camada3_txt: "Regulamenta a aferição semestral de desempenho e validação de cursos credenciados pela EJUD/TJAM.",
+            alertaCritico: true,
+            camada3_alerta: "Vício de Excesso Regulamentar: Condicionar a vigência da Progressão Horizontal à disponibilidade de sistema eletrônico (ex.: art. 32 da Res. nº 39/2022) ou à data tardia da Portaria exorbita a Lei nº 3.226/2008. Implementados os 18 meses, o ato é meramente declaratório (efeito ex tunc).",
+            pedidoMinuta: "a) A homologação da movimentação funcional pleiteada nos termos dos arts. 17 a 20 da Lei nº 3.226/2008, afastando-se restrições operacionais infralegais;\nb) Tratando-se de progressão horizontal (art. 18, I), a retroação dos efeitos financeiros (ex tunc) à data exata do implemento dos 18 meses, com reflexos automáticos na GAJ (20%) e na GAQ."
+          },
+          "1.3": {
+            codigo: "Nó 1.3",
+            titulo: "Enquadramento Prévio de Referência e Cargos em Extinção",
+            semaforo: "MEDIO",
+            semaforoRotulo: "🟡 RISCO MÉDIO • GARANTIA DA TABELA I COM VEDAÇÃO DE TRANSPOSIÇÃO",
+            semaforoResumo: "Titulares de cargos efetivos em extinção/estatizados têm direito à mesma Tabela Anexa I (art. 31), vedada transposição para carreira superior sem concurso.",
+            destinatario: "EXCELENTÍSSIMO(A) SENHOR(A) DESEMBARGADOR(A) PRESIDENTE DO TRIBUNAL DE JUSTIÇA DO ESTADO DO AMAZONAS (Via SEGEP/CPPF)",
+            camada1_ref: "CF/88, art. 37, II e XV • Tema 1010/STF (ARE 1.099.096) • Súmula Vinculante 43/STF • Tema 139/STF (RE 597.362)",
+            camada1_txt: "Resguarda-se a paridade estipendial e previdenciária dos cargos efetivos em extinção e serventuários estatizados regulares (Tema 139/STF), declarando-se nula qualquer ascensão derivada entre carreiras de níveis distintos (SV 43 e Tema 1010/STF).",
+            camada2_ref: "Lei Estadual nº 3.226/2008 (Arts. 15, 31, 33, 34 e ressalva ao Art. 49) • LC nº 17/1997 (Arts. 420 a 420-F)",
+            camada2_txt: "Assegura aos ocupantes de cargos efetivos em extinção a mesma estrutura remuneratória da Tabela Anexa I e enquadramento correlato (arts. 31 e 33, § 1º), ressalvada a inconstitucionalidade material do art. 49.",
+            camada3_ref: "Resolução TJAM nº 39/2022 (Art. 31 — Enquadramento de Referência)",
+            camada3_txt: "Disciplina a correspondência de referências salariais dos servidores efetivos e do quadro suplementar.",
+            alertaCritico: false,
+            camada3_alerta: "Conformidade: A correção de referência salarial dentro da mesma carreira/nível originário respeita integralmente a SV 43/STF e corrige defasagens históricas.",
+            pedidoMinuta: "a) A revisão e correta aplicação do enquadramento prévio de referência salarial na Tabela Anexa I da Lei nº 3.226/2008 (arts. 15, 31 e 33, § 1º c/c art. 31 da Res. TJAM nº 39/2022);\nb) O pagamento das diferenças vencimentais respeitado o quinquênio legal (Súmula 85/STJ)."
+          }
+        }
+      },
+
+      EIXO_2: {
+        id: "EIXO_2",
+        titulo: "Eixo 2 — Regime de Trabalho, Escalas e Saúde Ocupacional",
+        nos: {
+          "2.1": {
+            codigo: "Nó 2.1",
+            titulo: "Teletrabalho Ordinário e Metas de Produtividade",
+            semaforo: "MEDIO",
+            semaforoRotulo: "🟡 RISCO MÉDIO • EXIGE ABATIMENTO DE FALHAS TÉCNICAS E AFASTAMENTOS",
+            semaforoResumo: "Meta cumprida equivale à jornada integral; panes certificadas na SETIC e licenças na DVSIS reduzem proporcionalmente a meta mensal.",
+            destinatario: "EXCELENTÍSSIMO(A) SENHOR(A) PRESIDENTE DA COMISSÃO DE GESTÃO DO TELETRABALHO / SEGEP — TJAM",
+            camada1_ref: "CF/88, art. 5º, II, LIV e LV; art. 37, caput e XV • ADI 2.120/STF",
+            camada1_txt: "A aferição de produtividade submete-se à razoabilidade e ao contraditório prévio, sendo ilícita qualquer glosa remuneratória quando o déficit decorrer de indisponibilidade tecnológica estatal ou licença legal.",
+            camada2_ref: "Lei Estadual nº 1.762/1986 (Arts. 65, 86 e 205) • Lei Estadual nº 3.226/2008 (Art. 35)",
+            camada2_txt: "Reconhece licenças médicas e afastamentos legais como efetivo exercício, vedando cobrança cumulativa de produção sobre dias legalmente abonados.",
+            camada3_ref: "Resoluções TJAM nº 11/2021, nº 23/2022 (Arts. 21, § 5º, 22 e 24), nº 30/2022 e nº 16/2023",
+            camada3_txt: "Determina redução proporcional da meta por indisponibilidade de sistemas (SETIC) ou afastamento médico (DVSIS) — art. 21, § 5º — e faculta compensação de déficit pontual no mês seguinte (art. 22, § 2º).",
+            alertaCritico: true,
+            camada3_alerta: "Risco Disciplinar: Déficit injustificado por 2 meses consecutivos ou 3 alternados em 12 meses enseja desligamento e abertura de PAD (art. 24 da Res. nº 23/2022). Utilize a Aba 2 (SMART-Tele) para cálculo exato.",
+            pedidoMinuta: "a) O abatimento proporcional da meta mensal pelos dias de indisponibilidade técnica (SETIC) e/ou licença legal (DVSIS), nos termos do art. 21, § 5º da Resolução TJAM nº 23/2022;\nb) O reconhecimento da frequência integral (art. 22) ou concessão de prazo de compensação no mês subsequente (§ 2º do art. 22), sem qualquer glosa salarial."
+          },
+          "2.2": {
+            codigo: "Nó 2.2",
+            titulo: "Condições Especiais de Trabalho para PCD ou Doença Grave",
+            semaforo: "BAIXO",
+            semaforoRotulo: "🟢 RISCO BAIXO • DIREITO À ADAPTAÇÃO RAZOÁVEL SEM SOBRETAXA DE META",
+            semaforoResumo: "Garante teletrabalho especial ou jornada adaptada a servidor PCD/doença grave (ou responsável legal) sem acréscimo percentual de produtividade.",
+            destinatario: "EXCELENTÍSSIMO(A) SENHOR(A) DESEMBARGADOR(A) PRESIDENTE DO TRIBUNAL DE JUSTIÇA DO ESTADO DO AMAZONAS (Via SEGEP e DVSIS)",
+            camada1_ref: "CF/88, art. 1º, III e art. 5º, § 3º (Convenção ONU sobre PCD) • ADI 2.649/STF • Súmula 377/STJ",
+            camada1_txt: "A adaptação razoável densifica a dignidade humana e a igualdade material (ADI 2.649/STF), vedando impor sobretaxa produtiva discriminatória a quem atua remotamente por imperativo de saúde.",
+            camada2_ref: "Lei Estadual nº 1.762/1986 (Art. 37-A e Arts. 65 a 70) • Lei Federal nº 13.146/2015",
+            camada2_txt: "Assegura proteção prioritária à saúde funcional e preservação integral da remuneração do cargo.",
+            camada3_ref: "Resolução CNJ nº 343/2020 • Resolução TJAM nº 45/2021",
+            camada3_txt: "Regulamenta a concessão de teletrabalho especial ou jornada reduzida sem incremento de meta e fora do teto numérico ordinário da unidade.",
+            alertaCritico: true,
+            camada3_alerta: "Vedação Estrita: É nula a cobrança da sobretaxa de 15% a 30% do teletrabalho comum ao servidor enquadrado na Resolução TJAM nº 45/2021.",
+            pedidoMinuta: "a) A concessão/manutenção de Condições Especiais de Trabalho com fulcro na Resolução CNJ nº 343/2020 e Resolução TJAM nº 45/2021;\nb) A expressa exclusão de qualquer acréscimo percentual (sobretaxa) sobre a meta ordinária presencial da unidade."
+          },
+          "2.3": {
+            codigo: "Nó 2.3",
+            titulo: "Plantão Judiciário, Folgas Compensatórias e Limites de Escala",
+            semaforo: "BAIXO",
+            semaforoRotulo: "🟢 RISCO BAIXO • DIREITO À FOLGA EM DOBRO OU PECÚNIA IMUNE AOS 14%",
+            semaforoResumo: "Plantões formais garantem compensação em dobro ou gratificação isenta de 14% (Tema 163/STF), vedado escalar Oficial de Justiça mais de 1 vez/mês.",
+            destinatario: "EXCELENTÍSSIMO(A) SENHOR(A) DESEMBARGADOR(A) PRESIDENTE / DIRETORIA DO FÓRUM / SEGEP — TJAM",
+            camada1_ref: "CF/88, art. 7º, XVI e art. 96, I • ADI 4.414/AL • ARE 721.001 AgR (Tema 639/STF) • Tema 163/STF",
+            camada1_txt: "O ordenamento proíbe o trabalho gratuito (ARE 721.001 AgR), assegurando retribuição pecuniária (imune aos 14% pelo Tema 163/STF) ou descanso compensatório.",
+            camada2_ref: "LC nº 17/1997 (Arts. 100 a 104 e 267, p. único) • Lei nº 1.762/1986 (Arts. 92 e 205)",
+            camada2_txt: "Estabelece a jornada de 30h semanais, o recesso forense (20/12 a 06/01) e a compensação obrigatória do serviço extraordinário.",
+            camada3_ref: "Resoluções TJAM nº 06/2019, nº 28/2021 e nº 51/2023 (Art. 5º, V)",
+            camada3_txt: "Fixam folga em dobro no banco de horas ou pagamento de gratificação de plantão e limitam Oficial de Justiça a no máximo 1 plantão por mês (art. 5º, V da Res. 51/2023).",
+            alertaCritico: true,
+            camada3_alerta: "Auditoria de Escala: Ultrapassado o limite de 1 plantão mensal para Oficial de Justiça (art. 5º, V da Res. 51/2023), cabe pedido imediato de readequação da escala na Aba 3 (PlantãoJuris).",
+            pedidoMinuta: "a) A averbação das folgas compensatórias em dobro no banco funcional (ou pagamento da gratificação de plantão isenta de 14% — Tema 163/STF), conforme Portaria no DJe e certidão anexa;\nb) O respeito aos limites protetivos mensais de escalação previstos na Resolução TJAM nº 51/2023 e no art. 205 da Lei nº 1.762/1986."
+          },
+          "2.4": {
+            codigo: "Nó 2.4",
+            titulo: "Jornada Diferenciada e Adicional de Insalubridade",
+            semaforo: "MEDIO",
+            semaforoRotulo: "🟡 RISCO MÉDIO • REQUER LAUDO PERICIAL (LTCAT) E BLINDAGEM DO TEMA 163",
+            semaforoResumo: "Exposição habitual a agentes nocivos gera adicional transitório isento de 14% previdenciários e tutela da Súmula Vinculante 33/STF.",
+            destinatario: "EXCELENTÍSSIMO(A) SENHOR(A) DESEMBARGADOR(A) PRESIDENTE DO TRIBUNAL DE JUSTIÇA DO ESTADO DO AMAZONAS (Via SEGEP e SESMT)",
+            camada1_ref: "CF/88, art. 7º, XXII e art. 40, § 4º-C • Súmula Vinculante 33/STF • Tema 163/STF",
+            camada1_txt: "Garante proteção contra agentes nocivos, aplicação das regras de aposentadoria especial (SV 33/STF) e imunidade previdenciária de 14% sobre o adicional de insalubridade (Tema 163/STF).",
+            camada2_ref: "Lei Estadual nº 1.762/1986 (Arts. 90 e 205) • LC nº 30/2001 (Art. 50, § 2º)",
+            camada2_txt: "Prevê gratificação pelo exercício em locais insalubres ou perigosos e jornada compatível com a legislação específica.",
+            camada3_ref: "Resolução TJAM nº 20/2019 • Resolução TJAM nº 32/2022",
+            camada3_txt: "Disciplinam a perícia técnica ambiental e os parâmetros de jornada diferenciada de categorias técnicas.",
+            alertaCritico: false,
+            camada3_alerta: "Verificação Preventiva: Confirme no contracheque a não incidência de 14% sobre a rubrica de insalubridade e solicite emissão periódica do PPP.",
+            pedidoMinuta: "a) A realização/homologação de laudo técnico ambiental para implantação do adicional de insalubridade e/ou regime de jornada diferenciada (art. 90 da Lei nº 1.762/1986 e Resoluções TJAM nº 20/2019 e nº 32/2022);\nb) A abstenção de desconto previdenciário de 14% sobre o referido adicional transitório (Tema 163/STF) e expedição do PPP."
+          }
+        }
+      },
+
+      EIXO_3: {
+        id: "EIXO_3",
+        titulo: "Eixo 3 — Remuneração, Vantagens e Imunidades Fiscais/Previdenciárias",
+        nos: {
+          "3.1": {
+            codigo: "Nó 3.1",
+            titulo: "Vencimento Básico, GAJ (20%) e Gratificação de Qualificação (GAQ: 10%, 15% e 20%)",
+            semaforo: "BAIXO",
+            semaforoRotulo: "🟢 RISCO BAIXO • VERBAS PERMANENTES INCORPORÁVEIS À APOSENTADORIA",
+            semaforoResumo: "Vencimento Básico + GAJ (20%) + GAQ (10% Pós, 15% Mestrado, 20% Doutorado) compõem o núcleo efetivo permanente (Quadro A).",
+            destinatario: "EXCELENTÍSSIMO(A) SENHOR(A) DESEMBARGADOR(A) PRESIDENTE DO TRIBUNAL DE JUSTIÇA DO ESTADO DO AMAZONAS (Via SEGEP e EJUD)",
+            camada1_ref: "CF/88, art. 37, XV e art. 40, § 3º • Súmula 359/STF • Tema 139/STF",
+            camada1_txt: "Parcelas permanentes inerentes ao cargo efetivo integram integralmente os proventos com paridade/integralidade (Tema 139/STF) e o cálculo da média contributiva.",
+            camada2_ref: "Lei Estadual nº 3.226/2008 (Arts. 24, 26, § 1º, 27, 32, I e 44) • LC nº 30/2001 (Art. 50, § 1º)",
+            camada2_txt: "Assegura GAJ de 20% sobre o básico e GAQ por títulos correlatos (10%, 15% ou 20%), vedada cumulação de títulos de mesmo fato gerador (art. 27).",
+            camada3_ref: "Normativos Internos de Averbação de Qualificação (EJUD/SEGEP)",
+            camada3_txt: "Disciplinam a validação de correlação temática e implantação definitiva em folha.",
+            alertaCritico: false,
+            camada3_alerta: "Regra de Ouro: Averbe o título da GAQ antes do ato de aposentadoria e jamais reutilize o mesmo certificado para Promoção Vertical ou TAC (art. 27).",
+            pedidoMinuta: "a) A validação do diploma correlato anexo e implantação definitiva da Gratificação Adicional de Qualificação (GAQ — art. 32, I da Lei nº 3.226/2008) sobre o vencimento básico;\nb) A averbação da rubrica na base permanente incorporável (art. 50, § 1º da LC nº 30/2001), declarada a ausência de bis in idem."
+          },
+          "3.2": {
+            codigo: "Nó 3.2",
+            titulo: "Opção Remuneratória de Cargos em Comissão e Funções Gratificadas",
+            semaforo: "BAIXO",
+            semaforoRotulo: "🟢 RISCO BAIXO • DIREITO DE OPÇÃO (65% DAS-I / 55% DAS-II, III E DAI)",
+            semaforoResumo: "Faculta optar pelo cargo efetivo + percentual legal da comissão, vedado desconto de 14% sobre a parcela comissionada (Tema 163/STF).",
+            destinatario: "EXCELENTÍSSIMO(A) SENHOR(A) DESEMBARGADOR(A) PRESIDENTE DO TRIBUNAL DE JUSTIÇA DO ESTADO DO AMAZONAS (Via SEGEP/TJAM)",
+            camada1_ref: "CF/88, art. 37, V e XI; art. 39, § 9º • Tema 1010/STF • Súmula Vinculante 13/STF • Tema 163/STF",
+            camada1_txt: "Legítima a opção híbrida do servidor efetivo nomeado para chefia/assessoramento, respeitado o teto constitucional e a imunidade de 14% sobre a comissão (Tema 163/STF).",
+            camada2_ref: "Lei Estadual nº 3.226/2008 (Arts. 8º, 25 e 29 c/c Leis nº 4.614/18, 6.610/23, 6.897/24 e 8.125/26) • Lei nº 1.762/1986 (Art. 51)",
+            camada2_txt: "Permite optar pela remuneração efetiva acrescida de 65% (PJ-DAS I) ou 55% (PJ-DAS II, III e PJ-DAI), além de substituição remunerada formalizada por Portaria no DJe.",
+            camada3_ref: "Resolução TJAM nº 22/2022 e Anexos II e III do PCCS",
+            camada3_txt: "Regulamenta a formalização do Termo de Opção no SEI e as cotas mínimas de servidores efetivos.",
+            alertaCritico: false,
+            camada3_alerta: "Auditoria em Folha: Exija Portaria no DJe antes de assumir substituição e verifique se os 14% da AMAZONPREV incidiram apenas sobre o cargo efetivo.",
+            pedidoMinuta: "a) A implantação da opção remuneratória pelo vencimento efetivo acrescido do percentual legal da comissão (art. 29 da Lei nº 3.226/2008 e Resolução TJAM nº 22/2022);\nb) A não incidência da alíquota previdenciária de 14% sobre a parcela comissionada/FG (Tema 163/STF)."
+          },
+          "3.3": {
+            codigo: "Nó 3.3",
+            titulo: "Imunidade de Contribuição Previdenciária de 14% sobre Parcelas Transitórias e Indenizatórias",
+            semaforo: "ALTO",
+            semaforoRotulo: "🔴 RISCO ALTO • RETENÇÃO INCONSTITUCIONAL PASSÍVEL DE RESTITUIÇÃO (5 ANOS)",
+            semaforoResumo: "É nula a cobrança de 14% sobre comissão, FG, produtividade (35%), plantão, 1/3 de férias, GAE ou auxílios (Tema 163/STF).",
+            destinatario: "EXCELENTÍSSIMO(A) SENHOR(A) DESEMBARGADOR(A) PRESIDENTE DO TRIBUNAL DE JUSTIÇA DO ESTADO DO AMAZONAS (Via SEGEP/TJAM)",
+            camada1_ref: "CF/88, art. 39, § 9º e art. 40 • Tema 163/STF (RE 593.068/SC) • Súmula Vinculante 55/STF • Tema 810/STF • Súmula 85/STJ",
+            camada1_txt: "Não incide contribuição previdenciária sobre verba não incorporável aos proventos (Tema 163/STF), cabendo restituição dos últimos 5 anos corrigida pela SELIC.",
+            camada2_ref: "LC Estadual nº 30/2001 (Art. 50, §§ 1º e 2º) • Lei Estadual nº 3.226/2008 (Arts. 25, 26 e 32)",
+            camada2_txt: "Circunscreve os 14% ao Vencimento Básico, GAJ (20%) e GAQ, blindando todas as rubricas transitórias e indenizatórias.",
+            camada3_ref: "Parametrização da Folha de Pagamento (SEGEP/TJAM)",
+            camada3_txt: "Rotinas de incidência previdenciária mensal sobre fichas financeiras ativas.",
+            alertaCritico: true,
+            camada3_alerta: "Providência Imediata: Havendo desconto acima de 14% sobre (Básico + GAJ + GAQ), protocole o requerimento abaixo para cessar a retenção e recuperar os últimos 60 meses.",
+            pedidoMinuta: "a) A imediata cessação da incidência de 14% (AMAZONPREV) sobre quaisquer parcelas transitórias, comissionadas ou indenizatórias, restringindo a base ao Vencimento Básico, GAJ e GAQ (Tema 163/STF);\nb) A restituição administrativa dos valores retidos indevidamente nos últimos 05 anos (Súmula 85/STJ), corrigidos pela SELIC."
           },
           "3.4": {
             codigo: "Nó 3.4",
-            titulo: "Data-Base Anual de Vencimentos (1º de Março) e Passivos Retroativos",
+            titulo: "Data-Base de Vencimentos (1º de Março) e Passivos Retroativos",
             semaforo: "BAIXO",
-            semaforoRotulo: "🟢 RISCO BAIXO • DIREITO À REPOSIÇÃO ANUAL E PRESERVAÇÃO DO PASSIVO",
-            semaforoResumo: "Data-base fixada em 1º de março (art. 23); eventual parcelamento orçamentário obriga o ato a declarar o impacto total e resguardar o retroativo residual.",
-            destinatario: "EXCELENTÍSSIMO(A) SENHOR(A) DESEMBARGADOR(A) PRESIDENTE DO TRIBUNAL DE JUSTIÇA DO ESTADO DO AMAZONAS (Via Secretaria de Gestão de Pessoas — SEGEP/TJAM)",
-            camada1_ref: "CF/88, art. 37, X e XV; art. 96, II, 'b'; art. 169 • Súmula Vinculante 37/STF • Tema 139/STF • Súmula 85/STJ",
-            camada1_txt: "A revisão geral anual observa a iniciativa privativa do Tribunal de Justiça (CF/88, art. 96, II, 'b') e os limites da Lei de Responsabilidade Fiscal, vedado aumento judicial por isonomia (SV 37/STF). Uma vez editada a lei revisional ou reconhecido passivo de implementação parcelada, o direito às diferenças retroativas incorpora-se ao patrimônio jurídico dos ativos e dos inativos com paridade plena (art. 7º da EC 41/2003 e Súmula 85/STJ).",
-            camada2_ref: "Lei Estadual nº 3.226/2008 (Art. 23, caput e §§ 1º a 5º — Lei nº 5.721/2021 — e Art. 44) • Lei Estadual nº 8.125/2026",
-            camada2_txt: "Fixa o dia 1º de março de cada ano como data-base para recomposição inflacionária dos cargos efetivos, estendendo-se aos cargos em comissão, funções gratificadas, plantões e auxílios (§ 2º), bem como aos Secretários/Subsecretários efetivos optantes pela Tabela IV (§ 4º) e aos inativos paritários (art. 44). Em caso de fracionamento por restrição orçamentária, fica expressamente assegurado o pagamento do retroativo quando do saneamento financeiro (§§ 1º e 3º).",
-            camada3_ref: "Resolução TJAM nº 36/2021 e Atos de Execução Orçamentária da Folha (SEGEP/SECOF)",
-            camada3_txt: "Disciplinam a apuração técnica das perdas inflacionárias acumuladas nos últimos 12 meses (encaminhamento até novembro — art. 23, § 5º) e o cronograma de liquidação de resíduos retroativos da data-base.",
+            semaforoRotulo: "🟢 RISCO BAIXO • DIREITO À REPOSIÇÃO INFLACIONÁRIA E RETROATIVOS",
+            semaforoResumo: "Data-base anual em 1º de março (art. 23), resguardado o crédito retroativo residual em caso de implementação fracionada.",
+            destinatario: "EXCELENTÍSSIMO(A) SENHOR(A) DESEMBARGADOR(A) PRESIDENTE DO TRIBUNAL DE JUSTIÇA DO ESTADO DO AMAZONAS (Via SEGEP/TJAM)",
+            camada1_ref: "CF/88, art. 37, X e XV; art. 96, II, 'b' • Súmula Vinculante 37/STF • Tema 139/STF • Súmula 85/STJ",
+            camada1_txt: "Reconhecido por lei local o reajuste ou passivo parcelado da data-base, as diferenças integram o patrimônio funcional dos ativos e inativos paritários.",
+            camada2_ref: "Lei Estadual nº 3.226/2008 (Art. 23, §§ 1º a 5º — Lei nº 5.721/2021 — e Art. 44) • Lei nº 8.125/2026",
+            camada2_txt: "Fixa 1º de março como data-base extensiva a efetivos, comissionados, FGs, plantões, auxílios e inativos com paridade, assegurando pagamento de retroativos (§§ 1º e 3º).",
+            camada3_ref: "Resolução TJAM nº 36/2021 e Atos Financeiros da Folha",
+            camada3_txt: "Disciplina a apuração inflacionária anual e liquidação de passivos retroativos.",
             alertaCritico: false,
-            camada3_alerta: "Auditoria de Reflexos e Paridade: Confira se o índice da data-base incidiu simultaneamente sobre o Vencimento Básico, a GAJ (20%), a GAQ averbada e os auxílios indenizatórios (art. 23, § 2º). Para aposentados com paridade (EC 41/03 e EC 47/05), o reajuste deve ser implantado pela AMAZONPREV na mesma data e proporção (art. 44 do PCCS).",
-            pedidoMinuta: "a) A apuração contábil individualizada e a quitação das diferenças retroativas decorrentes da data-base anual de 1º de março (art. 23, §§ 1º a 3º da Lei Estadual nº 3.226/2008 e Resolução TJAM nº 36/2021), com todos os reflexos legais sobre GAJ (20%), GAQ, 13º salário e terço constitucional de férias;\nb) O fornecimento da memória analítica de cálculo do passivo apurado e do eventual saldo residual devido, respeitada a atualização monetária legal."
+            camada3_alerta: "Conferência: Verifique o reflexo automático do índice sobre GAJ (20%), GAQ e proventos paritários na AMAZONPREV (art. 44 do PCCS).",
+            pedidoMinuta: "a) A apuração individualizada e o pagamento dos valores retroativos residuais relativos à data-base de 1º de março (art. 23, §§ 1º e 3º da Lei nº 3.226/2008 e Resolução TJAM nº 36/2021), com reflexos em GAJ, GAQ, férias e 13º salário;\nb) A disponibilização da memória contábil detalhada."
           }
         }
       },
@@ -26,331 +1089,560 @@ pedidoMinuta: "a) A imediata ADEQUAÇÃO DA BASE DE CÁLCULO da contribuição p
         nos: {
           "4.1": {
             codigo: "Nó 4.1",
-            titulo: "Investigação Preliminar, Sindicância e Garantias do Devido Processo (PJeCor)",
+            titulo: "Investigação Preliminar e Sindicância (Garantias no PJeCor)",
             semaforo: "ALTO",
-            semaforoRotulo: "🔴 RISCO ALTO • GARANTIAS INALIENÁVEIS DE AMPLA DEFESA E CONTRADITÓRIO",
-            semaforoResumo: "Banida a 'verdade sabida' e o corte salarial cautelar; prazos correm em dias úteis após ciência no PJeCor, com interrogatório obrigatoriamente ao final.",
-            destinatario: "EXCELENTÍSSIMO(A) SENHOR(A) DESEMBARGADOR(A) CORREGEDOR(A)-GERAL DE JUSTIÇA / PRESIDENTE DA COMISSÃO PROCESSANTE — PJECOR/TJAM",
-            camada1_ref: "CF/88, art. 5º, LIV, LV e LVII • Súmula Vinculante 14/STF • HC 127.900/STF • ADI 2.120/STF • MS 28.306/STF • Súmulas 591, 592, 611, 635 e 641 do STJ",
-            camada1_txt: "Nenhuma sanção disciplinar pode ser aplicada sem contraditório prévio (não recepção da 'verdade sabida' — ADI 2.120/STF) nem se admite redução cautelar de vencimentos antes do trânsito em julgado. Embora a portaria inaugural prescinda de descrição minuciosa (Súmula 641/STJ) e denúncia anônima exija investigação prévia motivada (Súmula 611/STJ), é direito líquido e certo da defesa o acesso integral aos autos/provas (SV 14/STF) e a realização do interrogatório como último ato da instrução (HC 127.900/STF). Escoado o prazo legal de conclusão, a prescrição volta a fluir por inteiro (MS 28.306/STF e Súmula 635/STJ).",
-            camada2_ref: "Lei Estadual nº 1.762/1986 (Arts. 164, 168, 169 e 181; arts. 160, 170 e 172 não recepcionados) • Lei Estadual nº 2.794/2003 (Arts. 26, 38 e 61, § 2º) • LC nº 17/1997 (Art. 84, parágrafo único)",
-            camada2_txt: "Fixa os prazos prescricionais de 2 meses (repreensão), 2 anos (suspensão) e 5 anos (demissão), exige comissão composta por servidores efetivos estáveis para o PAD e garante Recurso Ordinário com efeito suspensivo ao Tribunal Pleno em 15 dias úteis contra decisões monocráticas da Corregedoria (art. 84, parágrafo único da LODJ).",
-            camada3_ref: "Resolução TJAM nº 24/2026 (Arts. 10, 13, 19, 24, 37, § 3º, 41 e 61) • Resolução Conjunta CNJ/CNMP nº 13/2025",
-            camada3_txt: "Regulamenta a citação pessoal via PJeCor (ciência tácita em 10 dias corridos), a contagem dos prazos defensivos exclusivamente em dias úteis (10 dias úteis para Defesa Prévia, prorrogáveis), a gravação audiovisual oficial e o direito autônomo de gravação própria pela defesa mediante prévia comunicação.",
+            semaforoRotulo: "🔴 RISCO ALTO • CONTRADITÓRIO PRÉVIO, ACESSO INTEGRAL E PRESCRIÇÃO",
+            semaforoResumo: "Vedada punição sumária ou corte salarial cautelar; prazos em dias úteis, acesso amplo aos autos (SV 14) e interrogatório ao final.",
+            destinatario: "EXCELENTÍSSIMO(A) SENHOR(A) DESEMBARGADOR(A) CORREGEDOR(A)-GERAL DE JUSTIÇA / COMISSÃO PROCESSANTE — PJECOR",
+            camada1_ref: "CF/88, art. 5º, LIV e LV • Súmula Vinculante 14/STF • HC 127.900/STF • ADI 2.120/STF • MS 28.306/STF • Súmulas 611, 635 e 641 do STJ",
+            camada1_txt: "Banida a 'verdade sabida' e o desconto cautelar de 1/3 (ADI 2.120/STF). Garante-se acesso amplo às provas (SV 14), interrogatório como último ato instrutório (HC 127.900/STF) e reinício do curso prescricional após o prazo legal de conclusão (MS 28.306/STF e Súmula 635/STJ).",
+            camada2_ref: "Lei Estadual nº 1.762/1986 (Arts. 164, 168, 169 e 181) • Lei nº 2.794/2003 (Arts. 26 e 38) • LC nº 17/1997 (Art. 84, p. único)",
+            camada2_txt: "Prescrição em 2 meses (repreensão), 2 anos (suspensão) e 5 anos (demissão), com Recurso Ordinário ao Pleno em 15 dias úteis dotado de efeito suspensivo.",
+            camada3_ref: "Resolução TJAM nº 24/2026 (Arts. 10, 19, 24, 37, § 3º, 41 e 61) • Res. Conjunta CNJ/CNMP nº 13/2025",
+            camada3_txt: "Fixa prazos em dias úteis (10 dias úteis para Defesa Prévia), gravação audiovisual obrigatória e direito de gravação própria pela defesa mediante comunicação prévia.",
             alertaCritico: true,
-            camada3_alerta: "Alerta Processual Defensivo: A Sindicância meramente Investigativa é inquisitorial e NÃO pode aplicar penalidade direta. Para impor repreensão ou suspensão de até 30 dias, exige-se conversão formal em Sindicância Punitiva com citação pessoal, abertura de prazo de 10 dias úteis para Defesa Prévia (arrolando até 3 testemunhas na sindicância ou 8 no PAD) e vedação absoluta à reformatio in pejus em sede recursal (art. 10, parágrafo único da Res. nº 24/2026).",
-            pedidoMinuta: "a) A habilitação formal nos autos eletrônicos (PJeCor) com franqueamento integral de todos os documentos, mídias audiovisuais e elementos informativos colhidos (Súmula Vinculante nº 14/STF e art. 37, § 3º da Resolução TJAM nº 24/2026), restituindo-se integralmente o prazo defensivo em dias úteis;\nb) A estrita observância da ordem legal da instrução — realizando-se o interrogatório do(a) servidor(a) exclusivamente ao final da colheita probatória (HC 127.900/STF) —, bem como a análise preliminar de eventual prescrição intercorrente (art. 168 da Lei nº 1.762/1986 e MS 28.306/STF)."
+            camada3_alerta: "Blindagem Processual: Sindicância meramente Investigativa não aplica penalidade sem prévia conversão em Sindicância Punitiva com citação pessoal e abertura de defesa.",
+            pedidoMinuta: "a) O franqueamento integral dos autos e mídias audiovisuais no PJeCor (SV 14/STF e Res. TJAM nº 24/2026), com devolução integral do prazo defensivo em dias úteis;\nb) A observância do interrogatório ao final da instrução (HC 127.900/STF) e o exame preliminar da prescrição disciplinar (art. 168 da Lei nº 1.762/1986)."
           },
           "4.2": {
             codigo: "Nó 4.2",
             titulo: "Termo de Ajustamento de Conduta (TAC Funcional) para Infrações Leves e Metas",
             semaforo: "MEDIO",
-            semaforoRotulo: "🟡 RISCO MÉDIO • SOLUÇÃO CONSENSUAL DESPENALIZADORA (SEM MÁCULA NA FICHA)",
-            semaforoResumo: "Cabível para faltas sem dolo e sem dano não reparado (pena abstrata até 30 dias de suspensão); cumprido o plano e curso EJUD (40h), extingue a punibilidade.",
-            destinatario: "EXCELENTÍSSIMO(A) SENHOR(A) DESEMBARGADOR(A) CORREGEDOR(A)-GERAL DE JUSTIÇA / JUIZ(A) CORREGEDOR(A) PERMANENTE — PJECOR/TJAM",
+            semaforoRotulo: "🟡 RISCO MÉDIO • DESPENALIZAÇÃO CONSENSUAL SEM REGISTRO EM CERTIDÕES",
+            semaforoResumo: "Suspende a prescrição em faltas leves sem dolo; cumpridas as metas e curso de 40h na EJUD, extingue a punibilidade sem mácula funcional.",
+            destinatario: "EXCELENTÍSSIMO(A) SENHOR(A) DESEMBARGADOR(A) CORREGEDOR(A)-GERAL DE JUSTIÇA / JUIZ(A) CORREGEDOR(A) PERMANENTE — PJECOR",
             camada1_ref: "CF/88, art. 5º, LXXVIII, art. 7º, XVI e art. 37, caput • Tema 187/STF (RE 795.567)",
-            camada1_txt: "A consensualidade administrativa no âmbito correcional harmoniza-se com os princípios constitucionais da eficiência, razoabilidade e duração razoável do processo (Tema 187/STF), vedada a imposição de prestações inconstitucionais como trabalho ou plantão gratuito (CF/88, art. 7º, XVI).",
-            camada2_ref: "Lei Estadual nº 2.794/2003 (Art. 2º, parágrafo único, VI) • LC Estadual nº 17/1997 (Arts. 70 e 71) • Lei Estadual nº 3.226/2008 (Art. 27)",
-            camada2_txt: "Autoriza a adoção de meios consensuais proporcionais aos fins públicos, vedando o reaproveitamento cruzado (bis in idem) do curso obrigatório cumprido no TAC para fins de percepção de GAQ ou promoção funcional (art. 27 do PCCS).",
+            camada1_txt: "Legítima a solução consensual disciplinar (Tema 187/STF), vedada imposição de plantões gratuitos como condição do acordo (CF, art. 7º, XVI).",
+            camada2_ref: "Lei Estadual nº 2.794/2003 (Art. 2º, VI) • LC nº 17/1997 (Arts. 70 e 71) • Lei nº 3.226/2008 (Art. 27)",
+            camada2_txt: "Autoriza meios consensuais proporcionais, vedando reaproveitar o curso de 40h do TAC para pleitear GAQ ou promoção (art. 27 do PCCS).",
             camada3_ref: "Resolução TJAM nº 24/2026 (Arts. 25 a 36) • Provimento CGJ/AM nº 244/2015",
-            camada3_txt: "Admite a celebração de TAC em infrações de menor potencial ofensivo (ausentes dolo, má-fé ou improbidade), exigindo primariedade disciplinar nos últimos 5 anos, ausência de outro TAC nos últimos 3 anos, plano de regularização de metas/acervo (6 meses a 2 anos) e curso de capacitação na EJUD/TJAM de no mínimo 40 horas-aula.",
+            camada3_txt: "Cabível para faltas com pena abstrata até 30 dias de suspensão, sem dolo/dano não reparado, exigindo ausência de TAC nos últimos 3 anos e curso mínimo de 40h na EJUD.",
             alertaCritico: false,
-            camada3_alerta: "Auditoria de Constitucionalidade e Estratégia: A Resolução TJAM nº 24/2026 expurgou a antiga previsão inconstitucional de 'plantões gratuitos' do Provimento nº 244/2015. Atenção: se o fato imputado for atípico ou inexistir autoria, avalie buscar a absolvição sumária, pois o TAC pressupõe assunção de compromissos e seu descumprimento reabre imediatamente o PAD.",
-            pedidoMinuta: "a) A suspensão liminar do procedimento apuratório para análise e formalização de Termo de Ajustamento de Conduta (TAC Funcional), ante o preenchimento cumulativo dos requisitos subjetivos e objetivos dos arts. 25 a 29 da Resolução TJAM nº 24/2026;\nb) A fixação de plano proporcional de metas de regularização e capacitação funcional junto à EJUD/TJAM (mínimo de 40h, vedada prestação de plantões gratuitos — CF/88, art. 7º, XVI), com posterior remessa à Corregedoria-Geral de Justiça para homologação e oportuna extinção da punibilidade sem registro em certidões públicas."
+            camada3_alerta: "Atenção: A Res. TJAM nº 24/2026 expurgou plantões gratuitos do TAC. Cumpra rigorosamente o plano acordado para evitar reabertura imediata do PAD.",
+            pedidoMinuta: "a) A suspensão do feito para celebração de Termo de Ajustamento de Conduta (TAC Funcional), preenchidos os pressupostos dos arts. 25 a 29 da Resolução TJAM nº 24/2026;\nb) A homologação de plano de regularização e curso de 40h na EJUD/TJAM, extinguindo-se a punibilidade após o cumprimento sem anotação em certidões públicas."
           },
           "4.3": {
             codigo: "Nó 4.3",
-            titulo: "Impedimento e Suspeição da Chefia Imediata Avaliadora ou Processante",
+            titulo: "Impedimento e Suspeição da Chefia Avaliadora ou Processante",
             semaforo: "ALTO",
-            semaforoRotulo: "🔴 RISCO ALTO • NULIDADE ABSOLUTA POR QUEBRA DE IMPARCIALIDADE",
-            semaforoResumo: "Autoridade com interesse direto/indireto, litígio, parentesco até 3º grau, atuação prévia como testemunha ou inimizade capital é impedida de avaliar ou processar.",
+            semaforoRotulo: "🔴 RISCO ALTO • NULIDADE ABSOLUTA DOS ATOS PRATICADOS POR AGENTE PARCIAL",
+            semaforoResumo: "Interesse direto/indireto, litígio, parentesco até 3º grau ou inimizade capital obrigam ao afastamento imediato e suspensão cautelar do PAD.",
             destinatario: "EXCELENTÍSSIMO(A) SENHOR(A) DESEMBARGADOR(A) CORREGEDOR(A)-GERAL DE JUSTIÇA / PRESIDENTE DA CPPF — TJAM",
-            camada1_ref: "CF/88, art. 5º, LIII, LIV e LV; art. 37, caput (Impessoalidade e Moralidade) • RE 598.099/MS (STF) • HC 102.375/STF • RMS 33.666/STF",
-            camada1_txt: "A garantia de imparcialidade do julgador e do avaliador administrativo deriva diretamente do devido processo legal e do princípio constitucional da impessoalidade (RE 598.099/MS). A participação de agente impedido ou suspeito em comissão disciplinar ou banca avaliativa contamina de nulidade absoluta os atos decisórios praticados.",
-            camada2_ref: "Lei Estadual nº 3.226/2008 (Art. 37, § 3º) • Lei Estadual nº 2.794/2003 (Arts. 17 a 19) • Lei Estadual nº 1.762/1986 (Art. 181) • CPC, arts. 144 e 145",
-            camada2_txt: "No PCCS, o art. 37, § 3º veda expressamente que membro da Comissão Permanente de Avaliação participe da apreciação de servidor do qual seja chefe imediato. No processo administrativo estadual, é impedido de atuar quem tenha interesse direto ou indireto na matéria, tenha participado como perito/testemunha ou esteja em litígio judicial/administrativo com o interessado (arts. 17 a 19 da Lei nº 2.794/2003).",
+            camada1_ref: "CF/88, art. 5º, LIV e LV; art. 37, caput • RE 598.099/MS (STF) • HC 102.375/STF • RMS 33.666/STF",
+            camada1_txt: "A quebra da imparcialidade objetiva ou subjetiva em banca avaliativa ou comissão processante vicia de nulidade absoluta o procedimento.",
+            camada2_ref: "Lei nº 3.226/2008 (Art. 37, § 3º) • Lei nº 2.794/2003 (Arts. 17 a 19) • Lei nº 1.762/1986 (Art. 181)",
+            camada2_txt: "Proíbe atuação de chefe imediato no julgamento da CPPF (art. 37, § 3º) e torna nulos os atos de autoridade impedida ou suspeita (art. 19 da Lei nº 2.794/2003).",
             camada3_ref: "Resolução TJAM nº 24/2026 (Arts. 13, 16 e 17) • Resolução TJAM nº 39/2022",
-            camada3_txt: "Disciplina o processamento da exceção de impedimento ou suspeição em autos apartados no PJeCor, com suspensão imediata do processo disciplinar principal até o julgamento do incidente pela autoridade superior (art. 16, § 2º), além de exigir que comissões de PAD sejam integradas exclusivamente por servidores efetivos estáveis.",
+            camada3_txt: "Determina autuação apartada da exceção com suspensão imediata do processo principal (art. 16, § 2º) e exige comissão formada exclusivamente por servidores estáveis.",
             alertaCritico: true,
-            camada3_alerta: "Alerta de Nulidade Orgânica: Além de arguir a suspeição/impedimento no prazo regulamentar, verifique se todos os integrantes da Comissão de PAD possuem estabilidade constitucional (3 anos de efetivo exercício) — a presença de servidor exclusivamente comissionado ou em estágio probatório gera nulidade insanável.",
-            pedidoMinuta: "a) O recebimento e autuação do presente incidente de IMPEDIMENTO / SUSPEIÇÃO, determinando-se a imediata suspensão cautelar do procedimento principal / ciclo avaliativo (art. 16, § 2º da Resolução TJAM nº 24/2026 c/c arts. 17 a 19 da Lei Estadual nº 2.794/2003 e art. 37, § 3º da Lei nº 3.226/2008);\nb) O acolhimento do incidente para afastar a autoridade/membro excepto(a), declarando-se a nulidade dos atos decisórios ou avaliativos por ela praticados e designando-se substituto(a) legal desimpedido(a)."
+            camada3_alerta: "Verificação Cumulativa: Confira também se todos os membros da comissão já adquiriram estabilidade (vedados comissionados puros ou servidores em estágio probatório).",
+            pedidoMinuta: "a) O recebimento da presente Exceção de Impedimento / Suspeição com imediata suspensão do feito principal (art. 16, § 2º da Res. TJAM nº 24/2026 e arts. 17 a 19 da Lei nº 2.794/2003);\nb) O afastamento do(a) agente excepto(a), anulação dos atos decisórios/avaliativos praticados e designação de substituto(a) desimpedido(a)."
           },
           "4.4": {
             codigo: "Nó 4.4",
             titulo: "Assédio Moral, Violência Institucional e Relotação Protetiva",
             semaforo: "ALTO",
-            semaforoRotulo: "🔴 RISCO ALTO • TUTELA URGENTE DA SAÚDE MENTAL E DIGNIDADE FUNCIONAL",
-            semaforoResumo: "Direito a acolhimento sigiloso, medidas acautelatórias de relotação protetiva a pedido e vedação absoluta de remoção punitiva em retaliação.",
-            destinatario: "EXCELENTÍSSIMO(A) SENHOR(A) DESEMBARGADOR(A) PRESIDENTE DO TJAM / COMISSÃO DE PREVENÇÃO E ENFRENTAMENTO DO ASSÉDIO MORAL E SEXUAL",
-            camada1_ref: "CF/88, art. 1º, III e IV; art. 5º, III e X; art. 7º, XXII; art. 37, § 6º • MS 23.058/DF (STF) • RE 549.095 AgR/STF • Inq 3.412/STF",
-            camada1_txt: "A dignidade da pessoa humana, a inviolabilidade da honra/integridade psíquica e o direito ao meio ambiente de trabalho hígido impõem ao Estado o dever positivo de cessar práticas reiteradas de humilhação, esvaziamento de atribuições, metas abusivas ou perseguição funcional. O STF veda categoricamente o uso de remoção ex officio imotivada como instrumento de retaliação ou punição disfarçada (MS 23.058/DF).",
-            camada2_ref: "LC Estadual nº 17/1997 (Arts. 149, XII, e 240 a 245) • Lei Estadual nº 1.762/1986 (Arts. 37-A, 52, § 5º, e 174)",
-            camada2_txt: "Protege a lotação originária do servidor contra movimentações arbitrárias desprovidas de interesse público fundamentado (art. 241, III da LODJ), assegura o dever de representar contra ordens manifestamente ilegais (art. 174 do Estatuto) e garante prioridade de relotação protetiva diante de adoecimento ocupacional atestado.",
-            camada3_ref: "Resolução CNJ nº 351/2020 (alterada pela Res. CNJ nº 518/2023) • Normativos das Comissões de Prevenção e Enfrentamento do Assédio no TJAM",
-            camada3_txt: "Institui a Política de Prevenção e Enfrentamento do Assédio Moral, do Assédio Sexual e da Discriminação no Poder Judiciário, prevendo canal de acolhimento sigiloso, escuta qualificada e medidas urgentes acautelatórias (incluindo alteração temporária ou definitiva de lotação ou concessão de teletrabalho protetivo sem prejuízo remuneratório).",
+            semaforoRotulo: "🔴 RISCO ALTO • MEDIDA PROTETIVA URGENTE E TRAMITAÇÃO SIGILOSA",
+            semaforoResumo: "Garante acolhimento sigiloso, relotação cautelar protetiva sem perda salarial e nulidade de remoção punitiva retaliatória.",
+            destinatario: "EXCELENTÍSSIMO(A) SENHOR(A) DESEMBARGADOR(A) PRESIDENTE DO TJAM / COMISSÃO DE ENFRENTAMENTO DO ASSÉDIO",
+            camada1_ref: "CF/88, art. 1º, III; art. 5º, III e X; art. 7º, XXII • MS 23.058/DF (STF) • RE 549.095 AgR/STF",
+            camada1_txt: "Impõe ao Estado tutelar a higidez psíquica no trabalho e fulmina de nulidade qualquer remoção de ofício usada como perseguição ou punição disfarçada (MS 23.058/DF).",
+            camada2_ref: "LC nº 17/1997 (Arts. 240 a 245) • Lei nº 1.762/1986 (Arts. 37-A, 52, § 5º, e 174)",
+            camada2_txt: "Protege a lotação funcional contra arbítrio, resguarda o dever de representar contra ilegalidades e assegura relotação prioritária por saúde.",
+            camada3_ref: "Resolução CNJ nº 351/2020 (c/c Res. CNJ nº 518/2023) e Protocolos Internos do TJAM",
+            camada3_txt: "Prevê escuta protegida sob sigilo e medidas cautelares imediatas de alteração de lotação ou teletrabalho especial sem prejuízo remuneratório.",
             alertaCritico: true,
-            camada3_alerta: "Blindagem Probatória e Sigilo: Preserve registros formais no SEI, e-mails institucionais, escalas desproporcionais e laudos médicos/psicológicos (DVSIS), requerendo tramitação em estrito SIGILO FUNCIONAL (CF/88, art. 5º, X e Res. CNJ nº 351/2020) para evitar exposição secundária ou retaliação.",
-            pedidoMinuta: "a) A autuação do presente expediente sob ESTRITO SIGILO FUNCIONAL (CF/88, art. 5º, X e Resolução CNJ nº 351/2020), encaminhando-o à Comissão de Prevenção e Enfrentamento do Assédio e à Divisão de Saúde (DVSIS) para acolhimento técnico;\nb) O deferimento liminar de MEDIDA PROTETIVA ACAUTELATÓRIA consistente na imediata relotação provisória (ou regime de teletrabalho especial protetivo) do(a) servidor(a) para unidade diversa da autoridade noticiada, com preservação integral da remuneração e vedação de qualquer medida retaliatória."
+            camada3_alerta: "Proteção Documental: Solicite tramitação sigilosa no SEI e instrua o pedido com registros objetivos (ordens no sistema, e-mails e relatório médico/psicológico).",
+            pedidoMinuta: "a) A tramitação sob ESTRITO SIGILO FUNCIONAL (CF, art. 5º, X e Res. CNJ nº 351/2020) com encaminhamento à Comissão de Prevenção e Enfrentamento do Assédio e à DVSIS;\nb) A concessão liminar de relotação protetiva (ou teletrabalho especial cautelar) com integral preservação remuneratória e vedação de retaliação."
           }
         }
       }
     });
 
     /* =======================================================================
-       UTILITÁRIOS DOM E CONTROLE DE INTERFACE
+       UTILITÁRIOS COMPARTILHADOS (ABAS, SINCRONIA, CÓPIA E IMPRESSÃO)
        ======================================================================= */
     const $ = (id) => document.getElementById(id);
-    const fmtData = new Intl.DateTimeFormat("pt-BR", {
-      day: "2-digit",
-      month: "2-digit",
-      year: "numeric"
-    });
+    const fmtBRL = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+    const fmtData = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" });
 
-    const exibirErro = (msg = "") => {
-      const box = $("alert_box");
-      box.textContent = msg;
-      box.style.display = msg ? "block" : "none";
-      if (msg) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    const setErro = (id, msg = "") => {
+      const el = $(id);
+      el.textContent = msg;
+      el.style.display = msg ? "block" : "none";
+      if (msg) el.scrollIntoView({ behavior: "smooth", block: "nearest" });
     };
 
-    /* 1. Navegação entre as 3 Abas Superiores */
-    const botoesAba = document.querySelectorAll(".tab-trigger");
-    const paineisAba = document.querySelectorAll(".tab-panel");
-
-    botoesAba.forEach((btn) => {
+    // Navegação entre as 3 Abas
+    document.querySelectorAll(".tab-trigger").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const alvoId = btn.getAttribute("data-tab");
-        botoesAba.forEach((b) => {
-          const ativo = b === btn;
-          b.classList.toggle("active", ativo);
-          b.setAttribute("aria-selected", String(ativo));
+        const alvo = btn.getAttribute("data-tab");
+        document.querySelectorAll(".tab-trigger").forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-selected", String(on));
         });
-        paineisAba.forEach((painel) => {
-          painel.classList.toggle("active", painel.id === alvoId);
+        document.querySelectorAll(".tab-panel").forEach((p) => {
+          p.classList.toggle("active", p.id === alvo);
         });
       });
     });
 
-    /* 2. Seleção em Cascata (Eixo -> Nó Específico) */
+    // Sincronização automática de Nome, Matrícula, Lotação e Processo entre as 3 Abas
+    document.querySelectorAll("[data-sync]").forEach((input) => {
+      input.addEventListener("input", () => {
+        const chave = input.getAttribute("data-sync");
+        document.querySelectorAll(`[data-sync="${chave}"]`).forEach((par) => {
+          if (par !== input) par.value = input.value;
+        });
+      });
+    });
+
+    const copiarTexto = async (taId, msgId) => {
+      const ta = $(taId);
+      const msg = $(msgId);
+      if (!ta.value) return;
+      let ok = false;
+      if (navigator.clipboard && window.isSecureContext) {
+        try { await navigator.clipboard.writeText(ta.value); ok = true; } catch { ok = false; }
+      }
+      if (!ok) {
+        ta.focus();
+        ta.select();
+        try { ok = document.execCommand("copy"); } catch { ok = false; }
+      }
+      msg.textContent = ok
+        ? "✓ Texto copiado com sucesso! Cole (Ctrl+V) diretamente no editor do SEI ou PJeCor."
+        : "Texto selecionado na caixa acima. Pressione Ctrl+C para copiar.";
+      msg.style.display = "block";
+    };
+
+    const vincularEspelhoPrint = (taId, printId) => {
+      $(taId).addEventListener("input", () => { $(printId).textContent = $(taId).value; });
+    };
+    vincularEspelhoPrint("c1_ta", "c1_print");
+    vincularEspelhoPrint("t2_ta", "t2_print");
+    vincularEspelhoPrint("p3_ta", "p3_print");
+
+    document.querySelectorAll(".js-print").forEach((b) => {
+      b.addEventListener("click", () => window.print());
+    });
+
+    /* =======================================================================
+       MOTOR 1: CONSULTA NORMATIVA TEMÁTICA
+       ======================================================================= */
     const selEixo = $("sel_eixo");
     const selNo = $("sel_no");
 
-    const popularEixos = () => {
+    const carregarEixos = () => {
       const frag = document.createDocumentFragment();
-      Object.values(BASE_NORMATIVA_TJAM).forEach((eixo) => {
-        frag.appendChild(new Option(eixo.titulo, eixo.id));
-      });
+      Object.values(BASE_NORMATIVA_TJAM).forEach((ex) => frag.appendChild(new Option(ex.titulo, ex.id)));
       selEixo.replaceChildren(frag);
     };
 
-    const popularNosPorEixo = (eixoId, noPadrao = null) => {
-      const eixoObj = BASE_NORMATIVA_TJAM[eixoId];
-      if (!eixoObj) return;
+    const carregarNos = (eixoId, padrao = null) => {
+      const ex = BASE_NORMATIVA_TJAM[eixoId];
+      if (!ex) return;
       const frag = document.createDocumentFragment();
-      Object.entries(eixoObj.nos).forEach(([chave, noObj]) => {
-        const selecionado = noPadrao ? chave === noPadrao : false;
-        frag.appendChild(
-          new Option(`${noObj.codigo} — ${noObj.titulo}`, chave, selecionado, selecionado)
-        );
+      Object.entries(ex.nos).forEach(([k, n]) => {
+        const sel = padrao === k;
+        frag.appendChild(new Option(`${n.codigo} — ${n.titulo}`, k, sel, sel));
       });
       selNo.replaceChildren(frag);
     };
 
-    selEixo.addEventListener("change", () => {
-      popularNosPorEixo(selEixo.value);
-    });
+    selEixo.addEventListener("change", () => carregarNos(selEixo.value));
+    carregarEixos();
+    carregarNos("EIXO_1", "1.2");
 
-    popularEixos();
-    popularNosPorEixo("EIXO_1", "1.2");
-
-    /* 3. Gerador de Minuta Padronizada SEI / PJeCor */
-    const construirMinutaSEI = (dados, eixoObj, noObj, dataEmissao) => {
-      const refProc = dados.processo
-        ? `PROCESSO SEI / PJECOR DE REFERÊNCIA: ${dados.processo}\n`
-        : "PROCEDIMENTO: Instauração / Juntada de Requerimento Administrativo com Nota Técnica\n";
-
-      return `${noObj.destinatario}
-
-${refProc}ASSUNTO: Nota Técnica de Conformidade Jurídico-Funcional e Requerimento — ${noObj.codigo}: ${noObj.titulo} (${eixoObj.titulo}).
-
-1. IDENTIFICAÇÃO E SÍNTESE FÁTICA
-${dados.nome.toUpperCase()}, servidor(a) público(a) efetivo(a) integrante do quadro deste Egrégio Tribunal de Justiça do Estado do Amazonas, ocupante do cargo de ${dados.cargo}, matrícula funcional nº ${dados.matricula}, lotado(a) na(o) ${dados.lotacao}, vem, respeitosamente, submeter à apreciação superior a presente NOTA TÉCNICA FUNDAMENTADA cumulada com REQUERIMENTO FUNCIONAL, expondo os fatos e fundamentos jurídicos a seguir:
-
-Relato da Situação Concreta:
-"${dados.relato}"
-
-2. ENQUADRAMENTO HIERÁRQUICO-NORMATIVO (VARREDURA EM 3 CAMADAS)
-
-2.1. Camada Constitucional e Jurisprudência Vinculante (${noObj.camada1_ref}):
-${noObj.camada1_txt}
-
-2.2. Legislação Estadual Primária de Regência (${noObj.camada2_ref}):
-${noObj.camada2_txt}
-
-2.3. Conformidade com o Acervo Regulamentar do TJAM (${noObj.camada3_ref}):
-${noObj.camada3_txt}
-Diretriz de Controle de Legalidade: ${noObj.camada3_alerta}
-
-3. CONCLUSÃO E PEDIDOS OBJETIVOS
-Diante da convergência normativa demonstrada acima (Classificação Servidômetro: ${noObj.semaforoRotulo.replace(/^[🟢🟡🔴]\s*/, "")}), requer digne-se Vossa Excelência / Vossa Senhoria determinar:
-${noObj.pedidoMinuta}
-
-Nestes termos, pede deferimento.
-
-Manaus/AM, ${dataEmissao}.
-
-______________________________________________________
-${dados.nome.toUpperCase()}
-${dados.cargo}
-Matrícula nº ${dados.matricula} • Lotação: ${dados.lotacao}`;
-    };
-
-    /* 4. Processamento do Formulário e Renderização das 4 Camadas */
-    $("form_consulta").addEventListener("submit", (e) => {
+    $("c1_form").addEventListener("submit", (e) => {
       e.preventDefault();
-      exibirErro("");
-      $("msg_copiado").style.display = "none";
+      setErro("c1_alert", "");
+      $("c1_copied").style.display = "none";
 
-      const eixoId = selEixo.value;
-      const noId = selNo.value;
       const nome = $("in_nome").value.trim();
-      const matricula = $("in_matricula").value.trim();
+      const mat = $("in_matricula").value.trim();
       const cargo = $("in_cargo").value;
-      const lotacao = $("in_lotacao").value.trim();
-      const processo = $("in_processo").value.trim();
+      const lot = $("in_lotacao").value.trim();
+      const proc = $("in_processo").value.trim();
       const relato = $("in_relato").value.trim();
 
-      if (!nome || !matricula || !lotacao || !relato) {
-        exibirErro("Por favor, preencha todos os campos obrigatórios marcados com asterisco (*) — Nome, Matrícula, Lotação e Breve Relato.");
+      if (!nome || !mat || !lot || !relato) {
+        setErro("c1_alert", "Preencha Nome, Matrícula, Lotação e Breve Relato para emitir a Nota Técnica.");
         return;
       }
 
-      const eixoObj = BASE_NORMATIVA_TJAM[eixoId];
-      const noObj = eixoObj?.nos?.[noId];
-      if (!noObj) {
-        exibirErro("Selecione um Eixo e um Nó normativo válidos.");
-        return;
-      }
+      const ex = BASE_NORMATIVA_TJAM[selEixo.value];
+      const no = ex.nos[selNo.value];
+      const hoje = fmtData.format(new Date());
 
-      const dataHoje = fmtData.format(new Date());
+      $("out_titulo").textContent = `${no.codigo} — ${no.titulo}`;
+      $("out_submeta").textContent = `${ex.titulo} • Emitido em ${hoje}`;
+      $("out_semaforo").className = `semaforo-banner ${no.semaforo === "ALTO" ? "sem-alto" : (no.semaforo === "MEDIO" ? "sem-medio" : "sem-baixo")}`;
+      $("out_sem_titulo").textContent = no.semaforoRotulo;
+      $("out_sem_desc").textContent = no.semaforoResumo;
+      $("out_no_codigo").textContent = `${selEixo.value.replace("_", " ")} • ${no.codigo}`;
 
-      // Cabeçalho do Documento
-      $("out_titulo").textContent = `${noObj.codigo} — ${noObj.titulo}`;
-      $("out_submeta").textContent = `${eixoObj.titulo} • Emitido localmente pelo Motor Normativo Servidômetro em ${dataHoje}`;
-
-      // Semáforo Servidômetro
-      const bannerSem = $("out_semaforo");
-      const classeSem = noObj.semaforo === "ALTO"
-        ? "sem-alto"
-        : (noObj.semaforo === "MEDIO" ? "sem-medio" : "sem-baixo");
-      bannerSem.className = `semaforo-banner ${classeSem}`;
-      $("out_sem_titulo").textContent = noObj.semaforoRotulo;
-      $("out_sem_desc").textContent = noObj.semaforoResumo;
-      $("out_no_codigo").textContent = `CÓD. TAXONÔMICO: ${eixoId.replace("_", " ")} / ${noObj.codigo.toUpperCase()}`;
-
-      // Identificação Funcional
       $("out_id_nome").textContent = nome;
-      $("out_id_mat").textContent = matricula;
+      $("out_id_mat").textContent = mat;
       $("out_id_cargo").textContent = cargo;
-      $("out_id_lot").textContent = lotacao;
-      $("out_id_proc").textContent = processo || "A instaurar no SEI / PJeCor";
-      $("out_id_data").textContent = dataHoje;
+      $("out_id_lot").textContent = lot;
+      $("out_id_proc").textContent = proc || "A instaurar no SEI / PJeCor";
+      $("out_id_data").textContent = hoje;
 
-      // Camadas 1, 2 e 3
-      $("out_c1_ref").textContent = noObj.camada1_ref;
-      $("out_c1_txt").textContent = noObj.camada1_txt;
+      $("out_c1_ref").textContent = no.camada1_ref;
+      $("out_c1_txt").textContent = no.camada1_txt;
+      $("out_c2_ref").textContent = no.camada2_ref;
+      $("out_c2_txt").textContent = no.camada2_txt;
+      $("out_c3_ref").textContent = no.camada3_ref;
+      $("out_c3_txt").textContent = no.camada3_txt;
+      $("out_c3_alerta").className = no.alertaCritico ? "audit-warning critical" : "audit-warning";
+      $("out_c3_alerta").textContent = no.camada3_alerta;
+      $("out_dest").textContent = `Destinatário: ${no.destinatario}`;
+      $("out_relato").textContent = relato;
 
-      $("out_c2_ref").textContent = noObj.camada2_ref;
-      $("out_c2_txt").textContent = noObj.camada2_txt;
+      const minuta = `${no.destinatario}
 
-      $("out_c3_ref").textContent = noObj.camada3_ref;
-      $("out_c3_txt").textContent = noObj.camada3_txt;
+${proc ? `PROCESSO SEI / PJECOR Nº: ${proc}\n` : ""}ASSUNTO: Nota Técnica Fundamentada e Requerimento Funcional — ${no.codigo}: ${no.titulo}.
 
-      const boxAlerta = $("out_c3_alerta");
-      boxAlerta.className = noObj.alertaCritico ? "audit-warning critical" : "audit-warning";
-      boxAlerta.textContent = noObj.camada3_alerta;
+1. IDENTIFICAÇÃO E SÍNTESE FÁTICA
+${nome.toUpperCase()}, servidor(a) efetivo(a) ocupante do cargo de ${cargo}, matrícula nº ${mat}, lotado(a) na(o) ${lot}, vem apresentar NOTA TÉCNICA DE CONFORMIDADE cumulada com REQUERIMENTO ADMINISTRATIVO:
 
-      // Resumo Fático e Destinatário
-      $("out_destinatario").textContent = `Encaminhamento Sugerido: ${noObj.destinatario}`;
-      $("out_relato_view").textContent = relato;
+Síntese dos Fatos:
+"${relato}"
 
-      // Camada 4: Minuta SEI editável + espelho para impressão limpa
-      const textoMinuta = construirMinutaSEI(
-        { nome, matricula, cargo, lotacao, processo, relato },
-        eixoObj,
-        noObj,
-        dataHoje
-      );
-      $("out_minuta_ta").value = textoMinuta;
-      $("out_minuta_print").textContent = textoMinuta;
+2. FUNDAMENTAÇÃO HIERÁRQUICA EM 3 CAMADAS
+• Jurisprudência Superior (${no.camada1_ref}): ${no.camada1_txt}
+• Legislação Estadual Primária (${no.camada2_ref}): ${no.camada2_txt}
+• Regulamentação Interna TJAM (${no.camada3_ref}): ${no.camada3_txt} (${no.camada3_alerta})
 
-      $("nt_output").style.display = "block";
-      $("nt_output").scrollIntoView({ behavior: "smooth", block: "start" });
+3. PEDIDOS
+Ante o exposto, requer:
+${no.pedidoMinuta}
+
+Nestes termos, pede deferimento.
+Manaus/AM, ${hoje}.
+
+______________________________________________________
+${nome.toUpperCase()} — Matrícula nº ${mat}`;
+
+      $("c1_ta").value = minuta;
+      $("c1_print").textContent = minuta;
+      $("c1_out").style.display = "block";
+      $("c1_out").scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
-    // Sincroniza edições manuais na textarea com a camada de impressão PDF
-    $("out_minuta_ta").addEventListener("input", () => {
-      $("out_minuta_print").textContent = $("out_minuta_ta").value;
-    });
-
-    /* 5. Botão de Exemplo Rápido e Limpeza */
-    $("btn_exemplo").addEventListener("click", () => {
-      exibirErro("");
+    $("c1_btnExemplo").addEventListener("click", () => {
       selEixo.value = "EIXO_3";
-      popularNosPorEixo("EIXO_3", "3.3");
-      $("in_nome").value = "Carlos Eduardo Ferreira Lima";
-      $("in_matricula").value = "003.941-2A";
-      $("in_cargo").value = "Assistente Judiciário (Carreira de Nível Médio — CNM)";
-      $("in_lotacao").value = "3ª Vara da Fazenda Pública da Comarca de Manaus";
-      $("in_processo").value = "2026.000018450-00";
-      $("in_relato").value = "Exerço Função Gratificada na secretaria da unidade e constatei, ao auditar meus contracheques recentes, que a alíquota previdenciária de 14% (AMAZONPREV) incidiu sobre o valor da função gratificada e sobre o terço constitucional de férias, gerando desconto superior ao teto legal restrito ao Vencimento Básico e à GAJ (20%).";
+      carregarNos("EIXO_3", "3.3");
+      const syncSet = (key, val) => document.querySelectorAll(`[data-sync="${key}"]`).forEach((el) => { el.value = val; });
+      syncSet("nome", "Carlos Eduardo Ferreira Lima");
+      syncSet("mat", "003.941-2A");
+      syncSet("lot", "3ª Vara da Fazenda Pública de Manaus");
+      syncSet("proc", "2026.000018450-00");
+      $("in_relato").value = "Constatei retenção previdenciária de 14% (AMAZONPREV) incidente sobre Função Gratificada e sobre o terço constitucional de férias, superando a base estrita do cargo efetivo.";
     });
 
-    $("btn_limpar").addEventListener("click", () => {
-      exibirErro("");
-      $("form_consulta").reset();
-      selEixo.value = "EIXO_1";
-      popularNosPorEixo("EIXO_1", "1.2");
-      $("nt_output").style.display = "none";
-      $("msg_copiado").style.display = "none";
+    $("c1_btnLimpar").addEventListener("click", () => {
+      setErro("c1_alert", "");
+      $("c1_form").reset();
+      carregarNos("EIXO_1", "1.2");
+      $("c1_out").style.display = "none";
     });
+    $("c1_btnCopyTop").addEventListener("click", () => copiarTexto("c1_ta", "c1_copied"));
+    $("c1_btnCopyBase").addEventListener("click", () => copiarTexto("c1_ta", "c1_copied"));
 
-    /* 6. Cópia com Fallback (Compatível com Google Sites / Looker Studio) e Impressão PDF */
-    const copiarMinutaParaSEI = async () => {
-      const ta = $("out_minuta_ta");
-      const msg = $("msg_copiado");
-      if (!ta.value) return;
-
-      let copiou = false;
-      if (navigator.clipboard && window.isSecureContext) {
-        try {
-          await navigator.clipboard.writeText(ta.value);
-          copiou = true;
-        } catch {
-          copiou = false;
-        }
-      }
-
-      if (!copiou) {
-        ta.focus();
-        ta.select();
-        try {
-          copiou = document.execCommand("copy");
-        } catch {
-          copiou = false;
-        }
-      }
-
-      msg.textContent = copiou
-        ? "✓ Minuta copiada com sucesso! Pressione Ctrl+V diretamente no editor do SEI ou PJeCor."
-        : "Texto selecionado na caixa acima. Pressione Ctrl+C no teclado para copiar.";
-      msg.style.display = "block";
+    /* =======================================================================
+       MOTOR 2: SMART-TELE (CONFORMIDADE E RISCO NO TELETRABALHO)
+       ======================================================================= */
+    const syncPcdSobretaxa = () => {
+      const isPcd = $("t2_pcd").value === "SIM";
+      $("t2_sobretaxa").disabled = isPcd;
     };
+    $("t2_pcd").addEventListener("change", syncPcdSobretaxa);
 
-    $("btn_copiar_topo").addEventListener("click", copiarMinutaParaSEI);
-    $("btn_copiar_base").addEventListener("click", copiarMinutaParaSEI);
-    $("btn_imprimir").addEventListener("click", () => window.print());
-    $("btn_imprimir_base").addEventListener("click", () => window.print());
+    $("t2_form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      setErro("t2_alert", "");
+      $("t2_copied").style.display = "none";
+
+      const regime = $("t2_regime").value;
+      const isPcd = $("t2_pcd").value === "SIM";
+      const pctSobreInput = Number.parseFloat($("t2_sobretaxa").value || "0");
+      const metaBase = Number.parseFloat($("t2_metaBase").value);
+      const cumprido = Number.parseFloat($("t2_cumprido").value);
+      const diasUteis = Number.parseFloat($("t2_diasUteis").value);
+      const diasSetic = Number.parseFloat($("t2_diasSetic").value || "0");
+      const diasDvsis = Number.parseFloat($("t2_diasDvsis").value || "0");
+      const histConsec = Number.parseInt($("t2_histConsec").value || "0", 10);
+      const histAltern = Number.parseInt($("t2_histAltern").value || "0", 10);
+      const salario = Number.parseFloat($("t2_salario").value || "0");
+
+      if ([metaBase, cumprido, diasUteis].some((v) => Number.isNaN(v)) || metaBase <= 0 || cumprido < 0 || diasUteis <= 0) {
+        setErro("t2_alert", "Informe valores válidos para Meta da Unidade, Volume Cumprido e Dias Úteis do Mês.");
+        return;
+      }
+      if (diasSetic < 0 || diasDvsis < 0 || (diasSetic + diasDvsis) > diasUteis) {
+        setErro("t2_alert", "A soma dos dias de indisponibilidade (SETIC) e afastamentos (DVSIS) não pode superar os dias úteis do mês.");
+        return;
+      }
+
+      const pctSobretaxaEfetiva = isPcd ? 0 : pctSobreInput;
+      const atosExpurgadosPcd = isPcd ? Math.round(metaBase * (pctSobreInput / 100)) : 0;
+      const metaBruta = metaBase * (1 + (pctSobretaxaEfetiva / 100));
+      const diasDeduzidos = diasSetic + diasDvsis;
+      const diasExigiveis = Math.max(0, diasUteis - diasDeduzidos);
+      const metaLiquida = Math.floor((metaBruta * (diasExigiveis / diasUteis)) * 100) / 100;
+      const deficitAtos = Math.max(0, Number((metaLiquida - cumprido).toFixed(2)));
+      const superavitAtos = Math.max(0, Number((cumprido - metaLiquida).toFixed(2)));
+      const pctAtingido = metaLiquida === 0 ? 100 : (cumprido / metaLiquida) * 100;
+
+      const riscoGlosaReais = (metaLiquida > 0 && deficitAtos > 0 && salario > 0)
+        ? salario * (deficitAtos / metaLiquida)
+        : 0;
+      const economiaDeducaoReais = (metaBruta > 0 && salario > 0)
+        ? salario * ((metaBruta - metaLiquida + atosExpurgadosPcd) / (metaBase * (1 + (pctSobreInput / 100))))
+        : 0;
+
+      const hoje = fmtData.format(new Date());
+      const nome = $("t2_nome").value.trim() || "[NOME COMPLETO DO(A) SERVIDOR(A)]";
+      const mat = $("t2_mat").value.trim() || "[MATRÍCULA]";
+      const lot = $("t2_lot").value.trim() || "[UNIDADE DE LOTAÇÃO]";
+      const proc = $("t2_proc").value.trim() || "[NÚMERO DO CHAMADO SETIC / PROCESSO SEI]";
+
+      $("t2_metaDoc").textContent = `${regime} • Condição Especial Res. 45/2021: ${isPcd ? "SIM (Isento de Sobretaxa)" : "NÃO"} • Emitido em ${hoje}`;
+      $("t2_kBruta").textContent = `${metaBruta.toFixed(0)} atos`;
+      $("t2_kBrutaSub").textContent = isPcd
+        ? `Sobretaxa de ${pctSobreInput}% excluída (Res. 45/21: -${atosExpurgadosPcd} atos)`
+        : `Base ${metaBase} + ${pctSobretaxaEfetiva}% de acréscimo`;
+      $("t2_kLiquida").textContent = `${metaLiquida.toFixed(1).replace(".", ",")} atos`;
+      $("t2_kLiquidaSub").textContent = `${diasExigiveis} de ${diasUteis} dias úteis exigíveis (-${diasDeduzidos}d)`;
+      $("t2_pctBadge").textContent = `${pctAtingido.toFixed(1).replace(".", ",")}% da Meta Líquida`;
+
+      let parecer = "";
+      let pedidoEspecifico = "";
+
+      if (deficitAtos <= 0) {
+        $("t2_semaforo").className = "semaforo-banner sem-baixo";
+        $("t2_semTit").textContent = "🟢 META CUMPRIDA • EQUIVALÊNCIA À JORNADA INTEGRAL (ART. 22 DA RES. Nº 23/2022)";
+        $("t2_semDesc").textContent = "Após o abatimento legal das ocorrências (SETIC/DVSIS) e regras de isenção, sua entrega atingiu/superou 100% da meta exigível.";
+        $("t2_kSaldo").textContent = `+${superavitAtos.toFixed(1).replace(".", ",")} atos`;
+        $("t2_kSaldoSub").textContent = `${cumprido} atos entregues (Sem déficit)`;
+        $("t2_kGlosa").textContent = fmtBRL.format(economiaDeducaoReais);
+        $("t2_kGlosaSub").textContent = "Valor salarial protegido pelas deduções legais";
+        parecer = `Com a dedução proporcional de ${diasDeduzidos} dia(s) útil(eis) (${diasSetic}d SETIC + ${diasDvsis}d DVSIS — art. 21, § 5º da Res. TJAM nº 23/2022)${isPcd ? " e a exclusão da sobretaxa por Condição Especial (Res. CNJ nº 343/2020 e Res. TJAM nº 45/2021)" : ""}, a meta líquida exigível caiu de ${metaBruta.toFixed(0)} para ${metaLiquida.toFixed(1).replace(".", ",")} atos. O volume entregue (${cumprido} atos) assegura plena equivalência à frequência integral (art. 22), afastando qualquer falta, glosa ou registro de déficit.`;
+        pedidoEspecifico = `a) O recálculo proporcional da meta mensal para ${metaLiquida.toFixed(1).replace(".", ",")} atos (art. 21, § 5º da Resolução TJAM nº 23/2022${isPcd ? " c/c Resolução TJAM nº 45/2021" : ""}), homologando-se o cumprimento integral da jornada mensal (art. 22) diante da entrega de ${cumprido} atos, sem qualquer anotação de déficit ou reflexo remuneratório.`;
+      } else {
+        const totConsec = histConsec + 1;
+        const totAltern = Math.max(totConsec, histAltern + 1);
+        const criticoPad = totConsec >= 2 || totAltern >= 3;
+
+        $("t2_kSaldo").textContent = `-${deficitAtos.toFixed(1).replace(".", ",")} atos`;
+        $("t2_kSaldoSub").textContent = `Cumprido: ${cumprido} de ${metaLiquida.toFixed(1).replace(".", ",")}`;
+        $("t2_kGlosa").textContent = fmtBRL.format(riscoGlosaReais);
+        $("t2_kGlosaSub").textContent = "Risco estimado de glosa se não justificado";
+
+        if (criticoPad) {
+          $("t2_semaforo").className = "semaforo-banner sem-alto";
+          $("t2_semTit").textContent = `🔴 RISCO CRÍTICO DE PAD E DESLIGAMENTO (${totConsec}m SEGUIDOS / ${totAltern}m EM 12 MESES — ART. 24)`;
+          $("t2_semDesc").textContent = "Atenção máxima: o acúmulo de 2 meses consecutivos ou 3 alternados de déficit injustificado aciona o gatilho do art. 24 da Res. nº 23/2022.";
+          parecer = `Mesmo após abater ${diasDeduzidos} dia(s) (${diasSetic}d SETIC + ${diasDvsis}d DVSIS), restou saldo residual de ${deficitAtos.toFixed(1).replace(".", ",")} atos. Somado ao histórico informado (${totConsec} mês/meses consecutivos e ${totAltern} no ciclo de 12 meses), há risco iminente de revogação do teletrabalho e abertura de apuração disciplinar (art. 24 da Res. nº 23/2022). Protocole IMEDIATAMENTE a justificativa abaixo demonstrando ausência de dolo/desídia e requerendo plano de compensação (§ 2º do art. 22) ou, subsidiariamente, composição consensual.`;
+        } else {
+          $("t2_semaforo").className = "semaforo-banner sem-medio";
+          $("t2_semTit").textContent = "🟡 RISCO MODERADO • DÉFICIT PONTUAL COM DIREITO À COMPENSAÇÃO (ART. 22, § 2º)";
+          $("t2_semDesc").textContent = `Restam ${deficitAtos.toFixed(1).replace(".", ",")} atos após as deduções legais. Protocole justificativa requerendo compensação no mês subsequente para blindar ${fmtBRL.format(riscoGlosaReais)}.`;
+          parecer = `Verificou-se déficit pontual de ${deficitAtos.toFixed(1).replace(".", ",")} atos sobre a meta líquida ajustada (${metaLiquida.toFixed(1).replace(".", ",")} atos). Nos termos do art. 22, § 2º da Resolução TJAM nº 23/2022, cabe requerer formalmente à chefia imediata e à Divisão de Gestão do Teletrabalho a compensação do saldo residual no mês subsequente, impedindo glosa salarial sumária (${fmtBRL.format(riscoGlosaReais)}) sem devido processo legal (CF, art. 5º, LIV e LV).`;
+        }
+        pedidoEspecifico = `a) O abatimento obrigatório dos ${diasDeduzidos} dia(s) de ocorrências comprovadas (${diasSetic}d de indisponibilidade técnica SETIC e ${diasDvsis}d de afastamento legal DVSIS — art. 21, § 5º da Resolução TJAM nº 23/2022)${isPcd ? ", bem como a exclusão da sobretaxa ordinária por força da Resolução CNJ nº 343/2020 e Resolução TJAM nº 45/2021" : ""}, fixando-se a meta líquida exigível em ${metaLiquida.toFixed(1).replace(".", ",")} atos;\nb) Quanto à diferença residual de ${deficitAtos.toFixed(1).replace(".", ",")} atos, o acolhimento da presente justificativa técnica e a concessão de prazo para COMPENSAÇÃO NO MÊS SUBSEQUENTE (art. 22, § 2º da Res. nº 23/2022), abstendo-se a Administração de promover qualquer glosa remuneratória ou cômputo de mês deficitário para os fins do art. 24.`;
+      }
+
+      $("t2_parecerTxt").textContent = parecer;
+
+      const minutaTele = `À CHEFIA IMEDIATA DA ${lot.toUpperCase()} E À DIVISÃO / COMISSÃO DE GESTÃO DO TELETRABALHO — SEGEP/TJAM
+
+REFERÊNCIA / CHAMADOS: ${proc}
+ASSUNTO: Justificativa Funcional Tempestiva, Dedução Proporcional de Meta (Art. 21, § 5º da Res. TJAM nº 23/2022)${isPcd ? ", Tutela de Condição Especial (Res. TJAM nº 45/2021)" : ""} e Preservação de Frequência Integral.
+
+${nome.toUpperCase()}, servidor(a) efetivo(a), matrícula nº ${mat}, lotado(a) na(o) ${lot}, em regime de ${regime}, vem apresentar DEMONSTRATIVO DE CONFORMIDADE E JUSTIFICATIVA DE PRODUTIVIDADE referente ao mês-base de ${diasUteis} dias úteis:
+
+1. MEMÓRIA DE APURAÇÃO LEGAL DA META EXIGÍVEL
+• Média Mensal Base da Unidade: ${metaBase} atos;
+• Sobretaxa Aplicável: ${isPcd ? `0% — Isenção legal de sobretaxa (${pctSobreInput}% expurgados) por enquadramento em Condição Especial de Trabalho (Resolução CNJ nº 343/2020 c/c Resolução TJAM nº 45/2021)` : `${pctSobretaxaEfetiva}% (Meta bruta: ${metaBruta.toFixed(0)} atos)`};
+• Ocorrências Excludentes no Mês (Art. 21, § 5º da Res. TJAM nº 23/2022): ${diasSetic} dia(s) útil(eis) de indisponibilidade/instabilidade sistêmica certificada junto à SETIC + ${diasDvsis} dia(s) útil(eis) de afastamento legal/médico (DVSIS), resultando em ${diasExigiveis} dias úteis efetivamente exigíveis;
+• Meta Líquida Proporcional Devida: ${metaLiquida.toFixed(1).replace(".", ",")} atos | Volume Efetivamente Entregue: ${cumprido} atos (${pctAtingido.toFixed(1).replace(".", ",")}%).
+
+2. FUNDAMENTAÇÃO JURÍDICA E PEDIDOS
+Nos termos das Resoluções TJAM nº 11/2021 e nº 23/2022 e da garantia constitucional do devido processo legal e irredutibilidade vencimental (CF/88, art. 5º, LIV/LV e art. 37, XV), requer:
+${pedidoEspecifico}
+
+Nestes termos, pede deferimento.
+Manaus/AM, ${hoje}.
+
+______________________________________________________
+${nome.toUpperCase()} — Matrícula nº ${mat}`;
+
+      $("t2_ta").value = minutaTele;
+      $("t2_print").textContent = minutaTele;
+      $("t2_out").style.display = "block";
+      $("t2_out").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    $("t2_btnExemplo").addEventListener("click", () => {
+      $("t2_pcd").value = "SIM";
+      syncPcdSobretaxa();
+      $("t2_sobretaxa").value = "30";
+      $("t2_metaBase").value = "200";
+      $("t2_cumprido").value = "160";
+      $("t2_diasUteis").value = "22";
+      $("t2_diasSetic").value = "3";
+      $("t2_diasDvsis").value = "2";
+      $("t2_histConsec").value = "0";
+      $("t2_histAltern").value = "0";
+    });
+
+    $("t2_btnLimpar").addEventListener("click", () => {
+      setErro("t2_alert", "");
+      $("t2_form").reset();
+      syncPcdSobretaxa();
+      $("t2_out").style.display = "none";
+    });
+    $("t2_btnCopyTop").addEventListener("click", () => copiarTexto("t2_ta", "t2_copied"));
+    $("t2_btnCopyBase").addEventListener("click", () => copiarTexto("t2_ta", "t2_copied"));
+
+    /* =======================================================================
+       MOTOR 3: PLANTÃOJURIS (ESCALAS, BANCO DE HORAS E RETRIBUIÇÃO)
+       ======================================================================= */
+    const NOMES_CARGO_PJ = Object.freeze({
+      CNB: "Auxiliar Judiciário (CNA / CNB)",
+      CNM: "Assistente Judiciário (CNM)",
+      CNS: "Analista Judiciário (CNS)",
+      OJA: "Oficial de Justiça Avaliador",
+      TI: "Servidor Técnico de TI / Manutenção"
+    });
+
+    $("p3_form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      setErro("p3_alert", "");
+      $("p3_copied").style.display = "none";
+
+      const cargoKey = $("p3_cargo").value;
+      const cargoNome = NOMES_CARGO_PJ[cargoKey];
+      const tipoPlantao = $("p3_tipo").value;
+      const modKey = $("p3_mod").value;
+      const modNome = modKey === "FDS"
+        ? "Finais de Semana / Feriados / Pontos Facultativos (Integral)"
+        : "Dias Úteis (Noturno / Vespertino)";
+      const escalas = Number.parseInt($("p3_escalas").value, 10);
+      const dias = Number.parseInt($("p3_dias").value, 10);
+      const opcao = $("p3_opcao").value;
+      const valCota = Number.parseFloat($("p3_valCota").value || "0");
+
+      if (Number.isNaN(escalas) || escalas < 1 || Number.isNaN(dias) || dias < 1 || Number.isNaN(valCota) || valCota < 0) {
+        setErro("p3_alert", "Informe valores válidos para o número de escalas, dias trabalhados e valor de referência.");
+        return;
+      }
+
+      const folgasDobro = dias * 2;
+      const valorBruto = escalas * valCota;
+      const desconto14Evitado = valorBruto * 0.14;
+      const violaOja = cargoKey === "OJA" && escalas > 1;
+      const sobrecargaGeral = !violaOja && (dias > 8 || escalas > 2);
+
+      const hoje = fmtData.format(new Date());
+      const nome = $("p3_nome").value.trim() || "[NOME COMPLETO DO(A) SERVIDOR(A)]";
+      const mat = $("p3_mat").value.trim() || "[MATRÍCULA]";
+      const lot = $("p3_lot").value.trim() || "[COMARCA / UNIDADE DE LOTAÇÃO]";
+      const portaria = $("p3_portaria").value.trim() || "[NÚMERO DA PORTARIA DJe / PROCESSO SEI]";
+
+      $("p3_metaDoc").textContent = `${cargoNome} • ${tipoPlantao} • ${modNome} • Emitido em ${hoje}`;
+      $("p3_kFolgas").textContent = `${folgasDobro} dia(s) de folga`;
+      $("p3_kFolgasSub").textContent = `${dias} dia(s) trabalhado(s) × 2 (Em dobro)`;
+      $("p3_kPecunia").textContent = fmtBRL.format(valorBruto);
+      $("p3_kPecuniaSub").textContent = `${escalas} escala(s) × ${fmtBRL.format(valCota)}`;
+      $("p3_kImune").textContent = `+ ${fmtBRL.format(desconto14Evitado)}`;
+      $("p3_kOpcao").textContent = opcao === "FOLGA" ? "Banco de Horas (2x)" : "Indenização Pecuniária";
+      $("p3_kOpcaoSub").textContent = opcao === "FOLGA" ? "Art. 205 da Lei nº 1.762/86" : "Isenta de 14% (Tema 163/STF)";
+
+      const boxEscala = $("p3_alertaEscala");
+      if (violaOja) {
+        $("p3_semaforo").className = "semaforo-banner sem-alto";
+        $("p3_semTit").textContent = "🔴 ALERTA BLOQUEANTE DE ESCALA • OFICIAL DE JUSTIÇA ACIMA DE 1 PLANTÃO/MÊS (ART. 5º, V RES. 51/2023)";
+        $("p3_semDesc").textContent = `Foram informadas ${escalas} escalas no mês. O art. 5º, V da Resolução TJAM nº 51/2023 veda escalar Oficial de Justiça para mais de 1 plantão mensal!`;
+        $("p3_badgeDir").textContent = "IMPUGNAR ESCALA EXCESSIVA";
+        boxEscala.style.display = "block";
+        boxEscala.className = "audit-warning critical";
+        boxEscala.textContent = `Violação Direta à Saúde Ocupacional (Art. 5º, V da Res. TJAM nº 51/2023): A norma bloqueia a designação de Oficial de Justiça para mais de 01 (um) plantão mensal. Caso a escala ainda vá ocorrer, requeira imediata retificação; caso já tenha sido cumprida por ordem superior, é devida a retribuição integral pelas ${escalas} escalas (${folgasDobro} folgas ou ${fmtBRL.format(valorBruto)}), sob pena de enriquecimento ilícito do Estado (STF, ARE 721.001 AgR).`;
+      } else if (sobrecargaGeral) {
+        $("p3_semaforo").className = "semaforo-banner sem-medio";
+        $("p3_semTit").textContent = "🟡 ATENÇÃO À SOBRECARGA MENSAL EM ESCALA DE PLANTÃO";
+        $("p3_semDesc").textContent = `Volume elevado (${escalas} escalas / ${dias} dias no mês). Confira a observância do rodízio impessoal e intervalos interjornada (Res. 06/2019, 28/2021 e 51/2023).`;
+        $("p3_badgeDir").textContent = `${folgasDobro} Folgas ou ${fmtBRL.format(valorBruto)}`;
+        boxEscala.style.display = "block";
+        boxEscala.className = "audit-warning";
+        boxEscala.textContent = "Diretriz Preventiva: Exija sempre prévia publicação nominal da Portaria de escala no DJe e certidão de comparecimento assinada pelo Magistrado/Gestor plantonista.";
+      } else {
+        $("p3_semaforo").className = "semaforo-banner sem-baixo";
+        $("p3_semTit").textContent = "🟢 ESCALA REGULAR • DIREITO LÍQUIDO E CERTO À COMPENSAÇÃO EM DOBRO OU PECÚNIA";
+        $("p3_semDesc").textContent = "Escala em conformidade com os limites mensais protetivos. Protocole o requerimento abaixo instruído com a Portaria do DJe e certidão.";
+        $("p3_badgeDir").textContent = opcao === "FOLGA" ? `${folgasDobro} Dias de Folga` : fmtBRL.format(valorBruto);
+        boxEscala.style.display = "none";
+      }
+
+      $("p3_imunidadeTxt").textContent = `A retribuição pecuniária de plantão judiciário ou administrativo ostenta natureza extraordinária, transitória e não incorporável aos proventos de aposentadoria. Por força da tese vinculante do Tema 163 do STF (RE 593.068/SC) e do art. 50, § 2º da LC Estadual nº 30/2001, é ESTRITAMENTE VEDADA a retenção previdenciária de 14% para a Fundação AMAZONPREV sobre o valor de ${fmtBRL.format(valorBruto)}, preservando ${fmtBRL.format(desconto14Evitado)} líquidos no seu contracheque.`;
+
+      const blocoPedidoPlantao = opcao === "FOLGA"
+        ? `a) A AVERBAÇÃO FORMAL DE ${folgasDobro} (DIAS) DE FOLGA COMPENSATÓRIA EM DOBRO no banco funcional do(a) requerente (correspondentes aos ${dias} dias efetivamente laborados em regime de plantão), bem como a autorização para oportuna fruição alinhada junto à chefia imediata, com amparo no art. 205 da Lei Estadual nº 1.762/1986 e nas Resoluções TJAM nº 06/2019, nº 28/2021 e nº 51/2023;`
+        : `a) O PAGAMENTO DA INDENIZAÇÃO PECUNIÁRIA (Gratificação de Plantão) referente a ${escalas} escala(s) / ${dias} dia(s) efetivamente cumpridos (estimada em ${fmtBRL.format(valorBruto)}), determinando-se expressamente à folha de pagamento a NÃO INCIDÊNCIA da alíquota previdenciária de 14% (AMAZONPREV) sobre a referida parcela transitória, em estrito cumprimento ao Tema 163/STF (RE 593.068/SC) e ao art. 50, § 2º da LC Estadual nº 30/2001;`;
+
+      const clausulaOja = violaOja
+        ? `\nb) RESSALVA E ADEQUAÇÃO DE ESCALA (ART. 5º, V DA RESOLUÇÃO TJAM Nº 51/2023): Tratando-se de Oficial de Justiça Avaliador designado para ${escalas} plantões no mesmo mês, requer a imediata adequação das próximas escalas ao teto protetivo máximo de 01 (um) plantão mensal fixado no art. 5º, V da Resolução nº 51/2023, resguardada a retribuição integral pelos plantões já efetivamente trabalhados (vedação constitucional ao trabalho gratuito — CF/88, art. 7º, XVI e STF, ARE 721.001 AgR).`
+        : `\nb) O registro funcional da certidão circunstanciada de comparecimento anexa para todos os fins de direito.`;
+
+      const minutaPlantao = `EXCELENTÍSSIMO(A) SENHOR(A) DESEMBARGADOR(A) PRESIDENTE DO TRIBUNAL DE JUSTIÇA DO ESTADO DO AMAZONAS
+(Por intermédio da Secretaria de Gestão de Pessoas — SEGEP/TJAM e Diretoria do Fórum / Coordenação de Plantão)
+
+PORTARIA DJe / REFERÊNCIA: ${portaria}
+ASSUNTO: Requerimento de ${opcao === "FOLGA" ? `Averbação e Fruição de Folgas Compensatórias em Dobro (${folgasDobro} dias)` : "Pagamento de Indenização Pecuniária de Plantão com Imunidade Previdenciária (Tema 163/STF)"}${violaOja ? " c/c Observância do Limite Protetivo do Art. 5º, V da Res. nº 51/2023" : ""}.
+
+${nome.toUpperCase()}, servidor(a) efetivo(a) ocupante do cargo de ${cargoNome}, matrícula nº ${mat}, lotado(a) na(o) ${lot}, vem, respeitosamente, expor e requerer o que segue:
+
+1. SÍNTESE DO PLANTÃO EFETIVAMENTE CUMPRIDO
+• Modalidade e Órgão: ${tipoPlantao} — ${modNome};
+• Volume Cumprido conforme Portaria no DJe e Certidão Anexa: ${escalas} escala(s) / ${dias} dia(s) efetivamente trabalhado(s) no mês;
+• Opção Funcional Exercida: ${opcao === "FOLGA" ? `Compensação em banco de horas à razão em dobro (${folgasDobro} dias de descanso remunerado)` : `Indenização pecuniária em folha (${fmtBRL.format(valorBruto)}), imune ao desconto de 14% da AMAZONPREV`}.
+
+2. FUNDAMENTAÇÃO NORMATIVA E CONSTITUCIONAL
+Nos termos dos arts. 100 a 104 da LC Estadual nº 17/1997, do art. 205 da Lei Estadual nº 1.762/1986, das Resoluções TJAM nº 06/2019, nº 28/2021 e nº 51/2023 e da jurisprudência vinculante do Supremo Tribunal Federal (ARE 721.001 AgR — vedação ao enriquecimento sem causa do Estado; e RE 593.068/SC — Tema 163, imunidade previdenciária de verbas transitórias), requer:
+${blocoPedidoPlantao}${clausulaOja}
+
+Nestes termos, pede deferimento.
+Manaus/AM, ${hoje}.
+
+______________________________________________________
+${nome.toUpperCase()} — Matrícula nº ${mat}`;
+
+      $("p3_ta").value = minutaPlantao;
+      $("p3_print").textContent = minutaPlantao;
+      $("p3_out").style.display = "block";
+      $("p3_out").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    $("p3_btnExemplo").addEventListener("click", () => {
+      $("p3_cargo").value = "OJA";
+      $("p3_tipo").value = "Plantão Judiciário de 1º Grau";
+      $("p3_mod").value = "FDS";
+      $("p3_escalas").value = "2";
+      $("p3_dias").value = "4";
+      $("p3_opcao").value = "FOLGA";
+    });
+
+    $("p3_btnLimpar").addEventListener("click", () => {
+      setErro("p3_alert", "");
+      $("p3_form").reset();
+      $("p3_out").style.display = "none";
+    });
+    $("p3_btnCopyTop").addEventListener("click", () => copiarTexto("p3_ta", "p3_copied"));
+    $("p3_btnCopyBase").addEventListener("click", () => copiarTexto("p3_ta", "p3_copied"));
   })();
   </script>
 </body>
