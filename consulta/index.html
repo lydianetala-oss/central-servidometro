@@ -1661,5 +1661,84 @@ ${nome.toUpperCase()} — Matrícula nº ${mat}`;
     $("p3_btnCopyBase").addEventListener("click", () => copiarTexto("p3_ta", "p3_copied"));
   })();
   </script>
+  <!-- Google Analytics 4 (GA4) — Leitura Anônima LGPD (Consulta Normativa, SMART-Tele e PlantãoJuris) -->
+  <script>
+    (function () {
+      var GA_ID = 'G-M0BZ2X91R9';
+
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+      document.head.appendChild(s);
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', GA_ID, {
+        cookie_flags: 'SameSite=None;Secure'
+      });
+
+      function enviarEvento(nome, params) {
+        try { gtag('event', nome, params || {}); } catch (e) {}
+      }
+
+      // 1. Dispara quando o servidor gera Nota Técnica ou executa auditoria válida
+      var mapaForms = {
+        'c1_form': { out: 'c1_out', ev: 'serv_consulta_gerar_nt' },
+        't2_form': { out: 't2_out', ev: 'serv_tele_auditar' },
+        'p3_form': { out: 'p3_out', ev: 'serv_plantao_auditar' }
+      };
+
+      document.addEventListener('submit', function (e) {
+        var fId = e.target && e.target.id;
+        var cfg = mapaForms[fId];
+        if (!cfg) return;
+
+        setTimeout(function () {
+          var outEl = document.getElementById(cfg.out);
+          if (outEl && outEl.style.display === 'block') {
+            var extras = {};
+            if (fId === 'c1_form') {
+              var elEixo = document.getElementById('sel_eixo');
+              var elNo = document.getElementById('sel_no');
+              if (elEixo) extras.eixo_tematico = elEixo.value;
+              if (elNo) extras.no_normativo = elNo.value;
+            }
+            enviarEvento(cfg.ev, extras);
+          }
+        }, 60);
+      }, false);
+
+      // 2. Mapeia navegação entre as 3 abas, cópia para o SEI e impressão em PDF
+      var mapaBotoes = {
+        'btn-tab-consulta': 'serv_aba_consulta_normativa',
+        'btn-tab-tele':     'serv_aba_smart_tele',
+        'btn-tab-plantao':  'serv_aba_plantao_juris',
+        'c1_btnCopyTop':    'serv_consulta_copiar_sei',
+        'c1_btnCopyBase':   'serv_consulta_copiar_sei',
+        't2_btnCopyTop':    'serv_tele_copiar_sei',
+        't2_btnCopyBase':   'serv_tele_copiar_sei',
+        'p3_btnCopyTop':    'serv_plantao_copiar_sei',
+        'p3_btnCopyBase':   'serv_plantao_copiar_sei'
+      };
+
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('button');
+        if (!btn) return;
+
+        if (btn.id && mapaBotoes[btn.id]) {
+          enviarEvento(mapaBotoes[btn.id]);
+          return;
+        }
+
+        if (btn.classList.contains('js-print')) {
+          if (btn.closest('#c1_out')) enviarEvento('serv_consulta_pdf');
+          else if (btn.closest('#t2_out')) enviarEvento('serv_tele_pdf');
+          else if (btn.closest('#p3_out')) enviarEvento('serv_plantao_pdf');
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
