@@ -1740,5 +1740,162 @@ ${nome.toUpperCase()} — Matrícula nº ${mat}`;
       });
     })();
   </script>
+  <!-- PORTÃO DE ACESSO ROTATIVO + CAPTAÇÃO SERVIDÔMETRO (LGPD) -->
+  <div id="servGateOverlay" class="serv-gate-overlay" role="dialog" aria-modal="true" aria-labelledby="servGateTitle" style="display: none;">
+    <div class="serv-gate-card">
+      <div class="serv-gate-head">
+        <div class="serv-gate-logo">
+          <svg width="86" height="49" viewBox="0 0 220 125" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M 38 110 A 74 74 0 0 1 60 54" fill="none" stroke="#00B87C" stroke-width="14"/>
+            <path d="M 67 48 A 74 74 0 0 1 153 48" fill="none" stroke="#F5BE2C" stroke-width="14"/>
+            <path d="M 160 54 A 74 74 0 0 1 182 110" fill="none" stroke="#F0483E" stroke-width="14"/>
+            <polygon points="110,43 103,104 117,104" fill="#F5BE2C"/>
+            <circle cx="110" cy="105" r="13" fill="#F5BE2C"/>
+          </svg>
+          <div class="serv-gate-brand">SERVIDÔMETRO</div>
+        </div>
+        <span class="serv-gate-badge">Acesso Exclusivo • Código Mensal</span>
+        <h2 id="servGateTitle">Desbloqueie os Simuladores e Minutas SEI</h2>
+        <p>Informe o código gratuito vigente distribuído no Canal Oficial dos Servidores.</p>
+      </div>
+
+      <div class="serv-gate-body">
+        <form id="servGateForm" class="serv-gate-block" novalidate>
+          <div class="serv-gate-block-title">Já possui o código de acesso deste mês?</div>
+          <p class="serv-gate-hint">Digite abaixo para liberar todos os módulos neste navegador:</p>
+          <input
+            type="text"
+            id="servGateInput"
+            class="serv-gate-input"
+            placeholder="Ex.: TJAM-DEZ26"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            required
+          >
+          <button type="submit" class="serv-gate-btn-primary">Liberar Acesso Agora</button>
+          <div id="servGateError" class="serv-gate-error" role="alert">
+            Código inválido ou expirado. Confira o código vigente fixado no grupo/canal do WhatsApp.
+          </div>
+        </form>
+
+        <div class="serv-gate-divider"><span>Ainda não tem o código?</span></div>
+
+        <div class="serv-gate-cta-box">
+          <div class="serv-gate-block-title">Retire gratuitamente no WhatsApp</div>
+          <p class="serv-gate-hint" style="margin-bottom: 0;">
+            Entre no Grupo/Canal Informativo do Projeto Servidômetro para pegar a senha atualizada do mês e receber alertas normativos em tempo real:
+          </p>
+          <a id="servGateWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="serv-gate-btn-gold">
+            Acessar Canal / Grupo no WhatsApp e Pegar Código
+          </a>
+        </div>
+      </div>
+
+      <div class="serv-gate-foot">
+        <strong>100% Gratuito & Seguro (LGPD):</strong> Nenhum cadastro pessoal é exigido. O desbloqueio fica salvo apenas no seu navegador.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // === CONFIGURAÇÃO MENSAL RÁPIDA ===
+      var CODIGO_VIGENTE = 'TJAM-DEZ26';
+      var CHAVE_STORAGE  = 'servidometro_codigo_ativo_v1';
+      var LINK_WHATSAPP  = 'https://chat.whatsapp.com/FOeSJMCV8E2CRctS3Lhfxs'; // <-- Substitua pelo link real do seu Grupo/Canal
+
+      // Injeta o CSS do Portão no <head> apenas se ainda não existir na página
+      if (!document.querySelector('.serv-gate-style-tag') && !document.getElementById('serv-gate-auto-css')) {
+        var css = document.createElement('style');
+        css.id = 'serv-gate-auto-css';
+        css.textContent = [
+          '.serv-gate-overlay{position:fixed;inset:0;z-index:99999;background:rgba(8,25,46,0.9);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto;}',
+          '.serv-gate-card{width:100%;max-width:460px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.38);border:1px solid #cbd5e1;margin:auto;}',
+          '.serv-gate-head{background:#0F294A;color:#fff;text-align:center;padding:18px 18px 15px;border-bottom:4px solid #F5BE2C;}',
+          '.serv-gate-logo{display:flex;flex-direction:column;align-items:center;margin-bottom:6px;}',
+          '.serv-gate-brand{font-size:18px;font-weight:800;letter-spacing:2px;color:#fff;margin-top:2px;}',
+          '.serv-gate-badge{display:inline-block;background:rgba(245,190,44,0.16);color:#F5BE2C;border:1px solid rgba(245,190,44,0.45);font-size:10.5px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;padding:3px 10px;border-radius:99px;margin-bottom:6px;}',
+          '.serv-gate-head h2{margin:0 0 4px;font-size:17px;font-weight:800;color:#fff;}',
+          '.serv-gate-head p{margin:0;font-size:12.3px;color:#cbd5e1;}',
+          '.serv-gate-body{padding:18px;color:#1e293b;}',
+          '.serv-gate-block{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px;}',
+          '.serv-gate-block-title{font-size:13px;font-weight:700;color:#0F294A;margin:0 0 4px;}',
+          '.serv-gate-hint{font-size:12px;color:#475569;margin:0 0 10px;line-height:1.4;}',
+          '.serv-gate-input{width:100%;padding:10px 12px;font-size:16px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;text-align:center;border:2px solid #cbd5e1;border-radius:8px;margin-bottom:10px;color:#0F294A;background:#fff;}',
+          '.serv-gate-input:focus{outline:none;border-color:#0F294A;}',
+          '.serv-gate-btn-primary{width:100%;padding:11px;border:none;border-radius:8px;background:#0F294A;color:#fff;font-size:13.8px;font-weight:700;cursor:pointer;}',
+          '.serv-gate-btn-primary:hover{background:#1B3F6E;}',
+          '.serv-gate-error{display:none;margin-top:8px;font-size:12px;font-weight:600;color:#b91c1c;background:#fee2e2;border-left:3px solid #dc2626;padding:7px 10px;border-radius:5px;}',
+          '.serv-gate-divider{display:flex;align-items:center;text-align:center;margin:13px 0;color:#64748b;font-size:11px;font-weight:700;text-transform:uppercase;}',
+          '.serv-gate-divider::before,.serv-gate-divider::after{content:"";flex:1;border-bottom:1px solid #e2e8f0;}',
+          '.serv-gate-divider span{padding:0 10px;}',
+          '.serv-gate-cta-box{background:linear-gradient(135deg,#fffbeb 0%,#fef3c7 100%);border:1px solid #fcd34d;border-left:4px solid #F5BE2C;border-radius:10px;padding:13px;}',
+          '.serv-gate-btn-gold{display:block;width:100%;text-align:center;text-decoration:none;padding:11px;border-radius:8px;background:#F5BE2C;color:#08192E;font-size:13px;font-weight:800;margin-top:10px;}',
+          '.serv-gate-btn-gold:hover{background:#eab308;}',
+          '.serv-gate-foot{text-align:center;font-size:11px;color:#64748b;padding:10px 16px 13px;background:#f8fafc;border-top:1px solid #e2e8f0;}',
+          '@media print{.serv-gate-overlay{display:none !important;}}'
+        ].join('');
+        document.head.appendChild(css);
+      }
+
+      var overlay = document.getElementById('servGateOverlay');
+      var form    = document.getElementById('servGateForm');
+      var input   = document.getElementById('servGateInput');
+      var erroBox = document.getElementById('servGateError');
+      var btnWpp  = document.getElementById('servGateWhatsappBtn');
+
+      if (btnWpp) btnWpp.href = LINK_WHATSAPP;
+
+      function logGA(evento) {
+        if (typeof window.gtag === 'function') {
+          try { window.gtag('event', evento); } catch (e) {}
+        }
+      }
+
+      function jaDesbloqueado() {
+        try {
+          return window.localStorage.getItem(CHAVE_STORAGE) === CODIGO_VIGENTE;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function salvarDesbloqueio() {
+        try {
+          window.localStorage.setItem(CHAVE_STORAGE, CODIGO_VIGENTE);
+        } catch (e) {}
+      }
+
+      if (!jaDesbloqueado()) {
+        overlay.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        logGA('serv_portao_exibido');
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var digitado = (input.value || '').trim().toUpperCase();
+        if (digitado === CODIGO_VIGENTE) {
+          salvarDesbloqueio();
+          erroBox.style.display = 'none';
+          overlay.style.display = 'none';
+          document.body.style.overflow = '';
+          logGA('serv_portao_desbloqueado');
+        } else {
+          erroBox.style.display = 'block';
+          input.focus();
+          input.select();
+          logGA('serv_portao_codigo_invalido');
+        }
+      });
+
+      if (btnWpp) {
+        btnWpp.addEventListener('click', function () {
+          logGA('serv_portao_clique_whatsapp');
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
