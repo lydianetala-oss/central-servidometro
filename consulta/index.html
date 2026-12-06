@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projeto Servidômetro (TJAM) — Consulta Normativa, SMART-Tele e PlantãoJuris</title>
+  <title>Projeto Servidômetro — Consulta Normativa, SMART-Tele e PlantãoJuris</title>
   <style>
     :root {
       --navy: #0F294A;
@@ -51,48 +51,68 @@
       background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, var(--navy-light) 100%);
       color: #FFFFFF;
       border-bottom: 4px solid var(--gold);
-      padding: 22px 18px 18px;
+      padding: 22px 20px 18px;
+      text-align: center;
     }
 
-    .header-inner {
-      max-width: 1080px;
-      margin: 0 auto;
+    .logo-wrapper {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 8px;
     }
 
-    .brand-block { display: flex; align-items: center; gap: 14px; }
-    .brand-gauge {
-      flex-shrink: 0;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 10px;
-      padding: 7px 9px;
+    .logo-wrapper svg {
+      display: block;
+      margin: 0 auto 4px;
     }
-    .brand-kicker {
+
+    .logo-title {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #FFFFFF;
+      margin: 2px 0;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .logo-subtitle {
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 1.5px;
+      color: #F5BE2C;
       text-transform: uppercase;
-      color: #F3C969;
-      display: block;
+      line-height: 1.35;
+      margin-bottom: 8px;
     }
-    .brand-title { margin: 2px 0; font-size: 21px; font-weight: 800; }
-    .brand-sub { margin: 0; font-size: 12.5px; color: #CBD5E1; }
 
-    .lgpd-pill {
-      background: rgba(255,255,255,0.1);
-      border: 1px solid rgba(243,201,105,0.45);
-      color: #F8FAFC;
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 11.5px;
-      max-width: 300px;
+    .header-module-title {
+      max-width: 920px;
+      margin: 0 auto 4px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #FFFFFF;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding-top: 10px;
     }
-    .lgpd-pill strong { color: #F3C969; }
+
+    .header-module-sub {
+      margin: 0;
+      font-size: 12.5px;
+      color: #CBD5E1;
+    }
+
+    .privacy-bar {
+      background: #ECFDF5;
+      border-bottom: 1px solid #A7F3D0;
+      color: #065F46;
+      font-size: 12px;
+      padding: 8px 16px;
+      text-align: center;
+      font-weight: 500;
+    }
 
     .main-shell { max-width: 1080px; margin: 20px auto 36px; padding: 0 16px; }
 
@@ -379,28 +399,24 @@
 <body>
 
   <header class="app-header">
-    <div class="header-inner">
-      <div class="brand-block">
-        <div class="brand-gauge" aria-hidden="true">
-          <svg width="60" height="38" viewBox="0 0 220 125" xmlns="http://www.w3.org/2000/svg">
-            <path d="M 38 110 A 74 74 0 0 1 60 54" fill="none" stroke="#16A34A" stroke-width="15"/>
-            <path d="M 67 48 A 74 74 0 0 1 153 48" fill="none" stroke="#F5BE2C" stroke-width="15"/>
-            <path d="M 160 54 A 74 74 0 0 1 182 110" fill="none" stroke="#DC2626" stroke-width="15"/>
-            <polygon points="110,42 102,104 118,104" fill="#F5BE2C"/>
-            <circle cx="110" cy="105" r="13" fill="#F5BE2C"/>
-          </svg>
-        </div>
-        <div>
-          <span class="brand-kicker">Projeto Servidômetro • Poder Judiciário do Amazonas</span>
-          <h1 class="brand-title">Central de Consulta Normativa, SMART-Tele e PlantãoJuris</h1>
-          <p class="brand-sub">STF & STJ • Lei nº 3.226/2008 (PCCS) • Lei nº 1.762/1986 • LC nº 30/2001 • Resoluções do TJAM</p>
-        </div>
-      </div>
-      <div class="lgpd-pill">
-        <strong>Privacidade Total (LGPD):</strong> Simulações e minutas geradas 100% localmente no seu navegador.
-      </div>
+    <div class="logo-wrapper">
+      <svg width="118" height="67" viewBox="0 0 220 125" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logotipo Projeto Servidômetro">
+        <path d="M 38 110 A 74 74 0 0 1 60 54" fill="none" stroke="#00B87C" stroke-width="13"/>
+        <path d="M 67 48 A 74 74 0 0 1 153 48" fill="none" stroke="#F5BE2C" stroke-width="13"/>
+        <path d="M 160 54 A 74 74 0 0 1 182 110" fill="none" stroke="#F0483E" stroke-width="13"/>
+        <polygon points="110,43 103,104 117,104" fill="#F5BE2C"/>
+        <circle cx="110" cy="105" r="13" fill="#F5BE2C"/>
+      </svg>
+      <div class="logo-title">SERVIDÔMETRO</div>
+      <div class="logo-subtitle">MONITORAMENTO DE DIREITOS, NORMAS, DEFESA FUNCIONAL E CARREIRA</div>
     </div>
+    <h1 class="header-module-title">Central de Consulta Normativa, SMART-Tele e PlantãoJuris</h1>
+    <p class="header-module-sub">STF & STJ • Lei nº 3.226/2008 (PCCS) • Lei nº 1.762/1986 • LC nº 30/2001 • Resoluções Administrativas</p>
   </header>
+
+  <div class="privacy-bar no-print">
+    <strong>Privacidade Total (LGPD):</strong> Simulações e minutas são geradas 100% localmente no seu navegador. Nenhum dado é enviado a servidores.
+  </div>
 
   <main class="main-shell">
     <nav class="tabs-bar" role="tablist" aria-label="Motores do Servidômetro">
