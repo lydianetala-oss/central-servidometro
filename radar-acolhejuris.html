@@ -1202,9 +1202,8 @@
     const TITULO_TELA_LIMPA = "Calculadora de Prazos Administrativos";
     const STORAGE_KEY_OBS = "servidometro_acolhejuris_obs_v1";
 
-    /* Opcional: Cole abaixo a URL publicada do seu Google Apps Script (doPost)
-       para gravar automaticamente os metadados anônimos em uma planilha Google Sheets */
- const WEBHOOK_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxEgGBNPqiA7VUwEvBYINvbRik_7kClhti-iNukwhlNVtcXR7Czmbe6Cbbbr6UKf6jX/exec";
+    /* URL do Google Apps Script (Web App /exec) para consolidar respostas anônimas */
+    const WEBHOOK_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxEgGBNPqiA7VUwEvBYINvbRik_7kClhti-iNukwhlNVtcXR7Czmbe6Cbbbr6UKf6jX/exec";
 
     const $ = (id) => document.getElementById(id);
 
@@ -1248,7 +1247,6 @@
     const AMOSTRA_REFERENCIA = gerarAmostraBaseReferencia();
     let cacheColetivoNuvem = null;
 
-    // Se a nuvem coletiva estiver ativa, usa a base global; caso contrário, usa o cache local
     const lerRegistrosLocais = () => {
       if (Array.isArray(cacheColetivoNuvem)) {
         return cacheColetivoNuvem;
@@ -1272,7 +1270,7 @@
           if (typeof renderizarObservatorio === "function") renderizarObservatorio();
         }
       } catch {
-        // Mantém fallback local silencioso se o usuário estiver sem internet
+        // Mantém fallback local silencioso em caso de falha de rede
       }
     };
 
@@ -1322,16 +1320,6 @@
     };
 
     setTimeout(sincronizarObservatorioNuvem, 200);
-
-      if (WEBHOOK_APPS_SCRIPT_URL) {
-        fetch(WEBHOOK_APPS_SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(limpo)
-        }).catch(() => {});
-      }
-    };
 
     /* =======================================================================
        2. MOTOR DE PONTUAÇÃO DO SEMÁFORO E MINUTAS DE BLINDAGEM (ABA 1)
@@ -1505,13 +1493,12 @@ ______________________________________________________
 
       $("kpiTotalCasos").textContent = String(total);
       $("kpiSubOrigem").textContent = incluirBase
-        ? `${AMOSTRA_REFERENCIA.length} ref. + ${locais.length} simulação(ões) local(is)`
-        : `Exibindo apenas simulações locais (${locais.length})`;
+        ? `${AMOSTRA_REFERENCIA.length} ref. + ${locais.length} simulação(ões) coletiva(s)`
+        : `Exibindo apenas simulações coletivas (${locais.length})`;
 
       const contar = (fn) => baseConsolidada.filter(fn).length;
       const pctStr = (q) => (total > 0 ? `${((q / total) * 100).toFixed(1).replace(".", ",")}%` : "0%");
 
-      // KPIs Superiores
       const naoDenunciaram = contar((r) => r.motivo_nao_denuncia === "Medo_Retaliacao" || r.motivo_nao_denuncia === "Desconfianca_Comissao");
       const riscoElevado = contar((r) => r.nivel_risco === "VERMELHO" || r.nivel_risco === "AMARELO");
       const comAdoecimento = contar((r) => r.impacto_saude === "Ansiedade" || r.impacto_saude === "CID_Psiquiatrico");
@@ -1520,7 +1507,6 @@ ______________________________________________________
       $("kpiRiscoElevado").textContent = pctStr(riscoElevado);
       $("kpiImpactoSaude").textContent = pctStr(comAdoecimento);
 
-      // 1. Concentração por Hierarquia do Agressor
       $("barsHierarquia").innerHTML = [
         criarBarraHTML("Chefia Imediata / Comissionado de Direção", contar((r) => r.agressor === "Chefia_Imediata"), total, "fill-navy"),
         criarBarraHTML("Magistrado(a) Titular ou Substituto(a)", contar((r) => r.agressor === "Magistrado"), total, "fill-red"),
@@ -1528,14 +1514,12 @@ ______________________________________________________
         criarBarraHTML("Subordinado(a) ou Público Externo / Advogado", contar((r) => r.agressor === "Subordinado_Externo"), total, "fill-teal")
       ].join("");
 
-      // 2. Índice de Subnotificação Real
       $("barsSubnotificacao").innerHTML = [
         criarBarraHTML("Medo de retaliação, nota baixa ou remoção punitiva", contar((r) => r.motivo_nao_denuncia === "Medo_Retaliacao"), total, "fill-red"),
         criarBarraHTML("Desconfiança na eficácia ou sigilo da comissão", contar((r) => r.motivo_nao_denuncia === "Desconfianca_Comissao"), total, "fill-amber"),
         criarBarraHTML("Denunciou previamente, mas manteve-se ou piorou", contar((r) => r.motivo_nao_denuncia === "Denunciou_Sem_Efeito"), total, "fill-purple")
       ].join("");
 
-      // 4. Termômetro da Interiorização
       $("barsInteriorizacao").innerHTML = [
         criarBarraHTML("Capital — Unidades Judiciais", contar((r) => r.lotacao === "Capital_Jud"), total, "fill-navy"),
         criarBarraHTML("Comarcas do Interior / Polos Regionais", contar((r) => r.lotacao === "Interior"), total, "fill-amber"),
@@ -1543,14 +1527,12 @@ ______________________________________________________
         criarBarraHTML("Regime de Teletrabalho Exclusivo", contar((r) => r.lotacao === "Teletrabalho_Exclusivo"), total, "fill-purple")
       ].join("");
 
-      // 5. Impacto na Saúde Ocupacional
       $("barsSaude").innerHTML = [
         criarBarraHTML("Insônia, Crises de Ansiedade ou Exaustão Aguda", contar((r) => r.impacto_saude === "Ansiedade"), total, "fill-amber"),
         criarBarraHTML("Afastamento Clínico Homologado (CID F32 / F43)", contar((r) => r.impacto_saude === "CID_Psiquiatrico"), total, "fill-red"),
         criarBarraHTML("Nenhum sintoma físico ou psíquico declarado", contar((r) => r.impacto_saude === "Nenhum"), total, "fill-teal")
       ].join("");
 
-      // 3. Mapeamento de Vulnerabilidade Funcional e Tipologias
       $("barsTipologia").innerHTML = [
         criarBarraHTML("Sobrecarga Asfixiante / Metas Inexequíveis", contar((r) => r.condutas.includes("Sobrecarga")), total, "fill-navy"),
         criarBarraHTML("Desqualificação Pública, Gritos ou Humilhação", contar((r) => r.condutas.includes("Humilhacao")), total, "fill-amber"),
@@ -1682,7 +1664,6 @@ ______________________________________________________
       $("mirrorMinutaPrint").textContent = $("txtMinutaEditavel").value;
     });
 
-    // Submissão da Triagem (Aba 1) -> Diagnóstico + Coleta Anônima (Aba 2)
     $("formAcolheJuris").addEventListener("submit", (e) => {
       e.preventDefault();
       exibirErro("");
@@ -1740,7 +1721,6 @@ ______________________________________________________
       $("resultadoDiagnostico").scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
-    // Ações das Minutas
     $("btnCopiarMinuta").addEventListener("click", async () => {
       const ta = $("txtMinutaEditavel");
       let ok = false;
@@ -1764,7 +1744,6 @@ ______________________________________________________
     $("btnImprimirDiag").addEventListener("click", () => window.print());
     $("btnIrObservatorio").addEventListener("click", () => { ativarAba("panel-observatorio"); window.scrollTo({ top: 0, behavior: "smooth" }); });
 
-    // Limpeza e Saída Rápida (ESC)
     const limparSessaoTela = () => {
       $("formAcolheJuris").reset();
       chkVulnNenhuma.checked = true;
@@ -1792,7 +1771,6 @@ ______________________________________________________
       $("safeScreenOverlay").style.display = "none";
     });
 
-    // Exportação JSON / CSV e Controles do Observatório (Aba 2)
     $("chkIncluirAmostraRef").addEventListener("change", renderizarObservatorio);
 
     const obterDadosAtivosObs = () => (
@@ -1838,10 +1816,10 @@ ______________________________________________________
 
     $("btnLimparLocais").addEventListener("click", () => {
       try { window.localStorage.removeItem(STORAGE_KEY_OBS); } catch {}
+      cacheColetivoNuvem = [];
       renderizarObservatorio();
     });
 
-    // Inicializa calculadora neutra da Tela Limpa e Observatório
     const calcPrazo = () => {
       const iso = $("safeDataIni").value;
       const dias = Number.parseInt($("safeDias").value || "0", 10);
