@@ -1204,7 +1204,7 @@
 
     /* Opcional: Cole abaixo a URL publicada do seu Google Apps Script (doPost)
        para gravar automaticamente os metadados anônimos em uma planilha Google Sheets */
-    const WEBHOOK_APPS_SCRIPT_URL = "";
+ const WEBHOOK_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxEgGBNPqiA7VUwEvBYINvbRik_7kClhti-iNukwhlNVtcXR7Czmbe6Cbbbr6UKf6jX/exec";
 
     const $ = (id) => document.getElementById(id);
 
@@ -1213,7 +1213,6 @@
        ======================================================================= */
     const gerarAmostraBaseReferencia = () => {
       const perfis = [
-        // [qtd, genero, vuln[], cargo, lotacao, agressor, condutas[], saude, denuncia, nivel]
         [18, "Feminino", ["Gestante_Lactante"], "CNM", "Capital_Jud", "Chefia_Imediata", ["Sobrecarga", "Discriminacao_Maternidade_Saude", "Ameaca_Avaliacao"], "Ansiedade", "Medo_Retaliacao", "VERMELHO"],
         [14, "Feminino", ["Filho_PCD"], "CNM", "Interior", "Magistrado", ["Discriminacao_Maternidade_Saude", "Sobrecarga"], "CID_Psiquiatrico", "Medo_Retaliacao", "VERMELHO"],
         [12, "Feminino", [], "CNM", "Capital_Jud", "Chefia_Imediata", ["Invasao_Sexual", "Humilhacao"], "Ansiedade", "Desconfianca_Comissao", "VERMELHO"],
@@ -1247,8 +1246,13 @@
     };
 
     const AMOSTRA_REFERENCIA = gerarAmostraBaseReferencia();
+    let cacheColetivoNuvem = null;
 
+    // Se a nuvem coletiva estiver ativa, usa a base global; caso contrário, usa o cache local
     const lerRegistrosLocais = () => {
+      if (Array.isArray(cacheColetivoNuvem)) {
+        return cacheColetivoNuvem;
+      }
       try {
         const raw = window.localStorage.getItem(STORAGE_KEY_OBS);
         const arr = raw ? JSON.parse(raw) : [];
@@ -1258,11 +1262,24 @@
       }
     };
 
-    // Filtro de Higienização Estrita LGPD (expurga IP, hora exata e qualquer texto aberto)
+    const sincronizarObservatorioNuvem = async () => {
+      if (!WEBHOOK_APPS_SCRIPT_URL || !WEBHOOK_APPS_SCRIPT_URL.startsWith("https://")) return;
+      try {
+        const resp = await fetch(WEBHOOK_APPS_SCRIPT_URL, { method: "GET", redirect: "follow" });
+        const json = await resp.json();
+        if (json && json.ok && Array.isArray(json.registros)) {
+          cacheColetivoNuvem = json.registros;
+          if (typeof renderizarObservatorio === "function") renderizarObservatorio();
+        }
+      } catch {
+        // Mantém fallback local silencioso se o usuário estiver sem internet
+      }
+    };
+
     const higienizarRegistroLGPD = (perfil, diagnostico) => {
       const d = new Date();
       return {
-        origem: "Simulacao_Local",
+        origem: "Simulacao_Validada",
         periodo: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`,
         genero: String(perfil.genero || "Nao_Informado"),
         vulnerabilidade: Array.isArray(perfil.vulnerabilidade) ? perfil.vulnerabilidade.slice(0, 3) : [],
@@ -1278,13 +1295,33 @@
 
     const salvarRegistroAnonimo = (perfil, diagnostico) => {
       const limpo = higienizarRegistroLGPD(perfil, diagnostico);
-      try {
-        const atuais = lerRegistrosLocais();
-        atuais.push(limpo);
-        window.localStorage.setItem(STORAGE_KEY_OBS, JSON.stringify(atuais));
-      } catch {
-        // Ignora silenciosamente em modo privado restrito
+
+      if (Array.isArray(cacheColetivoNuvem)) {
+        cacheColetivoNuvem.push(limpo);
       }
+
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY_OBS);
+        const atuais = raw ? JSON.parse(raw) : [];
+        if (Array.isArray(atuais)) {
+          atuais.push(limpo);
+          window.localStorage.setItem(STORAGE_KEY_OBS, JSON.stringify(atuais));
+        }
+      } catch {}
+
+      if (WEBHOOK_APPS_SCRIPT_URL && WEBHOOK_APPS_SCRIPT_URL.startsWith("https://")) {
+        fetch(WEBHOOK_APPS_SCRIPT_URL, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(limpo)
+        })
+          .then(() => sincronizarObservatorioNuvem())
+          .catch(() => {});
+      }
+    };
+
+    setTimeout(sincronizarObservatorioNuvem, 200);
 
       if (WEBHOOK_APPS_SCRIPT_URL) {
         fetch(WEBHOOK_APPS_SCRIPT_URL, {
