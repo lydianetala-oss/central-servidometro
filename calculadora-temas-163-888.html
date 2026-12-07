@@ -1974,5 +1974,56 @@
     recalcularTudo();
   })();
   </script>
+  <!-- Google Analytics 4 (GA4) — Telemetria Anônima LGPD (Calculadora Temas 163 e 888/STF) -->
+  <script>
+    (function () {
+      var GA_ID = 'G-M0BZ2X91R9';
+
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+      document.head.appendChild(s);
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', GA_ID, {
+        cookie_flags: 'SameSite=None;Secure'
+      });
+
+      function enviarEvento(nome) {
+        try { gtag('event', nome); } catch (e) {}
+      }
+
+      var mapaCliques = {
+        'btnCarregarExemplo': 'serv_calc163_exemplo',
+        'btnLimparDados':     'serv_calc163_limpar',
+        'btnImprimirSei':     'serv_calc163_pdf_sei',
+        'btn-tab-resumo':     'serv_calc163_aba_resumo',
+        'btn-tab-calculo':    'serv_calc163_aba_calculo',
+        'btn-tab-referencia': 'serv_calc163_aba_referencia',
+        'btnAplicarLote':     'serv_calc163_aplicar_lote',
+        'btnExportarCsv':     'serv_calc163_exportar_csv',
+        'btnResetSelic':      'serv_calc163_reset_selic'
+      };
+
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('button');
+        if (!btn) return;
+
+        if (btn.id && mapaCliques[btn.id]) {
+          enviarEvento(mapaCliques[btn.id]);
+          return;
+        }
+
+        if (btn.closest('#tbodyRefEfetivos')) {
+          enviarEvento('serv_calc163_usar_padrao_efetivo');
+        } else if (btn.closest('#tbodyRefFgs')) {
+          enviarEvento('serv_calc163_usar_padrao_fg');
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
