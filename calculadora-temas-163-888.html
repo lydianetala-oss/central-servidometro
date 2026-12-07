@@ -2025,5 +2025,162 @@
       });
     })();
   </script>
+  <!-- PORTÃO DE ACESSO ROTATIVO (TJAM-DEZ26) — CALCULADORA TEMAS 163 E 888/STF -->
+  <div id="servGateOverlay" class="serv-gate-overlay" role="dialog" aria-modal="true" aria-labelledby="servGateTitle" style="display: none;">
+    <div class="serv-gate-card">
+      <div class="serv-gate-head">
+        <div class="serv-gate-logo">
+          <svg width="86" height="49" viewBox="0 0 220 125" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M 38 110 A 74 74 0 0 1 60 54" fill="none" stroke="#00B87C" stroke-width="14"/>
+            <path d="M 67 48 A 74 74 0 0 1 153 48" fill="none" stroke="#F5BE2C" stroke-width="14"/>
+            <path d="M 160 54 A 74 74 0 0 1 182 110" fill="none" stroke="#F0483E" stroke-width="14"/>
+            <polygon points="110,43 103,104 117,104" fill="#F5BE2C"/>
+            <circle cx="110" cy="105" r="13" fill="#F5BE2C"/>
+          </svg>
+          <div class="serv-gate-brand">SERVIDÔMETRO</div>
+        </div>
+        <span class="serv-gate-badge">Acesso Exclusivo • Código Mensal</span>
+        <h2 id="servGateTitle">Calculadora Integrada: Temas 163 e 888/STF</h2>
+        <p>Informe o código mensal gratuito para liberar a liquidação de 60 meses e o PDF para o SEI.</p>
+      </div>
+
+      <div class="serv-gate-body">
+        <form id="servGateForm" class="serv-gate-block" novalidate>
+          <div class="serv-gate-block-title">Já possui o código de acesso deste mês?</div>
+          <p class="serv-gate-hint">Digite abaixo para desbloquear esta calculadora e todos os módulos neste navegador:</p>
+          <input
+            type="text"
+            id="servGateInput"
+            class="serv-gate-input"
+            placeholder="Ex.: TJAM-DEZ26"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            required
+          >
+          <button type="submit" class="serv-gate-btn-primary">Liberar Calculadora Agora</button>
+          <div id="servGateError" class="serv-gate-error" role="alert">
+            Código inválido ou expirado. Confira a senha vigente fixada no grupo/canal do WhatsApp.
+          </div>
+        </form>
+
+        <div class="serv-gate-divider"><span>Ainda não tem o código?</span></div>
+
+        <div class="serv-gate-cta-box">
+          <div class="serv-gate-block-title">Retire gratuitamente no WhatsApp</div>
+          <p class="serv-gate-hint" style="margin-bottom: 0;">
+            Entre no Grupo/Canal Informativo do Projeto Servidômetro para pegar o código atualizado do mês e receber atualizações normativas:
+          </p>
+          <a id="servGateWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="serv-gate-btn-gold">
+            Acessar Canal / Grupo no WhatsApp e Pegar Código
+          </a>
+        </div>
+      </div>
+
+      <div class="serv-gate-foot">
+        <strong>100% Gratuito & Seguro (LGPD):</strong> Nenhum cadastro pessoal é exigido. O desbloqueio fica salvo apenas no seu navegador.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // === CONFIGURAÇÃO MENSAL ===
+      var CODIGO_VIGENTE = 'TJAM-DEZ26';
+      var CHAVE_STORAGE  = 'servidometro_codigo_ativo_v1';
+      var LINK_WHATSAPP  = 'https://chat.whatsapp.com/FOeSJMCV8E2CRctS3Lhfxs'; // <-- Troque pelo seu link real do WhatsApp
+
+      // Injeta o CSS do Portão automaticamente no <head>
+      if (!document.getElementById('serv-gate-calc163-css')) {
+        var css = document.createElement('style');
+        css.id = 'serv-gate-calc163-css';
+        css.textContent = [
+          '.serv-gate-overlay{position:fixed;inset:0;z-index:99999;background:rgba(9,27,56,0.90);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto;}',
+          '.serv-gate-card{width:100%;max-width:465px;background:#FFFFFF;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.40);border:1px solid #CBD5E1;margin:auto;font-family:"Inter","Segoe UI",system-ui,sans-serif;}',
+          '.serv-gate-head{background:linear-gradient(135deg,#091B38 0%,#0F2C59 65%,#1E40AF 100%);color:#FFFFFF;text-align:center;padding:18px 18px 15px;border-bottom:4px solid #F5BE2C;}',
+          '.serv-gate-logo{display:flex;flex-direction:column;align-items:center;margin-bottom:6px;}',
+          '.serv-gate-brand{font-size:18px;font-weight:800;letter-spacing:2px;color:#FFFFFF;margin-top:2px;}',
+          '.serv-gate-badge{display:inline-block;background:rgba(245,190,44,0.16);color:#F5BE2C;border:1px solid rgba(245,190,44,0.45);font-size:10.5px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;padding:3px 10px;border-radius:99px;margin-bottom:6px;}',
+          '.serv-gate-head h2{margin:0 0 4px;font-size:16.5px;font-weight:800;color:#FFFFFF;line-height:1.25;}',
+          '.serv-gate-head p{margin:0;font-size:12.2px;color:#CBD5E1;}',
+          '.serv-gate-body{padding:18px;color:#0F172A;}',
+          '.serv-gate-block{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:14px;}',
+          '.serv-gate-block-title{font-size:13px;font-weight:700;color:#0F2C59;margin:0 0 4px;}',
+          '.serv-gate-hint{font-size:12px;color:#475569;margin:0 0 10px;line-height:1.4;}',
+          '.serv-gate-input{width:100%;padding:10px 12px;font-size:16px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;text-align:center;border:2px solid #93C5FD;border-radius:8px;margin-bottom:10px;color:#0F2C59;background:#EFF6FF;}',
+          '.serv-gate-input:focus{outline:none;border-color:#1E40AF;background:#FFFFFF;}',
+          '.serv-gate-btn-primary{width:100%;padding:11px;border:none;border-radius:8px;background:#0F2C59;color:#FFFFFF;font-size:13.8px;font-weight:700;cursor:pointer;}',
+          '.serv-gate-btn-primary:hover{background:#1E40AF;}',
+          '.serv-gate-error{display:none;margin-top:8px;font-size:12px;font-weight:600;color:#991B1B;background:#FEE2E2;border-left:3px solid #DC2626;padding:7px 10px;border-radius:5px;}',
+          '.serv-gate-divider{display:flex;align-items:center;text-align:center;margin:13px 0;color:#64748B;font-size:11px;font-weight:700;text-transform:uppercase;}',
+          '.serv-gate-divider::before,.serv-gate-divider::after{content:"";flex:1;border-bottom:1px solid #E2E8F0;}',
+          '.serv-gate-divider span{padding:0 10px;}',
+          '.serv-gate-cta-box{background:linear-gradient(135deg,#FFFBEB 0%,#FEF3C7 100%);border:1px solid #FCD34D;border-left:4px solid #F5BE2C;border-radius:10px;padding:13px;}',
+          '.serv-gate-btn-gold{display:block;width:100%;text-align:center;text-decoration:none;padding:11px;border-radius:8px;background:#F5BE2C;color:#091B38;font-size:13px;font-weight:800;margin-top:10px;}',
+          '.serv-gate-btn-gold:hover{background:#E5AC1A;}',
+          '.serv-gate-foot{text-align:center;font-size:11px;color:#64748B;padding:10px 16px 13px;background:#F8FAFC;border-top:1px solid #E2E8F0;}',
+          '@media print{.serv-gate-overlay{display:none !important;}}'
+        ].join('');
+        document.head.appendChild(css);
+      }
+
+      var overlay = document.getElementById('servGateOverlay');
+      var form    = document.getElementById('servGateForm');
+      var input   = document.getElementById('servGateInput');
+      var erroBox = document.getElementById('servGateError');
+      var btnWpp  = document.getElementById('servGateWhatsappBtn');
+
+      if (btnWpp) btnWpp.href = LINK_WHATSAPP;
+
+      function logGA(evento) {
+        if (typeof window.gtag === 'function') {
+          try { window.gtag('event', evento); } catch (e) {}
+        }
+      }
+
+      function jaDesbloqueado() {
+        try {
+          return window.localStorage.getItem(CHAVE_STORAGE) === CODIGO_VIGENTE;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function salvarDesbloqueio() {
+        try {
+          window.localStorage.setItem(CHAVE_STORAGE, CODIGO_VIGENTE);
+        } catch (e) {}
+      }
+
+      if (!jaDesbloqueado()) {
+        overlay.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        logGA('serv_calc163_portao_exibido');
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var digitado = (input.value || '').trim().toUpperCase();
+        if (digitado === CODIGO_VIGENTE) {
+          salvarDesbloqueio();
+          erroBox.style.display = 'none';
+          overlay.style.display = 'none';
+          document.body.style.overflow = '';
+          logGA('serv_calc163_portao_desbloqueado');
+        } else {
+          erroBox.style.display = 'block';
+          input.focus();
+          input.select();
+          logGA('serv_calc163_portao_codigo_invalido');
+        }
+      });
+
+      if (btnWpp) {
+        btnWpp.addEventListener('click', function () {
+          logGA('serv_calc163_portao_whatsapp');
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
