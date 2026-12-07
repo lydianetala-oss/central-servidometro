@@ -1093,44 +1093,81 @@
       </div>
 
       <!-- BLOCO 3: INSTRUÇÕES OPERACIONAIS E LEGENDA -->
-      <div class="card no-print">
-        <div class="card-header">
+      <!-- BLOCO 3: INSTRUÇÕES OPERACIONAIS E LEGENDA -->
+      <div class="card no-print" style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;padding:22px;margin-bottom:20px;">
+        <div class="card-header" style="border-bottom:1px solid #E2E8F0;padding-bottom:12px;margin-bottom:16px;">
           <div>
-            <h2>Bloco 3 — Instruções Operacionais (6 Passos) e Legenda de Cores</h2>
-            <p>Guia rápido para extração correta das fichas financeiras no contracheque e emissão do demonstrativo para o SEI.</p>
+            <h2 style="margin:0;font-size:16.5px;font-weight:800;color:#0F2C59;">Bloco 3 — Como Usar o RestituiJuris (6 Passos) e Legenda Visual</h2>
+            <p style="margin:3px 0 0;font-size:12.6px;color:#475569;">Guia prático para conferir suas fichas financeiras, preencher as 60 competências e gerar o PDF para o SEI.</p>
           </div>
         </div>
 
-        <div class="legend-bar">
-          <span class="legend-chip"><span class="swatch sw-input"></span> Azul Claro (#EFF6FF): Campo editável pelo(a) servidor(a)</span>
-          <span class="legend-chip"><span class="swatch sw-calc"></span> Verde Claro (#ECFDF5): Campo calculado automaticamente pelo sistema</span>
-          <span class="legend-chip"><span class="swatch sw-sim"></span> Badge "SIM": Competência elegível ao Abono de Permanência (Tema 888)</span>
+        <!-- LEGENDA VISUAL LIMPA (SEM CÓDIGOS HEXADECIMAIS) -->
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;">
+          <span style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:8px;border:1px solid #BFDBFE;background:#EFF6FF;color:#1E3A8A;">
+            <span style="width:14px;height:14px;border-radius:4px;background:#DBEAFE;border:1.5px solid #3B82F6;display:inline-block;"></span>
+            <strong>Azul Claro:</strong> Campo editável por você
+          </span>
+
+          <span style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:8px;border:1px solid #A7F3D0;background:#ECFDF5;color:#065F46;">
+            <span style="width:14px;height:14px;border-radius:4px;background:#D1FAE5;border:1.5px solid #10B981;display:inline-block;"></span>
+            <strong>Verde Claro:</strong> Calculado automaticamente
+          </span>
+
+          <span style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:8px;border:1px solid #E2E8F0;background:#F8FAFC;color:#0F172A;">
+            <span style="display:inline-block;padding:2px 8px;border-radius:99px;font-size:10.5px;font-weight:800;background:#DCFCE7;color:#166534;border:1px solid #86EFAC;">SIM</span>
+            Mês elegível ao Abono de Permanência (Tema 888)
+          </span>
         </div>
 
-        <div class="steps-grid">
-          <div class="step-card">
-            <strong>Passo 1 • Confira os Marcos Temporais</strong>
-            Informe no Bloco 1 a <b>Data do Protocolo SEI</b> (que delimita os últimos 60 meses não prescritos) e, se aplicável, a <b>Data de Implemento dos Requisitos da Aposentadoria</b> constante no Mapa Funcional.
+        <!-- GRADE DE 6 PASSOS NUMERADOS -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;">
+          <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #1E40AF;border-radius:9px;padding:13px 15px;font-size:12.8px;color:#334155;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;">
+              <span style="width:22px;height:22px;border-radius:50%;background:#0F2C59;color:#F5BE2C;font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">1</span>
+              <strong style="color:#0F2C59;font-size:13.2px;">Defina as Datas-Marco</strong>
+            </div>
+            Informe no Bloco 1 a <b>Data do Protocolo SEI</b> (que fixa automaticamente os últimos 60 meses não prescritos) e, se já completou tempo para aposentar, a <b>Data de Implemento</b> do seu Mapa Funcional.
           </div>
-          <div class="step-card">
-            <strong>Passo 2 • Extraia as Fichas Financeiras</strong>
-            Acesse o Portal do Servidor e baixe os contracheques dos últimos 5 anos. Verifique na coluna de descontos se os 14% da AMAZONPREV superaram 14% sobre (Vencimento Básico + GAJ + GAQ).
+
+          <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #1E40AF;border-radius:9px;padding:13px 15px;font-size:12.8px;color:#334155;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;">
+              <span style="width:22px;height:22px;border-radius:50%;background:#0F2C59;color:#F5BE2C;font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">2</span>
+              <strong style="color:#0F2C59;font-size:13.2px;">Separe seus Contracheques</strong>
+            </div>
+            Baixe suas fichas financeiras dos últimos 5 anos no Portal do Servidor e confira se o desconto de 14% da AMAZONPREV incidiu além do cargo efetivo (Vencimento Básico + GAJ + GAQ).
           </div>
-          <div class="step-card">
-            <strong>Passo 3 • Use o Preenchimento Rápido em Lote</strong>
-            Na <b>Aba 2</b>, lance o valor habitual da FG/DAS e da Base do Cargo Efetivo na barra superior e clique em <b>"Aplicar aos 60 meses"</b> — ou use os atalhos prontos da <b>Aba 3 (Tabela Referência TJAM)</b>.
+
+          <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #1E40AF;border-radius:9px;padding:13px 15px;font-size:12.8px;color:#334155;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;">
+              <span style="width:22px;height:22px;border-radius:50%;background:#0F2C59;color:#F5BE2C;font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">3</span>
+              <strong style="color:#0F2C59;font-size:13.2px;">Preencha em Lote Rapidamente</strong>
+            </div>
+            Na <b>Aba 2</b>, informe o valor habitual de FG/Comissão e da Base Efetiva na barra azul superior e clique em <b>"Aplicar aos 60 meses"</b> — ou use os botões prontos da <b>Aba 3 (Tabela Referência)</b>.
           </div>
-          <div class="step-card">
-            <strong>Passo 4 • Ajuste Eventos Pontuais Mês a Mês</strong>
-            Edite diretamente nas células em Azul Claro da Aba 2 as parcelas variáveis ou sazonais, como o <b>1/3 Constitucional de Férias</b> (Col E), <b>Plantões Forenses</b> (Col D) e reajustes de data-base.
+
+          <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #1E40AF;border-radius:9px;padding:13px 15px;font-size:12.8px;color:#334155;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;">
+              <span style="width:22px;height:22px;border-radius:50%;background:#0F2C59;color:#F5BE2C;font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">4</span>
+              <strong style="color:#0F2C59;font-size:13.2px;">Ajuste Meses Pontuais</strong>
+            </div>
+            Altere diretamente nas células em azul da Aba 2 os valores que variam ao longo do ano, como <b>1/3 de Férias</b> (Coluna E), <b>Plantões</b> (Coluna D) e reajustes de data-base.
           </div>
-          <div class="step-card">
-            <strong>Passo 5 • Revise Abono Pago e Curva SELIC</strong>
-            Caso já tenha começado a receber o Abono em parte do período, informe o valor recebido na <b>Col O</b> para apurar apenas a diferença. Os fatores da <b>Col I (SELIC)</b> vêm pré-carregados (1,420 a 1,007) e são livremente ajustáveis.
+
+          <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #1E40AF;border-radius:9px;padding:13px 15px;font-size:12.8px;color:#334155;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;">
+              <span style="width:22px;height:22px;border-radius:50%;background:#0F2C59;color:#F5BE2C;font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">5</span>
+              <strong style="color:#0F2C59;font-size:13.2px;">Confira Abono Pago e SELIC</strong>
+            </div>
+            Se já recebeu Abono de Permanência em algum mês, lance o valor na <b>Coluna O</b> para apurar apenas a diferença. Os índices da <b>Coluna I (SELIC)</b> vêm pré-carregados e podem ser editados.
           </div>
-          <div class="step-card">
-            <strong>Passo 6 • Gere o PDF Limpo para o SEI</strong>
-            Clique em <b>"Imprimir / Gerar PDF para o SEI"</b> no topo. O sistema formata automaticamente o Resumo Executivo (Página 1) e a Planilha de 60 Meses em paisagem (Página 2), prontos para juntada.
+
+          <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #1E40AF;border-radius:9px;padding:13px 15px;font-size:12.8px;color:#334155;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;">
+              <span style="width:22px;height:22px;border-radius:50%;background:#0F2C59;color:#F5BE2C;font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">6</span>
+              <strong style="color:#0F2C59;font-size:13.2px;">Gere o PDF Limpo para o SEI</strong>
+            </div>
+            Clique em <b>"Imprimir / Gerar PDF para o SEI"</b> no topo. O sistema monta automaticamente o Resumo Executivo (Página 1) e a planilha de 60 meses em paisagem (Página 2).
           </div>
         </div>
       </div>
