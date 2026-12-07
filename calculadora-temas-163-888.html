@@ -1,0 +1,1978 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora Integrada: Tema 163/STF e Tema 888/STF — Servidômetro TJAM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0F2C59;
+      --navy-dark: #091B38;
+      --slate-blue: #1E40AF;
+      --gold: #F5BE2C;
+      --gold-dark: #B7840B;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #CBD5E1;
+      --border-soft: #E2E8F0;
+      --input-bg: #EFF6FF;
+      --input-bd: #93C5FD;
+      --calc-bg: #ECFDF5;
+      --calc-bd: #A7F3D0;
+      --calc-tx: #065F46;
+      --sim-bg: #DCFCE7;
+      --sim-tx: #166534;
+      --nao-bg: #F1F5F9;
+      --nao-tx: #64748B;
+      --danger: #B91C1C;
+      --radius: 12px;
+      --shadow: 0 4px 18px rgba(15, 44, 89, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--slate-blue);
+      outline-offset: 2px;
+    }
+
+    /* ==================== CABEÇALHO INSTITUCIONAL ==================== */
+    .app-header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, var(--slate-blue) 100%);
+      color: #FFFFFF;
+      border-bottom: 4px solid var(--gold);
+      padding: 20px 20px 18px;
+    }
+
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .brand-mark {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 8px 12px 6px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark span {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #FFFFFF;
+      margin-top: 2px;
+    }
+
+    .brand-kicker {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #FFFFFF;
+    }
+
+    .brand-sub {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: #CBD5E1;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 12.8px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy-dark);
+    }
+    .btn-gold:hover { background: #E5AC1A; }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .btn-ghost-light:hover { background: rgba(255, 255, 255, 0.22); }
+
+    .btn-print {
+      background: #10B981;
+      color: #FFFFFF;
+    }
+    .btn-print:hover { background: #059669; }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--slate-blue); }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: #EFF6FF; border-color: var(--slate-blue); }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12px;
+    }
+
+    /* ==================== SHELL E NAVEGAÇÃO POR ABAS ==================== */
+    .main-shell {
+      max-width: 1360px;
+      margin: 20px auto 44px;
+      padding: 0 16px;
+    }
+
+    .tabs-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: #E2E8F0;
+      padding: 6px;
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 760px) {
+      .tabs-nav { grid-template-columns: 1fr; }
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 11px 16px;
+      border-radius: 9px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--navy);
+    }
+
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--navy);
+      border-color: var(--border);
+      box-shadow: 0 2px 8px rgba(15, 44, 89, 0.09);
+    }
+
+    .tab-btn strong {
+      font-size: 13.8px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tab-btn small {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .tab-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: #EFF6FF;
+      color: var(--slate-blue);
+      text-transform: uppercase;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.18s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==================== CARDS E FORMULÁRIOS ==================== */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+
+    .card-header h2 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .card-header p {
+      margin: 3px 0 0;
+      font-size: 12.6px;
+      color: var(--muted);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .field label {
+      font-size: 12.3px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    .field input, .field select {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13.8px;
+      color: var(--text);
+      border: 1px solid var(--input-bd);
+      background: var(--input-bg);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .field input:focus, .field select:focus {
+      border-color: var(--slate-blue);
+      box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.12);
+    }
+
+    .field input.calc-readonly {
+      background: var(--calc-bg);
+      border-color: var(--calc-bd);
+      color: var(--calc-tx);
+      font-weight: 700;
+      cursor: default;
+    }
+
+    .field small {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ==================== KPIs & TABELA RESUMO ==================== */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-top: 4px solid var(--navy);
+      border-radius: 10px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 10px rgba(15, 44, 89, 0.05);
+    }
+
+    .kpi-card.kpi-t163 { border-top-color: var(--slate-blue); }
+    .kpi-card.kpi-t888 { border-top-color: #059669; }
+    .kpi-card.kpi-total {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+      border-top-color: var(--gold);
+      color: #FFFFFF;
+    }
+
+    .kpi-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+    }
+    .kpi-card.kpi-total .kpi-label { color: #FDE68A; }
+
+    .kpi-value {
+      display: block;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 4px 0 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-card.kpi-total .kpi-value { color: #FFFFFF; }
+
+    .kpi-sub {
+      font-size: 11.8px;
+      color: var(--muted);
+    }
+    .kpi-card.kpi-total .kpi-sub { color: #CBD5E1; }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .summary-table th {
+      background: var(--navy);
+      color: #FFFFFF;
+      text-align: left;
+      padding: 11px 12px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      border: 1px solid var(--navy);
+    }
+
+    .summary-table th.num, .summary-table td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-table td {
+      padding: 12px;
+      border: 1px solid var(--border-soft);
+      vertical-align: middle;
+    }
+
+    .summary-table tbody tr:nth-child(even) td { background: #F8FAFC; }
+    .summary-table td.val-calc {
+      background: var(--calc-bg) !important;
+      color: var(--calc-tx);
+      font-weight: 700;
+    }
+
+    .summary-table tfoot td {
+      background: #0F2C59;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 14.5px;
+      padding: 13px 12px;
+      border: 1px solid #0F2C59;
+    }
+
+    .summary-table tfoot td.total-highlight {
+      color: var(--gold);
+      font-size: 16px;
+    }
+
+    /* ==================== INSTRUÇÕES & LEGENDA ==================== */
+    .legend-bar {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background: #FFFFFF;
+    }
+
+    .swatch {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .sw-input { background: var(--input-bg); border: 1.5px solid var(--input-bd); }
+    .sw-calc { background: var(--calc-bg); border: 1.5px solid var(--calc-bd); }
+    .sw-sim { background: var(--sim-bg); border: 1.5px solid #86EFAC; }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 12px;
+    }
+
+    .step-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--slate-blue);
+      border-radius: 9px;
+      padding: 13px 15px;
+      font-size: 12.8px;
+    }
+
+    .step-card strong {
+      display: block;
+      color: var(--navy);
+      margin-bottom: 4px;
+      font-size: 13.2px;
+    }
+
+    /* ==================== ABA 2: BARRA EM LOTE E TABELA 60 MESES ==================== */
+    .batch-bar {
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 10px;
+      padding: 15px 16px;
+      margin-bottom: 16px;
+    }
+
+    .batch-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .batch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+
+    .batch-grid .field input {
+      background: #FFFFFF;
+      padding: 8px 10px;
+      font-size: 13.2px;
+    }
+
+    .table-scroll-wrap {
+      width: 100%;
+      overflow-x: auto;
+      max-height: 68vh;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #FFFFFF;
+    }
+
+    .calc-table {
+      width: 100%;
+      min-width: 1620px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .calc-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      color: #FFFFFF;
+      font-weight: 700;
+      text-align: center;
+      padding: 7px 6px;
+      border-right: 1px solid rgba(255, 255, 255, 0.2);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+      line-height: 1.25;
+    }
+
+    .calc-table thead tr.group-row th {
+      top: 0;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 7px 8px;
+    }
+
+    .calc-table thead tr.col-row th {
+      top: 31px;
+      font-size: 11px;
+      background: #1E3A5F;
+      vertical-align: bottom;
+    }
+
+    .grp-comp { background: var(--navy-dark) !important; }
+    .grp-t163-in { background: #1E40AF !important; }
+    .grp-t163-calc { background: #047857 !important; }
+    .grp-t888 { background: #0F2C59 !important; }
+    .grp-total { background: #92400E !important; }
+
+    .calc-table th.sticky-col,
+    .calc-table td.sticky-col {
+      position: sticky;
+      left: 0;
+      z-index: 4;
+      background: #F1F5F9;
+      border-right: 2px solid var(--border);
+      font-weight: 700;
+      color: var(--navy);
+      text-align: center;
+      white-space: nowrap;
+      min-width: 96px;
+    }
+
+    .calc-table thead th.sticky-col { z-index: 8; color: #FFFFFF; }
+    .calc-table tfoot td.sticky-col { z-index: 7; background: var(--navy-dark); color: #FFFFFF; }
+
+    .calc-table tbody td {
+      padding: 4px 5px;
+      border-right: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .calc-table tbody td.cell-in {
+      background: var(--input-bg);
+      padding: 3px 4px;
+    }
+
+    .calc-table tbody td.cell-calc {
+      background: var(--calc-bg);
+      color: var(--calc-tx);
+      font-weight: 600;
+    }
+
+    .calc-table tbody td.cell-total {
+      background: #FEF3C7;
+      color: #78350F;
+      font-weight: 800;
+    }
+
+    .calc-table tbody td.cell-center {
+      text-align: center;
+    }
+
+    .cell-input {
+      width: 92px;
+      padding: 5px 6px;
+      border: 1px solid transparent;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cell-input.w-selic { width: 64px; text-align: center; }
+    .cell-input:hover { border-color: var(--input-bd); background: #FFFFFF; }
+    .cell-input:focus { border-color: var(--slate-blue); background: #FFFFFF; outline: none; box-shadow: 0 0 0 2px rgba(30, 64, 175, 0.16); }
+
+    .badge-req {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+    .badge-sim { background: var(--sim-bg); color: var(--sim-tx); border: 1px solid #86EFAC; }
+    .badge-nao { background: var(--nao-bg); color: var(--nao-tx); border: 1px solid #CBD5E1; }
+
+    .calc-table tfoot td {
+      position: sticky;
+      bottom: 0;
+      z-index: 6;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-weight: 800;
+      padding: 9px 6px;
+      text-align: right;
+      border-top: 2px solid var(--gold);
+      border-right: 1px solid rgba(255, 255, 255, 0.18);
+      white-space: nowrap;
+      font-size: 12px;
+    }
+
+    .calc-table tfoot td.foot-gold {
+      background: #78350F;
+      color: #FEF08A;
+      font-size: 12.5px;
+    }
+
+    /* ==================== ABA 3: TABELA REFERÊNCIA TJAM ==================== */
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .ref-table th {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 11.8px;
+      text-transform: uppercase;
+      border: 1px solid var(--navy);
+    }
+
+    .ref-table th.num, .ref-table td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ref-table td {
+      padding: 10px 12px;
+      border: 1px solid var(--border-soft);
+      vertical-align: middle;
+    }
+
+    .ref-table tbody tr:nth-child(even) td { background: #F8FAFC; }
+    .ref-table td.base-hl {
+      background: var(--calc-bg) !important;
+      color: var(--calc-tx);
+      font-weight: 800;
+    }
+
+    /* ==================== TOAST DE FEEDBACK ==================== */
+    .toast-banner {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 9999;
+      background: var(--navy-dark);
+      color: #FFFFFF;
+      border-left: 5px solid var(--gold);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(15, 44, 89, 0.32);
+      display: none;
+      align-items: center;
+      gap: 12px;
+      max-width: 440px;
+    }
+
+    .toast-banner.show { display: flex; animation: fadeIn 0.2s ease; }
+
+    .toast-link {
+      background: var(--gold);
+      color: var(--navy-dark);
+      border: none;
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .app-footer {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 16px 16px 34px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* ==================== IMPRESSÃO / PDF PARA O SEI ==================== */
+    .print-only-header { display: none; }
+
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 9mm;
+      }
+
+      *, *::before, *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        font-size: 9pt;
+      }
+
+      .app-header,
+      .tabs-nav,
+      .top-actions,
+      .no-print,
+      .batch-bar,
+      .toast-banner,
+      .app-footer,
+      #tab-referencia {
+        display: none !important;
+      }
+
+      .main-shell {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .print-only-header {
+        display: block !important;
+        border-bottom: 2px solid var(--navy);
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+      }
+
+      .print-only-header h1 {
+        margin: 0;
+        font-size: 13pt;
+        color: var(--navy);
+      }
+
+      .print-only-header p {
+        margin: 2px 0 0;
+        font-size: 8.5pt;
+        color: var(--muted);
+      }
+
+      /* Na impressão SEI, exibe Resumo (Aba 1) + Planilha Completa (Aba 2) */
+      #tab-resumo,
+      #tab-calculo {
+        display: block !important;
+      }
+
+      #tab-calculo {
+        page-break-before: always;
+      }
+
+      .card {
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+        padding: 12px !important;
+        margin-bottom: 10px !important;
+      }
+
+      .field input, .field select {
+        border: 1px solid #CBD5E1 !important;
+        padding: 5px 7px !important;
+        font-size: 9pt !important;
+      }
+
+      .table-scroll-wrap {
+        max-height: none !important;
+        overflow: visible !important;
+        border: 1px solid #94A3B8 !important;
+      }
+
+      .calc-table {
+        min-width: 100% !important;
+        width: 100% !important;
+        font-size: 6.8pt !important;
+      }
+
+      .calc-table thead th {
+        position: static !important;
+        padding: 4px 2px !important;
+        font-size: 6.4pt !important;
+      }
+
+      .calc-table tfoot td,
+      .calc-table th.sticky-col,
+      .calc-table td.sticky-col {
+        position: static !important;
+        min-width: auto !important;
+      }
+
+      .calc-table tbody td {
+        padding: 2px 2px !important;
+      }
+
+      .cell-input {
+        width: 100% !important;
+        min-width: 38px !important;
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+        font-size: 6.8pt !important;
+      }
+
+      .badge-req {
+        font-size: 6.2pt !important;
+        padding: 1px 4px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABEÇALHO INSTITUCIONAL -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="56" height="33" viewBox="0 0 220 125" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 38 110 A 74 74 0 0 1 60 54" fill="none" stroke="#00B87C" stroke-width="15"/>
+            <path d="M 67 48 A 74 74 0 0 1 153 48" fill="none" stroke="#F5BE2C" stroke-width="15"/>
+            <path d="M 160 54 A 74 74 0 0 1 182 110" fill="none" stroke="#F0483E" stroke-width="15"/>
+            <polygon points="110,43 103,104 117,104" fill="#F5BE2C"/>
+            <circle cx="110" cy="105" r="13" fill="#F5BE2C"/>
+          </svg>
+          <span>SERVIDÔMETRO</span>
+        </div>
+        <div>
+          <span class="brand-kicker">Central de Direitos dos Servidores do TJAM • Painel Servidômetro</span>
+          <h1 class="brand-title">Calculadora Integrada: Repetição de Indébito (Tema 163/STF) e Abono de Permanência Retroativo (Tema 888/STF)</h1>
+          <p class="brand-sub">Liquidação prévia quinquenal (60 meses) para instrução de requerimento no SEI ou ação judicial • Processamento 100% local (LGPD)</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" id="btnCarregarExemplo" class="btn btn-gold">Carregar Exemplo Modelo (Servidor TJAM)</button>
+        <button type="button" id="btnLimparDados" class="btn btn-ghost-light">Limpar Dados</button>
+        <button type="button" id="btnImprimirSei" class="btn btn-print">Imprimir / Gerar PDF para o SEI</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-shell">
+    <!-- CABEÇALHO EXCLUSIVO DE IMPRESSÃO / PDF PARA O SEI -->
+    <div class="print-only-header">
+      <h1>DEMONSTRATIVO DE LIQUIDAÇÃO PRÉVIA — TEMA 163/STF E TEMA 888/STF (QUINQUÊNIO DE 60 MESES)</h1>
+      <p id="printMetaLine">Central de Direitos dos Servidores do TJAM • Painel Servidômetro • Documento auxiliar para instrução de processo administrativo SEI / judicial.</p>
+    </div>
+
+    <!-- NAVEGAÇÃO EM 3 ABAS -->
+    <nav class="tabs-nav" role="tablist" aria-label="Abas da Calculadora Integrada">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-resumo" id="btn-tab-resumo" data-tab="tab-resumo">
+        <strong><span>1. Resumo e Instruções</span><span class="tab-badge">Painel Executivo</span></strong>
+        <small>Identificação, marcos prescricionais e quadro consolidado</small>
+      </button>
+
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-calculo" id="btn-tab-calculo" data-tab="tab-calculo">
+        <strong><span>2. Cálculo Mensal (60 Meses)</span><span class="tab-badge">Analítico</span></strong>
+        <small>Lançamento em lote e memória mês a mês (Colunas A a R)</small>
+      </button>
+
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-referencia" id="btn-tab-referencia" data-tab="tab-referencia">
+        <strong><span>3. Tabela Referência TJAM</span><span class="tab-badge">Normativo</span></strong>
+        <small>Vencimento + GAJ (20%) e FGs/DAS (Leis nº 3.226/08 e 8.125/26)</small>
+      </button>
+    </nav>
+
+    <!-- ===================================================================
+         ABA 1: RESUMO E INSTRUÇÕES
+         =================================================================== -->
+    <section id="tab-resumo" class="tab-panel active" role="tabpanel" aria-labelledby="btn-tab-resumo">
+
+      <!-- BLOCO 1: IDENTIFICAÇÃO E PARÂMETROS -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Bloco 1 — Identificação do(a) Servidor(a) e Parâmetros da Liquidação</h2>
+            <p>Defina os dados cadastrais e as datas-marco. A alteração da Data do Protocolo SEI ou da Data de Implemento recalcula automaticamente as 60 competências da Aba 2.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="inNome">Nome Completo do(a) Servidor(a)</label>
+            <input type="text" id="inNome" placeholder="Ex.: Maria de Nazaré Oliveira">
+          </div>
+
+          <div class="field">
+            <label for="inMatricula">Matrícula Funcional</label>
+            <input type="text" id="inMatricula" placeholder="Ex.: 004.812-5A">
+          </div>
+
+          <div class="field">
+            <label for="selCargo">Cargo Efetivo / Padrão (Lei nº 3.226/2008)</label>
+            <select id="selCargo">
+              <option value="">Selecione o cargo/padrão...</option>
+              <option value="Assistente Judiciário - Classe A, Nível I (Inicial)">Assistente Judiciário - Classe A, Nível I (Inicial)</option>
+              <option value="Assistente Judiciário - Classe C, Nível II (Intermediário)">Assistente Judiciário - Classe C, Nível II (Intermediário)</option>
+              <option value="Assistente Judiciário - Classe F, Nível III (Final)">Assistente Judiciário - Classe F, Nível III (Final)</option>
+              <option value="Analista Judiciário - Classe A, Nível I (Inicial)">Analista Judiciário - Classe A, Nível I (Inicial)</option>
+              <option value="Analista Judiciário - Classe C, Nível II (Intermediário)">Analista Judiciário - Classe C, Nível II (Intermediário)</option>
+              <option value="Analista Judiciário - Classe F, Nível III (Final)">Analista Judiciário - Classe F, Nível III (Final)</option>
+              <option value="OUTRO">Outro / Digitar manualmente</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="wrapOutroCargo" class="field" style="display:none; margin-bottom:14px; max-width: 460px;">
+          <label for="inOutroCargo">Especifique o Cargo Efetivo / Padrão</label>
+          <input type="text" id="inOutroCargo" placeholder="Ex.: Auxiliar Judiciário — Classe F, Nível III">
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="inDataProtocolo">Data do Protocolo SEI (Marco Prescricional)</label>
+            <input type="date" id="inDataProtocolo">
+            <small>Define automaticamente o quinquênio de 60 meses na Aba 2.</small>
+          </div>
+
+          <div class="field">
+            <label for="outDataLimite">Data Limite Prescricional (60 Meses Retroativos)</label>
+            <input type="text" id="outDataLimite" class="calc-readonly" readonly>
+            <small>Prescrição quinquenal (Decreto nº 20.910/1932 e Súmula 85/STJ).</small>
+          </div>
+
+          <div class="field">
+            <label for="inDataImplemento">Data de Implemento dos Requisitos da Aposentadoria</label>
+            <input type="date" id="inDataImplemento">
+            <small>Marco inicial do Abono de Permanência retroativo (Tema 888/STF).</small>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:0;">
+          <div class="field">
+            <label for="outAliquota">Alíquota Previdenciária Ordinária (AMAZONPREV)</label>
+            <input type="text" id="outAliquota" class="calc-readonly" value="14,00% (0,14) — Art. 50 da LC Estadual nº 30/2001" readonly>
+            <small>Parâmetro legal fixo aplicado tanto no indébito quanto no abono.</small>
+          </div>
+
+          <div class="field">
+            <label for="outJanelaComp">Janela Analisada na Aba 2</label>
+            <input type="text" id="outJanelaComp" class="calc-readonly" readonly>
+            <small>60 competências mensais cronológicas (do mês 1 ao mês 60).</small>
+          </div>
+
+          <div class="field">
+            <label for="outMesesAbono">Competências com Requisitos Cumpridos (Tema 888)</label>
+            <input type="text" id="outMesesAbono" class="calc-readonly" readonly>
+            <small>Meses classificados como "SIM" na Coluna M da Aba 2.</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOCO 2: QUADRO RESUMO DE LIQUIDAÇÃO -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Bloco 2 — Quadro Resumo de Liquidação (Últimos 60 Meses)</h2>
+            <p>Consolidação automática em tempo real vinculada à linha de Totalização Geral do Demonstrativo Analítico (Aba 2).</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm no-print" id="btnIrParaCalculo">Abrir Demonstrativo Mensal (Aba 2) →</button>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi-card kpi-t163">
+            <span class="kpi-label">I. Indébito Tema 163/STF (Atualizado)</span>
+            <strong class="kpi-value" id="kpiT163">R$ 0,00</strong>
+            <span class="kpi-sub">Principal: <span id="kpiT163Princ">R$ 0,00</span> (14% s/ inincorporáveis)</span>
+          </div>
+          <div class="kpi-card kpi-t888">
+            <span class="kpi-label">II. Abono Tema 888/STF (Atualizado)</span>
+            <strong class="kpi-value" id="kpiT888">R$ 0,00</strong>
+            <span class="kpi-sub">Principal: <span id="kpiT888Princ">R$ 0,00</span> (14% s/ efetivo)</span>
+          </div>
+          <div class="kpi-card kpi-total">
+            <span class="kpi-label">Total Geral a Receber / Restituir (I + II)</span>
+            <strong class="kpi-value" id="kpiGeral">R$ 0,00</strong>
+            <span class="kpi-sub">Principal somado: <span id="kpiGeralPrinc">R$ 0,00</span> + SELIC acumulada</span>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="summary-table">
+            <thead>
+              <tr>
+                <th style="width:42%;">Verba / Objeto da Liquidação</th>
+                <th class="num" style="width:18%;">Valor Principal (R$)</th>
+                <th class="num" style="width:20%;">Valor Atualizado c/ SELIC (R$)</th>
+                <th style="width:20%;">Fundamento Vinculante</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>I. Repetição de Indébito Previdenciário</strong><br><span style="font-size:12px;color:var(--muted);">Restituição de 14% retidos sobre FG, PJ-DAS/DAI, Produtividade, Plantão e 1/3 de Férias</span></td>
+                <td class="num val-calc" id="resT163Princ">R$ 0,00</td>
+                <td class="num val-calc" id="resT163Atu">R$ 0,00</td>
+                <td><strong>STF - Tema 163</strong><br><span style="font-size:12px;color:var(--muted);">RE 593.068/SC • LC nº 30/01, art. 50, § 2º</span></td>
+              </tr>
+              <tr>
+                <td><strong>II. Diferenças Retroativas de Abono de Permanência</strong><br><span style="font-size:12px;color:var(--muted);">Reembolso de 14% incidentes sobre o Cargo Efetivo desde o implemento dos requisitos (Custeio TJAM)</span></td>
+                <td class="num val-calc" id="resT888Princ">R$ 0,00</td>
+                <td class="num val-calc" id="resT888Atu">R$ 0,00</td>
+                <td><strong>STF - Tema 888</strong><br><span style="font-size:12px;color:var(--muted);">RE 959.252/SC • CF/88, art. 40, § 19</span></td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td>TOTAL GERAL A RECEBER / RESTITUIR (I + II)</td>
+                <td class="num" id="resTotalPrinc">R$ 0,00</td>
+                <td class="num total-highlight" id="resTotalAtu">R$ 0,00</td>
+                <td style="font-size:11.5px;font-weight:600;">Quinquênio Legal (60 Meses)</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- BLOCO 3: INSTRUÇÕES OPERACIONAIS E LEGENDA -->
+      <div class="card no-print">
+        <div class="card-header">
+          <div>
+            <h2>Bloco 3 — Instruções Operacionais (6 Passos) e Legenda de Cores</h2>
+            <p>Guia rápido para extração correta das fichas financeiras no contracheque e emissão do demonstrativo para o SEI.</p>
+          </div>
+        </div>
+
+        <div class="legend-bar">
+          <span class="legend-chip"><span class="swatch sw-input"></span> Azul Claro (#EFF6FF): Campo editável pelo(a) servidor(a)</span>
+          <span class="legend-chip"><span class="swatch sw-calc"></span> Verde Claro (#ECFDF5): Campo calculado automaticamente pelo sistema</span>
+          <span class="legend-chip"><span class="swatch sw-sim"></span> Badge "SIM": Competência elegível ao Abono de Permanência (Tema 888)</span>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <strong>Passo 1 • Confira os Marcos Temporais</strong>
+            Informe no Bloco 1 a <b>Data do Protocolo SEI</b> (que delimita os últimos 60 meses não prescritos) e, se aplicável, a <b>Data de Implemento dos Requisitos da Aposentadoria</b> constante no Mapa Funcional.
+          </div>
+          <div class="step-card">
+            <strong>Passo 2 • Extraia as Fichas Financeiras</strong>
+            Acesse o Portal do Servidor e baixe os contracheques dos últimos 5 anos. Verifique na coluna de descontos se os 14% da AMAZONPREV superaram 14% sobre (Vencimento Básico + GAJ + GAQ).
+          </div>
+          <div class="step-card">
+            <strong>Passo 3 • Use o Preenchimento Rápido em Lote</strong>
+            Na <b>Aba 2</b>, lance o valor habitual da FG/DAS e da Base do Cargo Efetivo na barra superior e clique em <b>"Aplicar aos 60 meses"</b> — ou use os atalhos prontos da <b>Aba 3 (Tabela Referência TJAM)</b>.
+          </div>
+          <div class="step-card">
+            <strong>Passo 4 • Ajuste Eventos Pontuais Mês a Mês</strong>
+            Edite diretamente nas células em Azul Claro da Aba 2 as parcelas variáveis ou sazonais, como o <b>1/3 Constitucional de Férias</b> (Col E), <b>Plantões Forenses</b> (Col D) e reajustes de data-base.
+          </div>
+          <div class="step-card">
+            <strong>Passo 5 • Revise Abono Pago e Curva SELIC</strong>
+            Caso já tenha começado a receber o Abono em parte do período, informe o valor recebido na <b>Col O</b> para apurar apenas a diferença. Os fatores da <b>Col I (SELIC)</b> vêm pré-carregados (1,420 a 1,007) e são livremente ajustáveis.
+          </div>
+          <div class="step-card">
+            <strong>Passo 6 • Gere o PDF Limpo para o SEI</strong>
+            Clique em <b>"Imprimir / Gerar PDF para o SEI"</b> no topo. O sistema formata automaticamente o Resumo Executivo (Página 1) e a Planilha de 60 Meses em paisagem (Página 2), prontos para juntada.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ABA 2: CÁLCULO MENSAL (60 COMPETÊNCIAS)
+         =================================================================== -->
+    <section id="tab-calculo" class="tab-panel" role="tabpanel" aria-labelledby="btn-tab-calculo">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Demonstrativo Analítico Mensal — 60 Competências (Quinquênio Legal)</h2>
+            <p>Edite qualquer célula em <b>Azul Claro</b> para recálculo instantâneo. Todas as totalizações da Linha Final alimentam em tempo real o Quadro Resumo da Aba 1.</p>
+          </div>
+          <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="btnExportarCsv" class="btn btn-outline btn-sm">Exportar Planilha (.CSV)</button>
+            <button type="button" id="btnResetSelic" class="btn btn-outline btn-sm">Restaurar SELIC Padrão</button>
+          </div>
+        </div>
+
+        <!-- BARRA DE PREENCHIMENTO RÁPIDO EM LOTE -->
+        <div class="batch-bar no-print">
+          <div class="batch-title">
+            <span>Preenchimento Rápido em Lote (Replicar valores padrão para as 60 competências)</span>
+            <span style="font-size:11.5px;font-weight:500;color:var(--muted);">Deixe em branco os campos que não desejar sobrescrever</span>
+          </div>
+          <div class="batch-grid">
+            <div class="field">
+              <label for="batchFg">Col B — FG / PJ-DAS Padrão (R$)</label>
+              <input type="text" inputmode="decimal" id="batchFg" placeholder="Ex.: 2.200,00">
+            </div>
+            <div class="field">
+              <label for="batchProd">Col C — Produtiv. / Transitórias (R$)</label>
+              <input type="text" inputmode="decimal" id="batchProd" placeholder="Ex.: 0,00">
+            </div>
+            <div class="field">
+              <label for="batchBase">Col K — Base Cargo Efetivo (R$)</label>
+              <input type="text" inputmode="decimal" id="batchBase" placeholder="Ex.: 12.600,00">
+            </div>
+            <div class="field">
+              <label for="batchAbonoPago">Col O — Abono Pago em Folha (R$)</label>
+              <input type="text" inputmode="decimal" id="batchAbonoPago" placeholder="Ex.: 0,00">
+            </div>
+            <div>
+              <button type="button" id="btnAplicarLote" class="btn btn-primary" style="width:100%;">Aplicar aos 60 meses</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TABELA ANALÍTICA DE 60 LINHAS + TOTALIZADOR FIXO -->
+        <div class="table-scroll-wrap">
+          <table class="calc-table" id="tabela60Meses">
+            <thead>
+              <tr class="group-row">
+                <th class="sticky-col grp-comp" rowspan="2">A<br>Competência<br>(Mês/Ano)</th>
+                <th colspan="4" class="grp-t163-in">Bloco 1 — Parcelas Inincorporáveis Tributadas Indevidamente (Tema 163/STF)</th>
+                <th colspan="5" class="grp-t163-calc">Bloco 2 — Restituição de Indébito 14% (AMAZONPREV)</th>
+                <th colspan="7" class="grp-t888">Bloco 3 — Abono de Permanência Retroativo — Tema 888/STF (Custeio TJAM)</th>
+                <th class="grp-total" rowspan="2">R<br>Total Mensal<br>a Restituir (R$)</th>
+              </tr>
+              <tr class="col-row">
+                <th>B<br>FG / Comissão<br>(PJ-DAS/DAI)</th>
+                <th>C<br>Produtiv. /<br>Outras Transit.</th>
+                <th>D<br>Plantão / Serv.<br>Extraordinário</th>
+                <th>E<br>1/3 Const.<br>de Férias</th>
+                <th>F<br>Total Base<br>Indébito (R$)</th>
+                <th>G<br>Alíquota</th>
+                <th>H<br>Indébito 14%<br>(Principal R$)</th>
+                <th>I<br>Fator SELIC<br>(Acum.)</th>
+                <th>J<br>Indébito<br>Atualizado (R$)</th>
+                <th>K<br>Base Cargo Efet.<br>(Venc+GAJ+GAQ)</th>
+                <th>L<br>Contrib. Paga<br>(14% Efetivo)</th>
+                <th>M<br>Requisitos<br>Cumpridos?</th>
+                <th>N<br>Abono<br>Devido (R$)</th>
+                <th>O<br>Abono Pago<br>em Folha (R$)</th>
+                <th>P<br>Dif. Devida<br>(Principal R$)</th>
+                <th>Q<br>Dif. Abono<br>Atualizada (R$)</th>
+              </tr>
+            </thead>
+            <tbody id="tbody60"></tbody>
+            <tfoot>
+              <tr id="tfootTotais">
+                <td class="sticky-col">TOTAL GERAL<br>(60 MESES)</td>
+                <td id="totB">R$ 0,00</td>
+                <td id="totC">R$ 0,00</td>
+                <td id="totD">R$ 0,00</td>
+                <td id="totE">R$ 0,00</td>
+                <td id="totF">R$ 0,00</td>
+                <td style="text-align:center;">14,00%</td>
+                <td id="totH">R$ 0,00</td>
+                <td style="text-align:center;">—</td>
+                <td id="totJ">R$ 0,00</td>
+                <td id="totK">R$ 0,00</td>
+                <td id="totL">R$ 0,00</td>
+                <td id="totM" style="text-align:center;">0 SIM</td>
+                <td id="totN">R$ 0,00</td>
+                <td id="totO">R$ 0,00</td>
+                <td id="totP">R$ 0,00</td>
+                <td id="totQ">R$ 0,00</td>
+                <td id="totR" class="foot-gold">R$ 0,00</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ABA 3: TABELA REFERÊNCIA TJAM (SUBSÍDIO NORMATIVO)
+         =================================================================== -->
+    <section id="tab-referencia" class="tab-panel" role="tabpanel" aria-labelledby="btn-tab-referencia">
+
+      <!-- TABELA 1: CARGOS EFETIVOS -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>1. Estrutura de Vencimento Básico e GAJ (20%) — Cargos Efetivos</h2>
+            <p>Subsídio normativo de referência (Lei Estadual nº 3.226/2008 e Lei Ordinária nº 8.125/2026). Clique em <b>"Usar este padrão no meu cálculo"</b> para preencher automaticamente a Base do Cargo Efetivo (Coluna K) nas 60 competências.</p>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>Cargo Efetivo / Classe e Nível</th>
+                <th class="num">Vencimento Básico</th>
+                <th class="num">GAJ (20%)</th>
+                <th class="num">Total Base Efetiva</th>
+                <th class="num">Contrib. 14% / Mês</th>
+                <th style="text-align:center;">Ação Direta</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyRefEfetivos"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TABELA 2: FUNÇÕES GRATIFICADAS E COMISSIONADOS -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>2. Funções Gratificadas e Cargos em Comissão — Parcelas Inincorporáveis (Tema 163/STF)</h2>
+            <p>Verbas transitórias isentas de contribuição previdenciária de 14% (STF, RE 593.068/SC e Art. 50, § 2º da LC Estadual nº 30/2001). Clique para aplicar o valor diretamente na Coluna B dos 60 meses.</p>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>Símbolo / Descrição da Função ou Comissão</th>
+                <th class="num">Valor Referência (R$)</th>
+                <th class="num">Indébito 14% / Mês (R$)</th>
+                <th class="num">Projeção 60 Meses (Principal)</th>
+                <th style="text-align:center;">Ação Direta</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyRefFgs"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- TOAST DE CONFIRMAÇÃO -->
+  <div id="toastBanner" class="toast-banner no-print" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button type="button" id="toastBtnIrAba2" class="toast-link" style="display:none;">Ver Aba 2</button>
+  </div>
+
+  <footer class="app-footer">
+    <strong>© 2026 Painel Servidômetro • Central de Direitos dos Servidores do TJAM</strong><br>
+    Ferramenta de liquidação prévia de caráter educativo e informativo (Temas 163 e 888/STF • LC Estadual nº 30/2001 • Leis Estaduais nº 3.226/2008 e nº 8.125/2026). Valores estimados sujeitos à conferência contábil oficial pela SEGEP/AMAZONPREV.
+  </footer>
+
+  <script>
+  (() => {
+    "use strict";
+
+    /* =======================================================================
+       1. CONSTANTES NORMATIVAS E TABELAS DE REFERÊNCIA TJAM
+       ======================================================================= */
+    const ALIQUOTA = 0.14;
+    const TOTAL_MESES = 60;
+    const SELIC_INICIAL = 1.420; // Mês 1 (mais antigo)
+    const SELIC_FINAL = 1.007;   // Mês 60 (mais recente)
+
+    const TABELA_EFETIVOS = Object.freeze([
+      { nome: "Assistente Judiciário - Classe A, Nível I (Inicial)", venc: 4950.00, gaj: 990.00, base: 5940.00 },
+      { nome: "Assistente Judiciário - Classe C, Nível II (Intermediário)", venc: 6850.00, gaj: 1370.00, base: 8220.00 },
+      { nome: "Assistente Judiciário - Classe F, Nível III (Final)", venc: 10500.00, gaj: 2100.00, base: 12600.00 },
+      { nome: "Analista Judiciário - Classe A, Nível I (Inicial)", venc: 8950.00, gaj: 1790.00, base: 10740.00 },
+      { nome: "Analista Judiciário - Classe C, Nível II (Intermediário)", venc: 12400.00, gaj: 2480.00, base: 14880.00 },
+      { nome: "Analista Judiciário - Classe F, Nível III (Final)", venc: 18200.00, gaj: 3640.00, base: 21840.00 }
+    ]);
+
+    const TABELA_FGS = Object.freeze([
+      { nome: "FG-1 (Função Gratificada de Apoio Operacional)", valor: 1100.00 },
+      { nome: "FG-2 (Função Gratificada de Suporte Técnico)", valor: 1650.00 },
+      { nome: "FG-3 (Função Gratificada de Chefia de Seção)", valor: 2200.00 },
+      { nome: "FG-4 (Função Gratificada de Assessoria Especial)", valor: 3100.00 },
+      { nome: "FG-5 (Função Gratificada de Direção de Divisão)", valor: 4500.00 },
+      { nome: "PJ-DAS / PJ-DAI (Representação de Cargo em Comissão)", valor: 5500.00 }
+    ]);
+
+    /* =======================================================================
+       2. UTILITÁRIOS DE FORMATAÇÃO, PARSING E ARREDONDAMENTO CONTÁBIL
+       ======================================================================= */
+    const $ = (id) => document.getElementById(id);
+
+    const fmtBRL = new Intl.NumberFormat("pt-BR", {
+      style: "currency",
+      currency: "BRL",
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+    const fmtNum2 = new Intl.NumberFormat("pt-BR", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+    const fmtNum3 = new Intl.NumberFormat("pt-BR", {
+      minimumFractionDigits: 3,
+      maximumFractionDigits: 3
+    });
+
+    const round2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
+
+    // Parsing inteligente de números brasileiros (aceita "1.234,56", "1234,56" ou "1234.56")
+    const parseBR = (raw) => {
+      if (typeof raw === "number") return Number.isFinite(raw) ? raw : 0;
+      const str = String(raw || "").trim().replace(/[R$\s]/g, "");
+      if (!str) return 0;
+      let norm = str;
+      if (str.includes(",") && str.includes(".")) {
+        norm = str.replace(/\./g, "").replace(",", ".");
+      } else if (str.includes(",")) {
+        norm = str.replace(",", ".");
+      } else if (/^\d{1,3}(\.\d{3})+$/.test(str)) {
+        norm = str.replace(/\./g, "");
+      }
+      const val = Number.parseFloat(norm);
+      return Number.isFinite(val) && val >= 0 ? val : 0;
+    };
+
+    const parseSelic = (raw) => {
+      const str = String(raw || "").trim().replace(",", ".");
+      const val = Number.parseFloat(str);
+      return Number.isFinite(val) && val > 0 ? val : 1.000;
+    };
+
+    const curvaSelicPadrao = (indiceZeroBased) => {
+      const passo = (SELIC_INICIAL - SELIC_FINAL) / (TOTAL_MESES - 1);
+      return Number((SELIC_INICIAL - (indiceZeroBased * passo)).toFixed(3));
+    };
+
+    const formatarDataISO = (dt) => {
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, "0");
+      const d = String(dt.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    };
+
+    const parseDataISO = (iso) => {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+      const [y, m, d] = iso.split("-").map(Number);
+      return { y, m, d };
+    };
+
+    const formatarDataBR = (iso) => {
+      const p = parseDataISO(iso);
+      if (!p) return "—";
+      return `${String(p.d).padStart(2, "0")}/${String(p.m).padStart(2, "0")}/${p.y}`;
+    };
+
+    const calcularDataLimitePrescricional = (isoProtocolo) => {
+      const p = parseDataISO(isoProtocolo);
+      if (!p) return "—";
+      const anoLim = p.y - 5;
+      // Protege 29/02 em anos não bissextos
+      const ultimoDiaMes = new Date(anoLim, p.m, 0).getDate();
+      const diaLim = Math.min(p.d, ultimoDiaMes);
+      return `${String(diaLim).padStart(2, "0")}/${String(p.m).padStart(2, "0")}/${anoLim}`;
+    };
+
+    /* =======================================================================
+       3. ESTADO CENTRAL DA PLANILHA (60 COMPETÊNCIAS)
+       ======================================================================= */
+    const linhas = Array.from({ length: TOTAL_MESES }, (_, idx) => ({
+      idx,
+      ano: 2022,
+      mes: 1,
+      competencia: "",
+      b: 0, // FG / PJ-DAS
+      c: 0, // Produtividade / Transitórias
+      d: 0, // Plantão / Extraordinário
+      e: 0, // 1/3 Férias
+      i: curvaSelicPadrao(idx), // Fator SELIC
+      k: 0, // Base Cargo Efetivo
+      o: 0, // Abono Pago em Folha
+      // Calculados:
+      f: 0, h: 0, j: 0, l: 0, mSim: false, n: 0, p: 0, q: 0, r: 0
+    }));
+
+    const domLinhas = [];
+    let toastTimer = null;
+
+    const mostrarToast = (mensagem, exibirBotaoAba2 = false) => {
+      const banner = $("toastBanner");
+      $("toastText").textContent = mensagem;
+      $("toastBtnIrAba2").style.display = exibirBotaoAba2 ? "inline-block" : "none";
+      banner.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => banner.classList.remove("show"), 4500);
+    };
+
+    /* =======================================================================
+       4. NAVEGAÇÃO ENTRE ABAS
+       ======================================================================= */
+    const ativarAba = (tabId) => {
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        const ativo = btn.getAttribute("data-tab") === tabId;
+        btn.classList.toggle("active", ativo);
+        btn.setAttribute("aria-selected", String(ativo));
+      });
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.classList.toggle("active", panel.id === tabId);
+      });
+    };
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => ativarAba(btn.getAttribute("data-tab")));
+    });
+
+    $("btnIrParaCalculo").addEventListener("click", () => ativarAba("tab-calculo"));
+    $("toastBtnIrAba2").addEventListener("click", () => {
+      $("toastBanner").classList.remove("show");
+      ativarAba("tab-calculo");
+    });
+
+    /* =======================================================================
+       5. CONSTRUÇÃO DA TABELA DE 60 MESES E TABELAS DE REFERÊNCIA
+       ======================================================================= */
+    const criarInputCelula = (idx, campo, valorInicial, isSelic = false) => {
+      const inp = document.createElement("input");
+      inp.type = "text";
+      inp.inputMode = "decimal";
+      inp.className = isSelic ? "cell-input w-selic" : "cell-input";
+      inp.value = isSelic ? fmtNum3.format(valorInicial) : fmtNum2.format(valorInicial);
+      inp.setAttribute("aria-label", `Linha ${idx + 1} coluna ${campo.toUpperCase()}`);
+
+      inp.addEventListener("focus", () => {
+        if (!isSelic && linhas[idx][campo] === 0) {
+          inp.select();
+        }
+      });
+
+      inp.addEventListener("input", () => {
+        linhas[idx][campo] = isSelic ? parseSelic(inp.value) : parseBR(inp.value);
+        recalcularLinhaETotais(idx);
+      });
+
+      inp.addEventListener("blur", () => {
+        linhas[idx][campo] = isSelic ? parseSelic(inp.value) : parseBR(inp.value);
+        inp.value = isSelic ? fmtNum3.format(linhas[idx][campo]) : fmtNum2.format(linhas[idx][campo]);
+        recalcularLinhaETotais(idx);
+      });
+
+      return inp;
+    };
+
+    const construirTabela60Meses = () => {
+      const tbody = $("tbody60");
+      const frag = document.createDocumentFragment();
+
+      for (let idx = 0; idx < TOTAL_MESES; idx++) {
+        const tr = document.createElement("tr");
+
+        const tdA = document.createElement("td");
+        tdA.className = "sticky-col";
+
+        const tdB = document.createElement("td"); tdB.className = "cell-in";
+        const inB = criarInputCelula(idx, "b", 0); tdB.appendChild(inB);
+
+        const tdC = document.createElement("td"); tdC.className = "cell-in";
+        const inC = criarInputCelula(idx, "c", 0); tdC.appendChild(inC);
+
+        const tdD = document.createElement("td"); tdD.className = "cell-in";
+        const inD = criarInputCelula(idx, "d", 0); tdD.appendChild(inD);
+
+        const tdE = document.createElement("td"); tdE.className = "cell-in";
+        const inE = criarInputCelula(idx, "e", 0); tdE.appendChild(inE);
+
+        const tdF = document.createElement("td"); tdF.className = "cell-calc";
+        const tdG = document.createElement("td"); tdG.className = "cell-calc cell-center"; tdG.textContent = "14,00%";
+        const tdH = document.createElement("td"); tdH.className = "cell-calc";
+
+        const tdI = document.createElement("td"); tdI.className = "cell-in cell-center";
+        const inI = criarInputCelula(idx, "i", linhas[idx].i, true); tdI.appendChild(inI);
+
+        const tdJ = document.createElement("td"); tdJ.className = "cell-calc";
+
+        const tdK = document.createElement("td"); tdK.className = "cell-in";
+        const inK = criarInputCelula(idx, "k", 0); tdK.appendChild(inK);
+
+        const tdL = document.createElement("td"); tdL.className = "cell-calc";
+        const tdM = document.createElement("td"); tdM.className = "cell-center";
+        const badgeM = document.createElement("span"); badgeM.className = "badge-req badge-nao"; badgeM.textContent = "NÃO";
+        tdM.appendChild(badgeM);
+
+        const tdN = document.createElement("td"); tdN.className = "cell-calc";
+
+        const tdO = document.createElement("td"); tdO.className = "cell-in";
+        const inO = criarInputCelula(idx, "o", 0); tdO.appendChild(inO);
+
+        const tdP = document.createElement("td"); tdP.className = "cell-calc";
+        const tdQ = document.createElement("td"); tdQ.className = "cell-calc";
+        const tdR = document.createElement("td"); tdR.className = "cell-total";
+
+        tr.append(tdA, tdB, tdC, tdD, tdE, tdF, tdG, tdH, tdI, tdJ, tdK, tdL, tdM, tdN, tdO, tdP, tdQ, tdR);
+        frag.appendChild(tr);
+
+        domLinhas.push({
+          tdA, inB, inC, inD, inE, tdF, tdH, inI, tdJ, inK, tdL, badgeM, tdN, inO, tdP, tdQ, tdR
+        });
+      }
+
+      tbody.replaceChildren(frag);
+    };
+
+    const construirTabelasReferencia = () => {
+      const tbodyEf = $("tbodyRefEfetivos");
+      const fragEf = document.createDocumentFragment();
+      TABELA_EFETIVOS.forEach((item) => {
+        const tr = document.createElement("tr");
+        const contrib14 = round2(item.base * ALIQUOTA);
+        tr.innerHTML = `
+          <td><strong>${item.nome}</strong></td>
+          <td class="num">${fmtBRL.format(item.venc)}</td>
+          <td class="num">${fmtBRL.format(item.gaj)}</td>
+          <td class="num base-hl">${fmtBRL.format(item.base)}</td>
+          <td class="num">${fmtBRL.format(contrib14)}</td>
+          <td style="text-align:center;">
+            <button type="button" class="btn btn-primary btn-sm">Usar este padrão no meu cálculo</button>
+          </td>
+        `;
+        tr.querySelector("button").addEventListener("click", () => {
+          $("selCargo").value = item.nome;
+          $("wrapOutroCargo").style.display = "none";
+          $("batchBase").value = fmtNum2.format(item.base);
+          for (let idx = 0; idx < TOTAL_MESES; idx++) {
+            linhas[idx].k = item.base;
+            domLinhas[idx].inK.value = fmtNum2.format(item.base);
+          }
+          recalcularTudo();
+          mostrarToast(`Padrão "${item.nome}" (Base ${fmtBRL.format(item.base)}) aplicado aos 60 meses!`, true);
+        });
+        fragEf.appendChild(tr);
+      });
+      tbodyEf.replaceChildren(fragEf);
+
+      const tbodyFg = $("tbodyRefFgs");
+      const fragFg = document.createDocumentFragment();
+      TABELA_FGS.forEach((item) => {
+        const tr = document.createElement("tr");
+        const indebitoMes = round2(item.valor * ALIQUOTA);
+        const proj60 = round2(indebitoMes * TOTAL_MESES);
+        tr.innerHTML = `
+          <td><strong>${item.nome}</strong></td>
+          <td class="num base-hl">${fmtBRL.format(item.valor)}</td>
+          <td class="num">${fmtBRL.format(indebitoMes)}</td>
+          <td class="num">${fmtBRL.format(proj60)}</td>
+          <td style="text-align:center;">
+            <button type="button" class="btn btn-primary btn-sm">Usar este padrão no meu cálculo</button>
+          </td>
+        `;
+        tr.querySelector("button").addEventListener("click", () => {
+          $("batchFg").value = fmtNum2.format(item.valor);
+          for (let idx = 0; idx < TOTAL_MESES; idx++) {
+            linhas[idx].b = item.valor;
+            domLinhas[idx].inB.value = fmtNum2.format(item.valor);
+          }
+          recalcularTudo();
+          mostrarToast(`Parcela "${item.nome}" (${fmtBRL.format(item.valor)}) aplicada à Coluna B dos 60 meses!`, true);
+        });
+        fragFg.appendChild(tr);
+      });
+      tbodyFg.replaceChildren(fragFg);
+    };
+
+    /* =======================================================================
+       6. MOTOR DE CÁLCULO EM TEMPO REAL (COMPETÊNCIAS, LINHAS E TOTAIS)
+       ======================================================================= */
+    const atualizarCompetenciasPorProtocolo = () => {
+      const isoProt = $("inDataProtocolo").value;
+      const p = parseDataISO(isoProt);
+      if (!p) return;
+
+      $("outDataLimite").value = calcularDataLimitePrescricional(isoProt);
+
+      for (let idx = 0; idx < TOTAL_MESES; idx++) {
+        // 60 competências cronológicas encerrando no mês do protocolo (mês 1 = mais antigo, mês 60 = mês do protocolo)
+        const dt = new Date(p.y, (p.m - 1) - (TOTAL_MESES - 1) + idx, 1);
+        const ano = dt.getFullYear();
+        const mes = dt.getMonth() + 1;
+        const compStr = `${String(mes).padStart(2, "0")}/${ano}`;
+
+        linhas[idx].ano = ano;
+        linhas[idx].mes = mes;
+        linhas[idx].competencia = compStr;
+        domLinhas[idx].tdA.textContent = `${String(idx + 1).padStart(2, "0")} • ${compStr}`;
+      }
+
+      $("outJanelaComp").value = `${linhas[0].competencia} a ${linhas[TOTAL_MESES - 1].competencia} (60 competências)`;
+    };
+
+    const obterImplementoYM = () => {
+      const p = parseDataISO($("inDataImplemento").value);
+      return p ? (p.y * 12 + p.m) : null;
+    };
+
+    const calcularCelulasDaLinha = (idx, impYM) => {
+      const r = linhas[idx];
+      const d = domLinhas[idx];
+
+      // Bloco 2: Indébito Tema 163/STF
+      r.f = round2(r.b + r.c + r.d + r.e);
+      r.h = round2(r.f * ALIQUOTA);
+      r.j = round2(r.h * r.i);
+
+      // Bloco 3: Abono de Permanência Tema 888/STF
+      r.l = round2(r.k * ALIQUOTA);
+      const compYM = (r.ano * 12) + r.mes;
+      r.mSim = (impYM !== null) && (compYM >= impYM);
+      r.n = r.mSim ? r.l : 0;
+      r.p = round2(Math.max(0, r.n - r.o));
+      r.q = round2(r.p * r.i);
+
+      // Coluna R: Total Mensal a Restituir
+      r.r = round2(r.j + r.q);
+
+      d.tdF.textContent = fmtBRL.format(r.f);
+      d.tdH.textContent = fmtBRL.format(r.h);
+      d.tdJ.textContent = fmtBRL.format(r.j);
+      d.tdL.textContent = fmtBRL.format(r.l);
+
+      d.badgeM.textContent = r.mSim ? "SIM" : "NÃO";
+      d.badgeM.className = r.mSim ? "badge-req badge-sim" : "badge-req badge-nao";
+
+      d.tdN.textContent = fmtBRL.format(r.n);
+      d.tdP.textContent = fmtBRL.format(r.p);
+      d.tdQ.textContent = fmtBRL.format(r.q);
+      d.tdR.textContent = fmtBRL.format(r.r);
+    };
+
+    const atualizarTotaisEResumo = () => {
+      let sB = 0, sC = 0, sD = 0, sE = 0, sF = 0, sH = 0, sJ = 0;
+      let sK = 0, sL = 0, sM = 0, sN = 0, sO = 0, sP = 0, sQ = 0, sR = 0;
+
+      for (let idx = 0; idx < TOTAL_MESES; idx++) {
+        const r = linhas[idx];
+        sB += r.b; sC += r.c; sD += r.d; sE += r.e;
+        sF += r.f; sH += r.h; sJ += r.j;
+        sK += r.k; sL += r.l; if (r.mSim) sM++;
+        sN += r.n; sO += r.o; sP += r.p; sQ += r.q; sR += r.r;
+      }
+
+      sB = round2(sB); sC = round2(sC); sD = round2(sD); sE = round2(sE);
+      sF = round2(sF); sH = round2(sH); sJ = round2(sJ);
+      sK = round2(sK); sL = round2(sL); sN = round2(sN); sO = round2(sO);
+      sP = round2(sP); sQ = round2(sQ); sR = round2(sR);
+
+      // Rodapé da Tabela Analítica (Aba 2)
+      $("totB").textContent = fmtBRL.format(sB);
+      $("totC").textContent = fmtBRL.format(sC);
+      $("totD").textContent = fmtBRL.format(sD);
+      $("totE").textContent = fmtBRL.format(sE);
+      $("totF").textContent = fmtBRL.format(sF);
+      $("totH").textContent = fmtBRL.format(sH);
+      $("totJ").textContent = fmtBRL.format(sJ);
+      $("totK").textContent = fmtBRL.format(sK);
+      $("totL").textContent = fmtBRL.format(sL);
+      $("totM").textContent = `${sM} SIM`;
+      $("totN").textContent = fmtBRL.format(sN);
+      $("totO").textContent = fmtBRL.format(sO);
+      $("totP").textContent = fmtBRL.format(sP);
+      $("totQ").textContent = fmtBRL.format(sQ);
+      $("totR").textContent = fmtBRL.format(sR);
+
+      // Resumo Executivo e KPIs (Aba 1)
+      const totalPrincipal = round2(sH + sP);
+      const totalAtualizado = round2(sJ + sQ);
+
+      $("outMesesAbono").value = `${sM} de 60 competências elegíveis`;
+
+      $("resT163Princ").textContent = fmtBRL.format(sH);
+      $("resT163Atu").textContent = fmtBRL.format(sJ);
+      $("resT888Princ").textContent = fmtBRL.format(sP);
+      $("resT888Atu").textContent = fmtBRL.format(sQ);
+      $("resTotalPrinc").textContent = fmtBRL.format(totalPrincipal);
+      $("resTotalAtu").textContent = fmtBRL.format(totalAtualizado);
+
+      $("kpiT163").textContent = fmtBRL.format(sJ);
+      $("kpiT163Princ").textContent = fmtBRL.format(sH);
+      $("kpiT888").textContent = fmtBRL.format(sQ);
+      $("kpiT888Princ").textContent = fmtBRL.format(sP);
+      $("kpiGeral").textContent = fmtBRL.format(totalAtualizado);
+      $("kpiGeralPrinc").textContent = fmtBRL.format(totalPrincipal);
+
+      // Atualiza linha de metadados para impressão PDF
+      const nomePrint = $("inNome").value.trim() || "Servidor(a) não informado(a)";
+      const matPrint = $("inMatricula").value.trim() || "—";
+      const protPrint = formatarDataBR($("inDataProtocolo").value);
+      $("printMetaLine").textContent = `Interessado(a): ${nomePrint} (Matrícula: ${matPrint}) • Protocolo SEI: ${protPrint} • Quinquênio: ${linhas[0].competencia} a ${linhas[TOTAL_MESES - 1].competencia} • Alíquota AMAZONPREV: 14,00%.`;
+    };
+
+    const recalcularLinhaETotais = (idx) => {
+      calcularCelulasDaLinha(idx, obterImplementoYM());
+      atualizarTotaisEResumo();
+    };
+
+    const recalcularTudo = () => {
+      const impYM = obterImplementoYM();
+      for (let idx = 0; idx < TOTAL_MESES; idx++) {
+        calcularCelulasDaLinha(idx, impYM);
+      }
+      atualizarTotaisEResumo();
+    };
+
+    /* =======================================================================
+       7. EVENTOS DE PARÂMETROS, LOTE, EXEMPLO MODELO, LIMPEZA E EXPORTAÇÃO
+       ======================================================================= */
+    $("selCargo").addEventListener("change", () => {
+      $("wrapOutroCargo").style.display = $("selCargo").value === "OUTRO" ? "flex" : "none";
+    });
+
+    $("inNome").addEventListener("input", atualizarTotaisEResumo);
+    $("inMatricula").addEventListener("input", atualizarTotaisEResumo);
+
+    $("inDataProtocolo").addEventListener("change", () => {
+      atualizarCompetenciasPorProtocolo();
+      recalcularTudo();
+    });
+
+    $("inDataImplemento").addEventListener("change", recalcularTudo);
+
+    // Preenchimento Rápido em Lote (Aba 2)
+    $("btnAplicarLote").addEventListener("click", () => {
+      const rawFg = $("batchFg").value.trim();
+      const rawProd = $("batchProd").value.trim();
+      const rawBase = $("batchBase").value.trim();
+      const rawAbonoPago = $("batchAbonoPago").value.trim();
+
+      if (!rawFg && !rawProd && !rawBase && !rawAbonoPago) {
+        mostrarToast("Informe ao menos um valor na barra de preenchimento rápido antes de aplicar.");
+        return;
+      }
+
+      const vFg = rawFg ? parseBR(rawFg) : null;
+      const vProd = rawProd ? parseBR(rawProd) : null;
+      const vBase = rawBase ? parseBR(rawBase) : null;
+      const vAbonoPago = rawAbonoPago ? parseBR(rawAbonoPago) : null;
+
+      for (let idx = 0; idx < TOTAL_MESES; idx++) {
+        if (vFg !== null) { linhas[idx].b = vFg; domLinhas[idx].inB.value = fmtNum2.format(vFg); }
+        if (vProd !== null) { linhas[idx].c = vProd; domLinhas[idx].inC.value = fmtNum2.format(vProd); }
+        if (vBase !== null) { linhas[idx].k = vBase; domLinhas[idx].inK.value = fmtNum2.format(vBase); }
+        if (vAbonoPago !== null) { linhas[idx].o = vAbonoPago; domLinhas[idx].inO.value = fmtNum2.format(vAbonoPago); }
+      }
+
+      recalcularTudo();
+      mostrarToast("Valores em lote aplicados às 60 competências e totais recalculados!");
+    });
+
+    // Restaurar Curva SELIC Padrão (1,420 até 1,007)
+    $("btnResetSelic").addEventListener("click", () => {
+      for (let idx = 0; idx < TOTAL_MESES; idx++) {
+        const padrao = curvaSelicPadrao(idx);
+        linhas[idx].i = padrao;
+        domLinhas[idx].inI.value = fmtNum3.format(padrao);
+      }
+      recalcularTudo();
+      mostrarToast("Curva estimada SELIC restaurada (1,420 no mês 1 até 1,007 no mês 60).");
+    });
+
+    // Botão Topo: Carregar Exemplo Modelo (Servidor TJAM)
+    $("btnCarregarExemplo").addEventListener("click", () => {
+      const hoje = new Date();
+      const dtImplemento = new Date(hoje.getFullYear() - 2, hoje.getMonth(), 10);
+
+      $("inNome").value = "Carlos Eduardo Ferreira Lima";
+      $("inMatricula").value = "003.941-2A";
+      $("selCargo").value = "Assistente Judiciário - Classe F, Nível III (Final)";
+      $("wrapOutroCargo").style.display = "none";
+      $("inDataProtocolo").value = formatarDataISO(hoje);
+      $("inDataImplemento").value = formatarDataISO(dtImplemento);
+
+      atualizarCompetenciasPorProtocolo();
+
+      const fgPadrao = 2200.00;      // FG-3 Chefia de Seção
+      const baseEfetiva = 12600.00;  // Assistente F-III (10.500 + 2.100 GAJ)
+      const tercoFerias = round2(baseEfetiva / 3); // 1/3 constitucional em julho
+
+      $("batchFg").value = fmtNum2.format(fgPadrao);
+      $("batchProd").value = "0,00";
+      $("batchBase").value = fmtNum2.format(baseEfetiva);
+      $("batchAbonoPago").value = "0,00";
+
+      for (let idx = 0; idx < TOTAL_MESES; idx++) {
+        const r = linhas[idx];
+        const d = domLinhas[idx];
+        r.b = fgPadrao;
+        r.c = 0;
+        r.d = (r.mes === 3 || r.mes === 10) ? 850.00 : 0; // Plantões pontuais em março e outubro
+        r.e = (r.mes === 7) ? tercoFerias : 0;            // 1/3 de férias em julho
+        r.i = curvaSelicPadrao(idx);
+        r.k = baseEfetiva;
+        r.o = 0;
+
+        d.inB.value = fmtNum2.format(r.b);
+        d.inC.value = fmtNum2.format(r.c);
+        d.inD.value = fmtNum2.format(r.d);
+        d.inE.value = fmtNum2.format(r.e);
+        d.inI.value = fmtNum3.format(r.i);
+        d.inK.value = fmtNum2.format(r.k);
+        d.inO.value = fmtNum2.format(r.o);
+      }
+
+      recalcularTudo();
+      mostrarToast("Exemplo Modelo TJAM carregado (FG-3 + 1/3 Férias em Julho + 24 meses de Abono Retroativo)!", true);
+    });
+
+    // Botão Topo: Limpar Dados
+    $("btnLimparDados").addEventListener("click", () => {
+      $("inNome").value = "";
+      $("inMatricula").value = "";
+      $("selCargo").value = "";
+      $("inOutroCargo").value = "";
+      $("wrapOutroCargo").style.display = "none";
+      $("inDataProtocolo").value = formatarDataISO(new Date());
+      $("inDataImplemento").value = "";
+
+      $("batchFg").value = "";
+      $("batchProd").value = "";
+      $("batchBase").value = "";
+      $("batchAbonoPago").value = "";
+
+      atualizarCompetenciasPorProtocolo();
+
+      for (let idx = 0; idx < TOTAL_MESES; idx++) {
+        const r = linhas[idx];
+        const d = domLinhas[idx];
+        r.b = 0; r.c = 0; r.d = 0; r.e = 0;
+        r.i = curvaSelicPadrao(idx);
+        r.k = 0; r.o = 0;
+
+        d.inB.value = "0,00";
+        d.inC.value = "0,00";
+        d.inD.value = "0,00";
+        d.inE.value = "0,00";
+        d.inI.value = fmtNum3.format(r.i);
+        d.inK.value = "0,00";
+        d.inO.value = "0,00";
+      }
+
+      recalcularTudo();
+      mostrarToast("Todos os campos foram limpos. Pronto para lançar seus contracheques.");
+    });
+
+    // Botão Topo: Imprimir / Gerar PDF para o SEI
+    $("btnImprimirSei").addEventListener("click", () => {
+      atualizarTotaisEResumo();
+      window.print();
+    });
+
+    // Exportar CSV compatível com Excel PT-BR
+    $("btnExportarCsv").addEventListener("click", () => {
+      const header = [
+        "Competencia",
+        "FG_Comissao",
+        "Produtividade_Transitorias",
+        "Plantao_Extraordinario",
+        "Terco_Ferias",
+        "Total_Base_Indebito",
+        "Aliquota",
+        "Indebito_Principal_14pct",
+        "Fator_SELIC",
+        "Indebito_Atualizado",
+        "Base_Cargo_Efetivo",
+        "Contribuicao_Paga_14pct",
+        "Requisitos_Cumpridos",
+        "Abono_Devido",
+        "Abono_Pago_Folha",
+        "Diferenca_Abono_Principal",
+        "Diferenca_Abono_Atualizada",
+        "Total_Mensal_Restituir"
+      ];
+      const csvLinhas = [header.join(";")];
+      linhas.forEach((r) => {
+        csvLinhas.push([
+          r.competencia,
+          fmtNum2.format(r.b),
+          fmtNum2.format(r.c),
+          fmtNum2.format(r.d),
+          fmtNum2.format(r.e),
+          fmtNum2.format(r.f),
+          "14,00%",
+          fmtNum2.format(r.h),
+          fmtNum3.format(r.i),
+          fmtNum2.format(r.j),
+          fmtNum2.format(r.k),
+          fmtNum2.format(r.l),
+          r.mSim ? "SIM" : "NÃO",
+          fmtNum2.format(r.n),
+          fmtNum2.format(r.o),
+          fmtNum2.format(r.p),
+          fmtNum2.format(r.q),
+          fmtNum2.format(r.r)
+        ].join(";"));
+      });
+
+      const blob = new Blob(["\uFEFF" + csvLinhas.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "liquidacao-tema163-tema888-servidometro.csv";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    });
+
+    /* =======================================================================
+       8. INICIALIZAÇÃO DO SISTEMA
+       ======================================================================= */
+    construirTabela60Meses();
+    construirTabelasReferencia();
+    $("inDataProtocolo").value = formatarDataISO(new Date());
+    atualizarCompetenciasPorProtocolo();
+    recalcularTudo();
+  })();
+  </script>
+</body>
+</html>
