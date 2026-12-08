@@ -1188,13 +1188,12 @@
 <header class="title-band">
   <div class="title-band-inner">
     <div style="display: flex; align-items: center; gap: 1.15rem; flex-wrap: wrap;">
-      <img
+     <img
         id="serv_logo_header"
         src="logo-servidometro-circular.png"
         alt="Logotipo Circular do Projeto Servidômetro — Dados e Direitos"
         width="88"
         height="88"
-        crossorigin="anonymous"
         style="width: 88px; height: 88px; object-fit: contain; flex-shrink: 0; display: block;"
       >
       <div style="flex: 1 1 260px; min-width: 0;">
@@ -2298,8 +2297,7 @@
       return null;
     }
   };
-    }
-  };
+  
 const criarDocProtegidoPDF = (tituloDoc) => {
     const { jsPDF } = window.jspdf;
     const senhaAleatoria = (window.crypto && typeof window.crypto.randomUUID === "function")
