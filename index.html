@@ -3,12 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Central Unificada de Simuladores, Direitos e PAD — Painel Servidômetro (TJAM)</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projeto Servidômetro — Central Unificada de Simuladores, Direitos e PAD</title>
+  <link rel="icon" type="image/png" href="logo-servidometro-circular.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
@@ -1209,7 +1206,6 @@
         </p>
       </div>
     </div>
-    <div class="header-meta-panel">   <!-- ✅ CONTINUA IGUAL AO ORIGINAL -->
     <div class="header-meta-panel" aria-label="Indicadores da Central Unificada">
       <div>
         <span class="header-stat-label">Módulos</span>
@@ -2671,29 +2667,8 @@ const criarDocProtegidoPDF = (tituloDoc) => {
       setAlerta("prog_alert", "Simule a movimentação antes de gerar o PDF.");
       return;
     }
-    const { jsPDF } = window.jspdf;
-    const criarDocProtegidoPDF = (tituloDoc) => {
-    const { jsPDF } = window.jspdf;
-    const doc = new jsPDF({
-      encryption: {
-        userPassword: "", // Abre sem pedir senha ao servidor
-        ownerPassword: "TROQUE_POR_UMA_SENHA_FORTE_SUA", // Bloqueia edição e cópia
-        userPermissions: ["print"] // Libera impressão/juntada ao SEI, mas bloqueia copiar e editar
-      }
-    });
-
-    doc.setProperties({
-      title: textoPDF(tituloDoc),
-      subject: "Projeto Servidometro - Central de Direitos dos Servidores do TJAM",
-      author: "Projeto Servidometro",
-      keywords: "Servidometro, TJAM, Direitos Autorais, Lei 9.610/98",
-      creator: "Painel Servidometro (TJAM)"
-    });
-
-    return doc;
-  };
+    const doc = criarDocProtegidoPDF("Parecer de Auditoria de Contracheque - Tema 163/STF");
     const r = estadoProg;
-
     cabecalhoPadraoPDF(doc, "Simulador de Progressao e Promocao - Servidores do TJAM", "Base Legal: Lei n. 8.125/2026 (Anexo I) e Lei Estadual n. 3.226/2008");
     doc.setTextColor(30, 41, 59);
     doc.setFont("helvetica", "bold");
@@ -3568,7 +3543,7 @@ ______________________________________________________
       setAlerta("abo_alert", "Calcule o Abono de Permanência antes de gerar o PDF.");
       return;
     }
-    const doc = criarDocProtegidoPDF("Parecer de Auditoria de Contracheque - Tema 163/STF");
+    const doc = criarDocProtegidoPDF("Diagnostico de Triagem de Aposentadoria - TJAM");
     const d = estadoAbo;
     cabecalhoPadraoPDF(doc, "Demonstrativo de Abono de Permanencia (Tema 888/STF) - Servidores TJAM", "Base: Lei 8.125/2026, CF/88 art. 40 par. 19, LC 30/2001 art. 50 e RE 959.252/SC");
     doc.setFillColor(241, 245, 249);
@@ -5048,13 +5023,10 @@ _____________________________________________
   overlay.innerHTML =
     '<div class="serv-gate-card">' +
       '<div class="serv-gate-head">' +
-    '<div class="serv-gate-head">' +
         '<img src="logo-servidometro-circular.png" alt="Logo Servidômetro" style="width:74px;height:74px;object-fit:contain;display:block;margin:0 auto 8px;" />' +
         '<div class="serv-gate-badge">Acesso Exclusivo • ' + MES_VIGENTE + '</div>' +
-        '<h2>Projeto Servidômetro</h2>' +
-        '<div class="serv-gate-badge">Acesso Exclusivo • ' + MES_VIGENTE + '</div>' +
         '<h2 id="serv_gate_titulo">Comunidade Servidômetro TJAM</h2>' +
-        '<p>Simulador atualizado mensalmente pela Lei nº 8.125/2026 e disponibilizado aos participantes do grupo.</p>' +
+        '<p>Simulador atualizado mensalmente pelas Leis nº 8.125/2026 e nº 8.538/2026 e disponibilizado aos participantes do grupo.</p>' +
       '</div>' +
       '<div class="serv-gate-body">' +
         '<div class="serv-gate-block">' +
