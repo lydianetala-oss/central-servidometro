@@ -2369,5 +2369,20 @@
       }
     })();
   </script>
+ <!-- Proteção autoral na cópia de trechos da Biblioteca de Direitos -->
+  <script>
+    (function () {
+      document.addEventListener('copy', function (e) {
+        if (e.target && (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT')) return;
+        var sel = window.getSelection ? window.getSelection().toString().trim() : '';
+        if (!sel || sel.length < 40) return;
+        var credito = '\n\n---\nFonte: Biblioteca de Direitos — Projeto Servidômetro (TJAM) • Protegido pela Lei nº 9.610/1998.';
+        if (e.clipboardData) {
+          e.preventDefault();
+          e.clipboardData.setData('text/plain', sel + credito);
+        }
+      });
+    })();
+  </script> 
 </body>
 </html>
