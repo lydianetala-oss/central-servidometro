@@ -1189,10 +1189,12 @@
   <div class="title-band-inner">
     <div style="display: flex; align-items: center; gap: 1.15rem; flex-wrap: wrap;">
       <img
+        id="serv_logo_header"
         src="logo-servidometro-circular.png"
         alt="Logotipo Circular do Projeto Servidômetro — Dados e Direitos"
         width="88"
         height="88"
+        crossorigin="anonymous"
         style="width: 88px; height: 88px; object-fit: contain; flex-shrink: 0; display: block;"
       >
       <div style="flex: 1 1 260px; min-width: 0;">
@@ -2252,6 +2254,18 @@
   const obterLogoPDF = () => {
     if (cacheLogoDataUrl) return cacheLogoDataUrl;
     try {
+      const imgEl = document.getElementById("serv_logo_header");
+      if (imgEl && imgEl.complete && imgEl.naturalWidth > 0) {
+        const canvas = document.createElement("canvas");
+        canvas.width = 240;
+        canvas.height = 240;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(imgEl, 0, 0, 240, 240);
+        cacheLogoDataUrl = { dataUrl: canvas.toDataURL("image/png"), circular: true };
+        return cacheLogoDataUrl;
+      }
+    } catch (e) {}
+    try {
       const canvas = document.createElement("canvas");
       canvas.width = 220;
       canvas.height = 125;
@@ -2279,10 +2293,11 @@
       ctx.arc(110, 107, 13, 0, Math.PI * 2);
       ctx.fill();
 
-      cacheLogoDataUrl = canvas.toDataURL("image/png");
-      return cacheLogoDataUrl;
+      return { dataUrl: canvas.toDataURL("image/png"), circular: false };
     } catch {
       return null;
+    }
+  };
     }
   };
 const criarDocProtegidoPDF = (tituloDoc) => {
@@ -2315,11 +2330,17 @@ const criarDocProtegidoPDF = (tituloDoc) => {
     return doc;
   };
   const cabecalhoPadraoPDF = (doc, subtituloModulo, linhaLegal) => {
-    doc.setFillColor(6, 26, 64);
+    doc.setFillColor(15, 41, 74);
     doc.rect(0, 0, 210, 38, "F");
     const logo = obterLogoPDF();
-    const x = logo ? 53 : 14;
-    if (logo) doc.addImage(logo, "PNG", 12, 7, 36, 21);
+    const x = logo ? (logo.circular ? 44 : 53) : 14;
+    if (logo) {
+      if (logo.circular) {
+        doc.addImage(logo.dataUrl, "PNG", 12, 6, 26, 26);
+      } else {
+        doc.addImage(logo.dataUrl, "PNG", 12, 7, 36, 21);
+      }
+    }
 
     doc.setTextColor(255, 255, 255);
     doc.setFont("helvetica", "bold");
@@ -2667,7 +2688,7 @@ const criarDocProtegidoPDF = (tituloDoc) => {
       setAlerta("prog_alert", "Simule a movimentação antes de gerar o PDF.");
       return;
     }
-    const doc = criarDocProtegidoPDF("Parecer de Auditoria de Contracheque - Tema 163/STF");
+    const doc = criarDocProtegidoPDF("Simulacao de Progressao e Promocao - TJAM");
     const r = estadoProg;
     cabecalhoPadraoPDF(doc, "Simulador de Progressao e Promocao - Servidores do TJAM", "Base Legal: Lei n. 8.125/2026 (Anexo I) e Lei Estadual n. 3.226/2008");
     doc.setTextColor(30, 41, 59);
@@ -3164,7 +3185,7 @@ ______________________________________________________
       setAlerta("aud_alert", "Execute a auditoria do contracheque antes de gerar o parecer em PDF.");
       return;
     }
-    const doc = criarDocProtegidoPDF("Simulacao de Progressao e Promocao - TJAM");
+    const doc = criarDocProtegidoPDF("Parecer de Auditoria de Contracheque - Tema 163/STF");
     const p = estadoAud;
     cabecalhoPadraoPDF(doc, "Parecer de Auditoria de Contracheque (Tema 163/STF) - Servidores TJAM", "Base: Lei 8.125/2026, Lei 3.226/2008, LC 30/2001 (art. 50) e RE 593.068/SC");
     doc.setFillColor(p.temExcesso ? 254 : 241, p.temExcesso ? 226 : 245, p.temExcesso ? 226 : 249);
@@ -3543,7 +3564,7 @@ ______________________________________________________
       setAlerta("abo_alert", "Calcule o Abono de Permanência antes de gerar o PDF.");
       return;
     }
-    const doc = criarDocProtegidoPDF("Diagnostico de Triagem de Aposentadoria - TJAM");
+    const doc = criarDocProtegidoPDF("Demonstrativo de Abono de Permanencia - Tema 888/STF");
     const d = estadoAbo;
     cabecalhoPadraoPDF(doc, "Demonstrativo de Abono de Permanencia (Tema 888/STF) - Servidores TJAM", "Base: Lei 8.125/2026, CF/88 art. 40 par. 19, LC 30/2001 art. 50 e RE 959.252/SC");
     doc.setFillColor(241, 245, 249);
@@ -3972,7 +3993,7 @@ ______________________________________________________
       setAlerta("apo_alert", "Execute a Triagem Previdenciária antes de gerar o PDF.");
       return;
     }
-    const doc = criarDocProtegidoPDF("Demonstrativo de Abono de Permanencia - Tema 888/STF");
+    const doc = criarDocProtegidoPDF("Diagnostico de Triagem de Aposentadoria - TJAM");
     const d = estadoApo;
     cabecalhoPadraoPDF(doc, "Diagnostico de Triagem de Aposentadoria e Transicao - Servidores TJAM", "Base: Lei 8.125/2026, LC Estadual n. 30/2001, EC 103/2019 e Temas 139/334 STF");
     doc.setFillColor(241, 245, 249);
