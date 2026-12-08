@@ -2276,7 +2276,35 @@
       return null;
     }
   };
+const criarDocProtegidoPDF = (tituloDoc) => {
+    const { jsPDF } = window.jspdf;
+    const senhaAleatoria = (window.crypto && typeof window.crypto.randomUUID === "function")
+      ? `SRV-${window.crypto.randomUUID()}`
+      : `SRV-${Date.now()}-${Math.random().toString(36).slice(2, 12)}`;
 
+    let doc;
+    try {
+      doc = new jsPDF({
+        encryption: {
+          userPassword: "",           // Abre normalmente sem pedir senha ao servidor
+          ownerPassword: senhaAleatoria, // Senha única por emissão (não expõe senha fixa no GitHub)
+          userPermissions: ["print"]  // Libera impressão/SEI, bloqueia copiar texto e editar
+        }
+      });
+    } catch {
+      doc = new jsPDF();
+    }
+
+    doc.setProperties({
+      title: textoPDF(tituloDoc),
+      subject: "Projeto Servidometro - Central de Direitos dos Servidores do TJAM",
+      author: "Projeto Servidometro",
+      keywords: "Servidometro, TJAM, Direitos Autorais, Lei 9.610/98",
+      creator: "Painel Servidometro (TJAM)"
+    });
+
+    return doc;
+  };
   const cabecalhoPadraoPDF = (doc, subtituloModulo, linhaLegal) => {
     doc.setFillColor(6, 26, 64);
     doc.rect(0, 0, 210, 38, "F");
@@ -3148,8 +3176,7 @@ ______________________________________________________
       setAlerta("aud_alert", "Execute a auditoria do contracheque antes de gerar o parecer em PDF.");
       return;
     }
-    const { jsPDF } = window.jspdf;
-    const doc = new jsPDF();
+    const doc = criarDocProtegidoPDF("Simulacao de Progressao e Promocao - TJAM");
     const p = estadoAud;
     cabecalhoPadraoPDF(doc, "Parecer de Auditoria de Contracheque (Tema 163/STF) - Servidores TJAM", "Base: Lei 8.125/2026, Lei 3.226/2008, LC 30/2001 (art. 50) e RE 593.068/SC");
     doc.setFillColor(p.temExcesso ? 254 : 241, p.temExcesso ? 226 : 245, p.temExcesso ? 226 : 249);
@@ -3528,8 +3555,7 @@ ______________________________________________________
       setAlerta("abo_alert", "Calcule o Abono de Permanência antes de gerar o PDF.");
       return;
     }
-    const { jsPDF } = window.jspdf;
-    const doc = new jsPDF();
+    const doc = criarDocProtegidoPDF("Parecer de Auditoria de Contracheque - Tema 163/STF");
     const d = estadoAbo;
     cabecalhoPadraoPDF(doc, "Demonstrativo de Abono de Permanencia (Tema 888/STF) - Servidores TJAM", "Base: Lei 8.125/2026, CF/88 art. 40 par. 19, LC 30/2001 art. 50 e RE 959.252/SC");
     doc.setFillColor(241, 245, 249);
@@ -3958,8 +3984,7 @@ ______________________________________________________
       setAlerta("apo_alert", "Execute a Triagem Previdenciária antes de gerar o PDF.");
       return;
     }
-    const { jsPDF } = window.jspdf;
-    const doc = new jsPDF();
+    const doc = criarDocProtegidoPDF("Demonstrativo de Abono de Permanencia - Tema 888/STF");
     const d = estadoApo;
     cabecalhoPadraoPDF(doc, "Diagnostico de Triagem de Aposentadoria e Transicao - Servidores TJAM", "Base: Lei 8.125/2026, LC Estadual n. 30/2001, EC 103/2019 e Temas 139/334 STF");
     doc.setFillColor(241, 245, 249);
@@ -4453,8 +4478,7 @@ _____________________________________________
       alert("Biblioteca de PDF ainda carregando. Tente novamente.");
       return;
     }
-    const { jsPDF } = window.jspdf;
-    const doc = new jsPDF();
+    const doc = criarDocProtegidoPDF(`Nota Tecnica ${item.id} - ${item.titulo}`);
 
     cabecalhoPadraoPDF(doc, `NOTA TECNICA INFORMATIVA N. ${item.id}/2026`, `Eixo: ${item.catLabel}`);
 
