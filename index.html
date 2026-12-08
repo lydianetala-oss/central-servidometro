@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Central Unificada de Simuladores, Direitos e PAD — Painel Servidômetro (TJAM)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projeto Servidômetro — Central Unificada de Simuladores, Direitos e PAD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -1187,16 +1190,26 @@
 
 <header class="title-band">
   <div class="title-band-inner">
-    <div>
-      <p class="kicker">
-        <span class="kicker-rule" aria-hidden="true"></span>
-        Projeto Servidômetro • Monitoramento de Direitos, Normas, Defesa Funcional e Carreira
-      </p>
-      <h1>Central Unificada de Simuladores, Direitos e PAD</h1>
-      <p class="lede">
-        Lei nº 8.125/2026 (Anexos I a IV) • Leis nº 3.226/08, 1.762/86 e 2.794/03 • LCs nº 17/97 e 30/01 • Res. TJAM nº 24/2026 • Res. CNJ nº 13/2025 • Teses Vinculantes do STF.
-      </p>
+    <div style="display: flex; align-items: center; gap: 1.15rem; flex-wrap: wrap;">
+      <img
+        src="logo-servidometro-circular.png"
+        alt="Logotipo Circular do Projeto Servidômetro — Dados e Direitos"
+        width="88"
+        height="88"
+        style="width: 88px; height: 88px; object-fit: contain; flex-shrink: 0; display: block;"
+      >
+      <div style="flex: 1 1 260px; min-width: 0;">
+        <p class="kicker">
+          <span class="kicker-rule" aria-hidden="true"></span>
+          Projeto Servidômetro • Monitoramento de Direitos, Normas, Defesa Funcional e Carreira
+        </p>
+        <h1>Central Unificada de Simuladores, Direitos e PAD</h1>
+        <p class="lede">
+          Lei nº 8.125/2026 (Anexos I a IV) • Lei nº 8.538/2026 • Leis nº 3.226/08, 1.762/86 e 2.794/03 • LCs nº 17/97 e 30/01 • Res. TJAM nº 24/2026 • Res. CNJ nº 13/2025 • Teses Vinculantes do STF.
+        </p>
+      </div>
     </div>
+    <div class="header-meta-panel">   <!-- ✅ CONTINUA IGUAL AO ORIGINAL -->
     <div class="header-meta-panel" aria-label="Indicadores da Central Unificada">
       <div>
         <span class="header-stat-label">Módulos</span>
@@ -5035,6 +5048,10 @@ _____________________________________________
   overlay.innerHTML =
     '<div class="serv-gate-card">' +
       '<div class="serv-gate-head">' +
+    '<div class="serv-gate-head">' +
+        '<img src="logo-servidometro-circular.png" alt="Logo Servidômetro" style="width:74px;height:74px;object-fit:contain;display:block;margin:0 auto 8px;" />' +
+        '<div class="serv-gate-badge">Acesso Exclusivo • ' + MES_VIGENTE + '</div>' +
+        '<h2>Projeto Servidômetro</h2>' +
         '<div class="serv-gate-badge">Acesso Exclusivo • ' + MES_VIGENTE + '</div>' +
         '<h2 id="serv_gate_titulo">Comunidade Servidômetro TJAM</h2>' +
         '<p>Simulador atualizado mensalmente pela Lei nº 8.125/2026 e disponibilizado aos participantes do grupo.</p>' +
