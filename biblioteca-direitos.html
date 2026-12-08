@@ -1,0 +1,2373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca de Direitos — Painel Servidômetro (TJAM)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Paleta institucional TJAM / Servidômetro */
+      --background: #F4F7FA;
+      --surface-container-low: #FFFFFF;
+      --surface-container: #E8EEF5;
+      --surface-container-high: #DCE4EE;
+
+      /* Tipografia / Tinta */
+      --on-surface: #0F1E33;
+      --on-surface-variant: #42546B;
+
+      /* Dourado & Divisórias */
+      --outline: #C9972B;
+      --outline-variant: #D3DCE7;
+      --outline-gold-soft: #E8D8B0;
+
+      /* Destaques */
+      --primary: #0F294A;
+      --on-primary: #F4F7FA;
+      --primary-hover: #173B69;
+      --primary-container: #E2EAF4;
+      --on-primary-container: #0F294A;
+      --secondary: #1B5E46;
+      --secondary-bg: #E6F3EE;
+      --tertiary: #7A5811;
+      --gold-on-navy: #E8C164;
+      --error: #9B2C2C;
+      --error-bg: #FCEAEA;
+      --on-error: #FFFFFF;
+
+      /* Semântica */
+      --positive: #1B5E46;
+      --warning: #8A530B;
+      --warning-bg: #FDF3E2;
+      --focus: #0F294A;
+
+      /* Fontes */
+      --font-headline: 'Libre Caslon Text', Georgia, serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Escala tipográfica */
+      --display-size: clamp(1.75rem, 1.35rem + 1.3vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.9375rem, 0.91rem + 0.12vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Espaçamentos */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Formas e Bordas */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.1875rem;
+      --brass-rule: 2px solid var(--outline);
+      --brass-rule-thick: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --card-shadow: 0 1px 2px rgba(15, 41, 74, 0.06);
+
+      /* Transições */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea { font-family: inherit; }
+
+    a {
+      color: var(--primary);
+      text-decoration-color: var(--outline);
+      text-underline-offset: 3px;
+    }
+    a:hover { text-decoration-thickness: 2px; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Faixa de Título */
+    .title-band {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-bottom: var(--brass-rule-thick);
+      padding: var(--space-xl) var(--space-lg);
+    }
+
+    .title-band-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: end;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-on-navy);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .kicker-rule {
+      display: inline-block;
+      width: 1.5rem;
+      height: 2px;
+      background-color: var(--outline);
+    }
+
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-primary);
+    }
+
+    .title-band .lede {
+      margin: 0;
+      max-width: 64ch;
+      color: var(--surface-container);
+      font-size: var(--body-size);
+      line-height: 1.55;
+    }
+
+    .header-meta-panel {
+      background-color: var(--primary-hover);
+      border-top: var(--brass-rule);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .header-stat-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gold-on-navy);
+      margin-bottom: var(--space-xs);
+    }
+
+    .header-stat-value {
+      display: block;
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-primary);
+      line-height: 1.15;
+    }
+
+    .header-stat-sub {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--surface-container);
+      margin-top: var(--space-xs);
+    }
+
+    /* Grade Principal */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Cabeçalhos de Seção */
+    .section-head {
+      border-top: var(--brass-rule);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) 0 var(--space-sm);
+      margin-bottom: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+    }
+
+    .section-head-title-group { max-width: 68ch; }
+
+    .section-eyebrow {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-head p {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+
+    /* 1. Carrossel (5 Cards Rápidos) */
+    .carousel-shell { position: relative; }
+
+    .carousel-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .carousel-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .carousel-btn:hover:not(:disabled) {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .carousel-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .carousel-track {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: calc((100% - 2 * var(--space-md)) / 3);
+      gap: var(--space-md);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding-bottom: var(--space-sm);
+      scrollbar-width: thin;
+      scrollbar-color: var(--outline) var(--surface-container);
+    }
+
+    .quick-card {
+      scroll-snap-align: start;
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .quick-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(15, 41, 74, 0.08);
+    }
+
+    .quick-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .quick-card-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+      background-color: var(--primary-container);
+      padding: 0.2rem 0.45rem;
+      border-radius: var(--rounded);
+      letter-spacing: 0.04em;
+    }
+
+    .quick-card-basis {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .quick-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.08rem;
+      line-height: 1.3;
+      margin: var(--space-sm) 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .quick-card p {
+      margin: 0;
+      font-size: 0.89rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    .quick-card-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .quick-card-action {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: transparent;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quick-card-action:hover { background-color: var(--primary-container); }
+
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+
+    .dot-group {
+      display: inline-flex;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .carousel-dot {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .carousel-dot-mark {
+      width: 24px;
+      height: 4px;
+      background-color: var(--outline-variant);
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), width var(--dur-micro) var(--ease-out);
+    }
+
+    .carousel-dot[aria-current="true"] .carousel-dot-mark {
+      width: 36px;
+      background-color: var(--outline);
+    }
+
+    .carousel-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* 2. Filtros e Busca */
+    .filter-panel {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
+    .filter-top-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .search-field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+
+    .search-input-wrap {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: stretch;
+    }
+
+    .search-input {
+      flex: 1 1 auto;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .search-input:focus {
+      background-color: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+
+    /* Botões */
+    .btn-secondary,
+    .btn-primary,
+    .btn-gold {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      text-decoration: none;
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out), filter var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-secondary:hover { background-color: var(--primary-container); }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover { background-color: var(--primary-hover); }
+
+    .btn-gold {
+      background-color: var(--outline);
+      color: var(--primary);
+      border: 1px solid var(--outline);
+      font-weight: 700;
+    }
+    .btn-gold:hover { filter: brightness(1.06); }
+
+    .btn-ghost-on-navy {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: transparent;
+      color: var(--on-primary);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+    }
+    .btn-ghost-on-navy:hover { background-color: var(--primary-hover); }
+
+    .results-counter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding-bottom: 0.7rem;
+      white-space: nowrap;
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .filter-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-chip:hover { background-color: var(--primary-container); }
+
+    .filter-chip[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: inset 0 -3px 0 var(--outline);
+      font-weight: 600;
+    }
+
+    .chip-count {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      padding: 0.1rem 0.4rem;
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      color: var(--primary);
+    }
+
+    .filter-chip[aria-pressed="true"] .chip-count {
+      background-color: var(--primary-hover);
+      color: var(--gold-on-navy);
+    }
+
+    /* 3. Vitrine + Painel de Leitura Detalhada */
+    .library-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .pub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .pub-card-wrap { container-type: inline-size; }
+
+    .pub-card {
+      height: 100%;
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .pub-card.is-selected {
+      box-shadow: 0 0 0 2px var(--primary), 0 6px 18px rgba(15, 41, 74, 0.1);
+    }
+
+    .pub-card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .pub-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .semaforo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border: 1px solid transparent;
+    }
+
+    .semaforo-verde {
+      background-color: var(--secondary-bg);
+      color: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .semaforo-amarelo {
+      background-color: var(--warning-bg);
+      color: var(--warning);
+      border-color: var(--warning);
+    }
+
+    .semaforo-vermelho {
+      background-color: var(--error-bg);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    .semaforo-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: currentColor;
+      flex-shrink: 0;
+    }
+
+    .pub-category-tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--primary);
+      border: 1px solid var(--outline);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-sm);
+    }
+
+    .pub-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15rem;
+      line-height: 1.28;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .pub-subtitle {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .pub-summary {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.52;
+    }
+
+    .pub-norms {
+      background-color: var(--background);
+      border-left: 3px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface);
+      line-height: 1.45;
+      margin-bottom: var(--space-md);
+    }
+
+    .pub-actions {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+    }
+
+    .pub-actions-secondary {
+      border-top: none;
+      padding-top: var(--space-sm);
+    }
+
+    @container (min-width: 360px) {
+      .pub-actions.has-two {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+
+    .coming-soon-slot {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--surface-container);
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      color: var(--tertiary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* Painel de Leitura Detalhada */
+    .reader-panel {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+      position: sticky;
+      top: var(--space-md);
+    }
+
+    .reader-header {
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .reader-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .reader-title {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .reader-subtitle {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    .reader-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      background-color: var(--background);
+      border: var(--hairline);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .reader-meta-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      margin-bottom: 0.15rem;
+    }
+
+    .reader-meta-val {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .reader-section-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin: var(--space-md) 0 var(--space-xs);
+    }
+
+    .reader-prose {
+      margin: 0 0 var(--space-md);
+      font-size: 0.93rem;
+      color: var(--on-surface);
+      line-height: 1.6;
+    }
+
+    .reader-list {
+      margin: 0 0 var(--space-md);
+      padding-left: 1.2rem;
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    .reader-list strong { color: var(--on-surface); }
+
+    .reader-callout {
+      background-color: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.87rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-md);
+    }
+
+    .reader-cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+    }
+
+    .reader-cta-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+    }
+
+    .copy-feedback {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--positive);
+      min-height: 1.2em;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      padding: var(--space-xl);
+      text-align: left;
+    }
+
+    .empty-state h3 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      margin: 0 0 var(--space-xs);
+    }
+
+    .empty-state p {
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md);
+    }
+
+    /* Faixa Semáforo de Risco */
+    .semaforo-strip {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .semaforo-item {
+      border-left: 3px solid var(--outline-variant);
+      padding-left: var(--space-md);
+    }
+    .semaforo-item.is-verde { border-left-color: var(--secondary); }
+    .semaforo-item.is-amarelo { border-left-color: var(--warning); }
+    .semaforo-item.is-vermelho { border-left-color: var(--error); }
+
+    .semaforo-item strong {
+      display: block;
+      font-size: 0.88rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .semaforo-item span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+
+    .semaforo-cta-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      align-items: stretch;
+    }
+
+    /* 4. Banners de Integração */
+    .banners-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .banner-card-navy {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-top: var(--brass-rule-thick);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-lg);
+    }
+
+    .banner-card-navy .section-eyebrow { color: var(--gold-on-navy); }
+
+    .banner-card-navy h3 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-primary);
+    }
+
+    .banner-card-navy p {
+      margin: 0;
+      color: var(--surface-container);
+      font-size: 0.94rem;
+    }
+
+    .simulator-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+    }
+
+    .sim-pill {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      padding: 0.25rem 0.5rem;
+      background-color: var(--primary-hover);
+      color: var(--on-primary);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+    }
+
+    .banner-card-light {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule-thick);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-lg);
+    }
+
+    .banner-card-light h3 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .banner-card-light p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.94rem;
+    }
+
+    .banner-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .banner-feedback {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--gold-on-navy);
+      min-height: 1.2em;
+      display: block;
+    }
+
+    .banner-card-light .banner-feedback { color: var(--positive); }
+
+    /* Rodapé */
+    .site-footer {
+      border-top: var(--brass-rule);
+      background-color: var(--surface-container-low);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+    }
+
+    .footer-inner strong { color: var(--on-surface); }
+
+    /* Responsividade */
+    @media (max-width: 1024px) {
+      .title-band-inner { grid-template-columns: minmax(0, 1fr); }
+      .carousel-track { grid-auto-columns: calc((100% - var(--space-md)) / 2); }
+      .library-workspace { grid-template-columns: minmax(0, 1fr); }
+      .reader-panel { position: static; }
+      .semaforo-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .banners-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .title-band { padding: var(--space-lg) var(--space-md); }
+      .page-grid { padding: var(--space-lg) var(--space-md); gap: var(--space-lg); }
+      .header-meta-panel { grid-template-columns: minmax(0, 1fr); }
+      .carousel-track { grid-auto-columns: 92%; }
+      .filter-top-row { grid-template-columns: minmax(0, 1fr); }
+      .semaforo-strip { grid-template-columns: minmax(0, 1fr); }
+      .reader-meta-grid { grid-template-columns: minmax(0, 1fr); }
+      .reader-cta-row { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media print {
+      body { background: #FFFFFF !important; }
+      .carousel-controls, .carousel-dots, .filter-panel, .pub-actions, .reader-cta-stack, .banner-actions-row, .semaforo-cta-col {
+        display: none !important;
+      }
+      .reader-panel { position: static !important; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div>
+        <p class="kicker">
+          <span class="kicker-rule" aria-hidden="true"></span>
+          Projeto Servidômetro • Painel dos Servidores do TJAM
+        </p>
+        <h1>Biblioteca de Direitos</h1>
+        <p class="lede">
+          Acervo técnico sistematizado em <em>Legal Design</em> e <em>Visual Law</em> para servidores efetivos (CNB, CNM, CNS e Oficiais de Justiça), comissionados, aposentados e pensionistas do Tribunal de Justiça do Estado do Amazonas.
+        </p>
+      </div>
+      <div class="header-meta-panel" aria-label="Indicadores do acervo">
+        <div>
+          <span class="header-stat-label">Publicações</span>
+          <span class="header-stat-value" id="stat-total-pubs">06</span>
+          <span class="header-stat-sub">Guias, códigos e manuais</span>
+        </div>
+        <div>
+          <span class="header-stat-label">Teses-Chave</span>
+          <span class="header-stat-value" id="stat-total-cards">05</span>
+          <span class="header-stat-sub">Cards de consulta rápida</span>
+        </div>
+        <div>
+          <span class="header-stat-label">Governança</span>
+          <span class="header-stat-value">LGPD</span>
+          <span class="header-stat-sub">Iniciativa independente</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- 1. FAIXA SUPERIOR: CARROSSEL DOS 5 CARDS INFORMATIVOS RÁPIDOS -->
+    <section aria-labelledby="sec-carrossel-title">
+      <div class="section-head">
+        <div class="section-head-title-group">
+          <p class="section-eyebrow">01 • Consulta Expressa de Jurisprudência & Carreira</p>
+          <h2 id="sec-carrossel-title">Teses Vinculantes e Regras-Chave em Destaque</h2>
+          <p>Deslize ou navegue pelos 5 pontos de proteção remuneratória, previdenciária e funcional aplicáveis ao ecossistema TJAM.</p>
+        </div>
+        <div class="carousel-controls" aria-label="Controles do carrossel">
+          <button type="button" class="carousel-btn" id="btn-carousel-prev" aria-label="Card anterior">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            Anterior
+          </button>
+          <button type="button" class="carousel-btn" id="btn-carousel-next" aria-label="Próximo card">
+            Próximo
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="carousel-shell">
+        <div class="carousel-track" id="carousel-track" tabindex="0" role="region" aria-label="Carrossel de cards informativos rápidos">
+          <!-- Renderizado via JS -->
+        </div>
+        <div class="carousel-dots">
+          <div class="dot-group" id="carousel-dots" role="group" aria-label="Selecionar card informativo"></div>
+          <span class="carousel-status" id="carousel-status">Card 1 de 5</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BARRA DE FILTROS POR CATEGORIA TEMÁTICA -->
+    <section aria-labelledby="sec-filtros-title">
+      <div class="section-head">
+        <div class="section-head-title-group">
+          <p class="section-eyebrow">02 • Exploração Temática e Indexação</p>
+          <h2 id="sec-filtros-title">Filtros por Categoria e Busca Normativa</h2>
+          <p>Filtre por eixo temático ou pesquise por lei, súmula, tema do STF ou procedimento administrativo.</p>
+        </div>
+      </div>
+
+      <div class="filter-panel">
+        <div class="filter-top-row">
+          <div class="search-field-group">
+            <label for="library-search" class="field-label">Buscar publicação, norma, súmula ou palavra-chave</label>
+            <div class="search-input-wrap">
+              <input
+                type="search"
+                id="library-search"
+                class="search-input"
+                placeholder="Ex.: Tema 163, LC 30/2001, PCCS, PEC 38, plantão, AMAZONPREV…"
+              >
+              <button type="button" class="btn-secondary" id="btn-clear-filters">
+                Limpar filtros
+              </button>
+            </div>
+          </div>
+          <div class="results-counter" id="results-counter" aria-live="polite">
+            Exibindo 6 de 6 publicações
+          </div>
+        </div>
+
+        <div class="filter-chips" id="filter-chips" role="group" aria-label="Categorias temáticas">
+          <!-- Renderizado via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. VITRINE EM GRADE RESPONSIVA (6 PUBLICAÇÕES) + LEITURA DETALHADA -->
+    <section aria-labelledby="sec-vitrine-title" id="vitrine-section">
+      <div class="section-head">
+        <div class="section-head-title-group">
+          <p class="section-eyebrow">03 • Acervo Consolidado & Leitura Detalhada</p>
+          <h2 id="sec-vitrine-title">Vitrine de Publicações Técnicas</h2>
+          <p>Selecione qualquer publicação para abrir a síntese jurídica no painel de leitura ao lado ou abra o PDF completo em nova guia.</p>
+        </div>
+      </div>
+
+      <div class="library-workspace">
+        <div class="pub-grid" id="pub-grid">
+          <!-- Renderizado via JS -->
+        </div>
+
+        <aside class="reader-panel" id="reader-panel" aria-labelledby="reader-title" aria-live="polite">
+          <!-- Renderizado via JS -->
+        </aside>
+      </div>
+    </section>
+
+    <!-- FAIXA DE REFERÊNCIA: SEMÁFORO DE RISCO SERVIDÔMETRO -->
+    <section aria-label="Legenda do Semáforo de Risco Servidômetro">
+      <div class="semaforo-strip">
+        <div class="semaforo-item is-verde">
+          <strong>Semáforo Verde — Risco Baixo / Consolidado</strong>
+          <span>Normas constitucionais, pacíficas no STF e aplicadas no TJAM/AMAZONPREV para instrução direta no SEI.</span>
+        </div>
+        <div class="semaforo-item is-amarelo">
+          <strong>Semáforo Amarelo — Risco Médio / Transição</strong>
+          <span>Direitos sujeitos a requisitos cumulativos, datas-limite (pré-2003), auditoria de CTC ou opção formal.</span>
+        </div>
+        <div class="semaforo-item is-vermelho">
+          <strong>Semáforo Vermelho — Risco Alto / Vedação</strong>
+          <span>Dispositivos revogados, excesso infralegal, glosas em folha ou gatilhos disciplinares em teletrabalho/PAD.</span>
+        </div>
+        <div class="semaforo-cta-col">
+          <a
+            href="https://drive.google.com/file/d/1OIx3p2UsAa8f_srVkvCAG5syBWFkkzOh/view?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary"
+            id="btn-abrir-semaforo"
+          >
+            Abrir Semáforo de Risco (PDF)
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+          <button type="button" class="btn-secondary" data-copy-dest="semaforo">
+            Copiar link do Semáforo
+          </button>
+          <span class="copy-feedback" id="semaforo-url-feedback" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BANNERS DE INTEGRAÇÃO: CENTRAL DE SIMULADORES & CANAL DE ESCUTA -->
+    <section aria-labelledby="sec-integracao-title">
+      <div class="section-head">
+        <div class="section-head-title-group">
+          <p class="section-eyebrow">04 • Ecossistema Integrado Servidômetro</p>
+          <h2 id="sec-integracao-title">Da Consulta Normativa à Ação Prática</h2>
+          <p>Conecte o estudo das normas aos simuladores locais do painel e participe da rede de escuta e atualização contínua.</p>
+        </div>
+      </div>
+
+      <div class="banners-grid">
+        <article class="banner-card-navy">
+          <div>
+            <p class="section-eyebrow">Pilar Prático • Processamento 100% Local (LGPD)</p>
+            <h3>Central Unificada de Simuladores, Direitos e PAD</h3>
+            <p>
+              Converta as teses da Biblioteca em cálculos concretos, auditorias de contracheque e notas técnicas padronizadas para SEI e PJeCor. Todos os cálculos rodam localmente no seu navegador, sem transmissão de dados cadastrais ou salariais.
+            </p>
+            <div class="simulator-pills" aria-label="Módulos disponíveis na Central">
+              <span class="sim-pill">1. Progressão (PCCS — Lei 8.125/26)</span>
+              <span class="sim-pill">2. Contracheque (Imunidade 14% — T. 163)</span>
+              <span class="sim-pill">3. Abono Perm. (Retroativo — T. 888)</span>
+              <span class="sim-pill">4. Aposentadoria (Transição & Paridade)</span>
+              <span class="sim-pill">5. Direitos & PAD (Busca & Notas Técnicas)</span>
+            </div>
+          </div>
+          <div>
+            <div class="banner-actions-row">
+              <a
+                href="https://sites.google.com/view/projetoservidmetro-centralunif/in%C3%ADcio"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-gold"
+                id="btn-abrir-central"
+              >
+                Acessar Central Unificada
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+              <button type="button" class="btn-ghost-on-navy" data-copy-dest="central">
+                Copiar link
+              </button>
+            </div>
+            <span class="banner-feedback" id="central-url-feedback" aria-live="polite"></span>
+          </div>
+        </article>
+
+        <article class="banner-card-light">
+          <div>
+            <p class="section-eyebrow">Pilar Participativo • Capital, Interior e Teletrabalho</p>
+            <h3>Canal de Escuta e Rede Direta</h3>
+            <p>
+              Envie sugestões de novas notas técnicas, dúvidas temáticas ou demandas da sua comarca pelo Formulário de Escuta, e acompanhe alertas instantâneos sobre novas resoluções do TJAM e teses do STF no canal institucional do WhatsApp.
+            </p>
+          </div>
+          <div>
+            <div class="banner-actions-row">
+              <a
+                href="https://docs.google.com/forms/d/e/1FAIpQLSdkEGB1WZWUCyquXXVZQCTRbqVVw5HLeh_JbICBcvHz-zLGWA/viewform?usp=sharing&ouid=111011173458866443037"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary"
+                id="btn-abrir-forms"
+              >
+                Abrir Formulário de Escuta
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+              <a
+                href="https://chat.whatsapp.com/FOeSJMCV8E2CRctS3Lhfxs"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-secondary"
+                id="btn-abrir-whatsapp"
+              >
+                Entrar no WhatsApp Oficial
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+            <div class="banner-actions-row" style="margin-top: var(--space-sm);">
+              <button type="button" class="quick-card-action" data-copy-dest="forms">Copiar link do Forms</button>
+              <button type="button" class="quick-card-action" data-copy-dest="whatsapp">Copiar link do WhatsApp</button>
+            </div>
+            <span class="banner-feedback" id="escuta-url-feedback" aria-live="polite"></span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Projeto Servidômetro • Biblioteca de Direitos (TJAM)</strong><br>
+        Iniciativa independente de educação jurídica e inteligência funcional, sem vínculo institucional com o TJAM, Corregedoria ou Fundação AMAZONPREV. Os documentos possuem caráter orientativo e não substituem certidões oficiais.
+      </div>
+      <div>
+        <strong>Fontes normativas referenciadas:</strong> CF/88 (EC nº 41/03, 47/05, 103/19), STF (Temas 163, 334, 888, 1010; SV 33, 43, 55), Leis Estaduais nº 1.762/86, 3.226/08 e 8.125/26, LCs nº 17/97, 30/01 e 261/23, Resoluções TJAM e Manual AMAZONPREV MPR-01 Rev. 74.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (() => {
+    "use strict";
+
+    const ICON_EXTERNAL = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
+    const ICON_COPY = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+
+    const QUICK_CARDS = [
+      {
+        id: "qc-tema163",
+        code: "CARD 01",
+        basis: "Tema 163 / STF",
+        title: "Imunidade de 14% sobre verbas transitórias",
+        summary: "Pelo RE 593.068 (Tema 163/STF), não incide contribuição previdenciária de 14% da AMAZONPREV sobre parcelas não incorporáveis aos proventos, como FG, PJ-DAS/DAI, produtividade, plantões e 1/3 de férias.",
+        targetPubId: "pub-restituijuris"
+      },
+      {
+        id: "qc-tema888",
+        code: "CARD 02",
+        basis: "Tema 888 / STF",
+        title: "Abono de Permanência retroativo",
+        summary: "Conforme o RE 959.252 (Tema 888/STF) e CF art. 40, § 19, o abono é devido desde a data exata do implemento dos requisitos da aposentadoria voluntária, cabendo liquidação dos últimos 60 meses com SELIC.",
+        targetPubId: "pub-restituijuris"
+      },
+      {
+        id: "qc-pedagio",
+        code: "CARD 03",
+        basis: "Pré-2003 • Paridade",
+        title: "Transição Pré-2003: Pedágio 100% com paridade",
+        summary: "Ingressantes no serviço público até 31/12/2003 mantêm direito à integralidade e à paridade remuneratória pelas regras de transição (EC 41/03, EC 47/05, LC nº 30/2001 e art. 44 da Lei nº 3.226/2008).",
+        targetPubId: "pub-guia-aposentadoria"
+      },
+      {
+        id: "qc-progressao",
+        code: "CARD 04",
+        basis: "PCCS • Lei 3.226/08",
+        title: "Progressão no PCCS a cada 18 meses",
+        summary: "A evolução horizontal ocorre após 18 meses de efetivo exercício no padrão funcional, mediante juntada de certificados da EJUD e ficha funcional no SEI, gerando reflexos automáticos na GAJ de 20%.",
+        targetPubId: "pub-pccs"
+      },
+      {
+        id: "qc-sv55",
+        code: "CARD 05",
+        basis: "SV 55 / STF",
+        title: "Verbas que não integram a aposentadoria",
+        summary: "Parcelas indenizatórias ou transitórias sem previsão legal de incorporação (auxílio-alimentação, 1/3 de férias, plantões e FGs não incorporadas) não se estendem a inativos nem compõem os proventos.",
+        targetPubId: "pub-pccs"
+      }
+    ];
+
+    const CATEGORIES = [
+      "Todos",
+      "Previdência/Aposentadoria & Paridade",
+      "Carreira/Vencimentos & PCCS",
+      "Organização Judiciária & Plantões",
+      "Semáforo de Riscos & Reformas",
+      "Manuais Práticos & Fichas Técnicas"
+    ];
+
+    const PUBLICATIONS = [
+      {
+        id: "pub-guia-aposentadoria",
+        code: "PUB-01",
+        title: "Guia Técnico de Aposentadoria",
+        subtitle: "Regras de Aposentadoria, Transição, Cálculo de Proventos e Roteiro AMAZONPREV",
+        primaryCategory: "Previdência/Aposentadoria & Paridade",
+        categories: ["Previdência/Aposentadoria & Paridade", "Semáforo de Riscos & Reformas"],
+        semaforo: "verde",
+        semaforoLabel: "Consolidado & Preventivo",
+        audience: "Servidores efetivos ativos, pré-aposentadoria (pré e pós-2003) e PCD",
+        norms: "CF/88 • EC nº 41/03, 47/05 e 103/19 • LC nº 30/2001 • Lei nº 3.226/2008 • SV 33/STF • LC 142/2013",
+        summary: "Manual completo de planejamento previdenciário individual no TJAM. Compila regras permanentes, transição com paridade, média desde julho/1994, análise das PECs 32/2020 e 38/2025 e checklist documental para simulação fidedigna.",
+        details: "Este guia traduz o cruzamento entre o histórico funcional do servidor do TJAM e as normas do RPPS-AM (LC Estadual nº 30/2001) e do PCCS (Lei nº 3.226/2008). Destaca que o texto analisado da PEC nº 38/2025 não altera idades mínimas, pontuação de transição, pedágio de 100% ou coeficientes de cálculo vigentes na EC nº 103/2019 e na LC nº 30/2001.",
+        highlights: [
+          "<strong>Checklist \"Separe antes de clicar\":</strong> Mapa de Tempo Funcional (SEGEP), CTC homologada (RGPS/outros RPPS), contracheque atual (CNB/CNM/CNS, GAJ 20% e GAQ de 10%, 15% ou 20%) e extrato contributivo desde julho/1994 para ingressantes pós-01/01/2004.",
+          "<strong>Enquadramentos Especiais:</strong> Diretrizes para tempo PCD (LC nº 142/2013), insalubridade/periculosidade (25 anos — Súmula Vinculante 33/STF) e estimativa de cotas familiares de pensão por morte.",
+          "<strong>Conformidade AMAZONPREV:</strong> Integra os requisitos do Manual MPR-01 (Rev. 74 — itens 1.1, 2.2, 2.10, 4.10 e formulários S02, F24, F36, F75) antes do protocolo no SEI."
+        ],
+        ecosystemTip: "Use este guia antes de preencher a Aba 5 (Simulador de Aposentadoria) ou a Subaba 4 da Central Unificada de Simuladores.",
+        url: "https://drive.google.com/file/d/1ObT2uiK926xtOxALTkM8fA3Dm3_c1Ubn/view?usp=sharing",
+        urlLabel: "Abrir Guia Técnico (PDF)"
+      },
+      {
+        id: "pub-estudo-pecs",
+        code: "PUB-02",
+        title: "Estudo Técnico de Impacto na Carreira e Semáforo das PECs 32/2020 e 38/2025",
+        subtitle: "Análise de Riscos Constitucionais, Reformas Administrativas e Matriz de Proteção",
+        primaryCategory: "Semáforo de Riscos & Reformas",
+        categories: ["Semáforo de Riscos & Reformas", "Previdência/Aposentadoria & Paridade"],
+        semaforo: "amarelo",
+        semaforoLabel: "Atenção & Monitoramento",
+        audience: "Todos os perfis (ativos, comissionados, aposentados e pensionistas do TJAM)",
+        norms: "PEC nº 32/2020 • PEC nº 38/2025 • EC nº 103/2019 • CF/88 arts. 37 e 40 • Temas STF",
+        summary: "Estudo estratégico sob metodologia de Visual Law que avalia os impactos reais e os mitos das propostas de reforma administrativa sobre estabilidade, vínculos, remuneração, regras previdenciárias e gestão de pessoas.",
+        details: "O documento aplica o Semáforo Servidômetro em três níveis (Verde, Amarelo e Vermelho) para separar ameaças legislativas concretas de direitos já blindados por cláusulas constitucionais, súmulas vinculantes e legislação estadual vigente.",
+        highlights: [
+          "<strong>PEC nº 32/2020:</strong> Examina as diretrizes de modernização administrativa, vínculos funcionais e limites orçamentários frente à reserva de iniciativa e ao concurso público (CF, art. 37, II).",
+          "<strong>PEC nº 38/2025 (Sem Impacto nas Regras Gerais):</strong> Confirma que o texto analisado não altera idades mínimas, pontuação de transição, pedágio de 100% ou coeficientes da EC 103/2019 e da LC Estadual nº 30/2001.",
+          "<strong>Matriz Semáforo de Risco:</strong> Ferramenta de triagem rápida para identificar quando um direito está pacificado (Verde), exige opção/requisito temporal (Amarelo) ou sofre vedação/glosa pelo TCE-AM (Vermelho)."
+        ],
+        ecosystemTip: "Consulte em conjunto com o arquivo do Semáforo de Risco e acompanhe atualizações na Aba 1 do Painel Servidômetro.",
+        url: "https://drive.google.com/file/d/187mPNymPiHKKKs_Tvs81-uQ0Br2_HKph/view?usp=sharing",
+        urlLabel: "Abrir Estudo Técnico (PDF)",
+        secondaryUrl: "https://drive.google.com/file/d/1OIx3p2UsAa8f_srVkvCAG5syBWFkkzOh/view?usp=sharing",
+        secondaryUrlLabel: "Abrir Semáforo de Risco"
+      },
+      {
+        id: "pub-restituijuris",
+        code: "PUB-03",
+        title: "RestituiJuris — Manual e Ficha Técnica",
+        subtitle: "Liquidação Quinquenal (60 Meses) dos 14% (Tema 163/STF) e Abono Retroativo (Tema 888/STF)",
+        primaryCategory: "Manuais Práticos & Fichas Técnicas",
+        categories: ["Manuais Práticos & Fichas Técnicas", "Previdência/Aposentadoria & Paridade", "Carreira/Vencimentos & PCCS"],
+        semaforo: "verde",
+        semaforoLabel: "Teses Vinculantes STF",
+        audience: "Efetivos ativos, designados para FG/PJ-DAS, recém-aposentados e pré-aposentadoria",
+        norms: "Temas 163 e 888/STF • Decreto nº 20.910/32 • Súmula 85/STJ • LC nº 30/2001 (art. 50) • Leis nº 3.226/08 e 8.125/26",
+        summary: "Dossiê completo em Visual Law contendo o Manual Operacional de Uso e a Ficha Técnica contábil do simulador RestituiJuris: teste de 15 segundos no contracheque, grade de 60 competências × 18 colunas (A–R), SELIC e exportação SEI/CSV.",
+        details: "Estrutura a arquitetura de duas vias do RestituiJuris com processamento 100% local (LGPD). Ensina o servidor a auditar fichas financeiras, aplicar preenchimento em lote na Aba 2 e gerar o PDF oficial (A4 Paisagem) para instrução no SEI.",
+        highlights: [
+          "<strong>Teste Rápido em 15 Segundos:</strong> Calcule (Vencimento Básico + GAJ 20% + GAQ) × 0,14. Se o desconto da AMAZONPREV no contracheque superar esse teto, há retenção indevida sobre verbas transitórias.",
+          "<strong>Motor de 18 Colunas (A–R) e SELIC:</strong> Atualiza automaticamente cada competência (fator padrão regressivo de 1,420 a 1,007) e separa principal e atualizado para o Tema 163 e o Tema 888.",
+          "<strong>Entregáveis Prontos:</strong> Exportação em PDF institucional limpo para SEI (Página 1 Resumo + Página 2 Grade 60M) e planilha CSV UTF-8 com BOM compatível com Excel PT-BR."
+        ],
+        ecosystemTip: "Após ler o manual, execute seus cálculos diretamente no RestituiJuris (Aba 5 do Painel) ou nas Subabas 2 e 3 da Central Unificada.",
+        url: "https://drive.google.com/file/d/1p1MEADAKOy0gADZehXVc0Cdsfj8o9H3b/view?usp=sharing",
+        urlLabel: "Abrir Manual RestituiJuris (PDF)"
+      },
+      {
+        id: "pub-pccs",
+        code: "PUB-04",
+        title: "PCCS/TJAM Consolidado e Anotado",
+        subtitle: "Lei Estadual nº 3.226/2008 Atualizada até 2026 & Caderno de Direito Visual c/ Estatuto",
+        primaryCategory: "Carreira/Vencimentos & PCCS",
+        categories: ["Carreira/Vencimentos & PCCS", "Semáforo de Riscos & Reformas"],
+        semaforo: "verde",
+        semaforoLabel: "Base Remuneratória",
+        audience: "Servidores efetivos (CNB/CNA, CNM, CNS), comissionados e inativos com paridade",
+        norms: "Lei nº 3.226/2008 (alt. até 7.065/2024 e Lei nº 8.125/2026) • Lei nº 1.762/1986 • SV 43 e SV 55/STF • Tema 1010/STF",
+        summary: "Texto normativo consolidado do Plano de Cargos, Carreiras e Salários do TJAM acompanhado de notas de constitucionalidade, fluxograma de progressão a cada 18 meses, cotejo com o Estatuto (Lei nº 1.762/86) e regra de paridade (art. 44).",
+        details: "Reúne três blocos estruturantes: (1) Lei nº 3.226/2008 consolidada com histórico de leis alteradoras e análise sob o Tema 1010/STF e Súmula Vinculante 43; (2) Caderno de Legislação Esquematizada confrontando Estatuto e PCCS; e (3) Matriz previdenciária de composição remuneratória.",
+        highlights: [
+          "<strong>Composição Salarial e 14%:</strong> Vencimento Básico (art. 24), GAJ de 20% (art. 26) e GAQ (art. 32) integram a base contributiva; parcelas eventuais e PJ-DAS são imunes por força do Tema 163 e SV 55/STF.",
+          "<strong>Ciclo de Progressão (Arts. 17 a 20):</strong> 18 meses de efetivo exercício no padrão funcional + certificados da EJUD + ficha funcional no SEI → Portaria no DJe com reflexos na GAJ (avaliada sob critérios objetivos — RE 598.099/MS).",
+          "<strong>Garantia de Paridade (Art. 44):</strong> Assegura aos inativos e pensionistas paritários (EC 41/03 e EC 47/05) a revisão na exata proporção e data das majorações da tabela ativa do PCCS."
+        ],
+        ecosystemTip: "Simule sua próxima progressão horizontal/vertical na Subaba 1 da Central Unificada de Simuladores.",
+        url: null, // Cole aqui o link do Google Drive quando o PDF do PCCS for publicado
+        urlLabel: "Abrir PCCS Consolidado (PDF)",
+        statusText: "PDF em diagramação • Síntese já disponível ao lado"
+      },
+      {
+        id: "pub-lodj",
+        code: "PUB-05",
+        title: "LODJ Esquematizada — LC nº 17/1997",
+        subtitle: "Organização Judiciária (LC 17/97 c/c LC 261/2023), UPJs, Plantões e Teletrabalho",
+        primaryCategory: "Organização Judiciária & Plantões",
+        categories: ["Organização Judiciária & Plantões", "Carreira/Vencimentos & PCCS"],
+        semaforo: "amarelo",
+        semaforoLabel: "Regras & Limites Operacionais",
+        audience: "Servidores de 1º e 2º Graus, Diretores de Secretaria, Oficiais de Justiça, TI e Comarcas do Interior",
+        norms: "LC nº 17/1997 • LCs nº 236/2022 e 261/2023 • Res. TJAM nº 23/2022, 36/2023, 45/2021 e 51/2023",
+        summary: "Sistematização em Visual Law das normas de organização judiciária e resoluções internas do TJAM: estrutura de Secretarias de Vara e UPJs, garantias correcionais, limites de plantão, férias, licença especial e teletrabalho.",
+        details: "Integra a Lei Complementar Estadual nº 17/1997 (LODJ/AM) com suas alterações recentes e resoluções operacionais do Tribunal Pleno, detectando eventuais excessos regulamentares que restrinjam garantias legais do servidor.",
+        highlights: [
+          "<strong>Secretarias, UPJs e Interior:</strong> Organização dos serviços auxiliares (art. 31, V), criação do cargo de Diretor de Secretaria de Vara na implantação da estrutura, transformação de escrivanias em UPJs e apoio técnico da Contadoria da Capital ao Interior.",
+          "<strong>Plantão Judiciário (Res. nº 51/2023):</strong> Ciclo semanal de domingo a sábado, custódia e trava protetiva de no máximo 1 plantão/mês para Oficiais de Justiça (art. 5º, V), com opção de folgas em dobro (art. 205 da Lei 1.762/86) ou pecúnia sem retenção de 14%.",
+          "<strong>Teletrabalho & Licenças (Res. 23/22 e 36/23):</strong> Abatimento proporcional de meta por pane SETIC ou afastamento médico DVSIS (art. 21, § 5º), isenção de sobretaxa para PCD/cuidadores (Res. CNJ 343/20) e licença especial de 3 meses por quinquênio."
+        ],
+        ecosystemTip: "Consulte regras disciplinares e notas técnicas na Subaba 5 (Direitos & PAD) da Central Unificada.",
+        url: null, // Cole aqui o link do Google Drive quando o PDF da LODJ for publicado
+        urlLabel: "Abrir LODJ Esquematizada (PDF)",
+        statusText: "PDF em diagramação • Síntese já disponível ao lado"
+      },
+      {
+        id: "pub-mpr01",
+        code: "PUB-06",
+        title: "Manual de Procedimentos Previdenciários AMAZONPREV (MPR-01 Rev. 74)",
+        subtitle: "Fluxo Sisprev, Checklist Documental, Contraditório (COREP) e Tramitação ao TCE/AM",
+        primaryCategory: "Manuais Práticos & Fichas Técnicas",
+        categories: ["Manuais Práticos & Fichas Técnicas", "Previdência/Aposentadoria & Paridade"],
+        semaforo: "verde",
+        semaforoLabel: "Rito Oficial AMAZONPREV",
+        audience: "Servidores em instrução de aposentadoria, pensionistas e unidades de gestão documental",
+        norms: "MPR-01 Revisão 74 (Aprovação 30/04/2024) • LC nº 30/2001 • Formulários MPR 01 S02, F20, F24, F36, F75",
+        summary: "Roteiro procedimental da Fundação AMAZONPREV com a lista completa de documentos exigidos, tramitação interna no Sisprev (GEJUR, GERAF/COPAG, CFPP), registro no TCE/AM e prazos de defesa do beneficiário.",
+        details: "Detalha o passo a passo administrativo desde o protocolo do requerimento até a inclusão em folha e remessa ao Tribunal de Contas do Estado (TCE/AM), assegurando que o servidor monitore prazos e exigências formais sem atrasos no benefício.",
+        highlights: [
+          "<strong>Documentação Básica (Item 3.8.2):</strong> Requerimento do interessado, documentos pessoais (RG/CPF), certidão de casamento/nascimento, ato de ingresso/enquadramento estatutário, Ficha Funcional autenticada e guia financeira/planilha de cálculo.",
+          "<strong>Fluxo Sisprev & Folha (Itens 13–15):</strong> Protocolo no Sisprev → Secretária GERAF (1 dia) → Analista COPAG (até 2 dias) → Consulta CFPP e ajustes com GEJUR/GPREV (até 3 dias) → Portaria e publicação.",
+          "<strong>Contraditório perante o TCE/AM (Item 11.14.2):</strong> Em caso de diligência ou notificação via COREP, o beneficiário dispõe de prazo de 10 dias (Capital) e 30 dias (Interior) para manifestação de defesa."
+        ],
+        ecosystemTip: "Combine este roteiro com o checklist do Guia Técnico de Aposentadoria antes de protocolar seu requerimento.",
+        url: null, // Cole aqui o link do Google Drive quando o PDF do MPR-01 for publicado
+        urlLabel: "Abrir Manual MPR-01 (PDF)",
+        statusText: "PDF em diagramação • Síntese já disponível ao lado"
+      }
+    ];
+
+    const OFFICIAL_DESTINATIONS = {
+      semaforo: {
+        url: "https://drive.google.com/file/d/1OIx3p2UsAa8f_srVkvCAG5syBWFkkzOh/view?usp=sharing",
+        feedbackId: "semaforo-url-feedback",
+        label: "Semáforo de Risco"
+      },
+      central: {
+        url: "https://sites.google.com/view/projetoservidmetro-centralunif/in%C3%ADcio",
+        feedbackId: "central-url-feedback",
+        label: "Central Unificada de Simuladores"
+      },
+      forms: {
+        url: "https://docs.google.com/forms/d/e/1FAIpQLSdkEGB1WZWUCyquXXVZQCTRbqVVw5HLeh_JbICBcvHz-zLGWA/viewform?usp=sharing&ouid=111011173458866443037",
+        feedbackId: "escuta-url-feedback",
+        label: "Formulário de Escuta (Forms)"
+      },
+      whatsapp: {
+        url: "https://chat.whatsapp.com/FOeSJMCV8E2CRctS3Lhfxs",
+        feedbackId: "escuta-url-feedback",
+        label: "WhatsApp Institucional"
+      }
+    };
+
+    let activeCategory = "Todos";
+    let searchQuery = "";
+    let selectedPubId = "pub-guia-aposentadoria";
+    let currentCarouselIndex = 0;
+    let searchTrackedTimer = null;
+
+    function logGA(eventName, params) {
+      if (typeof window.gtag === "function") {
+        try {
+          if (params) window.gtag("event", eventName, params);
+          else window.gtag("event", eventName);
+        } catch (e) {}
+      }
+    }
+
+    function getSemaforoClass(level) {
+      if (level === "verde") return "semaforo-verde";
+      if (level === "amarelo") return "semaforo-amarelo";
+      return "semaforo-vermelho";
+    }
+
+    function pad2(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    /* ================= CARROSSEL ================= */
+    function renderCarousel() {
+      const track = document.getElementById("carousel-track");
+      const dotsWrap = document.getElementById("carousel-dots");
+      if (!track || !dotsWrap) return;
+
+      track.innerHTML = QUICK_CARDS.map((card, idx) => `
+        <article class="quick-card" id="${card.id}" aria-label="${card.code}: ${card.title}">
+          <div>
+            <div class="quick-card-top">
+              <span class="quick-card-index">${card.code}</span>
+              <span class="quick-card-basis">${card.basis}</span>
+            </div>
+            <h3>${card.title}</h3>
+            <p>${card.summary}</p>
+          </div>
+          <div class="quick-card-footer">
+            <button type="button" class="quick-card-action" data-jump-pub="${card.targetPubId}">
+              Abrir estudo relacionado
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+            <span class="carousel-status">${idx + 1}/${QUICK_CARDS.length}</span>
+          </div>
+        </article>
+      `).join("");
+
+      dotsWrap.innerHTML = QUICK_CARDS.map((card, idx) => `
+        <button
+          type="button"
+          class="carousel-dot"
+          aria-label="Ir para ${card.code}: ${card.title}"
+          aria-current="${idx === currentCarouselIndex ? "true" : "false"}"
+          data-carousel-dot="${idx}"
+        >
+          <span class="carousel-dot-mark" aria-hidden="true"></span>
+        </button>
+      `).join("");
+
+      updateCarouselStatusUI();
+    }
+
+    function scrollToCarouselIndex(idx) {
+      const track = document.getElementById("carousel-track");
+      if (!track) return;
+      const cards = track.querySelectorAll(".quick-card");
+      if (!cards.length) return;
+      const clamped = Math.max(0, Math.min(idx, cards.length - 1));
+      currentCarouselIndex = clamped;
+      const target = cards[clamped];
+      if (target) {
+        track.scrollTo({
+          left: target.offsetLeft - track.offsetLeft,
+          behavior: "smooth"
+        });
+      }
+      updateCarouselStatusUI();
+    }
+
+    function moveCarousel(delta) {
+      const track = document.getElementById("carousel-track");
+      if (!track) return;
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      if (delta > 0 && track.scrollLeft >= maxScroll - 4) {
+        currentCarouselIndex = QUICK_CARDS.length - 1;
+        updateCarouselStatusUI();
+        return;
+      }
+      scrollToCarouselIndex(currentCarouselIndex + delta);
+      logGA("serv_bib_carrossel_nav");
+    }
+
+    function syncCarouselStatus() {
+      const track = document.getElementById("carousel-track");
+      if (!track) return;
+      const cards = track.querySelectorAll(".quick-card");
+      if (!cards.length) return;
+
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      if (maxScroll > 0 && track.scrollLeft >= maxScroll - 4) {
+        currentCarouselIndex = cards.length - 1;
+        updateCarouselStatusUI();
+        return;
+      }
+
+      const scrollLeft = track.scrollLeft;
+      let closestIdx = 0;
+      let minDist = Infinity;
+      cards.forEach((card, idx) => {
+        const dist = Math.abs((card.offsetLeft - track.offsetLeft) - scrollLeft);
+        if (dist < minDist) {
+          minDist = dist;
+          closestIdx = idx;
+        }
+      });
+      if (closestIdx !== currentCarouselIndex) {
+        currentCarouselIndex = closestIdx;
+        updateCarouselStatusUI();
+      }
+    }
+
+    function updateCarouselStatusUI() {
+      const track = document.getElementById("carousel-track");
+      const statusEl = document.getElementById("carousel-status");
+      if (statusEl) {
+        statusEl.textContent = `Card ${currentCarouselIndex + 1} de ${QUICK_CARDS.length}`;
+      }
+      document.querySelectorAll("#carousel-dots .carousel-dot").forEach((dot, idx) => {
+        dot.setAttribute("aria-current", idx === currentCarouselIndex ? "true" : "false");
+      });
+      const prevBtn = document.getElementById("btn-carousel-prev");
+      const nextBtn = document.getElementById("btn-carousel-next");
+      if (prevBtn) prevBtn.disabled = currentCarouselIndex === 0;
+      if (nextBtn) {
+        const atEnd = track ? (track.scrollWidth - track.clientWidth <= 4 || track.scrollLeft >= (track.scrollWidth - track.clientWidth - 4)) : false;
+        nextBtn.disabled = currentCarouselIndex === QUICK_CARDS.length - 1 || atEnd;
+      }
+    }
+
+    /* ================= FILTROS E VITRINE ================= */
+    function countForCategory(cat) {
+      if (cat === "Todos") return PUBLICATIONS.length;
+      return PUBLICATIONS.filter((pub) => pub.categories.includes(cat)).length;
+    }
+
+    function renderFilterChips() {
+      const wrap = document.getElementById("filter-chips");
+      if (!wrap) return;
+      wrap.innerHTML = CATEGORIES.map((cat) => {
+        const isActive = activeCategory === cat;
+        const count = countForCategory(cat);
+        return `
+          <button
+            type="button"
+            class="filter-chip"
+            aria-pressed="${isActive ? "true" : "false"}"
+            data-category="${cat}"
+          >
+            <span>${cat}</span>
+            <span class="chip-count">${count}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function getFilteredPublications() {
+      const q = searchQuery.trim().toLowerCase();
+      return PUBLICATIONS.filter((pub) => {
+        const matchesCat = activeCategory === "Todos" || pub.categories.includes(activeCategory);
+        if (!matchesCat) return false;
+        if (!q) return true;
+        const haystack = [
+          pub.code,
+          pub.title,
+          pub.subtitle,
+          pub.primaryCategory,
+          pub.norms,
+          pub.summary,
+          pub.details,
+          pub.audience,
+          pub.highlights.join(" ")
+        ].join(" ").toLowerCase();
+        return haystack.includes(q);
+      });
+    }
+
+    function renderPublications() {
+      const grid = document.getElementById("pub-grid");
+      const counter = document.getElementById("results-counter");
+      if (!grid) return;
+
+      const filtered = getFilteredPublications();
+
+      if (counter) {
+        const plural = filtered.length === 1 ? "publicação" : "publicações";
+        counter.textContent = `Exibindo ${filtered.length} de ${PUBLICATIONS.length} ${plural}`;
+      }
+
+      if (!filtered.length) {
+        selectedPubId = null;
+        grid.innerHTML = `
+          <div class="empty-state">
+            <h3>Nenhuma publicação encontrada</h3>
+            <p>A combinação entre a categoria selecionada e o termo pesquisado não retornou documentos nesta vitrine.</p>
+            <button type="button" class="btn-primary" data-reset-filters="true">Restaurar todas as publicações</button>
+          </div>
+        `;
+        return;
+      }
+
+      const selectedExistsInFiltered = filtered.some((p) => p.id === selectedPubId);
+      if (!selectedExistsInFiltered) {
+        selectedPubId = filtered[0].id;
+      }
+
+      grid.innerHTML = filtered.map((pub) => {
+        const isSelected = pub.id === selectedPubId;
+        const badgeClass = getSemaforoClass(pub.semaforo);
+        const primaryActionHtml = pub.url
+          ? `<a href="${pub.url}" target="_blank" rel="noopener noreferrer" class="btn-primary" data-open-pub="${pub.id}" data-pub-secondary="false">
+               ${pub.urlLabel}
+               ${ICON_EXTERNAL}
+             </a>`
+          : `<div class="coming-soon-slot">${pub.statusText}</div>`;
+
+        const secondaryHtml = pub.secondaryUrl
+          ? `<div class="pub-actions pub-actions-secondary">
+               <a href="${pub.secondaryUrl}" target="_blank" rel="noopener noreferrer" class="btn-gold" data-open-pub="${pub.id}" data-pub-secondary="true">
+                 ${pub.secondaryUrlLabel}
+                 ${ICON_EXTERNAL}
+               </a>
+             </div>`
+          : "";
+
+        return `
+          <div class="pub-card-wrap">
+            <article class="pub-card ${isSelected ? "is-selected" : ""}" id="${pub.id}">
+              <div>
+                <div class="pub-card-meta">
+                  <span class="pub-code">${pub.code}</span>
+                  <span class="semaforo-badge ${badgeClass}">
+                    <span class="semaforo-dot" aria-hidden="true"></span>
+                    ${pub.semaforoLabel}
+                  </span>
+                </div>
+                <span class="pub-category-tag">${pub.primaryCategory}</span>
+                <h3>${pub.title}</h3>
+                <p class="pub-subtitle">${pub.subtitle}</p>
+                <p class="pub-summary">${pub.summary}</p>
+              </div>
+              <div>
+                <div class="pub-norms">${pub.norms}</div>
+                <div class="pub-actions ${pub.url ? "has-two" : ""}">
+                  <button
+                    type="button"
+                    class="btn-secondary"
+                    aria-pressed="${isSelected ? "true" : "false"}"
+                    data-select-pub="${pub.id}"
+                  >
+                    ${isSelected ? "Em leitura detalhada" : "Leitura detalhada"}
+                  </button>
+                  ${primaryActionHtml}
+                </div>
+                ${secondaryHtml}
+              </div>
+            </article>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderReaderPanel() {
+      const panel = document.getElementById("reader-panel");
+      if (!panel) return;
+
+      if (!selectedPubId) {
+        panel.innerHTML = `
+          <div class="reader-header">
+            <div class="reader-kicker">
+              <span class="pub-code">Leitura Detalhada</span>
+            </div>
+            <h3 class="reader-title" id="reader-title">Nenhuma publicação selecionada</h3>
+            <p class="reader-subtitle">Limpe a busca ou altere a categoria para explorar o acervo completo.</p>
+          </div>
+          <p class="reader-prose">Use o botão abaixo para exibir novamente todas as publicações disponíveis na Biblioteca de Direitos do Projeto Servidômetro.</p>
+          <div class="reader-cta-stack">
+            <button type="button" class="btn-primary" data-reset-filters="true">Exibir todas as publicações</button>
+          </div>
+        `;
+        return;
+      }
+
+      const pub = PUBLICATIONS.find((p) => p.id === selectedPubId) || PUBLICATIONS[0];
+      if (!pub) return;
+
+      const badgeClass = getSemaforoClass(pub.semaforo);
+      const externalCta = pub.url
+        ? `<div class="reader-cta-row">
+             <a href="${pub.url}" target="_blank" rel="noopener noreferrer" class="btn-primary" data-open-pub="${pub.id}" data-pub-secondary="false">
+               ${pub.urlLabel}
+               ${ICON_EXTERNAL}
+             </a>
+             <button type="button" class="btn-secondary" data-copy-pub="${pub.id}" data-pub-secondary="false" title="Copiar link do documento">
+               ${ICON_COPY} Copiar link
+             </button>
+           </div>`
+        : `<div class="coming-soon-slot">${pub.statusText}</div>`;
+
+      const secondaryCta = pub.secondaryUrl
+        ? `<div class="reader-cta-row">
+             <a href="${pub.secondaryUrl}" target="_blank" rel="noopener noreferrer" class="btn-gold" data-open-pub="${pub.id}" data-pub-secondary="true">
+               ${pub.secondaryUrlLabel}
+               ${ICON_EXTERNAL}
+             </a>
+             <button type="button" class="btn-secondary" data-copy-pub="${pub.id}" data-pub-secondary="true" title="Copiar link complementar">
+               ${ICON_COPY} Copiar link
+             </button>
+           </div>`
+        : "";
+
+      panel.innerHTML = `
+        <div class="reader-header">
+          <div class="reader-kicker">
+            <span class="pub-code">Leitura Detalhada • ${pub.code}</span>
+            <span class="semaforo-badge ${badgeClass}">
+              <span class="semaforo-dot" aria-hidden="true"></span>
+              ${pub.semaforoLabel}
+            </span>
+          </div>
+          <h3 class="reader-title" id="reader-title">${pub.title}</h3>
+          <p class="reader-subtitle">${pub.subtitle}</p>
+        </div>
+
+        <div class="reader-meta-grid">
+          <div>
+            <span class="reader-meta-label">Categoria Principal</span>
+            <span class="reader-meta-val">${pub.primaryCategory}</span>
+          </div>
+          <div>
+            <span class="reader-meta-label">Público Atendido</span>
+            <span class="reader-meta-val">${pub.audience}</span>
+          </div>
+        </div>
+
+        <p class="reader-section-label">Escopo Jurídico-Funcional</p>
+        <p class="reader-prose">${pub.details}</p>
+
+        <p class="reader-section-label">Pontos-Chave Extraídos do Acervo</p>
+        <ul class="reader-list">
+          ${pub.highlights.map((item) => `<li>${item}</li>`).join("")}
+        </ul>
+
+        <div class="reader-callout">
+          <strong>Aplicação no Painel Servidômetro:</strong> ${pub.ecosystemTip}
+        </div>
+
+        <div class="reader-cta-stack">
+          ${externalCta}
+          ${secondaryCta}
+          <button type="button" class="btn-secondary" data-copy-citation="${pub.id}">
+            ${ICON_COPY} Copiar referência normativa para SEI / anotações
+          </button>
+          <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
+        </div>
+      `;
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderFilterChips();
+      renderPublications();
+      renderReaderPanel();
+      logGA("serv_bib_filtro_categoria", { categoria: cat });
+    }
+
+    function resetLibraryFilters() {
+      activeCategory = "Todos";
+      searchQuery = "";
+      const input = document.getElementById("library-search");
+      if (input) input.value = "";
+      renderFilterChips();
+      renderPublications();
+      renderReaderPanel();
+      logGA("serv_bib_limpar_filtros");
+    }
+
+    function selectPublication(pubId) {
+      selectedPubId = pubId;
+      renderPublications();
+      renderReaderPanel();
+      logGA("serv_bib_leitura_detalhada", { pub_id: pubId });
+      if (window.innerWidth <= 1024) {
+        const panel = document.getElementById("reader-panel");
+        if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function jumpToPublication(pubId) {
+      activeCategory = "Todos";
+      searchQuery = "";
+      const input = document.getElementById("library-search");
+      if (input) input.value = "";
+      selectedPubId = pubId;
+      renderFilterChips();
+      renderPublications();
+      renderReaderPanel();
+      logGA("serv_bib_card_rapido_click", { pub_id: pubId });
+      const targetEl = window.innerWidth <= 1024
+        ? document.getElementById("reader-panel")
+        : document.getElementById("vitrine-section");
+      if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function copyTextToClipboard(text, feedbackEl, successMsg) {
+      if (!feedbackEl) return;
+      if (navigator.clipboard && window.isSecureContext && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(text).then(() => {
+          feedbackEl.textContent = successMsg;
+        }).catch(() => fallbackCopyText(text, feedbackEl, successMsg));
+      } else {
+        fallbackCopyText(text, feedbackEl, successMsg);
+      }
+    }
+
+    function fallbackCopyText(text, feedbackEl, customMsg) {
+      try {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        document.body.removeChild(area);
+        feedbackEl.textContent = customMsg || "Copiado para a área de transferência.";
+      } catch (err) {
+        feedbackEl.textContent = "Não foi possível copiar automaticamente.";
+      }
+    }
+
+    /* ================= INICIALIZAÇÃO E EVENTOS DELEGADOS ================= */
+    document.addEventListener("DOMContentLoaded", () => {
+      const statPubs = document.getElementById("stat-total-pubs");
+      const statCards = document.getElementById("stat-total-cards");
+      if (statPubs) statPubs.textContent = pad2(PUBLICATIONS.length);
+      if (statCards) statCards.textContent = pad2(QUICK_CARDS.length);
+
+      renderCarousel();
+      renderFilterChips();
+      renderPublications();
+      renderReaderPanel();
+
+      const track = document.getElementById("carousel-track");
+      const prevBtn = document.getElementById("btn-carousel-prev");
+      const nextBtn = document.getElementById("btn-carousel-next");
+      const searchInput = document.getElementById("library-search");
+      const clearBtn = document.getElementById("btn-clear-filters");
+
+      if (prevBtn) prevBtn.addEventListener("click", () => moveCarousel(-1));
+      if (nextBtn) nextBtn.addEventListener("click", () => moveCarousel(1));
+      if (clearBtn) clearBtn.addEventListener("click", resetLibraryFilters);
+
+      if (track) {
+        track.addEventListener("scroll", syncCarouselStatus, { passive: true });
+        track.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight") {
+            e.preventDefault();
+            moveCarousel(1);
+          } else if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            moveCarousel(-1);
+          }
+        });
+      }
+
+      window.addEventListener("resize", updateCarouselStatusUI, { passive: true });
+
+      if (searchInput) {
+        searchInput.addEventListener("input", (e) => {
+          searchQuery = e.target.value || "";
+          renderPublications();
+          renderReaderPanel();
+          clearTimeout(searchTrackedTimer);
+          if (searchQuery.trim().length >= 3) {
+            searchTrackedTimer = setTimeout(() => logGA("serv_bib_busca_utilizada"), 800);
+          }
+        });
+      }
+
+      document.addEventListener("click", (e) => {
+        const dot = e.target.closest("[data-carousel-dot]");
+        if (dot) {
+          scrollToCarouselIndex(Number(dot.getAttribute("data-carousel-dot")));
+          logGA("serv_bib_carrossel_nav");
+          return;
+        }
+
+        const jumpBtn = e.target.closest("[data-jump-pub]");
+        if (jumpBtn) {
+          jumpToPublication(jumpBtn.getAttribute("data-jump-pub"));
+          return;
+        }
+
+        const catBtn = e.target.closest("[data-category]");
+        if (catBtn) {
+          selectCategory(catBtn.getAttribute("data-category"));
+          return;
+        }
+
+        const resetBtn = e.target.closest("[data-reset-filters]");
+        if (resetBtn) {
+          resetLibraryFilters();
+          return;
+        }
+
+        const selBtn = e.target.closest("[data-select-pub]");
+        if (selBtn) {
+          selectPublication(selBtn.getAttribute("data-select-pub"));
+          return;
+        }
+
+        const openPubLink = e.target.closest("[data-open-pub]");
+        if (openPubLink) {
+          const pid = openPubLink.getAttribute("data-open-pub");
+          const isSec = openPubLink.getAttribute("data-pub-secondary") === "true";
+          logGA("serv_bib_abrir_pdf", { pub_id: pid, anexo_secundario: isSec });
+          return;
+        }
+
+        const copyPubBtn = e.target.closest("[data-copy-pub]");
+        if (copyPubBtn) {
+          const pid = copyPubBtn.getAttribute("data-copy-pub");
+          const isSec = copyPubBtn.getAttribute("data-pub-secondary") === "true";
+          const pub = PUBLICATIONS.find((p) => p.id === pid);
+          if (pub) {
+            const url = isSec ? pub.secondaryUrl : pub.url;
+            const lbl = isSec ? pub.secondaryUrlLabel : pub.urlLabel;
+            if (url) {
+              copyTextToClipboard(url, document.getElementById("copy-feedback"), `Link copiado (${lbl}).`);
+              logGA("serv_bib_copiar_link_pdf", { pub_id: pid });
+            }
+          }
+          return;
+        }
+
+        const copyCitBtn = e.target.closest("[data-copy-citation]");
+        if (copyCitBtn) {
+          const pid = copyCitBtn.getAttribute("data-copy-citation");
+          const pub = PUBLICATIONS.find((p) => p.id === pid);
+          if (pub) {
+            const cit = `${pub.title} — Base normativa: ${pub.norms} (Projeto Servidômetro / TJAM)`;
+            copyTextToClipboard(cit, document.getElementById("copy-feedback"), "Referência normativa copiada para a área de transferência.");
+            logGA("serv_bib_copiar_citacao", { pub_id: pid });
+          }
+          return;
+        }
+
+        const copyDestBtn = e.target.closest("[data-copy-dest]");
+        if (copyDestBtn) {
+          const key = copyDestBtn.getAttribute("data-copy-dest");
+          const dest = OFFICIAL_DESTINATIONS[key];
+          if (dest) {
+            copyTextToClipboard(dest.url, document.getElementById(dest.feedbackId), `Link copiado (${dest.label}).`);
+            logGA("serv_bib_copiar_destino", { destino: key });
+          }
+          return;
+        }
+
+        const anchor = e.target.closest("a[id]");
+        if (anchor) {
+          const mapaLinks = {
+            "btn-abrir-semaforo": "serv_bib_abrir_semaforo",
+            "btn-abrir-central":  "serv_bib_abrir_central",
+            "btn-abrir-forms":    "serv_bib_abrir_forms",
+            "btn-abrir-whatsapp": "serv_bib_abrir_whatsapp"
+          };
+          if (mapaLinks[anchor.id]) logGA(mapaLinks[anchor.id]);
+        }
+      });
+    });
+  })();
+  </script>
+
+  <!-- Google Analytics 4 (GA4) — Telemetria Anônima LGPD (Biblioteca de Direitos) -->
+  <script>
+    (function () {
+      var GA_ID = 'G-M0BZ2X91R9';
+
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+      document.head.appendChild(s);
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', GA_ID, {
+        cookie_flags: 'SameSite=None;Secure'
+      });
+    })();
+  </script>
+
+  <!-- PORTÃO DE ACESSO ROTATIVO (TJAM-DEZ26) — BIBLIOTECA DE DIREITOS -->
+  <div id="servGateOverlay" class="serv-gate-overlay" role="dialog" aria-modal="true" aria-labelledby="servGateTitle" style="display: none;">
+    <div class="serv-gate-card">
+      <div class="serv-gate-head">
+        <div class="serv-gate-logo">
+          <svg width="86" height="49" viewBox="0 0 220 125" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M 38 110 A 74 74 0 0 1 60 54" fill="none" stroke="#00B87C" stroke-width="14"/>
+            <path d="M 67 48 A 74 74 0 0 1 153 48" fill="none" stroke="#F5BE2C" stroke-width="14"/>
+            <path d="M 160 54 A 74 74 0 0 1 182 110" fill="none" stroke="#F0483E" stroke-width="14"/>
+            <polygon points="110,43 103,104 117,104" fill="#F5BE2C"/>
+            <circle cx="110" cy="105" r="13" fill="#F5BE2C"/>
+          </svg>
+          <div class="serv-gate-brand">SERVIDÔMETRO</div>
+        </div>
+        <span class="serv-gate-badge">Acesso Exclusivo • Código Mensal</span>
+        <h2 id="servGateTitle">Biblioteca de Direitos — Painel Servidômetro (TJAM)</h2>
+        <p>Informe o código mensal gratuito para liberar o acervo técnico, guias em PDF e notas normativas.</p>
+      </div>
+
+      <div class="serv-gate-body">
+        <form id="servGateForm" class="serv-gate-block" novalidate>
+          <div class="serv-gate-block-title">Já possui o código de acesso deste mês?</div>
+          <p class="serv-gate-hint">Digite abaixo para desbloquear a Biblioteca de Direitos e os módulos do painel neste navegador:</p>
+          <input
+            type="text"
+            id="servGateInput"
+            class="serv-gate-input"
+            placeholder="Ex.: TJAM-DEZ26"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            required
+          >
+          <button type="submit" class="serv-gate-btn-primary">Liberar Biblioteca Agora</button>
+          <div id="servGateError" class="serv-gate-error" role="alert">
+            Código inválido ou expirado. Confira a senha vigente fixada no grupo/canal do WhatsApp.
+          </div>
+        </form>
+
+        <div class="serv-gate-divider"><span>Ainda não tem o código?</span></div>
+
+        <div class="serv-gate-cta-box">
+          <div class="serv-gate-block-title">Retire gratuitamente no WhatsApp</div>
+          <p class="serv-gate-hint" style="margin-bottom: 0;">
+            Entre no Grupo/Canal Informativo do Projeto Servidômetro para pegar o código atualizado do mês e receber novas notas técnicas:
+          </p>
+          <a id="servGateWhatsappBtn" href="https://chat.whatsapp.com/FOeSJMCV8E2CRctS3Lhfxs" target="_blank" rel="noopener noreferrer" class="serv-gate-btn-gold">
+            Acessar Canal / Grupo no WhatsApp e Pegar Código
+          </a>
+        </div>
+      </div>
+
+      <div class="serv-gate-foot">
+        <strong>100% Gratuito & Seguro (LGPD):</strong> Nenhum cadastro pessoal é exigido. O desbloqueio fica salvo apenas no seu navegador.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // === CONFIGURAÇÃO MENSAL ===
+      var CODIGO_VIGENTE = 'TJAM-DEZ26';
+      var CHAVE_STORAGE  = 'servidometro_codigo_ativo_v1';
+      var LINK_WHATSAPP  = 'https://chat.whatsapp.com/FOeSJMCV8E2CRctS3Lhfxs';
+
+      if (!document.getElementById('serv-gate-bib-css')) {
+        var css = document.createElement('style');
+        css.id = 'serv-gate-bib-css';
+        css.textContent = [
+          '.serv-gate-overlay{position:fixed;inset:0;z-index:99999;background:rgba(9,27,56,0.90);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto;}',
+          '.serv-gate-card{width:100%;max-width:465px;background:#FFFFFF;border-radius:10px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.40);border:1px solid #CBD5E1;margin:auto;font-family:"Inter","Segoe UI",system-ui,sans-serif;}',
+          '.serv-gate-head{background:linear-gradient(135deg,#091B38 0%,#0F294A 65%,#173B69 100%);color:#FFFFFF;text-align:center;padding:18px 18px 15px;border-bottom:4px solid #C9972B;}',
+          '.serv-gate-logo{display:flex;flex-direction:column;align-items:center;margin-bottom:6px;}',
+          '.serv-gate-brand{font-size:18px;font-weight:800;letter-spacing:2px;color:#FFFFFF;margin-top:2px;}',
+          '.serv-gate-badge{display:inline-block;background:rgba(245,190,44,0.16);color:#F5BE2C;border:1px solid rgba(245,190,44,0.45);font-size:10.5px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;padding:3px 10px;border-radius:99px;margin-bottom:6px;}',
+          '.serv-gate-head h2{margin:0 0 4px;font-size:16.5px;font-weight:800;color:#FFFFFF;line-height:1.25;}',
+          '.serv-gate-head p{margin:0;font-size:12.2px;color:#CBD5E1;}',
+          '.serv-gate-body{padding:18px;color:#0F1E33;}',
+          '.serv-gate-block{background:#F4F7FA;border:1px solid #D3DCE7;border-radius:8px;padding:14px;}',
+          '.serv-gate-block-title{font-size:13px;font-weight:700;color:#0F294A;margin:0 0 4px;}',
+          '.serv-gate-hint{font-size:12px;color:#42546B;margin:0 0 10px;line-height:1.4;}',
+          '.serv-gate-input{width:100%;padding:10px 12px;font-size:16px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;text-align:center;border:2px solid #93C5FD;border-radius:6px;margin-bottom:10px;color:#0F294A;background:#EFF6FF;}',
+          '.serv-gate-input:focus{outline:none;border-color:#0F294A;background:#FFFFFF;}',
+          '.serv-gate-btn-primary{width:100%;padding:11px;border:none;border-radius:6px;background:#0F294A;color:#FFFFFF;font-size:13.8px;font-weight:700;cursor:pointer;}',
+          '.serv-gate-btn-primary:hover{background:#173B69;}',
+          '.serv-gate-error{display:none;margin-top:8px;font-size:12px;font-weight:600;color:#9B2C2C;background:#FCEAEA;border-left:3px solid #9B2C2C;padding:7px 10px;border-radius:4px;}',
+          '.serv-gate-divider{display:flex;align-items:center;text-align:center;margin:13px 0;color:#42546B;font-size:11px;font-weight:700;text-transform:uppercase;}',
+          '.serv-gate-divider::before,.serv-gate-divider::after{content:"";flex:1;border-bottom:1px solid #D3DCE7;}',
+          '.serv-gate-divider span{padding:0 10px;}',
+          '.serv-gate-cta-box{background:linear-gradient(135deg,#FFFBEB 0%,#FEF3C7 100%);border:1px solid #E8D8B0;border-left:4px solid #C9972B;border-radius:8px;padding:13px;}',
+          '.serv-gate-btn-gold{display:block;width:100%;text-align:center;text-decoration:none;padding:11px;border-radius:6px;background:#C9972B;color:#0F294A;font-size:13px;font-weight:800;margin-top:10px;}',
+          '.serv-gate-btn-gold:hover{filter:brightness(1.06);}',
+          '.serv-gate-foot{text-align:center;font-size:11px;color:#42546B;padding:10px 16px 13px;background:#F4F7FA;border-top:1px solid #D3DCE7;}',
+          '@media print{.serv-gate-overlay{display:none !important;}}'
+        ].join('');
+        document.head.appendChild(css);
+      }
+
+      var overlay = document.getElementById('servGateOverlay');
+      var form    = document.getElementById('servGateForm');
+      var input   = document.getElementById('servGateInput');
+      var erroBox = document.getElementById('servGateError');
+      var btnWpp  = document.getElementById('servGateWhatsappBtn');
+
+      if (btnWpp) btnWpp.href = LINK_WHATSAPP;
+
+      function logGateGA(evento) {
+        if (typeof window.gtag === 'function') {
+          try { window.gtag('event', evento); } catch (e) {}
+        }
+      }
+
+      function jaDesbloqueado() {
+        try {
+          return window.localStorage.getItem(CHAVE_STORAGE) === CODIGO_VIGENTE;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function salvarDesbloqueio() {
+        try {
+          window.localStorage.setItem(CHAVE_STORAGE, CODIGO_VIGENTE);
+        } catch (e) {}
+      }
+
+      if (!jaDesbloqueado()) {
+        overlay.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        logGateGA('serv_bib_portao_exibido');
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var digitado = (input.value || '').trim().toUpperCase();
+        if (digitado === CODIGO_VIGENTE) {
+          salvarDesbloqueio();
+          erroBox.style.display = 'none';
+          overlay.style.display = 'none';
+          document.body.style.overflow = '';
+          logGateGA('serv_bib_portao_desbloqueado');
+        } else {
+          erroBox.style.display = 'block';
+          input.focus();
+          input.select();
+          logGateGA('serv_bib_portao_codigo_invalido');
+        }
+      });
+
+      if (btnWpp) {
+        btnWpp.addEventListener('click', function () {
+          logGateGA('serv_bib_portao_whatsapp');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
