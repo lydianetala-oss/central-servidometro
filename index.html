@@ -4417,9 +4417,8 @@ _____________________________________________
       semaforo: "ALTO",
       semaforoLabel: "Risco Alto • Auditar Desconto Previdenciário Mensalmente",
       tags: "cargo em comissao pj-das pj-dai pj-dsv pj-dupj pj-ajjef pj-asv pj-ag opcao 65% 55% art 29 funcao gratificada fg-1 fg-2 fg-3 fg-4 fg-5 fg-cai fg-scp fg-pac tema 163 stf 14% amazonprev lei 8125",
-      baseLegal: "Lei nº 8.125/2026 (Anexos II e III), Arts. 8º, 25 e 29 da Lei nº 3.226/2008, Art. 50 da LC nº 30/2001 e Tema 163/STF.",
-      sintese: "Efetivo nomeado pode optar pelo cargo efetivo + 65% (PJ-DAS I: R$ 15.420,65) ou + 55% (PJ-DAS II: R$ 12.688,32; PJ-DAS III: R$ 12.347,45; PJ-DAI: R$ 6.448,31), ou receber o integral. Todas as FGs (FG-1 R$ 1.482,71 até FG-5 R$ 13.469,95) e comissões não incorporam e são 100% imunes aos 14%.",
-      stf: "STF, Tema 163 (RE 593.068/SC) e Súmula Vinculante 13 (nepotismo até 3º grau, ressalvado efetivo concursado).",
+      baseLegal: "Lei nº 8.125/2026 (Anexos II e III), Lei nº 8.538/2026 (80 cargos em comissão e 24 FGs p/ 8 novos Gabinetes de Desembargador), Arts. 8º, 25 e 29 da Lei nº 3.226/2008, Art. 50 da LC nº 30/2001 e Tema 163/STF.",
+      sintese: "Efetivo nomeado pode optar pelo cargo efetivo + 65% (PJ-DAS I: R$ 15.420,65) ou + 55% (PJ-DAS II: R$ 12.688,32; PJ-DAS III: R$ 12.347,45; PJ-DAI: R$ 6.448,31), ou receber o integral. Todas as FGs (FG-1 R$ 1.482,71 até FG-5 R$ 13.469,95) e comissões — inclusive as criadas pela Lei nº 8.538/2026 (PJ-DAS III, PJ-DAI, PJ-AG, PJ-ATJ, FG-3 e FG-5) — não incorporam e são 100% imunes aos 14%.",      stf: "STF, Tema 163 (RE 593.068/SC) e Súmula Vinculante 13 (nepotismo até 3º grau, ressalvado efetivo concursado).",
       orientacaoPratica: "Use a Aba 2 (Auditor de Contracheque) com os novos atalhos da Lei nº 8.125/2026 para conferir se os 14% incidiram apenas sobre Vencimento + GAJ + GAQ.",
       alertaRisco: "A soma total submete-se ao teto remuneratório de Desembargador, excluídos os auxílios indenizatórios.",
       minutaKey: null
@@ -5088,5 +5087,636 @@ _____________________________________________
   });
 })();
 </script>
+  <!-- =========================================================================
+       EXTENSÃO VISUAL ABA 2 (CONTRACHEQUE): MATRIZ INTERATIVA 54 FAIXAS (LEI 8.125/26)
+       + BARRA EMPILHADA QUADROS A/B/C + REFERÊNCIA LEI Nº 8.538/2026
+       (Não altera fórmulas, minutas SEI nem PDFs blindados do jsPDF)
+       ========================================================================= -->
+  <style>
+    .aud-ext-details {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--outline-variant, #D3DCE7);
+    }
+
+    .aud-ext-summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--surface-container-low, #FFFFFF);
+      border: 1px solid var(--outline-variant, #D3DCE7);
+      border-left: 3px solid var(--outline, #C9972B);
+      border-radius: var(--rounded, 2px);
+      font-family: var(--font-label, 'IBM Plex Mono', monospace);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary, #0F294A);
+    }
+    .aud-ext-summary::-webkit-details-marker { display: none; }
+    .aud-ext-summary:hover { background: var(--primary-container, #E2EAF4); }
+
+    .aud-ext-summary-hint {
+      font-family: var(--font-body, 'Inter', sans-serif);
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--on-surface-variant, #42546B);
+    }
+
+    .aud-matrix-body {
+      margin-top: 12px;
+      padding: 14px;
+      background: var(--surface-container-low, #FFFFFF);
+      border: 1px solid var(--outline-variant, #D3DCE7);
+      border-top: 2px solid var(--outline, #C9972B);
+      border-radius: var(--rounded, 2px);
+    }
+
+    .aud-matrix-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .aud-career-seg {
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .aud-career-btn {
+      min-height: 36px;
+      padding: 5px 12px;
+      border: 1px solid var(--outline-variant, #D3DCE7);
+      border-radius: var(--rounded, 2px);
+      background: var(--background, #F4F7FA);
+      color: var(--on-surface, #0F1E33);
+      font-family: var(--font-label, 'IBM Plex Mono', monospace);
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .aud-career-btn:hover { background: var(--primary-container, #E2EAF4); }
+    .aud-career-btn[aria-pressed="true"] {
+      background: var(--primary, #0F294A);
+      color: var(--on-primary, #F4F7FA);
+      border-color: var(--primary, #0F294A);
+      box-shadow: inset 0 -2px 0 var(--outline, #C9972B);
+    }
+
+    .aud-matrix-status {
+      font-family: var(--font-label, 'IBM Plex Mono', monospace);
+      font-size: 0.72rem;
+      color: var(--secondary, #1B5E46);
+      font-weight: 600;
+    }
+
+    .aud-matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    .aud-matrix-table th {
+      background: var(--surface-container-high, #DCE4EE);
+      color: var(--primary, #0F294A);
+      font-family: var(--font-label, 'IBM Plex Mono', monospace);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--outline-variant, #D3DCE7);
+      text-align: left;
+    }
+    .aud-matrix-table th.num { text-align: right; }
+
+    .aud-matrix-table td {
+      padding: 4px 5px;
+      border-bottom: 1px solid var(--outline-variant, #D3DCE7);
+    }
+
+    .aud-matrix-cell {
+      width: 100%;
+      min-height: 38px;
+      padding: 5px 9px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--rounded, 2px);
+      color: var(--on-surface, #0F1E33);
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 120ms ease;
+    }
+    .aud-matrix-cell:hover {
+      background: var(--surface-container, #E8EEF5);
+    }
+    .aud-matrix-cell.is-selected {
+      background: var(--primary-container, #E2EAF4);
+      border-color: var(--primary, #0F294A);
+      color: var(--primary, #0F294A);
+      font-weight: 700;
+    }
+    .aud-matrix-code {
+      font-family: var(--font-label, 'IBM Plex Mono', monospace);
+      font-size: 0.7rem;
+      color: var(--on-surface-variant, #42546B);
+    }
+    .aud-matrix-cell.is-selected .aud-matrix-code {
+      color: var(--primary, #0F294A);
+    }
+
+    .aud-lei8538-note {
+      margin-top: 10px;
+      padding: 8px 11px;
+      background: var(--background, #F4F7FA);
+      border-left: 3px solid var(--primary, #0F294A);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant, #42546B);
+      line-height: 1.45;
+    }
+    .aud-lei8538-note strong { color: var(--primary, #0F294A); }
+
+    /* Barra Empilhada dos Quadros A / B / C + Semáforo 3 Lâmpadas */
+    .aud-comp-card {
+      background: var(--surface-container-low, #FFFFFF);
+      border: 1px solid var(--outline-variant, #D3DCE7);
+      border-top: 2px solid var(--outline, #C9972B);
+      border-radius: var(--rounded, 2px);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    .aud-comp-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .aud-comp-title {
+      font-family: var(--font-headline, 'Libre Caslon Text', Georgia, serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--on-surface, #0F1E33);
+      margin: 0;
+    }
+
+    .aud-sem-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .aud-sem-label {
+      font-family: var(--font-label, 'IBM Plex Mono', monospace);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant, #42546B);
+    }
+
+    .aud-traffic-lights {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      background: var(--primary, #0F294A);
+      border-radius: var(--rounded, 2px);
+    }
+
+    .aud-lamp {
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      background: #64748B;
+      opacity: 0.3;
+    }
+    .aud-lamp.is-active { opacity: 1; outline: 1px solid #F4F7FA; }
+    .aud-lamp-g.is-active { background: #10B981; }
+    .aud-lamp-y.is-active { background: #F5BE2C; }
+    .aud-lamp-r.is-active { background: #EF4444; }
+
+    .aud-stacked-bar {
+      width: 100%;
+      height: 18px;
+      display: flex;
+      gap: 2px;
+      background: var(--surface-container, #E8EEF5);
+      border-radius: var(--rounded, 2px);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .aud-bar-seg { height: 100%; transition: width 220ms ease; }
+    .aud-bar-a { background: #0F294A; }
+    .aud-bar-b { background: #C9972B; }
+    .aud-bar-c { background: #1B5E46; }
+
+    .aud-comp-legend {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .aud-leg-item {
+      padding: 6px 10px;
+      background: var(--background, #F4F7FA);
+      border-left: 3px solid var(--outline-variant, #D3DCE7);
+    }
+    .aud-leg-a { border-left-color: #0F294A; }
+    .aud-leg-b { border-left-color: #C9972B; }
+    .aud-leg-c { border-left-color: #1B5E46; }
+
+    .aud-leg-name {
+      display: block;
+      font-family: var(--font-label, 'IBM Plex Mono', monospace);
+      font-size: 0.69rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--on-surface-variant, #42546B);
+    }
+
+    .aud-leg-val {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--on-surface, #0F1E33);
+      font-variant-numeric: tabular-nums lining-nums;
+      margin-top: 2px;
+    }
+
+    .aud-comp-foot {
+      padding-top: 10px;
+      border-top: 1px solid var(--outline-variant, #D3DCE7);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--on-surface-variant, #42546B);
+    }
+
+    .aud-comp-ratio {
+      font-family: var(--font-label, 'IBM Plex Mono', monospace);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary, #0F294A);
+      white-space: nowrap;
+    }
+
+    @media print {
+      .aud-ext-details { display: none !important; }
+      .aud-stacked-bar, .aud-bar-seg, .aud-traffic-lights, .aud-lamp {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Tabela Oficial Vigente — Anexo I da Lei Estadual nº 8.125/2026 (54 faixas)
+      var MATRIZ_54 = {
+        CNB: {
+          titulo: "Nível Básico (CNB) — Auxiliar Judiciário",
+          classes: {
+            A: [4967.99, 5117.02, 5270.54],
+            B: [5534.07, 5700.07, 5871.08],
+            C: [6164.66, 6349.57, 6540.08],
+            D: [6867.07, 7073.10, 7285.27],
+            E: [7649.56, 7879.03, 8115.42],
+            F: [8521.05, 8776.79, 9040.12]
+          }
+        },
+        CNM: {
+          titulo: "Nível Médio (CNM) — Assistente Judiciário",
+          classes: {
+            A: [7311.37, 7530.74, 7756.63],
+            B: [8144.49, 8388.80, 8640.49],
+            C: [9072.48, 9344.66, 9625.02],
+            D: [10106.25, 10409.45, 10721.71],
+            E: [11257.82, 11595.54, 11943.42],
+            F: [12540.59, 12916.82, 13304.29]
+          }
+        },
+        CNS: {
+          titulo: "Nível Superior (CNS) — Analista / Secretários",
+          classes: {
+            A: [14240.77, 14667.98, 15108.03],
+            B: [15863.42, 16339.33, 16829.49],
+            C: [17670.98, 18201.11, 18747.15],
+            D: [19684.51, 20275.03, 20883.29],
+            E: [21927.45, 22585.27, 23262.84],
+            F: [24425.94, 25158.76, 25913.50]
+          }
+        }
+      };
+
+      var CLASSES = ["A", "B", "C", "D", "E", "F"];
+      var ROMANOS = ["I", "II", "III"];
+      var fmtBRL = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+
+      function cents(v) {
+        var n = Number.parseFloat(v);
+        return (Number.isNaN(n) || n <= 0) ? 0 : Math.round((n + Number.EPSILON) * 100);
+      }
+
+      function fmtC(c) {
+        return fmtBRL.format(c / 100);
+      }
+
+      function fmtPct(v) {
+        return v.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%";
+      }
+
+      function valCentsById(id) {
+        var el = document.getElementById(id);
+        return el ? cents(el.value) : 0;
+      }
+
+      function initExtensaoAba2() {
+        var panelAud = document.getElementById("panel-aud");
+        if (!panelAud) return;
+
+        // 1) Atualiza o badge da Aba 2 para mencionar também a Lei nº 8.538/2026
+        var badgeAud = panelAud.querySelector(".module-badge");
+        if (badgeAud && badgeAud.textContent.indexOf("8.538") === -1) {
+          badgeAud.textContent = "TEMA 163/STF • LEIS 8.125/26 E 8.538/26";
+        }
+
+        // 2) Injeta a Matriz Interativa das 54 Faixas dentro da .preset-box da Aba 2
+        var presetBox = panelAud.querySelector(".preset-box");
+        if (presetBox && !document.getElementById("aud_ext_matrix_details")) {
+          var details = document.createElement("details");
+          details.id = "aud_ext_matrix_details";
+          details.className = "aud-ext-details";
+          details.innerHTML =
+            '<summary class="aud-ext-summary">' +
+              '<span>Matriz Interativa das 54 Faixas — Lei nº 8.125/2026 (Clique para selecionar)</span>' +
+              '<span class="aud-ext-summary-hint" id="aud_ext_matrix_hint">Expandir grade A–F × I–III ▾</span>' +
+            '</summary>' +
+            '<div class="aud-matrix-body">' +
+              '<div class="aud-matrix-toolbar">' +
+                '<div class="aud-career-seg" role="group" aria-label="Selecionar carreira na matriz">' +
+                  '<button type="button" class="aud-career-btn" data-mcar="CNB" aria-pressed="false">CNB (Básico)</button>' +
+                  '<button type="button" class="aud-career-btn" data-mcar="CNM" aria-pressed="true">CNM (Médio)</button>' +
+                  '<button type="button" class="aud-career-btn" data-mcar="CNS" aria-pressed="false">CNS (Superior)</button>' +
+                '</div>' +
+                '<span class="aud-matrix-status" id="aud_ext_matrix_status">Clique em qualquer faixa para preencher Vencimento + GAJ 20% + GAQ</span>' +
+              '</div>' +
+              '<div class="table-responsive">' +
+                '<table class="aud-matrix-table" aria-label="Matriz interativa de vencimentos Lei 8.125/2026">' +
+                  '<thead><tr><th>Classe</th><th class="num">Nível I</th><th class="num">Nível II</th><th class="num">Nível III</th></tr></thead>' +
+                  '<tbody id="aud_ext_matrix_tbody"></tbody>' +
+                '</table>' +
+              '</div>' +
+              '<div class="aud-lei8538-note">' +
+                '<strong>Nota Normativa (Lei nº 8.538, de 28/09/2026):</strong> Criou 80 cargos em comissão (16 PJ-DAS III, 32 PJ-DAI, 24 PJ-AG e 8 PJ-ATJ) e 24 funções gratificadas (16 FG-3 e 8 FG-5) vinculados aos 8 novos Gabinetes de Desembargador, preservando integralmente os valores da Lei nº 8.125/2026 (já listados acima) e a <strong>imunidade aos 14% da AMAZONPREV (Tema 163/STF)</strong>.' +
+              '</div>' +
+            '</div>';
+          presetBox.appendChild(details);
+
+          var selCar = document.getElementById("aud_selCarreira");
+          var selCl  = document.getElementById("aud_selClasse");
+          var selGaq = document.getElementById("aud_selGaq");
+          var inVenc = document.getElementById("aud_venc");
+          var inGaj  = document.getElementById("aud_gaj");
+          var inGaq  = document.getElementById("aud_gaq");
+          var statusEl = document.getElementById("aud_ext_matrix_status");
+          var tbody = document.getElementById("aud_ext_matrix_tbody");
+          var hintEl = document.getElementById("aud_ext_matrix_hint");
+
+          details.addEventListener("toggle", function () {
+            if (hintEl) hintEl.textContent = details.open ? "Recolher grade ▴" : "Expandir grade A–F × I–III ▾";
+          });
+
+          function renderMatriz() {
+            var car = (selCar && MATRIZ_54[selCar.value]) ? selCar.value : "CNM";
+            var atualVal = selCl ? selCl.value : "A-0";
+            var dadosCar = MATRIZ_54[car];
+
+            details.querySelectorAll(".aud-career-btn").forEach(function (b) {
+              b.setAttribute("aria-pressed", b.getAttribute("data-mcar") === car ? "true" : "false");
+            });
+
+            var html = "";
+            CLASSES.forEach(function (cl) {
+              html += '<tr><td><strong>Classe ' + cl + '</strong></td>';
+              dadosCar.classes[cl].forEach(function (valor, idx) {
+                var code = cl + "-" + idx;
+                var sel = (code === atualVal);
+                html += '<td>' +
+                  '<button type="button" class="aud-matrix-cell' + (sel ? ' is-selected' : '') + '" data-mcl="' + cl + '" data-mnv="' + idx + '">' +
+                    '<span class="aud-matrix-code">' + cl + '-' + ROMANOS[idx] + '</span>' +
+                    '<span>' + fmtBRL.format(valor) + '</span>' +
+                  '</button>' +
+                '</td>';
+              });
+              html += '</tr>';
+            });
+            tbody.innerHTML = html;
+          }
+
+          details.addEventListener("click", function (e) {
+            var carBtn = e.target.closest("[data-mcar]");
+            if (carBtn && selCar) {
+              selCar.value = carBtn.getAttribute("data-mcar");
+              renderMatriz();
+              return;
+            }
+
+            var cellBtn = e.target.closest("[data-mcl]");
+            if (cellBtn && selCar && selCl) {
+              var car = selCar.value;
+              var cl  = cellBtn.getAttribute("data-mcl");
+              var nv  = Number(cellBtn.getAttribute("data-mnv"));
+              selCl.value = cl + "-" + nv;
+
+              var venc = MATRIZ_54[car].classes[cl][nv];
+              var vencC = cents(venc);
+              var gajC  = Math.round((vencC * 0.20) + Number.EPSILON);
+              var pctG  = Number.parseFloat((selGaq && selGaq.value) || "0") || 0;
+              var gaqC  = Math.round((vencC * pctG) + Number.EPSILON);
+
+              // Atualiza apenas a base permanente efetiva (preserva comissões, FGs e auxílios já digitados)
+              if (inVenc) inVenc.value = (vencC / 100).toFixed(2);
+              if (inGaj)  inGaj.value  = (gajC / 100).toFixed(2);
+              if (inGaq)  inGaq.value  = gaqC > 0 ? (gaqC / 100).toFixed(2) : "";
+
+              renderMatriz();
+              if (statusEl) {
+                statusEl.textContent = "Aplicado: " + car + " " + cl + "-" + ROMANOS[nv] + " (" + fmtC(vencC) + " + GAJ " + fmtC(gajC) + ")";
+              }
+              try { if (typeof window.gtag === "function") window.gtag("event", "serv_aud_matriz_faixa"); } catch (err) {}
+            }
+          });
+
+          if (selCar) selCar.addEventListener("change", renderMatriz);
+          if (selCl)  selCl.addEventListener("change", renderMatriz);
+          renderMatriz();
+        }
+
+        // 3) Injeta a Barra Empilhada dos Quadros A / B / C na área de resultados (#aud_resultado)
+        var audRes = document.getElementById("aud_resultado");
+        if (audRes && !document.getElementById("aud_ext_comp_card")) {
+          var compCard = document.createElement("div");
+          compCard.id = "aud_ext_comp_card";
+          compCard.className = "aud-comp-card";
+          compCard.innerHTML =
+            '<div class="aud-comp-head">' +
+              '<h3 class="aud-comp-title">Composição Remuneratória por Quadro (Incorporável vs. Imune aos 14%)</h3>' +
+              '<div class="aud-sem-wrap">' +
+                '<span class="aud-sem-label" id="aud_ext_sem_txt">Semáforo Tema 163</span>' +
+                '<div class="aud-traffic-lights" aria-hidden="true">' +
+                  '<span class="aud-lamp aud-lamp-g" id="aud_ext_lamp_g"></span>' +
+                  '<span class="aud-lamp aud-lamp-y" id="aud_ext_lamp_y"></span>' +
+                  '<span class="aud-lamp aud-lamp-r" id="aud_ext_lamp_r"></span>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="aud-stacked-bar" role="img" aria-label="Distribuição percentual entre Quadro A, Quadro B e Quadro C">' +
+              '<div class="aud-bar-seg aud-bar-a" id="aud_ext_bar_a" style="width:100%;"></div>' +
+              '<div class="aud-bar-seg aud-bar-b" id="aud_ext_bar_b" style="width:0%;"></div>' +
+              '<div class="aud-bar-seg aud-bar-c" id="aud_ext_bar_c" style="width:0%;"></div>' +
+            '</div>' +
+            '<div class="aud-comp-legend">' +
+              '<div class="aud-leg-item aud-leg-a">' +
+                '<span class="aud-leg-name">Quadro A • Permanente (Incide 14%)</span>' +
+                '<span class="aud-leg-val" id="aud_ext_leg_a">R$ 0,00 (0,0%)</span>' +
+              '</div>' +
+              '<div class="aud-leg-item aud-leg-b">' +
+                '<span class="aud-leg-name">Quadro B • Transitórias / FG / Comissão</span>' +
+                '<span class="aud-leg-val" id="aud_ext_leg_b">R$ 0,00 (0,0%)</span>' +
+              '</div>' +
+              '<div class="aud-leg-item aud-leg-c">' +
+                '<span class="aud-leg-name">Quadro C • Indenizatórias / Eventuais</span>' +
+                '<span class="aud-leg-val" id="aud_ext_leg_c">R$ 0,00 (0,0%)</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="aud-comp-foot">' +
+              '<span id="aud_ext_comp_note">Apenas o Quadro A compõe a base contributiva legal (14%) e os proventos da aposentadoria; Quadros B e C são imunes (Tema 163 e SV 55/STF).</span>' +
+              '<span class="aud-comp-ratio" id="aud_ext_comp_ratio">Parcelas imunes: 0,0%</span>' +
+            '</div>';
+
+          var compGrid = audRes.querySelector(".comparison-grid");
+          if (compGrid && compGrid.parentNode) {
+            compGrid.parentNode.insertBefore(compCard, compGrid.nextSibling);
+          } else {
+            audRes.appendChild(compCard);
+          }
+        }
+
+        function atualizarBarraQuadros() {
+          var alertEl = document.getElementById("aud_alert");
+          if (!audRes || audRes.style.display !== "block") return;
+          if (alertEl && alertEl.style.display === "block") return;
+
+          var quadAC = valCentsById("aud_venc") + valCentsById("aud_gaj") + valCentsById("aud_gaq") + valCentsById("aud_outrasPerm");
+          var quadBC = valCentsById("aud_comissao") + valCentsById("aud_fg") + valCentsById("aud_prod") +
+                       valCentsById("aud_plantao") + valCentsById("aud_subst") + valCentsById("aud_ferias");
+          var quadCC = valCentsById("aud_auxilios") + valCentsById("aud_gae") + valCentsById("aud_comites") + valCentsById("aud_abonoDiarias");
+
+          // Inclui rubricas personalizadas adicionadas pelo servidor
+          document.querySelectorAll("#aud_listaCustom .custom-row").forEach(function (row) {
+            var vC = cents(row.querySelector(".aud-c-val") ? row.querySelector(".aud-c-val").value : 0);
+            if (vC <= 0) return;
+            var tipo = row.querySelector(".aud-c-tipo") ? row.querySelector(".aud-c-tipo").value : "IMUNE";
+            if (tipo === "INCIDE") quadAC += vC;
+            else quadBC += vC;
+          });
+
+          var totalC = quadAC + quadBC + quadCC;
+          var pctA = totalC > 0 ? (quadAC / totalC) * 100 : 0;
+          var pctB = totalC > 0 ? (quadBC / totalC) * 100 : 0;
+          var pctC = totalC > 0 ? (quadCC / totalC) * 100 : 0;
+          var pctImune = pctB + pctC;
+
+          document.getElementById("aud_ext_bar_a").style.width = pctA.toFixed(2) + "%";
+          document.getElementById("aud_ext_bar_b").style.width = pctB.toFixed(2) + "%";
+          document.getElementById("aud_ext_bar_c").style.width = pctC.toFixed(2) + "%";
+
+          document.getElementById("aud_ext_leg_a").textContent = fmtC(quadAC) + " (" + fmtPct(pctA) + ")";
+          document.getElementById("aud_ext_leg_b").textContent = fmtC(quadBC) + " (" + fmtPct(pctB) + ")";
+          document.getElementById("aud_ext_leg_c").textContent = fmtC(quadCC) + " (" + fmtPct(pctC) + ")";
+
+          var imunesC = quadBC + quadCC;
+          document.getElementById("aud_ext_comp_ratio").textContent =
+            "Parcelas imunes (B + C): " + fmtC(imunesC) + " (" + fmtPct(pctImune) + ")";
+
+          // Sincroniza o Semáforo de 3 Lâmpadas com o confronto real da Aba 2
+          var lG = document.getElementById("aud_ext_lamp_g");
+          var lY = document.getElementById("aud_ext_lamp_y");
+          var lR = document.getElementById("aud_ext_lamp_r");
+          var semTxt = document.getElementById("aud_ext_sem_txt");
+          [lG, lY, lR].forEach(function (el) { if (el) el.classList.remove("is-active"); });
+
+          var descEl = document.getElementById("aud_descReal");
+          var descStr = descEl ? descEl.value.trim() : "";
+          var descLegalC = Math.round((quadAC * 0.14) + Number.EPSILON);
+
+          if (!descStr) {
+            if (lY) lY.classList.add("is-active");
+            if (semTxt) semTxt.textContent = "Modo Preventivo";
+          } else {
+            var descRealC = cents(descStr);
+            var diffC = descRealC - descLegalC;
+            if (diffC > 5) {
+              if (lR) lR.classList.add("is-active");
+              if (semTxt) semTxt.textContent = "Risco Crítico • Excesso 14%";
+            } else if (diffC < -5) {
+              if (lY) lY.classList.add("is-active");
+              if (semTxt) semTxt.textContent = "Atenção • Abaixo do Teto";
+            } else {
+              if (lG) lG.classList.add("is-active");
+              if (semTxt) semTxt.textContent = "Conformidade Validada";
+            }
+          }
+        }
+
+        var audForm = document.getElementById("aud_form");
+        if (audForm) {
+          audForm.addEventListener("submit", function () {
+            setTimeout(atualizarBarraQuadros, 45);
+          });
+        }
+
+        var btnLimparAud = document.getElementById("aud_btnLimpar");
+        if (btnLimparAud) {
+          btnLimparAud.addEventListener("click", function () {
+            var st = document.getElementById("aud_ext_matrix_status");
+            if (st) st.textContent = "Clique em qualquer faixa para preencher Vencimento + GAJ 20% + GAQ";
+          });
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initExtensaoAba2);
+      } else {
+        initExtensaoAba2();
+      }
+    })();
+  </script>
 </body>
 </html>
