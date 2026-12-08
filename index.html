@@ -2307,6 +2307,18 @@
     const totalPags = doc.getNumberOfPages();
     for (let p = 1; p <= totalPags; p++) {
       doc.setPage(p);
+
+      // Marca d'água autoral diagonal (resiste a prints e encaminhamentos)
+      try {
+        doc.saveGraphicsState();
+        doc.setGState(new doc.GState({ opacity: 0.08 }));
+        doc.setTextColor(15, 41, 74);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(26);
+        doc.text("PROJETO SERVIDOMETRO | LEI 9.610/98", 30, 222, { angle: 45 });
+        doc.restoreGraphicsState();
+      } catch (e) {}
+
       doc.setFont("helvetica", "normal");
       doc.setFontSize(7.5);
       doc.setTextColor(100, 116, 139);
@@ -2619,7 +2631,26 @@
       return;
     }
     const { jsPDF } = window.jspdf;
-    const doc = new jsPDF();
+    const criarDocProtegidoPDF = (tituloDoc) => {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({
+      encryption: {
+        userPassword: "", // Abre sem pedir senha ao servidor
+        ownerPassword: "TROQUE_POR_UMA_SENHA_FORTE_SUA", // Bloqueia edição e cópia
+        userPermissions: ["print"] // Libera impressão/juntada ao SEI, mas bloqueia copiar e editar
+      }
+    });
+
+    doc.setProperties({
+      title: textoPDF(tituloDoc),
+      subject: "Projeto Servidometro - Central de Direitos dos Servidores do TJAM",
+      author: "Projeto Servidometro",
+      keywords: "Servidometro, TJAM, Direitos Autorais, Lei 9.610/98",
+      creator: "Painel Servidometro (TJAM)"
+    });
+
+    return doc;
+  };
     const r = estadoProg;
 
     cabecalhoPadraoPDF(doc, "Simulador de Progressao e Promocao - Servidores do TJAM", "Base Legal: Lei n. 8.125/2026 (Anexo I) e Lei Estadual n. 3.226/2008");
