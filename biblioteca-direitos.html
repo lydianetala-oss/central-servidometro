@@ -109,7 +109,7 @@
       outline-offset: 2px;
     }
 
-    /* Faixa de Título */
+    /* ==================== FAIXA DE TÍTULO ==================== */
     .title-band {
       background-color: var(--primary);
       color: var(--on-primary);
@@ -124,6 +124,26 @@
       grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
       gap: var(--space-lg);
       align-items: end;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo-img {
+      width: 88px;
+      height: 88px;
+      object-fit: contain;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-text-wrap {
+      flex: 1 1 260px;
+      min-width: 0;
     }
 
     .kicker {
@@ -200,7 +220,7 @@
       margin-top: var(--space-xs);
     }
 
-    /* Grade Principal */
+    /* ==================== GRADE PRINCIPAL ==================== */
     .page-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -251,7 +271,7 @@
       font-size: 0.92rem;
     }
 
-    /* 1. Carrossel (5 Cards Rápidos) */
+    /* ==================== 1. CARROSSEL (5 CARDS RÁPIDOS) ==================== */
     .carousel-shell { position: relative; }
 
     .carousel-controls {
@@ -436,7 +456,7 @@
       color: var(--on-surface-variant);
     }
 
-    /* 2. Filtros e Busca */
+    /* ==================== 2. FILTROS E BUSCA ==================== */
     .filter-panel {
       background-color: var(--surface-container-low);
       border: var(--hairline);
@@ -606,7 +626,7 @@
       color: var(--gold-on-navy);
     }
 
-    /* 3. Vitrine + Painel de Leitura Detalhada */
+    /* ==================== 3. VITRINE + PAINEL DE LEITURA ==================== */
     .library-workspace {
       display: grid;
       grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
@@ -895,7 +915,7 @@
 
     .reader-cta-row {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1fr);
       gap: var(--space-sm);
     }
 
@@ -926,7 +946,7 @@
       margin: 0 0 var(--space-md);
     }
 
-    /* Faixa Semáforo de Risco */
+    /* ==================== FAIXA SEMÁFORO DE RISCO ==================== */
     .semaforo-strip {
       background-color: var(--surface-container-low);
       border: var(--hairline);
@@ -967,7 +987,7 @@
       align-items: stretch;
     }
 
-    /* 4. Banners de Integração */
+    /* ==================== 4. BANNERS DE INTEGRAÇÃO ==================== */
     .banners-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
@@ -1064,7 +1084,7 @@
 
     .banner-card-light .banner-feedback { color: var(--positive); }
 
-    /* Rodapé */
+    /* ==================== RODAPÉ ==================== */
     .site-footer {
       border-top: var(--brass-rule);
       background-color: var(--surface-container-low);
@@ -1086,7 +1106,337 @@
 
     .footer-inner strong { color: var(--on-surface); }
 
-    /* Responsividade */
+    /* ==================== PORTÃO DE ACESSO ROTATIVO ==================== */
+    .serv-gate-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: rgba(9, 27, 56, 0.90);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .serv-gate-overlay.is-open { display: flex; }
+
+    .serv-gate-card {
+      width: 100%;
+      max-width: 465px;
+      background: #FFFFFF;
+      border-radius: 3px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.40);
+      border: 1px solid #D3DCE7;
+      margin: auto;
+    }
+
+    .serv-gate-head {
+      background: #0F294A;
+      color: #F4F7FA;
+      text-align: center;
+      padding: 20px 18px 16px;
+      border-bottom: 3px solid #C9972B;
+    }
+
+    .serv-gate-logo img {
+      width: 76px;
+      height: 76px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 8px;
+    }
+
+    .serv-gate-badge {
+      display: inline-block;
+      background: #173B69;
+      color: #E8C164;
+      border: 1px solid #C9972B;
+      font-family: var(--font-label);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 2px;
+      margin-bottom: 8px;
+    }
+
+    .serv-gate-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      margin: 0 0 6px;
+      font-size: 19px;
+      color: #F4F7FA;
+      line-height: 1.22;
+    }
+
+    .serv-gate-head p {
+      margin: 0;
+      font-size: 12.5px;
+      color: #E8EEF5;
+      line-height: 1.45;
+    }
+
+    .serv-gate-body {
+      padding: 18px;
+      color: #0F1E33;
+    }
+
+    .serv-gate-block {
+      background: #F4F7FA;
+      border: 1px solid #D3DCE7;
+      border-top: 2px solid #C9972B;
+      border-radius: 2px;
+      padding: 14px;
+    }
+
+    .serv-gate-block-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0F294A;
+      margin: 0 0 4px;
+    }
+
+    .serv-gate-hint {
+      font-size: 12px;
+      color: #42546B;
+      margin: 0 0 10px;
+      line-height: 1.45;
+    }
+
+    .serv-gate-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      font-family: var(--font-label);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      text-align: center;
+      border: 1px solid #0F294A;
+      border-radius: 2px;
+      margin-bottom: 10px;
+      color: #0F294A;
+      background: #FFFFFF;
+    }
+
+    .serv-gate-input:focus {
+      outline: 2px solid #E2EAF4;
+      border-color: #0F294A;
+    }
+
+    .serv-gate-btn-primary {
+      width: 100%;
+      min-height: 44px;
+      padding: 11px;
+      border: 1px solid #0F294A;
+      border-radius: 2px;
+      background: #0F294A;
+      color: #F4F7FA;
+      font-size: 13.8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .serv-gate-btn-primary:hover { background: #173B69; }
+
+    .serv-gate-error {
+      display: none;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #9B2C2C;
+      background: #FCEAEA;
+      border-left: 3px solid #9B2C2C;
+      padding: 7px 10px;
+      border-radius: 2px;
+    }
+
+    .serv-gate-divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 13px 0;
+      color: #42546B;
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .serv-gate-divider::before,
+    .serv-gate-divider::after {
+      content: "";
+      flex: 1;
+      border-bottom: 1px solid #D3DCE7;
+    }
+    .serv-gate-divider span { padding: 0 10px; }
+
+    .serv-gate-cta-box {
+      background: #FDF3E2;
+      border: 1px solid #E8D8B0;
+      border-left: 3px solid #C9972B;
+      border-radius: 2px;
+      padding: 13px;
+    }
+
+    .serv-gate-btn-gold {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      padding: 11px;
+      border-radius: 2px;
+      background: #C9972B;
+      color: #0F294A;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+    .serv-gate-btn-gold:hover { filter: brightness(1.06); }
+
+    .serv-gate-foot {
+      text-align: center;
+      font-size: 11px;
+      color: #42546B;
+      padding: 10px 16px 13px;
+      background: #F4F7FA;
+      border-top: 1px solid #D3DCE7;
+    }
+
+    /* ==================== LEITOR PROTEGIDO DE PDFs ==================== */
+    .serv-pdf-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 99990;
+      background: rgba(9, 27, 56, 0.92);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      flex-direction: column;
+      padding: 12px;
+    }
+    .serv-pdf-modal.is-open { display: flex; }
+
+    .serv-pdf-bar {
+      background: #0F294A;
+      color: #F4F7FA;
+      border-bottom: 3px solid #C9972B;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-radius: 3px 3px 0 0;
+    }
+
+    .serv-pdf-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .serv-pdf-title {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      margin: 0;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .serv-pdf-tag {
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: #173B69;
+      color: #E8C164;
+      border: 1px solid #C9972B;
+      padding: 3px 8px;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    .serv-pdf-bar-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .serv-pdf-fallback {
+      min-height: 38px;
+      padding: 6px 12px;
+      background: #173B69;
+      color: #F4F7FA;
+      border: 1px solid #C9972B;
+      border-radius: 2px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+    .serv-pdf-fallback:hover { background: #1E497E; }
+
+    .serv-pdf-close {
+      min-height: 38px;
+      padding: 6px 14px;
+      background: #C9972B;
+      color: #0F294A;
+      border: none;
+      border-radius: 2px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .serv-pdf-close:hover { filter: brightness(1.06); }
+
+    .serv-pdf-stage {
+      position: relative;
+      flex: 1 1 auto;
+      background: #1E293B;
+      border-radius: 0 0 3px 3px;
+      overflow: hidden;
+    }
+
+    .serv-pdf-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #FFFFFF;
+    }
+
+    /* Escudo transparente sobre o botão "Abrir em nova janela" do visualizador do Drive */
+    .serv-pdf-popout-shield {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 72px;
+      height: 64px;
+      z-index: 10;
+      background: transparent;
+      cursor: not-allowed;
+    }
+
+    .serv-pdf-foot {
+      background: #0F294A;
+      color: #CBD5E1;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-align: center;
+      padding: 6px 12px;
+      border-top: 1px solid #173B69;
+    }
+
+    /* ==================== RESPONSIVIDADE & IMPRESSÃO ==================== */
     @media (max-width: 1024px) {
       .title-band-inner { grid-template-columns: minmax(0, 1fr); }
       .carousel-track { grid-auto-columns: calc((100% - var(--space-md)) / 2); }
@@ -1104,7 +1454,6 @@
       .filter-top-row { grid-template-columns: minmax(0, 1fr); }
       .semaforo-strip { grid-template-columns: minmax(0, 1fr); }
       .reader-meta-grid { grid-template-columns: minmax(0, 1fr); }
-      .reader-cta-row { grid-template-columns: minmax(0, 1fr); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1117,6 +1466,8 @@
 
     @media print {
       body { background: #FFFFFF !important; }
+      body.serv-gate-locked > * { display: none !important; }
+      .serv-gate-overlay, .serv-pdf-modal { display: none !important; }
       .carousel-controls, .carousel-dots, .filter-panel, .pub-actions, .reader-cta-stack, .banner-actions-row, .semaforo-cta-col {
         display: none !important;
       }
@@ -1128,15 +1479,15 @@
 
   <header class="title-band">
     <div class="title-band-inner">
-      <div style="display: flex; align-items: center; gap: 1.15rem; flex-wrap: wrap;">
+      <div class="brand-lockup">
         <img
           src="https://lydianetala-oss.github.io/central-servidometro/logo-servidometro-circular.png"
           alt="Logotipo Circular do Projeto Servidômetro — Dados e Direitos"
           width="88"
           height="88"
-          style="width: 88px; height: 88px; object-fit: contain; flex-shrink: 0; display: block;"
+          class="brand-logo-img"
         >
-        <div style="flex: 1 1 260px; min-width: 0;">
+        <div class="brand-text-wrap">
           <p class="kicker">
             <span class="kicker-rule" aria-hidden="true"></span>
             Projeto Servidômetro • Painel dos Servidores do TJAM
@@ -1243,7 +1594,7 @@
         <div class="section-head-title-group">
           <p class="section-eyebrow">03 • Acervo Consolidado & Leitura Detalhada</p>
           <h2 id="sec-vitrine-title">Vitrine de Publicações Técnicas</h2>
-          <p>Selecione qualquer publicação para abrir a síntese jurídica no painel de leitura ao lado ou abra o PDF completo em nova guia.</p>
+          <p>Selecione qualquer publicação para abrir a síntese jurídica no painel de leitura ao lado ou abra o PDF completo no Leitor Protegido.</p>
         </div>
       </div>
 
@@ -1274,20 +1625,16 @@
           <span>Dispositivos revogados, excesso infralegal, glosas em folha ou gatilhos disciplinares em teletrabalho/PAD.</span>
         </div>
         <div class="semaforo-cta-col">
-          <a
-            href="https://drive.google.com/file/d/1OIx3p2UsAa8f_srVkvCAG5syBWFkkzOh/view?usp=sharing"
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
             class="btn-primary"
             id="btn-abrir-semaforo"
+            data-open-drive="1OIx3p2UsAa8f_srVkvCAG5syBWFkkzOh"
+            data-doc-title="Semáforo de Risco — Servidômetro (TJAM)"
           >
             Abrir Semáforo de Risco (PDF)
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </a>
-          <button type="button" class="btn-secondary" data-copy-dest="semaforo">
-            Copiar link do Semáforo
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
           </button>
-          <span class="copy-feedback" id="semaforo-url-feedback" aria-live="polite"></span>
         </div>
       </div>
     </section>
@@ -1393,11 +1740,96 @@
     </div>
   </footer>
 
-  <script>
+  <!-- PORTÃO DE ACESSO ROTATIVO (TJAM-DEZ26) -->
+  <div id="servGateOverlay" class="serv-gate-overlay" role="dialog" aria-modal="true" aria-labelledby="servGateTitle">
+    <div class="serv-gate-card">
+      <div class="serv-gate-head">
+        <div class="serv-gate-logo">
+          <img
+            src="https://lydianetala-oss.github.io/central-servidometro/logo-servidometro-circular.png"
+            alt="Logotipo Circular do Projeto Servidômetro"
+            width="76"
+            height="76"
+          >
+        </div>
+        <span class="serv-gate-badge">Acesso Exclusivo • Dezembro/2026</span>
+        <h2 id="servGateTitle">Biblioteca de Direitos — Painel Servidômetro (TJAM)</h2>
+        <p>Informe o código mensal gratuito para liberar o acervo técnico, guias em PDF e notas normativas.</p>
+      </div>
+
+      <div class="serv-gate-body">
+        <form id="servGateForm" class="serv-gate-block" novalidate>
+          <div class="serv-gate-block-title">Já possui o código de acesso deste mês?</div>
+          <p class="serv-gate-hint">Digite abaixo para desbloquear a Biblioteca de Direitos e os módulos do painel neste navegador:</p>
+          <input
+            type="text"
+            id="servGateInput"
+            class="serv-gate-input"
+            placeholder="Ex.: TJAM-DEZ26"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            required
+          >
+          <button type="submit" class="serv-gate-btn-primary">Liberar Biblioteca Agora</button>
+          <div id="servGateError" class="serv-gate-error" role="alert">
+            Código inválido ou expirado. Confira a senha vigente fixada no grupo/canal do WhatsApp.
+          </div>
+        </form>
+
+        <div class="serv-gate-divider"><span>Ainda não tem o código?</span></div>
+
+        <div class="serv-gate-cta-box">
+          <div class="serv-gate-block-title">Retire gratuitamente no WhatsApp</div>
+          <p class="serv-gate-hint" style="margin-bottom: 0;">
+            Entre no Grupo/Canal Informativo do Projeto Servidômetro para pegar o código atualizado do mês e receber novas notas técnicas:
+          </p>
+          <a id="servGateWhatsappBtn" href="https://chat.whatsapp.com/FOeSJMCV8E2CRctS3Lhfxs" target="_blank" rel="noopener noreferrer" class="serv-gate-btn-gold">
+            Acessar Canal / Grupo no WhatsApp e Pegar Código
+          </a>
+        </div>
+      </div>
+
+      <div class="serv-gate-foot">
+        <strong>100% Gratuito & Seguro (LGPD):</strong> Nenhum cadastro pessoal é exigido. O desbloqueio fica salvo apenas no seu navegador.
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL LEITOR PROTEGIDO DE PDFs -->
+  <div id="servPdfModal" class="serv-pdf-modal" role="dialog" aria-modal="true" aria-labelledby="servPdfModalTitle">
+    <div class="serv-pdf-bar">
+      <div class="serv-pdf-title-wrap">
+        <img
+          src="https://lydianetala-oss.github.io/central-servidometro/logo-servidometro-circular.png"
+          alt=""
+          width="30"
+          height="30"
+          style="width:30px;height:30px;object-fit:contain;flex-shrink:0;"
+        >
+        <h3 id="servPdfModalTitle" class="serv-pdf-title">Documento Técnico</h3>
+        <span class="serv-pdf-tag">Leitura Protegida • Lei 9.610/98</span>
+      </div>
+      <div class="serv-pdf-bar-actions">
+        <a id="servPdfFallbackBtn" href="#leitor-protegido" target="_blank" rel="noopener noreferrer" class="serv-pdf-fallback">
+          Não carregou? Abrir no Drive
+        </a>
+        <button type="button" id="servPdfCloseBtn" class="serv-pdf-close">Fechar Leitor (Esc)</button>
+      </div>
+    </div>
+    <div class="serv-pdf-stage">
+      <div class="serv-pdf-popout-shield" title="Leitura exclusiva na Biblioteca de Direitos"></div>
+      <iframe id="servPdfFrame" class="serv-pdf-frame" title="Leitor Protegido — Biblioteca de Direitos" allow="autoplay"></iframe>
+    </div>
+    <div class="serv-pdf-foot">
+      Projeto Servidômetro • Uso informativo exclusivo para membros da comunidade. Reprodução não autorizada vedada (Lei nº 9.610/1998).
+    </div>
+  </div>
+<script>
   (() => {
     "use strict";
 
-    const ICON_EXTERNAL = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
+    const ICON_DOC = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`;
     const ICON_COPY = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
 
     const QUICK_CARDS = [
@@ -1563,7 +1995,7 @@
           "<strong>Teletrabalho & Licenças (Res. 23/22 e 36/23):</strong> Abatimento proporcional de meta por pane SETIC ou afastamento médico DVSIS (art. 21, § 5º), isenção de sobretaxa para PCD/cuidadores (Res. CNJ 343/20) e licença especial de 3 meses por quinquênio."
         ],
         ecosystemTip: "Consulte regras disciplinares e notas técnicas na Subaba 5 (Direitos & PAD) da Central Unificada.",
-        url: null, // Cole aqui o link do Google Drive quando o PDF da LODJ for publicado
+        url: null, // Substitua null pelo link do Drive entre aspas quando publicar a LODJ
         urlLabel: "Abrir LODJ Esquematizada (PDF)",
         statusText: "PDF em diagramação • Síntese já disponível ao lado"
       },
@@ -1586,18 +2018,13 @@
           "<strong>Contraditório perante o TCE/AM (Item 11.14.2):</strong> Em caso de diligência ou notificação via COREP, o beneficiário dispõe de prazo de 10 dias (Capital) e 30 dias (Interior) para manifestação de defesa."
         ],
         ecosystemTip: "Combine este roteiro com o checklist do Guia Técnico de Aposentadoria antes de protocolar seu requerimento.",
-        url: null, // Cole aqui o link do Google Drive quando o PDF do MPR-01 for publicado
+        url: null, // Substitua null pelo link do Drive entre aspas quando publicar o MPR-01
         urlLabel: "Abrir Manual MPR-01 (PDF)",
         statusText: "PDF em diagramação • Síntese já disponível ao lado"
       }
     ];
 
     const OFFICIAL_DESTINATIONS = {
-      semaforo: {
-        url: "https://drive.google.com/file/d/1OIx3p2UsAa8f_srVkvCAG5syBWFkkzOh/view?usp=sharing",
-        feedbackId: "semaforo-url-feedback",
-        label: "Semáforo de Risco"
-      },
       central: {
         url: "https://sites.google.com/view/projetoservidmetro-centralunif/in%C3%ADcio",
         feedbackId: "central-url-feedback",
@@ -1638,6 +2065,35 @@
 
     function pad2(n) {
       return String(n).padStart(2, "0");
+    }
+
+    function extractDriveId(url) {
+      if (!url) return "";
+      const m = String(url).match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      return m ? m[1] : "";
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/&/g, "&").replace(/"/g, """);
+    }
+
+    function buildPdfButtonHtml(pub, isSecondary) {
+      const url = isSecondary ? pub.secondaryUrl : pub.url;
+      const label = isSecondary ? pub.secondaryUrlLabel : pub.urlLabel;
+      const btnClass = isSecondary ? "btn-gold" : "btn-primary";
+      const docTitle = isSecondary ? `${pub.title} — ${label}` : pub.title;
+      const driveId = extractDriveId(url);
+
+      if (driveId) {
+        return `<button type="button" class="${btnClass}" data-open-pub="${pub.id}" data-pub-secondary="${isSecondary ? "true" : "false"}" data-open-drive="${driveId}" data-doc-title="${escapeAttr(docTitle)}">
+                  ${label}
+                  ${ICON_DOC}
+                </button>`;
+      }
+      return `<a href="${escapeAttr(url)}" target="_blank" rel="noopener noreferrer" class="${btnClass}" data-open-pub="${pub.id}" data-pub-secondary="${isSecondary ? "true" : "false"}">
+                ${label}
+                ${ICON_DOC}
+              </a>`;
     }
 
     /* ================= CARROSSEL ================= */
@@ -1838,18 +2294,12 @@
         const isSelected = pub.id === selectedPubId;
         const badgeClass = getSemaforoClass(pub.semaforo);
         const primaryActionHtml = pub.url
-          ? `<a href="${pub.url}" target="_blank" rel="noopener noreferrer" class="btn-primary" data-open-pub="${pub.id}" data-pub-secondary="false">
-               ${pub.urlLabel}
-               ${ICON_EXTERNAL}
-             </a>`
+          ? buildPdfButtonHtml(pub, false)
           : `<div class="coming-soon-slot">${pub.statusText}</div>`;
 
         const secondaryHtml = pub.secondaryUrl
           ? `<div class="pub-actions pub-actions-secondary">
-               <a href="${pub.secondaryUrl}" target="_blank" rel="noopener noreferrer" class="btn-gold" data-open-pub="${pub.id}" data-pub-secondary="true">
-                 ${pub.secondaryUrlLabel}
-                 ${ICON_EXTERNAL}
-               </a>
+               ${buildPdfButtonHtml(pub, true)}
              </div>`
           : "";
 
@@ -1916,27 +2366,11 @@
 
       const badgeClass = getSemaforoClass(pub.semaforo);
       const externalCta = pub.url
-        ? `<div class="reader-cta-row">
-             <a href="${pub.url}" target="_blank" rel="noopener noreferrer" class="btn-primary" data-open-pub="${pub.id}" data-pub-secondary="false">
-               ${pub.urlLabel}
-               ${ICON_EXTERNAL}
-             </a>
-             <button type="button" class="btn-secondary" data-copy-pub="${pub.id}" data-pub-secondary="false" title="Copiar link do documento">
-               ${ICON_COPY} Copiar link
-             </button>
-           </div>`
+        ? `<div class="reader-cta-row">${buildPdfButtonHtml(pub, false)}</div>`
         : `<div class="coming-soon-slot">${pub.statusText}</div>`;
 
       const secondaryCta = pub.secondaryUrl
-        ? `<div class="reader-cta-row">
-             <a href="${pub.secondaryUrl}" target="_blank" rel="noopener noreferrer" class="btn-gold" data-open-pub="${pub.id}" data-pub-secondary="true">
-               ${pub.secondaryUrlLabel}
-               ${ICON_EXTERNAL}
-             </a>
-             <button type="button" class="btn-secondary" data-copy-pub="${pub.id}" data-pub-secondary="true" title="Copiar link complementar">
-               ${ICON_COPY} Copiar link
-             </button>
-           </div>`
+        ? `<div class="reader-cta-row">${buildPdfButtonHtml(pub, true)}</div>`
         : "";
 
       panel.innerHTML = `
@@ -2141,28 +2575,11 @@
           return;
         }
 
-        const openPubLink = e.target.closest("[data-open-pub]");
-        if (openPubLink) {
-          const pid = openPubLink.getAttribute("data-open-pub");
-          const isSec = openPubLink.getAttribute("data-pub-secondary") === "true";
+        const openPubBtn = e.target.closest("[data-open-pub]");
+        if (openPubBtn) {
+          const pid = openPubBtn.getAttribute("data-open-pub");
+          const isSec = openPubBtn.getAttribute("data-pub-secondary") === "true";
           logGA("serv_bib_abrir_pdf", { pub_id: pid, anexo_secundario: isSec });
-          return;
-        }
-
-        const copyPubBtn = e.target.closest("[data-copy-pub]");
-        if (copyPubBtn) {
-          const pid = copyPubBtn.getAttribute("data-copy-pub");
-          const isSec = copyPubBtn.getAttribute("data-pub-secondary") === "true";
-          const pub = PUBLICATIONS.find((p) => p.id === pid);
-          if (pub) {
-            const url = isSec ? pub.secondaryUrl : pub.url;
-            const lbl = isSec ? pub.secondaryUrlLabel : pub.urlLabel;
-            if (url) {
-              copyTextToClipboard(url, document.getElementById("copy-feedback"), `Link copiado (${lbl}).`);
-              logGA("serv_bib_copiar_link_pdf", { pub_id: pid });
-            }
-          }
-          return;
         }
 
         const copyCitBtn = e.target.closest("[data-copy-citation]");
@@ -2188,22 +2605,21 @@
           return;
         }
 
-        const anchor = e.target.closest("a[id]");
-        if (anchor) {
+        const trackedEl = e.target.closest("#btn-abrir-semaforo, #btn-abrir-central, #btn-abrir-forms, #btn-abrir-whatsapp");
+        if (trackedEl) {
           const mapaLinks = {
             "btn-abrir-semaforo": "serv_bib_abrir_semaforo",
             "btn-abrir-central":  "serv_bib_abrir_central",
             "btn-abrir-forms":    "serv_bib_abrir_forms",
             "btn-abrir-whatsapp": "serv_bib_abrir_whatsapp"
           };
-          if (mapaLinks[anchor.id]) logGA(mapaLinks[anchor.id]);
+          if (mapaLinks[trackedEl.id]) logGA(mapaLinks[trackedEl.id]);
         }
       });
     });
   })();
   </script>
-
-  <!-- Google Analytics 4 (GA4) — Telemetria Anônima LGPD (Biblioteca de Direitos) -->
+<!-- Google Analytics 4 (GA4) — Telemetria Anônima LGPD (Biblioteca de Direitos) -->
   <script>
     (function () {
       var GA_ID = 'G-M0BZ2X91R9';
@@ -2223,102 +2639,14 @@
     })();
   </script>
 
-  <!-- PORTÃO DE ACESSO ROTATIVO (TJAM-DEZ26) — BIBLIOTECA DE DIREITOS -->
-  <div id="servGateOverlay" class="serv-gate-overlay" role="dialog" aria-modal="true" aria-labelledby="servGateTitle" style="display: none;">
-   <div class="serv-gate-card">
-      <div class="serv-gate-head">
-        <div class="serv-gate-logo">
-          <img
-            src="https://lydianetala-oss.github.io/central-servidometro/logo-servidometro-circular.png"
-            alt="Logotipo Circular do Projeto Servidômetro"
-            width="76"
-            height="76"
-            style="width: 76px; height: 76px; object-fit: contain; display: block; margin: 0 auto 4px;"
-          >
-        </div>
-        <span class="serv-gate-badge">Acesso Exclusivo • Código Mensal</span>
-        <h2 id="servGateTitle">Biblioteca de Direitos — Painel Servidômetro (TJAM)</h2>
-        <p>Informe o código mensal gratuito para liberar o acervo técnico, guias em PDF e notas normativas.</p>
-      </div>
-
-      <div class="serv-gate-body">
-        <form id="servGateForm" class="serv-gate-block" novalidate>
-          <div class="serv-gate-block-title">Já possui o código de acesso deste mês?</div>
-          <p class="serv-gate-hint">Digite abaixo para desbloquear a Biblioteca de Direitos e os módulos do painel neste navegador:</p>
-          <input
-            type="text"
-            id="servGateInput"
-            class="serv-gate-input"
-            placeholder="Ex.: TJAM-DEZ26"
-            autocomplete="off"
-            autocapitalize="characters"
-            spellcheck="false"
-            required
-          >
-          <button type="submit" class="serv-gate-btn-primary">Liberar Biblioteca Agora</button>
-          <div id="servGateError" class="serv-gate-error" role="alert">
-            Código inválido ou expirado. Confira a senha vigente fixada no grupo/canal do WhatsApp.
-          </div>
-        </form>
-
-        <div class="serv-gate-divider"><span>Ainda não tem o código?</span></div>
-
-        <div class="serv-gate-cta-box">
-          <div class="serv-gate-block-title">Retire gratuitamente no WhatsApp</div>
-          <p class="serv-gate-hint" style="margin-bottom: 0;">
-            Entre no Grupo/Canal Informativo do Projeto Servidômetro para pegar o código atualizado do mês e receber novas notas técnicas:
-          </p>
-          <a id="servGateWhatsappBtn" href="https://chat.whatsapp.com/FOeSJMCV8E2CRctS3Lhfxs" target="_blank" rel="noopener noreferrer" class="serv-gate-btn-gold">
-            Acessar Canal / Grupo no WhatsApp e Pegar Código
-          </a>
-        </div>
-      </div>
-
-      <div class="serv-gate-foot">
-        <strong>100% Gratuito & Seguro (LGPD):</strong> Nenhum cadastro pessoal é exigido. O desbloqueio fica salvo apenas no seu navegador.
-      </div>
-    </div>
-  </div>
-
+  <!-- PORTÃO DE ACESSO ROTATIVO (SINCRONIZADO COM A CENTRAL UNIFICADA) -->
   <script>
     (function () {
-      // === CONFIGURAÇÃO MENSAL ===
+      // === CONFIGURAÇÃO MENSAL (ALTERE APENAS ESTAS LINHAS NA VIRADA DO MÊS) ===
       var CODIGO_VIGENTE = 'TJAM-DEZ26';
       var CHAVE_STORAGE  = 'servidometro_codigo_ativo_v1';
       var LINK_WHATSAPP  = 'https://chat.whatsapp.com/FOeSJMCV8E2CRctS3Lhfxs';
-
-      if (!document.getElementById('serv-gate-bib-css')) {
-        var css = document.createElement('style');
-        css.id = 'serv-gate-bib-css';
-        css.textContent = [
-          '.serv-gate-overlay{position:fixed;inset:0;z-index:99999;background:rgba(9,27,56,0.90);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto;}',
-          '.serv-gate-card{width:100%;max-width:465px;background:#FFFFFF;border-radius:10px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.40);border:1px solid #CBD5E1;margin:auto;font-family:"Inter","Segoe UI",system-ui,sans-serif;}',
-          '.serv-gate-head{background:linear-gradient(135deg,#091B38 0%,#0F294A 65%,#173B69 100%);color:#FFFFFF;text-align:center;padding:18px 18px 15px;border-bottom:4px solid #C9972B;}',
-          '.serv-gate-logo{display:flex;flex-direction:column;align-items:center;margin-bottom:6px;}',
-          '.serv-gate-brand{font-size:18px;font-weight:800;letter-spacing:2px;color:#FFFFFF;margin-top:2px;}',
-          '.serv-gate-badge{display:inline-block;background:rgba(245,190,44,0.16);color:#F5BE2C;border:1px solid rgba(245,190,44,0.45);font-size:10.5px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;padding:3px 10px;border-radius:99px;margin-bottom:6px;}',
-          '.serv-gate-head h2{margin:0 0 4px;font-size:16.5px;font-weight:800;color:#FFFFFF;line-height:1.25;}',
-          '.serv-gate-head p{margin:0;font-size:12.2px;color:#CBD5E1;}',
-          '.serv-gate-body{padding:18px;color:#0F1E33;}',
-          '.serv-gate-block{background:#F4F7FA;border:1px solid #D3DCE7;border-radius:8px;padding:14px;}',
-          '.serv-gate-block-title{font-size:13px;font-weight:700;color:#0F294A;margin:0 0 4px;}',
-          '.serv-gate-hint{font-size:12px;color:#42546B;margin:0 0 10px;line-height:1.4;}',
-          '.serv-gate-input{width:100%;padding:10px 12px;font-size:16px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;text-align:center;border:2px solid #93C5FD;border-radius:6px;margin-bottom:10px;color:#0F294A;background:#EFF6FF;}',
-          '.serv-gate-input:focus{outline:none;border-color:#0F294A;background:#FFFFFF;}',
-          '.serv-gate-btn-primary{width:100%;padding:11px;border:none;border-radius:6px;background:#0F294A;color:#FFFFFF;font-size:13.8px;font-weight:700;cursor:pointer;}',
-          '.serv-gate-btn-primary:hover{background:#173B69;}',
-          '.serv-gate-error{display:none;margin-top:8px;font-size:12px;font-weight:600;color:#9B2C2C;background:#FCEAEA;border-left:3px solid #9B2C2C;padding:7px 10px;border-radius:4px;}',
-          '.serv-gate-divider{display:flex;align-items:center;text-align:center;margin:13px 0;color:#42546B;font-size:11px;font-weight:700;text-transform:uppercase;}',
-          '.serv-gate-divider::before,.serv-gate-divider::after{content:"";flex:1;border-bottom:1px solid #D3DCE7;}',
-          '.serv-gate-divider span{padding:0 10px;}',
-          '.serv-gate-cta-box{background:linear-gradient(135deg,#FFFBEB 0%,#FEF3C7 100%);border:1px solid #E8D8B0;border-left:4px solid #C9972B;border-radius:8px;padding:13px;}',
-          '.serv-gate-btn-gold{display:block;width:100%;text-align:center;text-decoration:none;padding:11px;border-radius:6px;background:#C9972B;color:#0F294A;font-size:13px;font-weight:800;margin-top:10px;}',
-          '.serv-gate-btn-gold:hover{filter:brightness(1.06);}',
-          '.serv-gate-foot{text-align:center;font-size:11px;color:#42546B;padding:10px 16px 13px;background:#F4F7FA;border-top:1px solid #D3DCE7;}',
-          '@media print{.serv-gate-overlay{display:none !important;}}'
-        ].join('');
-        document.head.appendChild(css);
-      }
+      // =========================================================================
 
       var overlay = document.getElementById('servGateOverlay');
       var form    = document.getElementById('servGateForm');
@@ -2326,6 +2654,7 @@
       var erroBox = document.getElementById('servGateError');
       var btnWpp  = document.getElementById('servGateWhatsappBtn');
 
+      if (!overlay || !form || !input) return;
       if (btnWpp) btnWpp.href = LINK_WHATSAPP;
 
       function logGateGA(evento) {
@@ -2356,7 +2685,7 @@
       }
 
       if (!jaDesbloqueado()) {
-        overlay.style.display = 'flex';
+        overlay.classList.add('is-open');
         document.body.style.overflow = 'hidden';
         document.body.classList.add('serv-gate-locked');
         logGateGA('serv_bib_portao_exibido');
@@ -2366,13 +2695,13 @@
         e.preventDefault();
         if (normalizarCodigo(input.value) === codigoAlvo) {
           salvarDesbloqueio();
-          erroBox.style.display = 'none';
-          overlay.style.display = 'none';
+          if (erroBox) erroBox.style.display = 'none';
+          overlay.classList.remove('is-open');
           document.body.style.overflow = '';
           document.body.classList.remove('serv-gate-locked');
           logGateGA('serv_bib_portao_desbloqueado');
         } else {
-          erroBox.style.display = 'block';
+          if (erroBox) erroBox.style.display = 'block';
           input.focus();
           input.select();
           logGateGA('serv_bib_portao_codigo_invalido');
@@ -2386,7 +2715,70 @@
       }
     })();
   </script>
- <!-- Proteção autoral na cópia de trechos da Biblioteca de Direitos -->
+
+  <!-- LEITOR PROTEGIDO DE PDFs (MODAL EMBUTIDO + ESCUDO + BLOQUEIO DE IMPRESSÃO) -->
+  <script>
+    (function () {
+      var modal       = document.getElementById('servPdfModal');
+      var frame       = document.getElementById('servPdfFrame');
+      var titleEl     = document.getElementById('servPdfModalTitle');
+      var closeBtn    = document.getElementById('servPdfCloseBtn');
+      var fallbackBtn = document.getElementById('servPdfFallbackBtn');
+
+      if (!modal || !frame) return;
+
+      function abrirLeitorProtegido(driveId, titulo) {
+        if (!driveId) return;
+        var urlPreview = 'https://drive.google.com/file/d/' + encodeURIComponent(driveId) + '/preview';
+        if (titleEl) titleEl.textContent = titulo || 'Documento Técnico — Servidômetro';
+        frame.src = urlPreview;
+        if (fallbackBtn) fallbackBtn.href = urlPreview;
+        modal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function fecharLeitorProtegido() {
+        modal.classList.remove('is-open');
+        frame.src = 'about:blank';
+        if (!document.body.classList.contains('serv-gate-locked')) {
+          document.body.style.overflow = '';
+        }
+      }
+
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-open-drive]');
+        if (!btn) return;
+        e.preventDefault();
+        var driveId = btn.getAttribute('data-open-drive');
+        var titulo  = btn.getAttribute('data-doc-title') || (btn.textContent || 'Documento Técnico').replace(/\s+/g, ' ').trim();
+        abrirLeitorProtegido(driveId, titulo);
+      });
+
+      document.addEventListener('contextmenu', function (e) {
+        if (e.target.closest('[data-open-drive]') || e.target.closest('#servPdfModal')) {
+          e.preventDefault();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        var leitorAberto  = modal.classList.contains('is-open');
+        var portaoTrancado = document.body.classList.contains('serv-gate-locked');
+
+        if (leitorAberto && e.key === 'Escape') {
+          fecharLeitorProtegido();
+          return;
+        }
+        if ((leitorAberto || portaoTrancado) && (e.ctrlKey || e.metaKey)) {
+          var k = e.key.toLowerCase();
+          if (k === 'p' || k === 's') e.preventDefault();
+        }
+      });
+
+      if (closeBtn) closeBtn.addEventListener('click', fecharLeitorProtegido);
+    })();
+  </script>
+
+  <!-- PROTEÇÃO AUTORAL NA CÓPIA DE TRECHOS (LEI Nº 9.610/1998) -->
   <script>
     (function () {
       document.addEventListener('copy', function (e) {
@@ -2399,250 +2791,6 @@
           e.clipboardData.setData('text/plain', sel + credito);
         }
       });
-    })();
-  </script>
-    <!-- MÓDULO DE PROTEÇÃO DE DOCUMENTOS (LEITOR EMBUTIDO + TRAVA DE LINKS E IMPRESSÃO) -->
-  <style>
-    /* Oculta botões que expõem links diretos de PDFs do Drive */
-    [data-copy-pub],
-    [data-copy-dest="semaforo"] {
-      display: none !important;
-    }
-
-    /* Ajusta a linha de CTA do painel de leitura após ocultar "Copiar link" */
-    .reader-cta-row {
-      grid-template-columns: minmax(0, 1fr) !important;
-    }
-
-    /* Impede bypass do Portão via Ctrl+P */
-    @media print {
-      body.serv-gate-locked > * { display: none !important; }
-      .serv-pdf-modal { display: none !important; }
-    }
-
-    /* Modal Leitor Protegido */
-    .serv-pdf-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 99990;
-      background: rgba(9, 27, 56, 0.92);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      display: none;
-      flex-direction: column;
-      padding: 12px;
-    }
-    .serv-pdf-modal.is-open { display: flex; }
-
-    .serv-pdf-bar {
-      background: #0F294A;
-      color: #F4F7FA;
-      border-bottom: 3px solid #C9972B;
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      border-radius: 3px 3px 0 0;
-    }
-
-    .serv-pdf-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .serv-pdf-title {
-      font-family: 'Libre Caslon Text', Georgia, serif;
-      font-size: 1rem;
-      margin: 0;
-      color: #FFFFFF;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .serv-pdf-tag {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      background: #173B69;
-      color: #E8C164;
-      border: 1px solid #C9972B;
-      padding: 3px 8px;
-      border-radius: 2px;
-      white-space: nowrap;
-    }
-
-    .serv-pdf-close {
-      min-height: 38px;
-      padding: 6px 14px;
-      background: #C9972B;
-      color: #0F294A;
-      border: none;
-      border-radius: 2px;
-      font-weight: 700;
-      font-size: 0.84rem;
-      cursor: pointer;
-    }
-    .serv-pdf-close:hover { filter: brightness(1.06); }
-
-    .serv-pdf-stage {
-      position: relative;
-      flex: 1 1 auto;
-      background: #1E293B;
-      border-radius: 0 0 3px 3px;
-      overflow: hidden;
-    }
-
-    .serv-pdf-frame {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
-      background: #FFFFFF;
-    }
-
-    /* Escudo transparente sobre o botão "Abrir em nova janela" do visualizador do Google Drive */
-    .serv-pdf-popout-shield {
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 72px;
-      height: 64px;
-      z-index: 10;
-      background: transparent;
-      cursor: not-allowed;
-    }
-
-    .serv-pdf-foot {
-      background: #0F294A;
-      color: #CBD5E1;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.7rem;
-      text-align: center;
-      padding: 6px 12px;
-      border-top: 1px solid #173B69;
-    }
-  </style>
-
-<div id="servPdfModal" class="serv-pdf-modal" role="dialog" aria-modal="true" aria-labelledby="servPdfModalTitle">
-    <div class="serv-pdf-bar">
-      <div class="serv-pdf-title-wrap">
-        <img src="https://lydianetala-oss.github.io/central-servidometro/logo-servidometro-circular.png" alt="" width="30" height="30" style="width:30px;height:30px;object-fit:contain;flex-shrink:0;">
-        <h3 id="servPdfModalTitle" class="serv-pdf-title">Documento Técnico</h3>
-        <span class="serv-pdf-tag">Leitura Protegida • Lei 9.610/98</span>
-      </div>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-        <a id="servPdfFallbackBtn" href="#leitor-protegido" target="_blank" rel="noopener noreferrer" style="min-height:38px;padding:6px 12px;background:#173B69;color:#F4F7FA;border:1px solid #C9972B;border-radius:2px;font-size:0.8rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;">Não carregou? Abrir no Drive</a>
-        <button type="button" id="servPdfCloseBtn" class="serv-pdf-close">Fechar Leitor (Esc)</button>
-      </div>
-    </div>
-    <div class="serv-pdf-stage">
-      <div class="serv-pdf-popout-shield" title="Leitura exclusiva na Biblioteca de Direitos"></div>
-      <iframe id="servPdfFrame" class="serv-pdf-frame" title="Leitor Protegido — Biblioteca de Direitos" allow="autoplay"></iframe>
-    </div>
-    <div class="serv-pdf-foot">
-      Projeto Servidômetro (TJAM) • Uso informativo exclusivo para membros da comunidade. Reprodução não autorizada vedada (Lei nº 9.610/1998).
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      var modal = document.getElementById('servPdfModal');
-      var frame = document.getElementById('servPdfFrame');
-      var titleEl = document.getElementById('servPdfModalTitle');
-      var closeBtn = document.getElementById('servPdfCloseBtn');
-      var fallbackBtn = document.getElementById('servPdfFallbackBtn');
-
-      // Garante que o modal nunca fique preso dentro de outro container oculto
-      if (modal && modal.parentElement !== document.body) {
-        document.body.appendChild(modal);
-      }
-
-      function extrairDriveId(href) {
-        if (!href) return '';
-        var m = String(href).match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-        return m ? m[1] : '';
-      }
-
-      function blindarLinksDrive(raiz) {
-        var links = (raiz || document).querySelectorAll('a[href*="drive.google.com/file/d/"]');
-        links.forEach(function (a) {
-          var id = extrairDriveId(a.getAttribute('href'));
-          if (!id) return;
-          a.setAttribute('data-serv-drive-id', id);
-          a.setAttribute('data-serv-doc-title', (a.textContent || 'Documento Técnico').replace(/\s+/g, ' ').trim());
-          a.setAttribute('href', '#leitor-protegido');
-          a.removeAttribute('target');
-          a.removeAttribute('rel');
-        });
-      }
-
-      function abrirLeitorProtegido(driveId, titulo) {
-        if (!driveId || !modal || !frame) return;
-        if (modal.parentElement !== document.body) {
-          document.body.appendChild(modal);
-        }
-        var urlPreview = 'https://drive.google.com/file/d/' + encodeURIComponent(driveId) + '/preview';
-        titleEl.textContent = titulo || 'Documento Técnico — Servidômetro';
-        frame.src = urlPreview;
-        if (fallbackBtn) fallbackBtn.href = urlPreview;
-        modal.classList.add('is-open');
-        document.body.style.overflow = 'hidden';
-      }
-
-      function fecharLeitorProtegido() {
-        if (!modal || !frame) return;
-        modal.classList.remove('is-open');
-        frame.src = 'about:blank';
-        if (!document.body.classList.contains('serv-gate-locked')) {
-          document.body.style.overflow = '';
-        }
-      }
-
-      document.addEventListener('click', function (e) {
-        var a = e.target.closest('a[data-serv-drive-id], a[href*="drive.google.com/file/d/"]');
-        if (!a || a.id === 'servPdfFallbackBtn') return;
-        var id = a.getAttribute('data-serv-drive-id') || extrairDriveId(a.getAttribute('href'));
-        if (!id) return;
-        e.preventDefault();
-        var titulo = a.getAttribute('data-serv-doc-title') || (a.textContent || 'Documento Técnico').replace(/\s+/g, ' ').trim();
-        abrirLeitorProtegido(id, titulo);
-      }, true);
-
-      document.addEventListener('contextmenu', function (e) {
-        if (e.target.closest('a[data-serv-drive-id]') || e.target.closest('#servPdfModal')) {
-          e.preventDefault();
-        }
-      });
-
-      document.addEventListener('keydown', function (e) {
-        if (!modal.classList.contains('is-open')) return;
-        if (e.key === 'Escape') {
-          fecharLeitorProtegido();
-        } else if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'p' || e.key.toLowerCase() === 's')) {
-          e.preventDefault();
-        }
-      });
-
-      if (closeBtn) closeBtn.addEventListener('click', fecharLeitorProtegido);
-
-      var observer = new MutationObserver(function () { blindarLinksDrive(document); });
-      function iniciarBlindagem() {
-        blindarLinksDrive(document);
-        var vitrine = document.getElementById('vitrine-section');
-        if (vitrine) observer.observe(vitrine, { childList: true, subtree: true });
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', iniciarBlindagem);
-      } else {
-        iniciarBlindagem();
-      }
     })();
   </script>
 </body>
