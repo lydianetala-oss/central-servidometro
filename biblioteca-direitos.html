@@ -2236,7 +2236,8 @@
             <circle cx="110" cy="105" r="13" fill="#F5BE2C"/>
           </svg>
         <div class="serv-gate-head">
-          <div class="serv-gate-logo">
+          <div class="serv-gate-head">
+        <div class="serv-gate-logo">
           <img
             src="https://lydianetala-oss.github.io/central-servidometro/logo-servidometro-circular.png"
             alt="Logotipo Circular do Projeto Servidômetro"
@@ -2567,6 +2568,11 @@
       var closeBtn = document.getElementById('servPdfCloseBtn');
       var fallbackBtn = document.getElementById('servPdfFallbackBtn');
 
+      // Garante que o modal nunca fique preso dentro de outro container oculto
+      if (modal && modal.parentElement !== document.body) {
+        document.body.appendChild(modal);
+      }
+
       function extrairDriveId(href) {
         if (!href) return '';
         var m = String(href).match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
@@ -2588,6 +2594,9 @@
 
       function abrirLeitorProtegido(driveId, titulo) {
         if (!driveId || !modal || !frame) return;
+        if (modal.parentElement !== document.body) {
+          document.body.appendChild(modal);
+        }
         var urlPreview = 'https://drive.google.com/file/d/' + encodeURIComponent(driveId) + '/preview';
         titleEl.textContent = titulo || 'Documento Técnico — Servidômetro';
         frame.src = urlPreview;
@@ -2605,7 +2614,6 @@
         }
       }
 
-      // Captura tanto links já blindados quanto links recém-renderizados do Drive
       document.addEventListener('click', function (e) {
         var a = e.target.closest('a[data-serv-drive-id], a[href*="drive.google.com/file/d/"]');
         if (!a || a.id === 'servPdfFallbackBtn') return;
