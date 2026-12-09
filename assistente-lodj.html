@@ -1,0 +1,2777 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="charter">
+  <title>Assistente de Minutas & Atos Cartorários (LODJ 2026) — Projeto Servidômetro (TJAM)</title>
+  <link rel="icon" type="image/png" href="https://lydianetala-oss.github.io/central-servidometro/logo-servidometro-circular.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Paleta institucional unificada Charter / Servidômetro (TJAM) */
+      --background: #F4F7FA;
+      --surface-container-low: #FFFFFF;
+      --surface-container: #E8EEF5;
+      --surface-container-high: #DCE4EE;
+
+      --on-surface: #0F1E33;
+      --on-surface-variant: #42546B;
+
+      --outline: #C9972B;
+      --outline-variant: #D3DCE7;
+      --outline-gold-soft: #E8D8B0;
+
+      --primary: #0F294A;
+      --on-primary: #F4F7FA;
+      --primary-hover: #173B69;
+      --primary-container: #E2EAF4;
+      --on-primary-container: #0F294A;
+
+      --secondary: #1B5E46;
+      --secondary-bg: #E6F3EE;
+      --tertiary: #7A5811;
+      --gold-on-navy: #E8C164;
+      --warning: #8A530B;
+      --warning-bg: #FDF3E2;
+      --error: #9B2C2C;
+      --error-bg: #FCEAEA;
+      --positive: #1B5E46;
+      --focus: #0F294A;
+
+      /* Tipografia editorial */
+      --font-headline: 'Libre Caslon Text', Georgia, serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      --display-size: clamp(1.65rem, 1.3rem + 1.15vw, 2.25rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.45vw, 1.5rem);
+      --body-size: clamp(0.9375rem, 0.91rem + 0.1vw, 0.98rem);
+      --label-size: 0.75rem;
+
+      /* Espaçamento e forma (Charter 2px) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --rounded: 0.125rem;
+      --rounded-lg: 0.1875rem;
+
+      --brass-rule: 2px solid var(--outline);
+      --brass-rule-thick: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --card-shadow: 0 1px 2px rgba(15, 41, 74, 0.06);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.58;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    a {
+      color: var(--primary);
+      text-decoration-color: var(--outline);
+      text-underline-offset: 3px;
+    }
+    a:hover { text-decoration-thickness: 2px; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* ==================== FAIXA DE NAVEGAÇÃO DO ECOSSISTEMA ==================== */
+    .eco-topbar {
+      background-color: #091B33;
+      color: var(--surface-container);
+      border-bottom: 1px solid rgba(201, 151, 43, 0.45);
+      padding: 0.45rem var(--space-lg);
+      font-size: 0.78rem;
+    }
+
+    .eco-topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .eco-breadcrumb {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      color: var(--gold-on-navy);
+      text-transform: uppercase;
+    }
+
+    .eco-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .eco-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0.28rem 0.65rem;
+      border-radius: var(--rounded);
+      border: 1px solid rgba(232, 193, 100, 0.45);
+      background-color: rgba(23, 59, 105, 0.55);
+      color: #F4F7FA;
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: 0.71rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .eco-nav-link:hover {
+      background-color: var(--outline);
+      color: var(--primary);
+      border-color: var(--outline);
+    }
+
+    /* ==================== FAIXA DE TÍTULO ==================== */
+    .title-band {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-bottom: var(--brass-rule-thick);
+      padding: var(--space-xl) var(--space-lg);
+    }
+
+    .title-band-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: end;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo-img {
+      width: 88px;
+      height: 88px;
+      object-fit: contain;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-text-wrap {
+      flex: 1 1 260px;
+      min-width: 0;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-on-navy);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .kicker-rule {
+      display: inline-block;
+      width: 1.5rem;
+      height: 2px;
+      background-color: var(--outline);
+    }
+
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.14;
+      letter-spacing: -0.015em;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-primary);
+    }
+
+    .title-band .lede {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--surface-container);
+      font-size: 0.92rem;
+      line-height: 1.52;
+    }
+
+    .header-meta-panel {
+      background-color: var(--primary-hover);
+      border-top: var(--brass-rule);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .header-stat-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gold-on-navy);
+      margin-bottom: var(--space-xs);
+    }
+
+    .header-stat-value {
+      display: block;
+      font-family: var(--font-headline);
+      font-size: 1.32rem;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-primary);
+      line-height: 1.15;
+    }
+
+    .header-stat-sub {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--surface-container);
+      margin-top: var(--space-xs);
+    }
+
+    .privacy-bar {
+      background-color: var(--secondary-bg);
+      border-bottom: 1px solid var(--secondary);
+      color: var(--secondary);
+      font-size: 0.83rem;
+      padding: 0.55rem var(--space-lg);
+      text-align: center;
+      font-weight: 500;
+    }
+
+    /* ==================== CONTAINER E ABAS ==================== */
+    .page-shell {
+      max-width: 1240px;
+      margin: var(--space-lg) auto var(--space-xl);
+      padding: 0 var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+    }
+    .page-shell * { min-width: 0; }
+
+    .tabs-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(210px, 1fr));
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm);
+      box-shadow: var(--card-shadow);
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      min-height: 58px;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .tab-btn span.tab-sub {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .tab-btn:hover {
+      background: var(--primary-container);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: inset 0 -3px 0 var(--outline);
+    }
+
+    .tab-btn.active span.tab-sub {
+      color: var(--gold-on-navy);
+    }
+
+    .tab-panel {
+      display: none;
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule-thick);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.18s var(--ease-out);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .module-intro {
+      background: var(--background);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) var(--space-lg);
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .module-badge {
+      background: var(--primary-container);
+      color: var(--primary);
+      border: 1px solid var(--outline);
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--rounded);
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+
+    .panel-body {
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    /* ==================== BOTÕES & BADGES SEMÁFORO ==================== */
+    .btn-primary,
+    .btn-secondary,
+    .btn-gold,
+    .btn-sei {
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      border-radius: var(--rounded);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      text-align: center;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), filter var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.78rem;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background-color: var(--primary-hover); }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover { background-color: var(--primary-container); }
+
+    .btn-gold {
+      background-color: var(--outline);
+      color: var(--primary);
+      border-color: var(--outline);
+      font-weight: 700;
+    }
+    .btn-gold:hover { filter: brightness(1.06); }
+
+    .btn-sei {
+      background-color: var(--secondary);
+      color: #FFFFFF;
+      border-color: var(--secondary);
+    }
+    .btn-sei:hover { filter: brightness(1.08); }
+
+    .semaforo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.69rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .semaforo-verde {
+      background-color: var(--secondary-bg);
+      color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .semaforo-amarelo {
+      background-color: var(--warning-bg);
+      color: var(--warning);
+      border-color: var(--warning);
+    }
+    .semaforo-vermelho {
+      background-color: var(--error-bg);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    .semaforo-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* ==================== MÓDULO 1: CONVERSOR DE-PARA + SCANNER SEI ==================== */
+    .scanner-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+
+    .scanner-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .scanner-head h2,
+    .sub-heading {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .scanner-sub {
+      margin: 0 0 var(--space-md);
+      font-size: 0.87rem;
+      color: var(--on-surface-variant);
+    }
+
+    .sei-textarea {
+      width: 100%;
+      min-height: 135px;
+      padding: 0.75rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      resize: vertical;
+      margin-bottom: var(--space-sm);
+    }
+    .sei-textarea:focus {
+      outline: 2px solid var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .scanner-report {
+      display: none;
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+    }
+
+    .scanner-report.is-visible { display: block; }
+
+    .scanner-hit {
+      padding: 0.65rem 0.85rem;
+      border: var(--hairline);
+      border-left: 3px solid var(--outline);
+      background: var(--background);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-sm);
+      font-size: 0.85rem;
+    }
+    .scanner-hit.hit-vermelho { border-left-color: var(--error); background: var(--error-bg); }
+    .scanner-hit.hit-amarelo  { border-left-color: var(--warning); background: var(--warning-bg); }
+    .scanner-hit.hit-verde    { border-left-color: var(--secondary); background: var(--secondary-bg); }
+
+    .filter-bar {
+      background: var(--background);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .search-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .search-input {
+      min-height: 44px;
+      padding: 0.5rem 0.85rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: 0.94rem;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      width: 100%;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .results-meta {
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .filter-chip {
+      min-height: 38px;
+      padding: 0.35rem 0.8rem;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .filter-chip:hover { background: var(--primary-container); color: var(--primary); }
+    .filter-chip[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: inset 0 -3px 0 var(--outline);
+      font-weight: 600;
+    }
+
+    .quick-tags {
+      font-family: var(--font-label);
+      font-size: 0.71rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .quick-tag-btn {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.25rem 0.55rem;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      color: var(--primary);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .quick-tag-btn:hover { background: var(--primary-container); border-color: var(--outline); }
+
+    .table-wrap { overflow-x: auto; }
+
+    .depara-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    .depara-table th,
+    .depara-table td {
+      border: var(--hairline);
+      padding: 0.65rem 0.7rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .depara-table th {
+      background: var(--surface-container-high);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .depara-table tbody tr:nth-child(even) td { background: var(--background); }
+
+    .art-old {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--error);
+      text-decoration: line-through;
+      text-decoration-color: rgba(155, 44, 44, 0.55);
+      display: block;
+    }
+    .art-old.is-preserved {
+      color: var(--warning);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .art-new {
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      display: block;
+    }
+
+    .depara-note {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      margin-top: 3px;
+      line-height: 1.42;
+    }
+
+    .copy-feedback {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--positive);
+      min-height: 1.2em;
+      display: inline-block;
+    }
+
+    /* ==================== MÓDULO 2: VALIDADOR "POSSO ASSINAR?" ==================== */
+    .validator-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .ato-cards-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .ato-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 4px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      box-shadow: var(--card-shadow);
+    }
+    .ato-card.band-verde    { border-left-color: var(--secondary); }
+    .ato-card.band-amarelo  { border-left-color: var(--warning); }
+    .ato-card.band-vermelho { border-left-color: var(--error); }
+
+    .ato-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      margin-bottom: 0.35rem;
+    }
+
+    .ato-card h3 {
+      font-family: var(--font-headline);
+      font-size: 1.02rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .ato-card p {
+      margin: 0.35rem 0;
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      line-height: 1.48;
+    }
+
+    .ato-law {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--primary);
+      background: var(--background);
+      border-left: 2px solid var(--outline);
+      padding: 0.35rem 0.6rem;
+      margin: 0.45rem 0;
+    }
+
+    .generator-card {
+      background: var(--background);
+      border: var(--hairline);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      position: sticky;
+      top: var(--space-md);
+    }
+
+    .generator-card h3 {
+      font-family: var(--font-headline);
+      font-size: 1.12rem;
+      margin: 0 0 0.35rem;
+      color: var(--on-surface);
+    }
+
+    .gen-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .gen-field label {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--on-surface);
+    }
+
+    .gen-field input,
+    .gen-field select {
+      min-height: 40px;
+      padding: 0.4rem 0.65rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      font-size: 0.86rem;
+      color: var(--on-surface);
+    }
+
+    .gen-output {
+      width: 100%;
+      min-height: 210px;
+      padding: 0.75rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.76rem;
+      line-height: 1.48;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      margin: 0.5rem 0;
+      resize: vertical;
+    }
+
+    .callout-risk-173 {
+      background: var(--error-bg);
+      border: 1px solid var(--error);
+      border-left: 4px solid var(--error);
+      border-radius: var(--rounded);
+      padding: 0.75rem 1rem;
+      font-size: 0.84rem;
+      color: var(--error);
+    }
+
+    /* ==================== MÓDULO 3: CARTÃO DE MESA (1 PÁGINA A4) ==================== */
+    .desk-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .desk-sheet {
+      background: #FFFFFF;
+      border: 1px solid var(--outline-variant);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: 1.5rem;
+      box-shadow: 0 4px 16px rgba(15, 41, 74, 0.08);
+    }
+
+    .desk-header {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-bottom: 3px solid var(--outline);
+      padding: 0.9rem 1.15rem;
+      border-radius: var(--rounded);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .desk-header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .desk-header h2 {
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-weight: 400;
+      margin: 0;
+      color: #FFFFFF;
+    }
+
+    .desk-header p {
+      margin: 2px 0 0;
+      font-family: var(--font-label);
+      font-size: 0.69rem;
+      color: var(--gold-on-navy);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .desk-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .desk-box {
+      border: var(--hairline);
+      border-top: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.75rem 0.9rem;
+      background: var(--background);
+    }
+
+    .desk-box h3 {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin: 0 0 0.5rem;
+    }
+
+    .desk-mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.76rem;
+    }
+    .desk-mini-table th,
+    .desk-mini-table td {
+      border: 1px solid var(--outline-variant);
+      padding: 0.3rem 0.45rem;
+      text-align: left;
+    }
+    .desk-mini-table th {
+      background: var(--surface-container-high);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+    }
+    .desk-mini-table td { background: #FFFFFF; }
+
+    .desk-band {
+      padding: 0.55rem 0.7rem;
+      border-radius: var(--rounded);
+      margin-bottom: 0.5rem;
+      font-size: 0.78rem;
+      line-height: 1.42;
+      border-left: 3px solid transparent;
+    }
+    .desk-band:last-child { margin-bottom: 0; }
+    .desk-band.b-verde    { background: var(--secondary-bg); border-left-color: var(--secondary); }
+    .desk-band.b-amarelo  { background: var(--warning-bg);   border-left-color: var(--warning); }
+    .desk-band.b-vermelho { background: var(--error-bg);     border-left-color: var(--error); }
+    .desk-band strong { display: block; margin-bottom: 2px; color: var(--on-surface); }
+
+    .desk-foot {
+      border-top: var(--hairline);
+      padding-top: 0.6rem;
+      font-size: 0.74rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* ==================== BANNERS DE CONEXÃO COM O ECOSSISTEMA ==================== */
+    .connect-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .connect-card-navy {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-top: var(--brass-rule-thick);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .connect-card-navy h3 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: 1.2rem;
+      margin: 0 0 0.35rem;
+      color: #FFFFFF;
+    }
+    .connect-card-navy p { margin: 0; font-size: 0.88rem; color: var(--surface-container); }
+
+    .connect-card-light {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule-thick);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .connect-card-light h3 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: 1.2rem;
+      margin: 0 0 0.35rem;
+      color: var(--on-surface);
+    }
+    .connect-card-light p { margin: 0; font-size: 0.88rem; color: var(--on-surface-variant); }
+
+    .site-footer {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+    }
+    .site-footer strong { color: var(--on-surface); }
+
+    /* ==================== PORTÃO DE ACESSO ROTATIVO (SINCRONIZADO) ==================== */
+    .serv-gate-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: rgba(9, 27, 56, 0.90);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .serv-gate-overlay.is-open { display: flex; }
+
+    .serv-gate-card {
+      width: 100%;
+      max-width: 465px;
+      background: #FFFFFF;
+      border-radius: 3px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.40);
+      border: 1px solid #D3DCE7;
+      margin: auto;
+    }
+
+    .serv-gate-head {
+      background: #0F294A;
+      color: #F4F7FA;
+      text-align: center;
+      padding: 20px 18px 16px;
+      border-bottom: 3px solid #C9972B;
+    }
+
+    .serv-gate-head img {
+      width: 76px;
+      height: 76px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 8px;
+    }
+
+    .serv-gate-badge {
+      display: inline-block;
+      background: #173B69;
+      color: #E8C164;
+      border: 1px solid #C9972B;
+      font-family: var(--font-label);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 2px;
+      margin-bottom: 8px;
+    }
+
+    .serv-gate-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      margin: 0 0 6px;
+      font-size: 19px;
+      color: #F4F7FA;
+      line-height: 1.22;
+    }
+
+    .serv-gate-head p {
+      margin: 0;
+      font-size: 12.5px;
+      color: #E8EEF5;
+      line-height: 1.45;
+    }
+
+    .serv-gate-body { padding: 18px; color: #0F1E33; }
+
+    .serv-gate-block {
+      background: #F4F7FA;
+      border: 1px solid #D3DCE7;
+      border-top: 2px solid #C9972B;
+      border-radius: 2px;
+      padding: 14px;
+    }
+
+    .serv-gate-block-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0F294A;
+      margin: 0 0 4px;
+    }
+
+    .serv-gate-hint {
+      font-size: 12px;
+      color: #42546B;
+      margin: 0 0 10px;
+      line-height: 1.45;
+    }
+
+    .serv-gate-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      font-family: var(--font-label);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      text-align: center;
+      border: 1px solid #0F294A;
+      border-radius: 2px;
+      margin-bottom: 10px;
+      color: #0F294A;
+      background: #FFFFFF;
+    }
+
+    .serv-gate-btn-primary {
+      width: 100%;
+      min-height: 44px;
+      padding: 11px;
+      border: 1px solid #0F294A;
+      border-radius: 2px;
+      background: #0F294A;
+      color: #F4F7FA;
+      font-size: 13.8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .serv-gate-btn-primary:hover { background: #173B69; }
+
+    .serv-gate-error {
+      display: none;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #9B2C2C;
+      background: #FCEAEA;
+      border-left: 3px solid #9B2C2C;
+      padding: 7px 10px;
+      border-radius: 2px;
+    }
+
+    .serv-gate-divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 13px 0;
+      color: #42546B;
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .serv-gate-divider::before,
+    .serv-gate-divider::after {
+      content: "";
+      flex: 1;
+      border-bottom: 1px solid #D3DCE7;
+    }
+    .serv-gate-divider span { padding: 0 10px; }
+
+    .serv-gate-cta-box {
+      background: #FDF3E2;
+      border: 1px solid #E8D8B0;
+      border-left: 3px solid #C9972B;
+      border-radius: 2px;
+      padding: 13px;
+    }
+
+    .serv-gate-btn-gold {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      padding: 11px;
+      border-radius: 2px;
+      background: #C9972B;
+      color: #0F294A;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    .serv-gate-foot {
+      text-align: center;
+      font-size: 11px;
+      color: #42546B;
+      padding: 10px 16px 13px;
+      background: #F4F7FA;
+      border-top: 1px solid #D3DCE7;
+    }
+
+    /* ==================== RESPONSIVIDADE & IMPRESSÃO ==================== */
+    @media (max-width: 1024px) {
+      .title-band-inner,
+      .validator-split,
+      .desk-grid,
+      .connect-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .generator-card { position: static; }
+    }
+
+    @media (max-width: 640px) {
+      .eco-topbar, .title-band { padding-left: var(--space-md); padding-right: var(--space-md); }
+      .page-shell { padding: 0 var(--space-md); }
+      .header-meta-panel { grid-template-columns: minmax(0, 1fr); }
+      .tabs-nav { grid-template-columns: minmax(0, 1fr); }
+      .search-row { grid-template-columns: minmax(0, 1fr); }
+      .panel-body { padding: var(--space-md); }
+    }
+
+    @media print {
+      *, *::before, *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body { background: #FFFFFF !important; }
+      body.serv-gate-locked > * { display: none !important; }
+      .serv-gate-overlay,
+      .eco-topbar,
+      .privacy-bar,
+      .tabs-nav,
+      .desk-toolbar,
+      .connect-grid,
+      .site-footer,
+      .module-intro {
+        display: none !important;
+      }
+      body.print-desk-card .title-band,
+      body.print-desk-card #panel-depara,
+      body.print-desk-card #panel-atos {
+        display: none !important;
+      }
+      body.print-desk-card #panel-cartao {
+        display: block !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+      body.print-desk-card .page-shell {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      body.print-desk-card .panel-body {
+        padding: 0 !important;
+      }
+      body.print-desk-card .desk-sheet {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+      body.print-desk-card .desk-grid {
+        grid-template-columns: 1.05fr 1fr !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA DE CONEXÃO COM O ECOSSISTEMA SERVIDÔMETRO -->
+  <nav class="eco-topbar" aria-label="Navegação do Ecossistema Servidômetro">
+    <div class="eco-topbar-inner">
+      <span class="eco-breadcrumb">Ecossistema Servidômetro • Ferramenta Dedicada (LODJ 2026)</span>
+      <div class="eco-nav-links">
+        <a href="biblioteca-direitos.html" class="eco-nav-link" id="nav-link-biblioteca">← Biblioteca de Direitos</a>
+        <a href="https://sites.google.com/view/projetoservidmetro-centralunif/in%C3%ADcio" target="_blank" rel="noopener noreferrer" class="eco-nav-link" id="nav-link-central">Central de Simuladores ↗</a>
+        <a href="https://chat.whatsapp.com/FOeSJMCV8E2CRctS3Lhfxs" target="_blank" rel="noopener noreferrer" class="eco-nav-link" id="nav-link-whatsapp">WhatsApp Oficial ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CABEÇALHO INSTITUCIONAL -->
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div class="brand-lockup">
+        <img
+          id="serv_logo_header"
+          src="https://lydianetala-oss.github.io/central-servidometro/logo-servidometro-circular.png"
+          alt="Logotipo Circular do Projeto Servidômetro — Dados e Direitos"
+          width="88"
+          height="88"
+          class="brand-logo-img"
+        >
+        <div class="brand-text-wrap">
+          <p class="kicker">
+            <span class="kicker-rule" aria-hidden="true"></span>
+            Projeto Servidômetro • Apoio Prático de Secretaria, UPJ, Gabinete &amp; SEI
+          </p>
+          <h1>Assistente de Minutas &amp; Atos Cartorários (LODJ 2026)</h1>
+          <p class="lede">
+            Conversor "De-Para" (LC nº 17/1997 revogada ➔ LC nº 261/2023 vigente até a LC nº 293/2026), Scanner Automático de Minutas do SEI, Validador "Posso Assinar?" (Art. 173 + CPC) e Cartão de Mesa imprimível em 1 página A4.
+          </p>
+        </div>
+      </div>
+      <div class="header-meta-panel" aria-label="Indicadores do Assistente LODJ">
+        <div>
+          <span class="header-stat-label">De-Para SEI</span>
+          <span class="header-stat-value" id="stat-total-depara">54</span>
+          <span class="header-stat-sub">Institutos mapeados</span>
+        </div>
+        <div>
+          <span class="header-stat-label">Atos Cartório</span>
+          <span class="header-stat-value" id="stat-total-atos">18</span>
+          <span class="header-stat-sub">Rotinas em 3 faixas</span>
+        </div>
+        <div>
+          <span class="header-stat-label">Vigência LODJ</span>
+          <span class="header-stat-value">2026</span>
+          <span class="header-stat-sub">Até LC nº 293/2026</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="privacy-bar">
+    <strong>Privacidade Garantida (LGPD):</strong> Nenhum texto de minuta, processo ou consulta digitada é enviado a servidores externos. Todo o processamento ocorre 100% localmente no seu navegador.
+  </div>
+
+  <main class="page-shell">
+
+    <!-- NAVEGAÇÃO DOS 3 MÓDULOS -->
+    <nav class="tabs-nav" role="tablist" aria-label="Módulos do Assistente LODJ">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-depara" id="tab-depara" data-target="panel-depara">
+        <span>1. Conversor "De-Para" &amp; Scanner SEI</span>
+        <span class="tab-sub">LC nº 17/1997 ➔ LC nº 261/2023 (54 institutos)</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-atos" id="tab-atos" data-target="panel-atos">
+        <span>2. Validador "Posso Assinar?" &amp; Modelos</span>
+        <span class="tab-sub">Art. 173 + Art. 93, XIV CF + CPC (3 faixas)</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-cartao" id="tab-cartao" data-target="panel-cartao">
+        <span>3. Cartão de Mesa (1 Página A4 / PDF)</span>
+        <span class="tab-sub">Guia Rápido de Bolso p/ Secretaria &amp; UPJ</span>
+      </button>
+    </nav>
+
+    <!-- =========================================================================
+         MÓDULO 1: CONVERSOR DE-PARA + SCANNER DE MINUTAS SEI
+         ========================================================================= -->
+    <section id="panel-depara" class="tab-panel active" role="tabpanel" aria-labelledby="tab-depara">
+      <div class="module-intro">
+        <span>Atualize certidões, ofícios, despachos e requerimentos do SEI trocando artigos revogados da LC nº 17/1997 pela LC nº 261/2023 (com alertas de ressalvas do Art. 184 e STF).</span>
+        <span class="module-badge">VADE MECUM LODJ • ATÉ LC Nº 293/2026</span>
+      </div>
+
+      <div class="panel-body">
+        <!-- SCANNER DE MINUTAS DO SEI -->
+        <div class="scanner-box">
+          <div class="scanner-head">
+            <h2>Scanner Automático de Minutas do SEI</h2>
+            <span class="semaforo-badge semaforo-verde"><span class="semaforo-dot"></span>100% Local • LGPD</span>
+          </div>
+          <p class="scanner-sub">
+            Cole um trecho de certidão, despacho, parecer ou requerimento antigo. O sistema rastreia citações à <strong>LC nº 17/1997</strong>, indica os artigos vigentes correspondentes na <strong>LC nº 261/2023</strong> e avisa sobre exceções transitórias (Art. 184, III e IV) ou riscos constitucionais.
+          </p>
+          <textarea
+            id="sei-scanner-input"
+            class="sei-textarea"
+            placeholder="Cole aqui o texto da sua minuta do SEI ou PROJUDI (ex.: 'Certifico que, nos termos do art. 404 da LC nº 17/1997 e do art. 267, parágrafo único, da LC nº 17/97, durante o recesso forense...')"
+            aria-label="Texto da minuta para auditoria"
+          ></textarea>
+          <div class="btn-row">
+            <button type="button" class="btn-primary" id="btn-scan-minuta">Auditar Minuta Agora</button>
+            <button type="button" class="btn-secondary" id="btn-scan-exemplo">Carregar Exemplo Prático</button>
+            <button type="button" class="btn-secondary" id="btn-scan-limpar">Limpar</button>
+            <span class="copy-feedback" id="scanner-feedback" aria-live="polite"></span>
+          </div>
+          <div id="sei-scanner-report" class="scanner-report" aria-live="polite"></div>
+        </div>
+
+        <!-- BUSCA RÁPIDA NO ÍNDICE REMISSIVO COMPLETO -->
+        <div>
+          <div class="scanner-head" style="margin-bottom: var(--space-sm);">
+            <h2 class="sub-heading">Tabela Interativa "De-Para" (Índice Remissivo Completo + Semáforo de Riscos)</h2>
+          </div>
+
+          <div class="filter-bar">
+            <div class="search-row">
+              <input
+                type="search"
+                id="depara-search"
+                class="search-input"
+                placeholder="Digite o assunto ou número do artigo (ex.: Recesso, 267, 404, Diretoria do Fórum, Central de Mandados, 420, Serviços Auxiliares...)"
+                aria-label="Buscar assunto ou artigo na tabela De-Para"
+              >
+              <button type="button" class="btn-secondary" id="btn-depara-clear">Limpar</button>
+              <span class="results-meta" id="depara-counter" aria-live="polite">Exibindo 54 de 54</span>
+            </div>
+
+            <div class="chips-wrap" id="depara-chips" role="group" aria-label="Filtrar por eixo temático"></div>
+
+            <div class="quick-tags">
+              <span>Buscas frequentes no SEI:</span>
+              <button type="button" class="quick-tag-btn" data-depara-q="Recesso">Recesso (267 ➔ 183)</button>
+              <button type="button" class="quick-tag-btn" data-depara-q="Atos ordinatórios">Atos Ordinatórios (404 ➔ 173)</button>
+              <button type="button" class="quick-tag-btn" data-depara-q="Serviços auxiliares">Serviços Auxiliares (386 ➔ 173)</button>
+              <button type="button" class="quick-tag-btn" data-depara-q="Diretoria do Fórum">Diretoria do Fórum (148 ➔ 98)</button>
+              <button type="button" class="quick-tag-btn" data-depara-q="Central de Mandados">Central de Mandados (161 ➔ 99)</button>
+              <button type="button" class="quick-tag-btn" data-depara-q="420">Ressalvas Art. 184 (420)</button>
+              <button type="button" class="quick-tag-btn" data-depara-q="Desembargadores">34 Desembargadores (LC 293/26)</button>
+            </div>
+          </div>
+
+          <div style="margin: var(--space-sm) 0;">
+            <span class="copy-feedback" id="depara-copy-feedback" aria-live="polite"></span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="depara-table" aria-label="Tabela De-Para LC 17/1997 para LC 261/2023">
+              <thead>
+                <tr>
+                  <th>Assunto / Instituto Jurídico</th>
+                  <th>LC nº 17/1997 (Revogada)</th>
+                  <th>LC nº 261/2023 (Vigente)</th>
+                  <th>Semáforo &amp; Alerta Prático</th>
+                  <th>Ação SEI</th>
+                </tr>
+              </thead>
+              <tbody id="depara-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         MÓDULO 2: VALIDADOR "POSSO ASSINAR?" + GERADOR DE ATO ORDINATÓRIO
+         ========================================================================= -->
+    <section id="panel-atos" class="tab-panel" role="tabpanel" aria-labelledby="tab-atos">
+      <div class="module-intro">
+        <span>Classificação em 3 faixas para Secretarias, UPJs e Gabinetes: o que o servidor pode assinar diretamente, o que exige Portaria/Provimento e o que demanda conclusão obrigatória ao Magistrado.</span>
+        <span class="module-badge">ART. 173 LC 261/23 • ART. 93, XIV CF • CPC</span>
+      </div>
+
+      <div class="panel-body">
+        <div class="callout-risk-173">
+          <strong>Semáforo Vermelho — Limite Constitucional do Art. 173 (STF, ADI 4.140 e ADI 2.011 MC):</strong> A delegação prevista no art. 173 da LC nº 261/2023 abrange apenas a organização interna das unidades auxiliares e atos sem caráter decisório (art. 93, XIV, CF; ADI 5.240). Resoluções ou portarias jamais podem delegar carga decisória ao servidor nem criar cargos/funções ou despesas sem lei formal (art. 96, II, <em>b</em>, CF).
+        </div>
+
+        <div class="filter-bar">
+          <div class="search-row">
+            <input
+              type="search"
+              id="atos-search"
+              class="search-input"
+              placeholder="Pesquise a rotina cartorária (ex.: juntada, vista, decurso, alvará, SISBAJUD, custas, desarquivamento, liminar...)"
+              aria-label="Pesquisar rotina cartorária"
+            >
+            <button type="button" class="btn-secondary" id="btn-atos-clear">Limpar</button>
+            <span class="results-meta" id="atos-counter" aria-live="polite">Exibindo 18 rotinas</span>
+          </div>
+          <div class="chips-wrap" id="atos-chips" role="group" aria-label="Filtrar por faixa de assinatura">
+            <button type="button" class="filter-chip" aria-pressed="true" data-ato-band="TODOS">Todas as Faixas (18)</button>
+            <button type="button" class="filter-chip" aria-pressed="false" data-ato-band="VERDE">🟢 Assinatura do Servidor (7)</button>
+            <button type="button" class="filter-chip" aria-pressed="false" data-ato-band="AMARELO">🟡 Exige Portaria / Provimento (5)</button>
+            <button type="button" class="filter-chip" aria-pressed="false" data-ato-band="VERMELHO">🔴 Privativo de Magistrado (6)</button>
+          </div>
+        </div>
+
+        <div class="validator-split">
+          <div class="ato-cards-list" id="atos-list" aria-live="polite"></div>
+
+          <aside class="generator-card" aria-label="Gerador de Ato Ordinatório para PROJUDI/SAJ/SEI">
+            <h3>Gerador de Ato Ordinatório / Certidão</h3>
+            <p class="scanner-sub" style="margin-bottom:0.85rem;">
+              Clique em <strong>"Carregar no Gerador"</strong> em qualquer rotina Verde ou Amarela ao lado, preencha os dados opcionais e copie pronto para o PROJUDI/SAJ.
+            </p>
+
+            <div class="gen-field">
+              <label for="gen-modelo">1. Rotina / Modelo Selecionado</label>
+              <select id="gen-modelo"></select>
+            </div>
+            <div class="gen-field">
+              <label for="gen-unidade">2. Unidade Judiciária / UPJ (Opcional)</label>
+              <input type="text" id="gen-unidade" placeholder="Ex.: Secretaria da 1ª Vara Cível / UPJ Cível">
+            </div>
+            <div class="gen-field">
+              <label for="gen-processo">3. Número do Processo / SEI (Opcional)</label>
+              <input type="text" id="gen-processo" placeholder="Ex.: 0000000-00.2026.8.04.0001">
+            </div>
+            <div class="gen-field">
+              <label for="gen-detalhe">4. Complemento Específico (Opcional)</label>
+              <input type="text" id="gen-detalhe" placeholder="Ex.: prazo de 15 dias úteis / petição mov. 42.1">
+            </div>
+
+            <textarea id="gen-output" class="gen-output" aria-label="Texto gerado do Ato Ordinatório"></textarea>
+
+            <div class="btn-row">
+              <button type="button" class="btn-sei" id="btn-gen-copy" style="flex:1;">Copiar Ato Ordinatório</button>
+            </div>
+            <span class="copy-feedback" id="gen-feedback" aria-live="polite" style="margin-top:6px;"></span>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         MÓDULO 3: CARTÃO DE MESA IMPRIMÍVEL (1 PÁGINA A4 / PDF)
+         ========================================================================= -->
+    <section id="panel-cartao" class="tab-panel" role="tabpanel" aria-labelledby="tab-cartao">
+      <div class="module-intro">
+        <span>Guia Rápido de Bolso em 1 página A4 para manter na mesa da Secretaria, UPJ ou Gabinete com os 12 artigos mais usados no SEI e o Semáforo de Assinatura Cartorária.</span>
+        <span class="module-badge">1 PÁGINA A4 • VISUAL LAW • PDF PROTEGIDO</span>
+      </div>
+
+      <div class="panel-body">
+        <div class="desk-toolbar">
+          <div>
+            <strong style="color:var(--primary);display:block;">Pronto para impressão ou distribuição na equipe da Secretaria / UPJ</strong>
+            <span style="font-size:0.83rem;color:var(--on-surface-variant);">Gere o PDF protegido com marca d'água autoral ou imprima diretamente em 1 folha A4.</span>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-gold" id="btn-desk-pdf">Baixar Cartão de Mesa (PDF — 1 Pág.)</button>
+            <button type="button" class="btn-primary" id="btn-desk-pdf-aba">Abrir PDF em Nova Guia</button>
+            <button type="button" class="btn-secondary" id="btn-desk-print">Imprimir Folha (1 Pág.)</button>
+          </div>
+        </div>
+
+        <!-- PRÉVIA EXATA DO CARTÃO DE MESA (IMPRIMÍVEL) -->
+        <div class="desk-sheet" id="desk-sheet-preview">
+          <div class="desk-header">
+            <div class="desk-header-left">
+              <img
+                src="https://lydianetala-oss.github.io/central-servidometro/logo-servidometro-circular.png"
+                alt="Logo Servidômetro"
+                width="54"
+                height="54"
+                style="width:54px;height:54px;object-fit:contain;flex-shrink:0;"
+              >
+              <div>
+                <h2>Guia de Bolso — LODJ 2026 &amp; Atos Cartorários (TJAM)</h2>
+                <p>LC nº 261/2023 (até LC nº 293/2026) • Art. 93, XIV CF • Art. 72, XV CE/AM • Arts. 152, VI e 203, § 4º CPC</p>
+              </div>
+            </div>
+            <span class="semaforo-badge semaforo-verde" style="background:#173B69;color:#E8C164;border-color:#C9972B;">
+              PROJETO SERVIDÔMETRO • 2026
+            </span>
+          </div>
+
+          <div class="desk-grid">
+            <div class="desk-box">
+              <h3>1. Top 12 Artigos Mais Trocados no SEI (LC 17/97 ➔ LC 261/23)</h3>
+              <table class="desk-mini-table">
+                <thead>
+                  <tr>
+                    <th>Assunto / Rotina</th>
+                    <th>LC 17/97</th>
+                    <th>LC 261/23 Vigente</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Revogação / Ressalvas</strong></td><td>—</td><td><strong>Art. 184</strong> (vig. 01/01/24)</td></tr>
+                  <tr><td><strong>Serviços Auxiliares (1º/2º)</strong></td><td>Arts. 386–413</td><td><strong>Art. 173</strong> (Resoluções)</td></tr>
+                  <tr><td><strong>Atos Ordinatórios</strong></td><td>Art. 404</td><td><strong>Art. 173</strong> + Art. 93, XIV CF</td></tr>
+                  <tr><td><strong>Diretoria do Fórum</strong></td><td>Arts. 148–149</td><td><strong>Art. 98</strong></td></tr>
+                  <tr><td><strong>Central de Mandados</strong></td><td>Art. 161-E, III</td><td><strong>Art. 99</strong></td></tr>
+                  <tr><td><strong>Feriados Forenses (+Sáb.)</strong></td><td>Art. 267</td><td><strong>Art. 183, I e II</strong> (e 08/12)</td></tr>
+                  <tr><td><strong>Recesso (20/12 a 06/01)</strong></td><td>Art. 267, p.ú.</td><td><strong>Art. 183, § 2º</strong> (Plantão)</td></tr>
+                  <tr><td><strong>Composição TJAM (34 Des.)</strong></td><td>Art. 428</td><td><strong>Arts. 15 e 182</strong> (LC 293/26)</td></tr>
+                  <tr><td><strong>Escola Judicial (EJUD)</strong></td><td>—</td><td><strong>Arts. 54-A a 54-D</strong> (LC 273/25)</td></tr>
+                  <tr><td><strong>Correições Gerais/Parciais</strong></td><td>Arts. 75, 89–91</td><td><strong>Art. 50</strong> e 49, XXVII (LC 291/26)</td></tr>
+                  <tr><td><strong>Foro Extrajudicial</strong></td><td>Arts. 414–420-H</td><td><strong>Arts. 174–181</strong> (ress. 184, III)</td></tr>
+                  <tr><td><strong>Disciplina / PAD Magist.</strong></td><td>Arts. 330–380</td><td><strong>Arts. 157–172</strong> (Pleno)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="desk-box">
+              <h3>2. Semáforo "O que o Servidor Pode (e Não Pode) Assinar"</h3>
+              <div class="desk-band b-verde">
+                <strong>🟢 ASSINATURA DIRETA DO SERVIDOR (Atos Ordinatórios — Art. 173 + CPC)</strong>
+                Juntada de petições/documentos; vista obrigatória às partes, MP ou Defensoria; certidão de decurso de prazo e trânsito em julgado; intimações de rotina sem caráter decisório; remessa à Contadoria/Distribuição; retificação material de autuação; cumprimento estrito de ofícios/mandados já determinados.
+              </div>
+              <div class="desk-band b-amarelo">
+                <strong>🟡 ZONA DE FRONTEIRA (Exige Portaria da Vara ou Provimento/Resolução TJAM)</strong>
+                Reiteração de ofícios/diligências sem resposta; intimação para custas complementares ou regularização de procuração; desarquivamento de autos findos; nova carta citatória por novo endereço; sobrestamento de rotina já disciplinado em ato do Juízo.
+              </div>
+              <div class="desk-band b-vermelho">
+                <strong>🔴 PRIVATIVO DE MAGISTRADO (Conclusão Obrigatória — Vedado ao Servidor)</strong>
+                Decisões interlocutórias, liminares e tutelas de urgência; bloqueios/penhoras (SISBAJUD, RENAJUD, INFOJUD); alvará de levantamento de valores ou liberação de bens apreendidos; quebra de sigilo, busca e apreensão ou alvará de soltura; gratuidade de justiça, indeferimento de provas, homologação de acordo ou extinção do feito.
+              </div>
+            </div>
+          </div>
+
+          <div class="desk-foot">
+            <span><strong>Atenção Art. 184, III e IV:</strong> Continuam vigentes os arts. 420 e 420-B a 420-F da LC nº 17/97 (cartórios) e arts. 6º–8º da LC nº 68/09 (comarcas).</span>
+            <span><strong>Projeto Servidômetro (TJAM)</strong> • Uso educativo/funcional autorizado com citação da fonte (Lei nº 9.610/98).</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONEXÕES DIRETAS COM A BIBLIOTECA E A CENTRAL -->
+    <section aria-label="Conexão com a Biblioteca de Direitos e Central Unificada">
+      <div class="connect-grid">
+        <article class="connect-card-light">
+          <div>
+            <p class="kicker" style="color:var(--tertiary);margin-bottom:0.35rem;">
+              <span class="kicker-rule" aria-hidden="true"></span>
+              Acervo Técnico &amp; Radar do Recesso
+            </p>
+            <h3>Biblioteca de Direitos (TJAM)</h3>
+            <p>
+              Consulte o Vade Mecum completo da LODJ (<code>PUB-05</code>), o Radar do Recesso Forense e Plantão (Art. 183 + Res. nº 51/2023), o PCCS Consolidado, o Guia de Aposentadoria e o Semáforo de Risco.
+            </p>
+          </div>
+          <div class="btn-row">
+            <a href="biblioteca-direitos.html" class="btn-primary" id="btn-go-biblioteca">Voltar para a Biblioteca de Direitos</a>
+            <a href="biblioteca-direitos.html#radar-recesso-section" class="btn-secondary" id="btn-go-radar">Ir direto ao Radar do Recesso</a>
+          </div>
+        </article>
+
+        <article class="connect-card-navy">
+          <div>
+            <p class="kicker" style="margin-bottom:0.35rem;">
+              <span class="kicker-rule" aria-hidden="true"></span>
+              Simuladores &amp; Defesa Funcional (LGPD)
+            </p>
+            <h3>Central Unificada de Simuladores, Direitos e PAD</h3>
+            <p>
+              Simule Progressão (Lei nº 8.125/2026), audite o contracheque contra retenções indevidas de 14% (Tema 163/STF), calcule Abono de Permanência (Tema 888/STF), faça triagem de Aposentadoria e emita Notas Técnicas de PAD.
+            </p>
+          </div>
+          <div class="btn-row">
+            <a href="https://sites.google.com/view/projetoservidmetro-centralunif/in%C3%ADcio" target="_blank" rel="noopener noreferrer" class="btn-gold" id="btn-go-central">Acessar Central Unificada ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <strong>© 2026 Projeto Servidômetro • Assistente de Minutas &amp; Atos Cartorários (LODJ 2026)</strong><br>
+      Iniciativa educativa independente para servidores do Poder Judiciário do Estado do Amazonas (sem vínculo institucional com o TJAM, CGJ/AM ou Fundação AMAZONPREV). Base consolidada: Vade Mecum da Organização Judiciária do Amazonas — LC nº 261/2023 (atualizada até a LC nº 293/2026) comparada à revogada LC nº 17/1997, CF/88 (arts. 93 e 96), CE/AM (art. 72, XV), CPC/2015 (arts. 152, VI, e 203, § 4º) e jurisprudência vinculante do STF.
+    </footer>
+  </main>
+
+  <!-- PORTÃO DE ACESSO ROTATIVO (SINCRONIZADO COM CENTRAL E BIBLIOTECA) -->
+  <div id="servGateOverlay" class="serv-gate-overlay" role="dialog" aria-modal="true" aria-labelledby="servGateTitle">
+    <div class="serv-gate-card">
+      <div class="serv-gate-head">
+        <img
+          src="https://lydianetala-oss.github.io/central-servidometro/logo-servidometro-circular.png"
+          alt="Logotipo Circular do Projeto Servidômetro"
+          width="76"
+          height="76"
+        >
+        <span class="serv-gate-badge">Acesso Exclusivo • Dezembro/2026</span>
+        <h2 id="servGateTitle">Assistente de Minutas &amp; Atos Cartorários (TJAM)</h2>
+        <p>Informe o código mensal gratuito da Comunidade Servidômetro (o mesmo da Central e da Biblioteca).</p>
+      </div>
+      <div class="serv-gate-body">
+        <form id="servGateForm" class="serv-gate-block" novalidate>
+          <div class="serv-gate-block-title">Já possui o código de acesso deste mês?</div>
+          <p class="serv-gate-hint">O desbloqueio vale simultaneamente para a Central, a Biblioteca de Direitos e o Assistente LODJ neste navegador:</p>
+          <input
+            type="text"
+            id="servGateInput"
+            class="serv-gate-input"
+            placeholder="Ex.: TJAM-DEZ26"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            required
+          >
+          <button type="submit" class="serv-gate-btn-primary">Liberar Assistente Agora</button>
+          <div id="servGateError" class="serv-gate-error" role="alert">
+            Código inválido ou expirado. Confira a senha vigente fixada na descrição do grupo do WhatsApp.
+          </div>
+        </form>
+        <div class="serv-gate-divider"><span>Ainda não participa?</span></div>
+        <div class="serv-gate-cta-box">
+          <div class="serv-gate-block-title">Retire gratuitamente no WhatsApp</div>
+          <p class="serv-gate-hint" style="margin-bottom:0;">
+            Entre na comunidade oficial do Projeto Servidômetro para pegar o código mensal atualizado e acessar todo o ecossistema:
+          </p>
+          <a id="servGateWhatsappBtn" href="https://chat.whatsapp.com/FOeSJMCV8E2CRctS3Lhfxs" target="_blank" rel="noopener noreferrer" class="serv-gate-btn-gold">
+            Entrar no Grupo no WhatsApp e Pegar Código →
+          </a>
+        </div>
+      </div>
+      <div class="serv-gate-foot">
+        <strong>100% Gratuito &amp; Seguro (LGPD):</strong> Nenhum dado pessoal ou processual é coletado.
+      </div>
+    </div>
+  </div>
+
+  <!-- MOTOR PRINCIPAL DO ASSISTENTE LODJ -->
+  <script>
+  (() => {
+    "use strict";
+
+    const norm = (str) => String(str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const txtPDF = (str) => String(str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\x20-\x7E]/g, "");
+
+    function logGA(ev, params) {
+      if (typeof window.gtag === "function") {
+        try {
+          if (params) window.gtag("event", ev, params);
+          else window.gtag("event", ev);
+        } catch (e) {}
+      }
+    }
+
+    function copiarTexto(texto, feedbackEl, msg) {
+      if (!texto || !feedbackEl) return;
+      const fallback = () => {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = texto;
+          ta.setAttribute("readonly", "");
+          ta.style.cssText = "position:fixed;opacity:0;";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          feedbackEl.textContent = msg;
+        } catch (e) {
+          feedbackEl.textContent = "Não foi possível copiar automaticamente.";
+        }
+      };
+      if (navigator.clipboard && window.isSecureContext && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(texto).then(() => { feedbackEl.textContent = msg; }).catch(fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    /* =========================================================================
+       BASE COMPLETA DE-PARA (ÍNDICE REMISSIVO + PAINEL DE RISCOS — VADE MECUM)
+       ========================================================================= */
+    const DEPARA_DATA = [
+      { id: "dp-01", tema: "Revogação da LC nº 17/1997 e ressalvas transitórias", cat: "Foro Extrajudicial & Ressalvas", oldArt: "LC nº 17/1997 (Integral)", oldNums: ["17"], newArt: "Art. 184 (vigência em 1º/01/2024 — Art. 186)", risk: "vermelho", riskLbl: "Revogação Integral", preserved: false, note: "Revoga integralmente a LC nº 17/1997, ressalvando apenas incisos I a IV (especialmente arts. 420 e 420-B a 420-F da LC 17/97 e arts. 6º–8º da LC 68/09)." },
+      { id: "dp-02", tema: "Serviços auxiliares da justiça (1ª e 2ª Instâncias)", cat: "Secretaria, Cartório & Fórum", oldArt: "Arts. 386 a 413", oldNums: ["386","387","388","389","390","391","392","393","394","395","396","397","398","399","400","401","402","403","405","406","407","408","409","410","411","412","413"], newArt: "Art. 173 (Regimento Interno / Resoluções)", risk: "vermelho", riskLbl: "Limite Deslegalização", preserved: false, note: "Deslegalizou a organização interna das secretarias e UPJs para Resoluções do TJAM. ATENÇÃO STF (ADI 4.140): vedado criar cargos/funções ou despesas sem lei formal." },
+      { id: "dp-03", tema: "Atos ordinatórios (delegação a servidores)", cat: "Secretaria, Cartório & Fórum", oldArt: "Art. 404", oldNums: ["404"], newArt: "Art. 173 (c/c art. 93, XIV, CF e arts. 152, VI e 203, § 4º, CPC)", risk: "verde", riskLbl: "Conforme • ADI 5.240", preserved: false, note: "Rotinas cartorárias sem caráter decisório decorrem diretamente da CF/88, CE/AM (art. 72, XV), CPC/2015 e atos regulamentares do TJAM/Juízo." },
+      { id: "dp-04", tema: "Recesso forense (20 de dezembro a 6 de janeiro)", cat: "Feriados, Recesso & Licenças", oldArt: "Art. 267, parágrafo único (red. LC 48/06)", oldNums: ["267"], newArt: "Art. 183, § 2º", risk: "amarelo", riskLbl: "Atenção • ADI 3.823", preserved: false, note: "Suspende atividades jurisdicionais de 20/12 a 06/01 sob regime de plantão judicial ininterrupto (não configura férias coletivas — art. 93, XII, CF)." },
+      { id: "dp-05", tema: "Feriados forenses (incluindo sábados, Semana Santa e 08/12)", cat: "Feriados, Recesso & Licenças", oldArt: "Art. 267 (red. LC 48/06)", oldNums: ["267"], newArt: "Art. 183, I e II (e § 1º — calendário até 15/12)", risk: "verde", riskLbl: "Conforme • CPC 216", preserved: false, note: "Novidade da LC nº 261/2023: inclui expressamente os SÁBADOS no rol de feriados forenses, além de domingos, nacionais/estaduais, quinta/sexta da Semana Santa e 08/12." },
+      { id: "dp-06", tema: "Diretoria do Fórum", cat: "Secretaria, Cartório & Fórum", oldArt: "Arts. 148 e 149 (red. LC 172/16)", oldNums: ["148","149"], newArt: "Art. 98 (regulamentado por Resolução — § 1º)", risk: "amarelo", riskLbl: "Delegação • ADI 4.140", preserved: false, note: "Matéria remetida à regulamentação colegiada por Resolução do TJAM; conferir resolução plenária vigente." },
+      { id: "dp-07", tema: "Central de Mandados e Cartas Precatórias", cat: "Secretaria, Cartório & Fórum", oldArt: "Art. 161-E, III (red. LC 101/12)", oldNums: ["161-e","161e","161"], newArt: "Art. 99", risk: "verde", riskLbl: "Atualizado", preserved: false, note: "Substitui integralmente a antiga remissão ao art. 161-E, III da LC nº 17/1997 em ofícios e certidões de cumprimento de mandados." },
+      { id: "dp-08", tema: "Composição do Tribunal de Justiça (Desembargadores)", cat: "Magistratura, Carreira & Órgãos", oldArt: "Art. 428 (red. LC 36/04 e LC 126/13)", oldNums: ["428"], newArt: "Arts. 15 e 182 (34 Desembargadores — LC nº 293/2026)", risk: "verde", riskLbl: "Atualizado 2026", preserved: false, note: "A LC nº 293, de 28/09/2026, elevou a composição de 26 para 34 Desembargadores (+ 150 Juízes de 2ª Entrância e 100 de 1ª Entrância/Substitutos)." },
+      { id: "dp-09", tema: "Escola Judicial (EJUD)", cat: "Secretaria, Cartório & Fórum", oldArt: "Sem correspondente na LC 17/97", oldNums: [], newArt: "Arts. 54-A a 54-D (incl. pela LC nº 273/2025)", risk: "verde", riskLbl: "Inovação 2025", preserved: false, note: "Dispositivos acrescentados pela LC nº 273, de 05/05/2025, disciplinando a Escola Judicial (EJUD)." },
+      { id: "dp-10", tema: "Escola Superior da Magistratura (ESMAM)", cat: "Magistratura, Carreira & Órgãos", oldArt: "Arts. 92 a 94 (red. LC 190/18)", oldNums: ["92","93","94"], newArt: "Art. 114, § 3º", risk: "verde", riskLbl: "Atualizado", preserved: false, note: "Não confundir a base da ESMAM (art. 114, § 3º) com a da EJUD (arts. 54-A a 54-D)." },
+      { id: "dp-11", tema: "Correições (gerais e parciais)", cat: "Disciplina & PAD", oldArt: "Arts. 75 e 89 a 91", oldNums: ["75","89","90","91"], newArt: "Art. 50 e Art. 49, XXVII (incl. LC nº 291/2026)", risk: "verde", riskLbl: "Atualizado 2026", preserved: false, note: "A LC nº 291/2026 acrescentou expressamente a Correição Parcial no art. 49, XXVII da LC nº 261/2023." },
+      { id: "dp-12", tema: "Foro extrajudicial — Sobrevivência transitória (Arts. 420 e 420-B a 420-F)", cat: "Foro Extrajudicial & Ressalvas", oldArt: "Arts. 420 e 420-B a 420-F (red. LC 171/16)", oldNums: ["420","420-b","420-c","420-d","420-e","420-f"], newArt: "PRESERVADOS pelo Art. 184, III da LC nº 261/2023", risk: "amarelo", riskLbl: "Ressalva Expressa", preserved: true, note: "EXCEÇÃO: NÃO remover a citação da LC 17/97! O art. 184, III preserva expressamente os arts. 420 e 420-B a 420-F em processos de vacância e desacumulação de cartórios." },
+      { id: "dp-13", tema: "Classificação das Comarcas Judiciárias (Ressalva LC nº 68/2009)", cat: "Foro Extrajudicial & Ressalvas", oldArt: "Arts. 6º, 7º e 8º da LC nº 68/2009", oldNums: ["6","7","8"], newArt: "PRESERVADOS pelo Art. 184, IV da LC nº 261/2023", risk: "amarelo", riskLbl: "Ressalva Expressa", preserved: true, note: "Vigentes até que a nova classificação das Comarcas Judiciárias seja definida na forma da LC nº 261/2023." },
+      { id: "dp-14", tema: "Foro extrajudicial (serventias notariais e de registro — regime geral)", cat: "Foro Extrajudicial & Ressalvas", oldArt: "Arts. 414 a 420-H (red. LCs 171/16 e 200/19)", oldNums: ["414","415","416","417","418","419","420-a"], newArt: "Arts. 174 a 181 (c/c Art. 184, III)", risk: "verde", riskLbl: "Conforme • ADI 4.140", preserved: false, note: "Reafirma concurso público (vacância máx. 6 meses), lei de iniciativa do TJAM com estudo de viabilidade econômica e georreferenciamento (art. 177)." },
+      { id: "dp-15", tema: "Emolumentos extrajudiciais", cat: "Foro Extrajudicial & Ressalvas", oldArt: "Art. 414 e ss.", oldNums: ["414"], newArt: "Art. 175 (c/c art. 71, XI, CE/AM)", risk: "verde", riskLbl: "Reserva de Lei TJAM", preserved: false, note: "Disciplinados em lei de iniciativa privativa do Tribunal de Justiça." },
+      { id: "dp-16", tema: "Registro de Imóveis na Capital (06 Ofícios)", cat: "Foro Extrajudicial & Ressalvas", oldArt: "Art. 414 e ss.", oldNums: ["414"], newArt: "Art. 181, VI e parágrafo único", risk: "verde", riskLbl: "Atualizado", preserved: false, note: "Mantém os 6 Ofícios de Registro de Imóveis de Manaus com circunscrições definidas em lei de iniciativa do Judiciário." },
+      { id: "dp-17", tema: "Justiça de Paz (Juiz de Paz)", cat: "Secretaria, Cartório & Fórum", oldArt: "Arts. 130 a 141 (red. LC 99/12)", oldNums: ["130","131","132","133","134","135","136","137","138","139","140","141"], newArt: "Arts. 101 a 104 e Art. 178", risk: "amarelo", riskLbl: "Delegação • Art. 103", preserved: false, note: "Atuação no Ofício de Registro Civil prevista no art. 178; regras eleitorais permanecem sob reserva de lei formal." },
+      { id: "dp-18", tema: "Justiça Itinerante", cat: "Secretaria, Cartório & Fórum", oldArt: "Art. 161-H (red. LC 248/23)", oldNums: ["161-h","161h"], newArt: "Art. 87", risk: "verde", riskLbl: "Atualizado", preserved: false, note: "Base atualizada para expedientes do Núcleo de Justiça Itinerante." },
+      { id: "dp-19", tema: "Violência doméstica contra a mulher", cat: "Secretaria, Cartório & Fórum", oldArt: "Art. 161-G (e LC 190/18)", oldNums: ["161-g","161g"], newArt: "Art. 86", risk: "verde", riskLbl: "Atualizado", preserved: false, note: "Competência e organização dos Juizados de Violência Doméstica contra a Mulher." },
+      { id: "dp-20", tema: "Violência sexual e doméstica contra crianças/adolescentes", cat: "Secretaria, Cartório & Fórum", oldArt: "Art. 156-A (incl. LC 190/18)", oldNums: ["156-a","156a","156"], newArt: "Art. 73 (red. pela LC nº 274/2025)", risk: "verde", riskLbl: "Atualizado 2025", preserved: false, note: "Redação atualizada pela LC nº 274, de 05/05/2025." },
+      { id: "dp-21", tema: "Auditoria Militar (Justiça Militar Estadual)", cat: "Magistratura, Carreira & Órgãos", oldArt: "Arts. 108 a 126 e 159", oldNums: ["108","116","159"], newArt: "Arts. 88 a 96 (alínea 'g' do art. 95, I revogada — LC 275/25)", risk: "vermelho", riskLbl: "Risco STF + Revog.", preserved: false, note: "1) Alínea 'g' do art. 95, I foi revogada pela LC 275/2025; 2) Art. 95, I, 'b' NÃO alcança réu civil (STF, HC 71.448 e HC 92.893); 3) Art. 93 tem erro de remissão: ler arts. 91 e 92." },
+      { id: "dp-22", tema: "Conselhos de Justiça Militar (Especial e Permanente)", cat: "Magistratura, Carreira & Órgãos", oldArt: "Arts. 108 a 115", oldNums: ["108","109","110","111","112","113","114","115"], newArt: "Arts. 90 a 94", risk: "amarelo", riskLbl: "Erro Remissão Art. 93", preserved: false, note: "O caput do art. 93 remete por equívoco aos 'arts. 86 e 87', mas o conteúdo trata dos arts. 91 e 92." },
+      { id: "dp-23", tema: "Câmaras Isoladas e Reunidas", cat: "Magistratura, Carreira & Órgãos", oldArt: "Arts. 18, 50, 51, 62 e 65", oldNums: ["18","50","51","62","65"], newArt: "Título II e Art. 127", risk: "amarelo", riskLbl: "Erro Remissão Art. 127", preserved: false, note: "Na permuta em Câmaras Isoladas, o art. 127 cita 'vedações do art. 124', mas os óbices objetivos constam do art. 126 (aplicar ambos)." },
+      { id: "dp-24", tema: "Turmas Recursais", cat: "Magistratura, Carreira & Órgãos", oldArt: "Art. 127, § 3º (red. LC 233/22)", oldNums: ["127"], newArt: "Art. 137, IX", risk: "verde", riskLbl: "Atualizado", preserved: false, note: "Gratificação e atuação nas Turmas Recursais." },
+      { id: "dp-25", tema: "Aplicação subsidiária do Estatuto dos Funcionários Públicos Civis", cat: "Feriados, Recesso & Licenças", oldArt: "Art. 425", oldNums: ["425"], newArt: "Art. 185", risk: "vermelho", riskLbl: "Limite LOMAN • STF", preserved: false, note: "Restringe subsidiariedade a contagem de tempo e vantagens compatíveis; STF (AO 155 e AO 482) veda usar o art. 185 para estender benefícios alheios à LOMAN a magistrados." },
+      { id: "dp-26", tema: "Férias dos magistrados", cat: "Feriados, Recesso & Licenças", oldArt: "Arts. 264 a 270", oldNums: ["264","265","266","268","269","270"], newArt: "Art. 141", risk: "amarelo", riskLbl: "Atenção • ADI 3.823", preserved: false, note: "12 meses p/ 1º período; subsequentes pelo ano civil; 60 dias individuais anuais (LOMAN art. 66), vedadas férias coletivas." },
+      { id: "dp-27", tema: "Abono pecuniário de férias (conversão de 1/3)", cat: "Feriados, Recesso & Licenças", oldArt: "Sem previsão na LC 17/97", oldNums: [], newArt: "Art. 141, § 3º", risk: "verde", riskLbl: "Conforme • ADI 4.190", preserved: false, note: "Faculta conversão de 1/3 conforme Resolução do TJAM; atenção à necessidade de serviço (ARE 721.001 RG — Tema 635/STF)." },
+      { id: "dp-28", tema: "Licença-maternidade (180 dias) e licença-paternidade (15 dias)", cat: "Feriados, Recesso & Licenças", oldArt: "Arts. 249, II, e 285", oldNums: ["249","285"], newArt: "Arts. 145 e 146", risk: "verde", riskLbl: "Ampliado • Conforme", preserved: false, note: "Ampliadas de 120/5 dias para 180/15 dias, contadas da alta hospitalar (da mãe ou recém-nascido, o que ocorrer por último) ou guarda judicial." },
+      { id: "dp-29", tema: "Licença por doença em pessoa da família", cat: "Feriados, Recesso & Licenças", oldArt: "Arts. 271 a 284", oldNums: ["271","272","273","274","275","276","277","278","279","280","281","282","283","284"], newArt: "Art. 142, II, e Art. 144, § 2º", risk: "verde", riskLbl: "Atualizado", preserved: false, note: "Concedida com subsídios integrais pelo prazo máximo de 2 anos mediante laudo médico." },
+      { id: "dp-30", tema: "Licença especial (quinquenal — 3 meses)", cat: "Feriados, Recesso & Licenças", oldArt: "Art. 286", oldNums: ["286"], newArt: "Art. 147 (reg. Res. TJAM nº 14/2024)", risk: "vermelho", riskLbl: "Risco Alto • LOMAN", preserved: false, note: "Para MAGISTRADOS, colide com rol taxativo do art. 69 da LOMAN (STF, ADI 189, AO 155 e AO 482). (Para servidores civis, rege-se pelo Estatuto — Lei nº 1.762/86)." },
+      { id: "dp-31", tema: "Afastamento para mestrado, doutorado e pós-doutorado", cat: "Feriados, Recesso & Licenças", oldArt: "Art. 287", oldNums: ["287"], newArt: "Art. 148", risk: "verde", riskLbl: "Conforme", preserved: false, note: "Até 24 meses fora do Estado após 2 anos de exercício, sem prejuízo dos subsídios, por decisão do Pleno/Órgão Especial." },
+      { id: "dp-32", tema: "Afastamento para casamento ou luto (gala/nojo — 8 dias)", cat: "Feriados, Recesso & Licenças", oldArt: "Art. 249", oldNums: ["249"], newArt: "Art. 149", risk: "verde", riskLbl: "Atualizado", preserved: false, note: "8 dias por casamento ou falecimento de cônjuge, ascendente, descendente ou irmão." },
+      { id: "dp-33", tema: "Afastamento para presidência de associação de classe", cat: "Feriados, Recesso & Licenças", oldArt: "Art. 236, IX", oldNums: ["236"], newArt: "Art. 150", risk: "verde", riskLbl: "Atualizado", preserved: false, note: "Durante o tempo do mandato, sem prejuízo do subsídio." },
+      { id: "dp-34", tema: "Disciplina judiciária e Processo Administrativo Disciplinar (PAD)", cat: "Disciplina & PAD", oldArt: "Arts. 330 a 380", oldNums: ["330","331","332","333","334","335","336","341","350","364","375","380"], newArt: "Arts. 157 a 172 (Pleno — Conselho extinto)", risk: "vermelho", riskLbl: "Reserva LOMAN • CNJ", preserved: false, note: "Consolida extinção do Conselho da Magistratura (LC 245/23) e rito da Res. CNJ 135/11. Risco de reserva da LOMAN (ADI 3.227); contra a pena cabem só embargos internos (art. 172), preservado o controle do CNJ." },
+      { id: "dp-35", tema: "Investigação preliminar (Corregedor / Presidente)", cat: "Disciplina & PAD", oldArt: "Arts. 84 e 342", oldNums: ["84","342"], newArt: "Arts. 159 a 161", risk: "verde", riskLbl: "Alinhado CNJ 135", preserved: false, note: "Corregedor (1º grau) ou Presidente (Desembargadores); 5 dias para informações; recurso ao Pleno em 15 dias em caso de arquivamento." },
+      { id: "dp-36", tema: "Afastamento cautelar em PAD (com subsídio integral)", cat: "Disciplina & PAD", oldArt: "Art. 213, § 3º (red. LC 245/23)", oldNums: ["213"], newArt: "Art. 164", risk: "amarelo", riskLbl: "Maioria Absoluta", preserved: false, note: "Exige maioria absoluta do Tribunal; garante subsídio integral e veda uso do local de trabalho e prerrogativas (§ 2º). Atenção à cautelar pré-PAD (§ 1º)." },
+      { id: "dp-37", tema: "Sanções disciplinares e aposentadoria compulsória (sanção)", cat: "Disciplina & PAD", oldArt: "Art. 303 e Art. 305, II", oldNums: ["303","305"], newArt: "Art. 158 (e § 5º / § 6º)", risk: "vermelho", riskLbl: "Reserva LOMAN • STF", preserved: false, note: "6 sanções (advertência a demissão). Demissão de não vitalícios no § 6º exige estrita conformidade com o art. 26 da LOMAN (ADI 3.227)." },
+      { id: "dp-38", tema: "Deveres dos magistrados", cat: "Disciplina & PAD", oldArt: "Art. 325", oldNums: ["325"], newArt: "Art. 151", risk: "verde", riskLbl: "Atualizado", preserved: false, note: "Prazos, pontualidade, fiscalização de custas, conduta irrepreensível e vedação de opinião sobre processo pendente." },
+      { id: "dp-39", tema: "Responsabilidade civil do magistrado", cat: "Disciplina & PAD", oldArt: "Art. 326", oldNums: ["326"], newArt: "Art. 152", risk: "verde", riskLbl: "Atualizado", preserved: false, note: "Perdas e danos por dolo, fraude ou omissão/retardamento injustificado." },
+      { id: "dp-40", tema: "Proibições aos magistrados (sobra de função, custas, política)", cat: "Disciplina & PAD", oldArt: "Art. 329", oldNums: ["329"], newArt: "Art. 154", risk: "verde", riskLbl: "Conforme • CF 95", preserved: false, note: "Salvo um cargo de magistério com compatibilidade de horários (STF, ADI 3.508 e MS 25.938)." },
+      { id: "dp-41", tema: "Impedimentos e suspeições", cat: "Disciplina & PAD", oldArt: "Art. 142", oldNums: ["142"], newArt: "Arts. 155 e 156 (par. único — Regimento Interno)", risk: "verde", riskLbl: "Atualizado", preserved: false, note: "Procedimento de apuração disciplinado no Regimento Interno do TJAM." },
+      { id: "dp-42", tema: "Substituições na 1ª Instância", cat: "Magistratura, Carreira & Órgãos", oldArt: "Art. 143 (red. LC 42/05)", oldNums: ["143"], newArt: "Arts. 105 e 106", risk: "vermelho", riskLbl: "Risco • Juiz Natural", preserved: false, note: "Alteração casuística de critérios pela Presidência exige ato prévio, impessoal e objetivo (STF, HC 70.604)." },
+      { id: "dp-43", tema: "Acesso ao Tribunal de Justiça", cat: "Magistratura, Carreira & Órgãos", oldArt: "Arts. 203 a 205", oldNums: ["203","204","205"], newArt: "Arts. 129 a 132", risk: "verde", riskLbl: "Atualizado", preserved: false, note: "Critérios de acesso ao 2º Grau." },
+      { id: "dp-44", tema: "Antiguidade (lista anual e desempate)", cat: "Magistratura, Carreira & Órgãos", oldArt: "Arts. 192 a 195", oldNums: ["192","193","194","195"], newArt: "Arts. 117 a 119", risk: "verde", riskLbl: "Atualizado", preserved: false, note: "Lista anual de antiguidade e critérios de desempate." },
+      { id: "dp-45", tema: "Carreira da magistratura (1º e 2º Graus) e Nomeação / Quinto", cat: "Magistratura, Carreira & Órgãos", oldArt: "Arts. 167 e 168", oldNums: ["167","168"], newArt: "Arts. 107, 108 e 109", risk: "verde", riskLbl: "Atualizado", preserved: false, note: "Art. 107 (nomeação/quinto), Art. 108 (Desembargadores) e Art. 109 (níveis de 1º Grau)." },
+      { id: "dp-46", tema: "Ingresso na carreira, Posse, Exercício e Vitaliciamento (2 anos)", cat: "Magistratura, Carreira & Órgãos", oldArt: "Arts. 176 e 188 a 191", oldNums: ["176","188","189","190","191"], newArt: "Arts. 110 a 116", risk: "amarelo", riskLbl: "Omissão CF Art. 93, I", preserved: false, note: "O art. 110 omite os 3 anos de atividade jurídica e a participação da OAB — integrar com o art. 93, I, CF (ADI 4.414)." },
+      { id: "dp-47", tema: "Promoção (antiguidade e merecimento) e Remoção", cat: "Magistratura, Carreira & Órgãos", oldArt: "Arts. 196 a 219", oldNums: ["196","206","207","219"], newArt: "Arts. 120 a 125", risk: "vermelho", riskLbl: "Reserva LOMAN • Art. 124", preserved: false, note: "Precedência entre remoção e promoção (art. 124) sujeita-se à LOMAN e à votação aberta e fundamentada (art. 93, X, CF; ADI 4.414)." },
+      { id: "dp-48", tema: "Permuta (entre Juízes e entre Desembargadores)", cat: "Magistratura, Carreira & Órgãos", oldArt: "Arts. 220 e 221", oldNums: ["220","221"], newArt: "Arts. 126 a 128", risk: "amarelo", riskLbl: "Remissão Art. 127", preserved: false, note: "Aplicar cumulativamente requisitos do art. 124 e impedimentos do art. 126." },
+      { id: "dp-49", tema: "Garantias da magistratura e Prisão em flagrante (prazo)", cat: "Magistratura, Carreira & Órgãos", oldArt: "Arts. 321 e 322", oldNums: ["321","322"], newArt: "Arts. 133 e 135", risk: "verde", riskLbl: "Atualizado", preserved: false, note: "Prerrogativas constitucionais e comunicação imediata em flagrante." },
+      { id: "dp-50", tema: "Subsídios da magistratura e Folgas compensatórias (3:1, máx. 12 dias/mês)", cat: "Magistratura, Carreira & Órgãos", oldArt: "Arts. 240 e 253, § 2º (LC 47/06)", oldNums: ["240","253"], newArt: "Arts. 136 e 139", risk: "amarelo", riskLbl: "Reserva Legal • STF", preserved: false, note: "Subsídio exige lei formal (art. 93, V, CF; AO 1.710); conversão de folgas depende de disponibilidade orçamentária." },
+      { id: "dp-51", tema: "Gratificações de função, substituição e cumulação", cat: "Magistratura, Carreira & Órgãos", oldArt: "Arts. 127, § 3º, 143, 241 e 253", oldNums: ["241","253"], newArt: "Art. 137", risk: "verde", riskLbl: "Atualizado", preserved: false, note: "Disciplina unificada das gratificações de função e cumulação." },
+      { id: "dp-52", tema: "Ajuda de custo, Auxílios (Alimentação/Saúde 10%, Pré-escolar 5%) e Abono", cat: "Magistratura, Carreira & Órgãos", oldArt: "Arts. 250 e ss.", oldNums: ["250"], newArt: "Art. 138 (I, II e III)", risk: "vermelho", riskLbl: "Risco CNJ / LOMAN", preserved: false, note: "Pagamento automático de auxílios 'independente de comprovação' (art. 138, § 4º) tem alto risco perante LOMAN/CNJ (AO 155/482)." },
+      { id: "dp-53", tema: "Aposentadoria ordinária de magistrados (supressão local)", cat: "Feriados, Recesso & Licenças", oldArt: "Arts. 295 a 301", oldNums: ["295","296","297","298","299","300","301"], newArt: "Suprimidos — Remete à CF (art. 40 e 93, VI) e LC nº 30/2001 (AMAZONPREV)", risk: "verde", riskLbl: "Conforme • ADI 4.696", preserved: false, note: "O STF (ADI 4.696) vedou lei estadual dispor autonomamente sobre aposentação de magistrados; na LC 261/23, a aposentadoria aparece só como sanção disciplinar (art. 158, V)." },
+      { id: "dp-54", tema: "Juízes Auxiliares dos Órgãos Diretivos", cat: "Magistratura, Carreira & Órgãos", oldArt: "LC nº 17/1997 (regra anterior)", oldNums: [], newArt: "Art. 45 (alt. pela LC nº 292, de 06/08/2026)", risk: "verde", riskLbl: "Atualizado 2026", preserved: false, note: "Redação atualizada pela LC nº 292, de 6 de agosto de 2026." }
+    ];
+
+    const DEPARA_CATS = [
+      "Todos",
+      "Secretaria, Cartório & Fórum",
+      "Feriados, Recesso & Licenças",
+      "Foro Extrajudicial & Ressalvas",
+      "Disciplina & PAD",
+      "Magistratura, Carreira & Órgãos"
+    ];
+
+    /* =========================================================================
+       BASE DO VALIDADOR "POSSO ASSINAR?" (18 ROTINAS EM 3 FAIXAS)
+       ========================================================================= */
+    const ATOS_DATA = [
+      // VERDE — ASSINATURA DIRETA DO SERVIDOR
+      {
+        id: "ato-01", band: "VERDE", bandLbl: "Assinatura do Servidor",
+        titulo: "Juntada de petições, documentos, procurações e comprovantes",
+        desc: "Ato meramente ordinatório de impulso processual sem qualquer juízo de valor sobre o mérito da petição ou do documento.",
+        base: "Art. 173 da LC nº 261/2023 • Art. 93, XIV, CF/88 • Art. 72, XV, CE/AM • Arts. 152, VI e 203, § 4º, CPC • ADI 5.240/STF",
+        modeloKey: "JUNTADA"
+      },
+      {
+        id: "ato-02", band: "VERDE", bandLbl: "Assinatura do Servidor",
+        titulo: "Vista obrigatória às partes, Ministério Público ou Defensoria Pública",
+        desc: "Abertura de vista legal sobre documentos novos (art. 437, § 1º, CPC), contestação/réplica, laudos ou manifestação obrigatória do fiscal da ordem jurídica.",
+        base: "Art. 173 da LC nº 261/2023 • Art. 93, XIV, CF/88 • Art. 203, § 4º, CPC",
+        modeloKey: "VISTA"
+      },
+      {
+        id: "ato-03", band: "VERDE", bandLbl: "Assinatura do Servidor",
+        titulo: "Certidão de decurso de prazo, tempestividade ou trânsito em julgado",
+        desc: "Atesto objetivo de fato constante nos autos eletrônicos (datas de intimação, contagem em dias úteis e ausência de recurso/manifestação).",
+        base: "Art. 173 da LC nº 261/2023 • Art. 152, VI, CPC • Art. 203, § 4º, CPC",
+        modeloKey: "DECURSO"
+      },
+      {
+        id: "ato-04", band: "VERDE", bandLbl: "Assinatura do Servidor",
+        titulo: "Intimação de rotina sem carga decisória (manifestação sobre retorno de AR/mandado)",
+        desc: "Intimação da parte interessada para ciência e requerimento do que entender de direito diante de certidão negativa ou aviso de recebimento sem cumprimento.",
+        base: "Art. 173 da LC nº 261/2023 • Art. 93, XIV, CF/88 • Art. 203, § 4º, CPC",
+        modeloKey: "INTIMACAO_ROTINA"
+      },
+      {
+        id: "ato-05", band: "VERDE", bandLbl: "Assinatura do Servidor",
+        titulo: "Remessa de autos à Contadoria, Distribuição ou Grau Recursal (cumprimento de rotina)",
+        desc: "Encaminhamento administrativo sem decisão de mérito para cálculos judiciais, retificação de distribuição ou subida de recurso já processado.",
+        base: "Art. 173 da LC nº 261/2023 • Art. 93, XIV, CF/88 • Art. 152, VI, CPC",
+        modeloKey: "REMESSA"
+      },
+      {
+        id: "ato-06", band: "VERDE", bandLbl: "Assinatura do Servidor",
+        titulo: "Retificação material de autuação, cadastro de advogados e numeração",
+        desc: "Ajuste objetivo de nomes, CPF/CNPJ, habilitação de procuradores regularmente constituídos e organização de movimentos/sigilo já deferido.",
+        base: "Art. 173 da LC nº 261/2023 • Art. 203, § 4º, CPC",
+        modeloKey: "RETIFICACAO"
+      },
+      {
+        id: "ato-07", band: "VERDE", bandLbl: "Assinatura do Servidor",
+        titulo: "Expedição de ofício, mandado ou carta precatória em cumprimento estrito de decisão anterior",
+        desc: "Materialização de ordem judicial já proferida pelo Magistrado nos autos, sem ampliar nem restringir o comando decisório.",
+        base: "Art. 173 da LC nº 261/2023 • Art. 99 (Central de Mandados) • Art. 152, I e II, CPC",
+        modeloKey: "CUMPRIMENTO_ORDEM"
+      },
+
+      // AMARELO — EXIGE PORTARIA DA VARA / PROVIMENTO CGJ / RESOLUÇÃO TJAM
+      {
+        id: "ato-08", band: "AMARELO", bandLbl: "Exige Portaria / Provimento",
+        titulo: "Reiteração de ofícios ou diligências sem resposta há mais de 30 dias",
+        desc: "Embora seja ato de impulso, a reiteração com advertência ou prazo específico depende de autorização expressa em Portaria de Atos Ordinatórios do Juiz titular.",
+        base: "Art. 173 da LC nº 261/2023 • Art. 152, § 1º, CPC (regulamentação pelo Juiz titular)",
+        modeloKey: "REITERACAO"
+      },
+      {
+        id: "ato-09", band: "AMARELO", bandLbl: "Exige Portaria / Provimento",
+        titulo: "Intimação para recolhimento de custas complementares ou regularização de procuração",
+        desc: "Admitida por ato ordinatório quando prevista em Portaria da Vara ou Provimento da CGJ/AM; eventual cancelamento da distribuição ou extinção (art. 290 CPC) é ato privativo do Juiz.",
+        base: "Art. 173 da LC nº 261/2023 • Arts. 152, § 1º e 203, § 4º, CPC",
+        modeloKey: "REGULARIZACAO"
+      },
+      {
+        id: "ato-10", band: "AMARELO", bandLbl: "Exige Portaria / Provimento",
+        titulo: "Desarquivamento de autos findos para vista ou extração de certidão",
+        desc: "Pode ser praticado pela Secretaria/UPJ se autorizado em ato regulamentar do Juízo ou Provimento, observando eventual necessidade de guia de desarquivamento e segredo de justiça.",
+        base: "Art. 173 da LC nº 261/2023 • Art. 152, § 1º, CPC",
+        modeloKey: "DESARQUIVAMENTO"
+      },
+      {
+        id: "ato-11", band: "AMARELO", bandLbl: "Exige Portaria / Provimento",
+        titulo: "Expedição de nova carta citatória/mandado após parte indicar novo endereço",
+        desc: "Rotina frequente nas UPJs, mas exige previsão na Portaria de delegação do Juiz da unidade (especialmente se houver pedido de citação por hora certa ou edital, que são exclusivos do Juiz).",
+        base: "Art. 173 da LC nº 261/2023 • Art. 152, § 1º, CPC",
+        modeloKey: "NOVO_ENDERECO"
+      },
+      {
+        id: "ato-12", band: "AMARELO", bandLbl: "Exige Portaria / Provimento",
+        titulo: "Sobrestamento administrativo de rotina em cumprimento de ordem genérica já proferida",
+        desc: "A suspensão do processo em si é decisão judicial; o servidor só movimenta sobrestamento quando houver determinação expressa prévia ou provimento vinculante regulamentando o fluxo.",
+        base: "Art. 173 da LC nº 261/2023 • Art. 313, CPC",
+        modeloKey: null
+      },
+
+      // VERMELHO — PRIVATIVO DE MAGISTRADO (VEDADO AO SERVIDOR)
+      {
+        id: "ato-13", band: "VERMELHO", bandLbl: "Privativo de Magistrado",
+        titulo: "Decisões interlocutórias, tutelas provisórias de urgência ou liminares",
+        desc: "Ato jurisdicional típico com carga decisória. É absolutamente vedado ao servidor assinar ou deferir medidas cautelares, antecipações de tutela ou efeitos suspensivos.",
+        base: "Art. 93, IX e XIV (a contrario sensu), CF/88 • Art. 203, § 2º, CPC",
+        modeloKey: null
+      },
+      {
+        id: "ato-14", band: "VERMELHO", bandLbl: "Privativo de Magistrado",
+        titulo: "Bloqueio ou penhora de valores/bens (SISBAJUD, RENAJUD, INFOJUD, CNIB)",
+        desc: "Restrição patrimonial e acesso a dados sigilosos dependem de decisão fundamentada do Magistrado; servidor apenas minuta quando autorizado e jamais defere por ato ordinatório.",
+        base: "Art. 5º, X, XII e LIV, CF/88 • Art. 854, CPC",
+        modeloKey: null
+      },
+      {
+        id: "ato-15", band: "VERMELHO", bandLbl: "Privativo de Magistrado",
+        titulo: "Expedição de alvará de levantamento de valores ou liberação de bens apreendidos",
+        desc: "Qualquer liberação financeira ou restituição de bem constrito exige ordem judicial expressa e assinatura do Magistrado (conclusão obrigatória).",
+        base: "Art. 93, XIV, CF/88 • Art. 203, § 2º, CPC • Art. 3º, III, Res. TJAM nº 51/2023",
+        modeloKey: null
+      },
+      {
+        id: "ato-16", band: "VERMELHO", bandLbl: "Privativo de Magistrado",
+        titulo: "Alvará de soltura, mandado de prisão, busca e apreensão ou quebra de sigilo",
+        desc: "Reserva absoluta de jurisdição constitucional. Mesmo o cumprimento urgente no plantão exige ordem escrita e assinada pelo Juiz competente.",
+        base: "Art. 5º, XI, XII e LXI, CF/88",
+        modeloKey: null
+      },
+      {
+        id: "ato-17", band: "VERMELHO", bandLbl: "Privativo de Magistrado",
+        titulo: "Concessão/indeferimento de Justiça Gratuita, inversão do ônus ou indeferimento de provas",
+        desc: "Envolve valoração jurídica e pode gerar preclusão ou recurso (Agravo de Instrumento), sendo vedada delegação ao servidor.",
+        base: "Art. 203, § 2º e Art. 98, CPC",
+        modeloKey: null
+      },
+      {
+        id: "ato-18", band: "VERMELHO", bandLbl: "Privativo de Magistrado",
+        titulo: "Homologação de acordo, extinção do processo ou arquivamento definitivo com mérito",
+        desc: "Sentença ou decisão terminativa privativa do Magistrado. A secretaria só certifica e baixa após o trânsito em julgado da sentença judicial.",
+        base: "Art. 203, § 1º, CPC • Arts. 485 e 487, CPC",
+        modeloKey: null
+      }
+    ];
+
+    const MODELOS_ATOS = {
+      JUNTADA: {
+        nome: "🟢 Juntada e Vista de Documentos Novos (Art. 437, § 1º, CPC)",
+        corpo: "Com fundamento no art. 93, XIV, da Constituição Federal, art. 72, XV, da Constituição do Estado do Amazonas, arts. 152, VI e § 1º, e 203, § 4º, do CPC, e art. 173 da Lei Complementar Estadual nº 261/2023, determino a juntada da petição/documentos apresentados e intimo a parte contrária para ciência e manifestação, no prazo legal [DETALHE]."
+      },
+      VISTA: {
+        nome: "🟢 Abertura de Vista Obrigatória (Partes / MP / Defensoria)",
+        corpo: "Com fundamento no art. 93, XIV, da CF/88, art. 72, XV, da CE/AM, art. 203, § 4º, do CPC, e art. 173 da LC nº 261/2023, abra-se vista dos autos à parte interessada / Ministério Público / Defensoria Pública para ciência e manifestação sobre os documentos/atos juntados [DETALHE], no prazo legal."
+      },
+      DECURSO: {
+        nome: "🟢 Certidão de Decurso de Prazo sem Manifestação",
+        corpo: "CERTIDÃO — Certifico, para os devidos fins, nos termos do art. 173 da Lei Complementar Estadual nº 261/2023 e art. 152, VI, do CPC, que decorreu in albis o prazo legal concedido à parte [DETALHE], sem que houvesse manifestação nos autos. Seguem os autos conclusos ao MM. Juízo para deliberação."
+      },
+      INTIMACAO_ROTINA: {
+        nome: "🟢 Intimação sobre Retorno Negativo de AR / Mandado",
+        corpo: "Com fundamento no art. 93, XIV, da CF/88, art. 72, XV, da CE/AM, art. 203, § 4º, do CPC, e art. 173 da LC nº 261/2023, intime-se a parte requerente para ciência da certidão negativa / retorno sem cumprimento [DETALHE], requerendo o que entender de direito no prazo de 05 (cinco) dias úteis."
+      },
+      REMESSA: {
+        nome: "🟢 Remessa de Rotina à Contadoria / Distribuição",
+        corpo: "Com fundamento no art. 93, XIV, da CF/88, art. 152, VI, e art. 203, § 4º, do CPC, e art. 173 da LC nº 261/2023, remetam-se os presentes autos à Contadoria Judicial / Setor de Distribuição para o cumprimento da providência de rotina [DETALHE], retornando-se após à Secretaria para prosseguimento."
+      },
+      RETIFICACAO: {
+        nome: "🟢 Retificação Material de Autuação / Cadastro de Patrono",
+        corpo: "Com fundamento no art. 203, § 4º, do CPC e art. 173 da LC nº 261/2023, proceda-se à retificação material na autuação / habilitação de advogado regularmente constituído nos autos [DETALHE], certificando-se o cumprimento."
+      },
+      CUMPRIMENTO_ORDEM: {
+        nome: "🟢 Expedição de Ofício / Mandado em Cumprimento de Decisão",
+        corpo: "Com fundamento no art. 152, I e II, do CPC e arts. 99 e 173 da LC nº 261/2023, em estrito cumprimento à decisão judicial proferida nos autos [DETALHE], expeça-se o competente ofício/mandado, encaminhando-se à Central de Mandados / destinatário."
+      },
+      REITERACAO: {
+        nome: "🟡 Reiteração de Ofício sem Resposta (Conforme Portaria da Vara)",
+        corpo: "Com fundamento no art. 173 da LC nº 261/2023, arts. 152, § 1º, e 203, § 4º, do CPC, e Portaria de Atos Ordinatórios deste Juízo, reitere-se o ofício anteriormente expedido [DETALHE], solicitando resposta no prazo de 15 (quinze) dias, sob pena de conclusão ao MM. Juízo para providências cabíveis."
+      },
+      REGULARIZACAO: {
+        nome: "🟡 Intimação para Custas / Procuração (Conforme Portaria da Vara)",
+        corpo: "Com fundamento no art. 173 da LC nº 261/2023, art. 203, § 4º, do CPC, e Portaria de Atos Ordinatórios deste Juízo, intime-se a parte para regularizar a representação processual / comprovar o recolhimento das custas devidas [DETALHE], no prazo de 15 (quinze) dias, sob pena de conclusão para deliberação judicial."
+      },
+      DESARQUIVAMENTO: {
+        nome: "🟡 Desarquivamento para Vista / Certidão (Conforme Portaria da Vara)",
+        corpo: "Com fundamento no art. 173 da LC nº 261/2023, art. 152, § 1º, do CPC, e ato regulamentar deste Juízo, proceda-se ao desarquivamento dos autos e intime-se o(a) requerente para ciência/vista pelo prazo de 05 (cinco) dias [DETALHE], retornando-se ao arquivo caso nada seja requerido."
+      },
+      NOVO_ENDERECO: {
+        nome: "🟡 Nova Expedição em Endereço Atualizado (Conforme Portaria da Vara)",
+        corpo: "Com fundamento no art. 173 da LC nº 261/2023, art. 99 (Central de Mandados), art. 203, § 4º, do CPC, e Portaria de Atos Ordinatórios deste Juízo, expeça-se nova carta/mandado para o endereço atualizado indicado pela parte [DETALHE]."
+      }
+    };
+
+    /* =========================================================================
+       CONTROLE DE ABAS
+       ========================================================================= */
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+
+    function ativarAba(targetId) {
+      tabBtns.forEach((b) => {
+        const ativo = b.getAttribute("data-target") === targetId;
+        b.classList.toggle("active", ativo);
+        b.setAttribute("aria-selected", String(ativo));
+      });
+      tabPanels.forEach((p) => {
+        p.classList.toggle("active", p.id === targetId);
+      });
+      logGA("serv_lodj_aba", { aba: targetId });
+    }
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => ativarAba(btn.getAttribute("data-target")));
+    });
+
+    /* =========================================================================
+       MÓDULO 1: CONVERSOR DE-PARA & SCANNER DE MINUTAS SEI
+       ========================================================================= */
+    let deparaCat = "Todos";
+    let deparaQuery = "";
+
+    function badgeClass(r) {
+      if (r === "verde") return "semaforo-verde";
+      if (r === "amarelo") return "semaforo-amarelo";
+      return "semaforo-vermelho";
+    }
+
+    function renderDeParaChips() {
+      const wrap = document.getElementById("depara-chips");
+      if (!wrap) return;
+      wrap.innerHTML = DEPARA_CATS.map((cat) => {
+        const count = cat === "Todos" ? DEPARA_DATA.length : DEPARA_DATA.filter((d) => d.cat === cat).length;
+        return `<button type="button" class="filter-chip" aria-pressed="${deparaCat === cat ? "true" : "false"}" data-dp-cat="${cat}">${cat} (${count})</button>`;
+      }).join("");
+    }
+
+    function renderDeParaTable() {
+      const tbody = document.getElementById("depara-tbody");
+      const counter = document.getElementById("depara-counter");
+      if (!tbody) return;
+
+      const q = norm(deparaQuery.trim());
+      const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+      const filtrados = DEPARA_DATA.filter((it) => {
+        if (deparaCat !== "Todos" && it.cat !== deparaCat) return false;
+        if (!tokens.length) return true;
+        const hay = norm(`${it.tema} ${it.cat} ${it.oldArt} ${it.oldNums.join(" ")} ${it.newArt} ${it.note} ${it.riskLbl}`);
+        return tokens.every((tk) => hay.includes(tk));
+      });
+
+      if (counter) counter.textContent = `Exibindo ${filtrados.length} de ${DEPARA_DATA.length}`;
+
+      if (!filtrados.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:1.5rem;color:var(--on-surface-variant);">Nenhum dispositivo localizado. Tente palavras mais curtas (ex.: "recesso", "404", "mandados", "fórum", "420").</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtrados.map((it) => `
+        <tr>
+          <td>
+            <strong>${it.tema}</strong>
+            <div class="depara-note">${it.cat}</div>
+          </td>
+          <td>
+            <span class="art-old ${it.preserved ? "is-preserved" : ""}">${it.oldArt}</span>
+          </td>
+          <td>
+            <span class="art-new">${it.newArt}</span>
+          </td>
+          <td>
+            <span class="semaforo-badge ${badgeClass(it.risk)}"><span class="semaforo-dot"></span>${it.riskLbl}</span>
+            <div class="depara-note">${it.note}</div>
+          </td>
+          <td>
+            <button type="button" class="btn-secondary btn-sm" data-copy-dp="${it.id}">Copiar SEI</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function auditarMinutaSEI() {
+      const input = document.getElementById("sei-scanner-input");
+      const report = document.getElementById("sei-scanner-report");
+      const fb = document.getElementById("scanner-feedback");
+      if (!input || !report) return;
+
+      const texto = input.value.trim();
+      if (!texto) {
+        if (fb) fb.textContent = "Cole um trecho de minuta antes de auditar.";
+        report.classList.remove("is-visible");
+        return;
+      }
+      if (fb) fb.textContent = "";
+
+      const textoNorm = norm(texto);
+      const citaLC17 = /(lc|lei complementar)\s*(n\.?\s*|nº\s*|no\.?\s*)?17\s*\/\s*(19)?97/.test(textoNorm);
+      const matchesArt = [...textoNorm.matchAll(/art(?:igo)?s?\.?\s*(\d{1,3}(?:-[a-z])?)/g)].map((m) => m[1]);
+      const uniqArts = [...new Set(matchesArt)];
+
+      const achados = [];
+      const idsVistos = new Set();
+
+      // 1) Busca por números de artigos citados na minuta
+      uniqArts.forEach((num) => {
+        DEPARA_DATA.forEach((item) => {
+          if (idsVistos.has(item.id)) return;
+          if (item.oldNums.includes(num)) {
+            idsVistos.add(item.id);
+            achados.push({ tipo: "ART", num, item });
+          }
+        });
+      });
+
+      // 2) Se citou LC 17/97 ou palavras-chave clássicas sem número exato
+      const termosChave = [
+        { kw: "recesso forense", id: "dp-04" },
+        { kw: "feriado forense", id: "dp-05" },
+        { kw: "diretoria do forum", id: "dp-06" },
+        { kw: "central de mandados", id: "dp-07" },
+        { kw: "atos ordinatorios", id: "dp-03" },
+        { kw: "servicos auxiliares", id: "dp-02" },
+        { kw: "conselho da magistratura", id: "dp-34" }
+      ];
+      termosChave.forEach((t) => {
+        if (textoNorm.includes(t.kw) && !idsVistos.has(t.id)) {
+          const item = DEPARA_DATA.find((d) => d.id === t.id);
+          if (item) {
+            idsVistos.add(item.id);
+            achados.push({ tipo: "KW", num: t.kw, item });
+          }
+        }
+      });
+
+      let html = "";
+      if (citaLC17) {
+        html += `<div class="scanner-hit hit-vermelho">
+          <strong>⚠️ Referência direta à revogada LC nº 17/1997 detectada na minuta:</strong>
+          A LC nº 17/1997 foi revogada em 1º/01/2024 pelo <strong>Art. 184 da LC nº 261/2023</strong> (ressalvados apenas os arts. 420 e 420-B a 420-F sobre cartórios extrajudiciais e arts. 6º–8º da LC nº 68/2009).
+        </div>`;
+      }
+
+      if (achados.length === 0 && !citaLC17) {
+        html += `<div class="scanner-hit hit-verde">
+          <strong>✓ Nenhuma referência obsoleta à LC nº 17/1997 foi detectada no trecho informado.</strong>
+          Caso cite artigos específicos de organização judiciária, utilize a tabela "De-Para" abaixo para conferência direta.
+        </div>`;
+      } else {
+        achados.forEach((a) => {
+          const it = a.item;
+          const cls = it.preserved ? "hit-amarelo" : (it.risk === "vermelho" ? "hit-vermelho" : (it.risk === "amarelo" ? "hit-amarelo" : "hit-verde"));
+          html += `<div class="scanner-hit ${cls}">
+            <strong>${it.tema}</strong> (${a.tipo === "ART" ? "Art. " + a.num.toUpperCase() + " detectado" : "Expressão detectada"})<br>
+            <span><strong>Antes (LC 17/97):</strong> ${it.oldArt} ➔ <strong>Vigente (LC 261/23):</strong> ${it.newArt}</span>
+            <div class="depara-note" style="color:inherit;opacity:0.9;">${it.note}</div>
+          </div>`;
+        });
+      }
+
+      // Gera nota consolidada de atualização pronta para copiar
+      const resumoCopy = [
+        "AUDITORIA DE FUNDAMENTAÇÃO LEGAL (LC nº 17/1997 ➔ LC nº 261/2023 — atualizada até LC nº 293/2026):",
+        ...achados.map((a) => `- ${a.item.tema}: substituir "${a.item.oldArt}" por "${a.item.newArt}" (LC nº 261/2023). ${a.item.preserved ? "[EXCEÇÃO: preservado pelo art. 184]" : ""}`),
+        "Fonte: Assistente LODJ 2026 — Projeto Servidômetro (TJAM)."
+      ].join("\n");
+
+      html += `<div class="btn-row" style="margin-top:0.65rem;">
+        <button type="button" class="btn-sei btn-sm" id="btn-copy-scan-report">Copiar Resumo de Atualização para SEI</button>
+      </div>`;
+
+      report.innerHTML = html;
+      report.classList.add("is-visible");
+
+      const btnCopyRep = document.getElementById("btn-copy-scan-report");
+      if (btnCopyRep) {
+        btnCopyRep.addEventListener("click", () => {
+          copiarTexto(resumoCopy, fb, "Resumo de atualização copiado! Cole (Ctrl+V) no SEI.");
+          logGA("serv_lodj_scan_copiar");
+        });
+      }
+      logGA("serv_lodj_scan_executar", { achados: achados.length });
+    }
+
+    /* =========================================================================
+       MÓDULO 2: VALIDADOR "POSSO ASSINAR?" & GERADOR DE ATO ORDINATÓRIO
+       ========================================================================= */
+    let atoBand = "TODOS";
+    let atoQuery = "";
+
+    function renderAtosList() {
+      const list = document.getElementById("atos-list");
+      const counter = document.getElementById("atos-counter");
+      if (!list) return;
+
+      const q = norm(atoQuery.trim());
+      const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+      const filtrados = ATOS_DATA.filter((a) => {
+        if (atoBand !== "TODOS" && a.band !== atoBand) return false;
+        if (!tokens.length) return true;
+        const hay = norm(`${a.titulo} ${a.desc} ${a.base} ${a.bandLbl}`);
+        return tokens.every((tk) => hay.includes(tk));
+      });
+
+      if (counter) counter.textContent = `Exibindo ${filtrados.length} de ${ATOS_DATA.length} rotinas`;
+
+      if (!filtrados.length) {
+        list.innerHTML = `<div class="scanner-hit">Nenhuma rotina encontrada para esse termo. Tente "juntada", "vista", "custas", "alvará" ou "bloqueio".</div>`;
+        return;
+      }
+
+      list.innerHTML = filtrados.map((a) => {
+        const clsBand = a.band === "VERDE" ? "band-verde" : (a.band === "AMARELO" ? "band-amarelo" : "band-vermelho");
+        const clsBadge = a.band === "VERDE" ? "semaforo-verde" : (a.band === "AMARELO" ? "semaforo-amarelo" : "semaforo-vermelho");
+        const acaoBtn = a.modeloKey
+          ? `<button type="button" class="btn-primary btn-sm" data-load-modelo="${a.modeloKey}">Carregar no Gerador de Ato ➔</button>`
+          : `<span style="font-family:var(--font-label);font-size:0.72rem;color:var(--error);font-weight:600;">Conclusão obrigatória ao Magistrado</span>`;
+
+        return `
+          <article class="ato-card ${clsBand}">
+            <div class="ato-card-head">
+              <h3>${a.titulo}</h3>
+              <span class="semaforo-badge ${clsBadge}"><span class="semaforo-dot"></span>${a.bandLbl}</span>
+            </div>
+            <p>${a.desc}</p>
+            <div class="ato-law">${a.base}</div>
+            <div class="btn-row">${acaoBtn}</div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function popularSelectModelos() {
+      const sel = document.getElementById("gen-modelo");
+      if (!sel) return;
+      sel.innerHTML = Object.entries(MODELOS_ATOS).map(([k, v]) => `<option value="${k}">${v.nome}</option>`).join("");
+      atualizarTextoGerador();
+    }
+
+    function atualizarTextoGerador() {
+      const sel = document.getElementById("gen-modelo");
+      const out = document.getElementById("gen-output");
+      if (!sel || !out) return;
+      const mod = MODELOS_ATOS[sel.value];
+      if (!mod) return;
+
+      const unidade = (document.getElementById("gen-unidade")?.value || "").trim() || "[UNIDADE JUDICIÁRIA / UPJ — TJAM]";
+      const proc    = (document.getElementById("gen-processo")?.value || "").trim() || "[NÚMERO DO PROCESSO]";
+      const det     = (document.getElementById("gen-detalhe")?.value || "").trim();
+      const detTxt  = det ? `(${det})` : "";
+      const hoje    = new Intl.DateTimeFormat("pt-BR").format(new Date());
+
+      const corpoFinal = mod.corpo.replace("[DETALHE]", detTxt).replace(/\s+\./g, ".").replace(/\s+,/g, ",");
+      out.value = `ATO ORDINATÓRIO / CERTIDÃO DE SECRETARIA\n` +
+        `Unidade: ${unidade}\n` +
+        `Processo nº: ${proc}\n\n` +
+        `${corpoFinal}\n\n` +
+        `Manaus/AM (ou Comarca), ${hoje}.\n` +
+        `[NOME DO(A) SERVIDOR(A)] — [CARGO / MATRÍCULA]\n` +
+        `(Assinado digitalmente por delegação — Art. 173 da LC nº 261/2023 c/c Art. 93, XIV, CF/88 e Art. 203, § 4º, CPC)`;
+    }
+
+    /* =========================================================================
+       MÓDULO 3: EXPORTAÇÃO DO CARTÃO DE MESA EM PDF PROTEGIDO (1 PÁGINA A4)
+       ========================================================================= */
+    let cacheLogoDataUrl = null;
+    function obterLogoPDF() {
+      if (cacheLogoDataUrl) return cacheLogoDataUrl;
+      try {
+        const imgEl = document.getElementById("serv_logo_header");
+        if (imgEl && imgEl.complete && imgEl.naturalWidth > 0) {
+          const canvas = document.createElement("canvas");
+          canvas.width = 240;
+          canvas.height = 240;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(imgEl, 0, 0, 240, 240);
+          cacheLogoDataUrl = canvas.toDataURL("image/png");
+          return cacheLogoDataUrl;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function exportarCartaoPDF(abrirNovaGuia) {
+      if (!window.jspdf?.jsPDF) {
+        alert("Biblioteca de PDF ainda carregando. Tente novamente em instantes.");
+        return;
+      }
+      const { jsPDF } = window.jspdf;
+      const senha = (window.crypto && typeof window.crypto.randomUUID === "function")
+        ? `SRV-${window.crypto.randomUUID()}`
+        : `SRV-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+
+      let doc;
+      try {
+        doc = new jsPDF({
+          encryption: { userPassword: "", ownerPassword: senha, userPermissions: ["print"] }
+        });
+      } catch {
+        doc = new jsPDF();
+      }
+
+      doc.setProperties({
+        title: "Guia de Bolso LODJ 2026 e Atos Cartorarios - Projeto Servidometro TJAM",
+        subject: "Cartao de Mesa - De-Para LC 17/97 para LC 261/23 e Atos Ordinatorios Art. 173",
+        author: "Projeto Servidometro",
+        creator: "Assistente LODJ 2026 - Servidometro"
+      });
+
+      // Cabeçalho Navy + Dourado
+      doc.setFillColor(15, 41, 74);
+      doc.rect(0, 0, 210, 32, "F");
+      doc.setFillColor(201, 151, 43);
+      doc.rect(0, 32, 210, 1.8, "F");
+
+      const logo = obterLogoPDF();
+      const xTit = logo ? 38 : 12;
+      if (logo) {
+        try { doc.addImage(logo, "PNG", 10, 4, 24, 24); } catch (e) {}
+      }
+
+      doc.setTextColor(255, 255, 255);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(12);
+      doc.text("PROJETO SERVIDOMETRO - GUIA DE BOLSO (LODJ 2026 & ATOS CARTORARIOS)", xTit, 12);
+      doc.setTextColor(232, 193, 100);
+      doc.setFontSize(8);
+      doc.text("CARTAO DE MESA PARA SECRETARIAS, UPJs, GABINETES E SEI | LC N. 261/2023 (ATE LC N. 293/2026)", xTit, 18);
+      doc.setTextColor(220, 230, 240);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(7.6);
+      doc.text(txtPDF(`Base: Art. 173 e Art. 183/184 LC 261/23 | Art. 93, XIV CF | Art. 72, XV CE/AM | CPC arts. 152, VI e 203, par. 4 | Emitido: ${new Intl.DateTimeFormat("pt-BR").format(new Date())}`), xTit, 25);
+
+      // SEÇÃO 1: TOP 12 DE-PARA
+      let y = 41;
+      doc.setTextColor(15, 41, 74);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(10);
+      doc.text("1. TOP 12 ARTIGOS MAIS TROCADOS NO SEI (LC N. 17/1997 REVOGADA -> LC N. 261/2023 VIGENTE)", 12, y);
+      y += 5;
+
+      const linhasTop12 = [
+        ["Revogacao integral e ressalvas", "LC 17/1997 (revogada)", "Art. 184 (vigencia em 01/01/2024 - Art. 186)"],
+        ["Servicos Auxiliares (1o e 2o Graus)", "Arts. 386 a 413", "Art. 173 (Regimento Interno / Resolucoes TJAM)"],
+        ["Atos Ordinatorios (delegacao)", "Art. 404", "Art. 173 + Art. 93, XIV CF + Art. 203, par. 4 CPC"],
+        ["Diretoria do Forum", "Arts. 148 e 149", "Art. 98 (regulamentado por Resolucao)"],
+        ["Central de Mandados e Precatorias", "Art. 161-E, III", "Art. 99"],
+        ["Feriados Forenses (+Sabados e 08/12)", "Art. 267", "Art. 183, I e II (calendario anual ate 15/12 - par. 1)"],
+        ["Recesso Forense (20/12 a 06/01)", "Art. 267, par. unico", "Art. 183, par. 2 (plantao judicial ininterrupto)"],
+        ["Composicao do TJAM (34 Des.)", "Art. 428", "Arts. 15 e 182 (elevado p/ 34 pela LC n. 293/2026)"],
+        ["Escola Judicial (EJUD)", "Sem correspondente", "Arts. 54-A a 54-D (incluido pela LC n. 273/2025)"],
+        ["Correicoes Gerais e Parciais", "Arts. 75 e 89 a 91", "Art. 50 e Art. 49, XXVII (incluido LC n. 291/2026)"],
+        ["Foro Extrajudicial (Cartorios)", "Arts. 414 a 420-H", "Arts. 174 a 181 (ressalvas 420/420-B a F no Art. 184, III)"],
+        ["Disciplina Judiciaria e PAD (Mag.)", "Arts. 330 a 380", "Arts. 157 a 172 (Tribunal Pleno; Conselho extinto)"]
+      ];
+
+      doc.setFillColor(220, 228, 238);
+      doc.rect(12, y - 3.5, 186, 5.5, "F");
+      doc.setFontSize(7.6);
+      doc.setTextColor(15, 41, 74);
+      doc.text("ASSUNTO / ROTINA", 14, y);
+      doc.text("LC 17/1997 (ANTIGO)", 78, y);
+      doc.text("LC 261/2023 (VIGENTE ATE 2026)", 118, y);
+      y += 5;
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(7.5);
+      linhasTop12.forEach((row, idx) => {
+        if (idx % 2 === 1) {
+          doc.setFillColor(244, 247, 250);
+          doc.rect(12, y - 3.4, 186, 5.2, "F");
+        }
+        doc.setTextColor(15, 30, 51);
+        doc.setFont("helvetica", "bold");
+        doc.text(txtPDF(row[0]), 14, y);
+        doc.setFont("helvetica", "normal");
+        doc.setTextColor(155, 44, 44);
+        doc.text(txtPDF(row[1]), 78, y);
+        doc.setTextColor(15, 41, 74);
+        doc.setFont("helvetica", "bold");
+        doc.text(txtPDF(row[2]), 118, y);
+        y += 5.2;
+      });
+
+      // SEÇÃO 2: SEMÁFORO POSSO ASSINAR
+      y += 6;
+      doc.setTextColor(15, 41, 74);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(10);
+      doc.text("2. SEMAFORO CARTORARIO: O QUE O SERVIDOR PODE (E NAO PODE) ASSINAR", 12, y);
+      y += 5;
+
+      const desenharFaixa = (corBg, corTx, titulo, texto) => {
+        const linhas = doc.splitTextToSize(txtPDF(texto), 178);
+        const h = 8 + linhas.length * 4.1;
+        doc.setFillColor(...corBg);
+        doc.rect(12, y, 186, h, "F");
+        doc.setFillColor(...corTx);
+        doc.rect(12, y, 2.2, h, "F");
+        doc.setTextColor(...corTx);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(8.2);
+        doc.text(txtPDF(titulo), 16.5, y + 5);
+        doc.setTextColor(15, 30, 51);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(7.8);
+        doc.text(linhas, 16.5, y + 9.6);
+        y += h + 3.5;
+      };
+
+      desenharFaixa(
+        [230, 243, 238], [27, 94, 70],
+        "[VERDE] ASSINATURA DIRETA DO SERVIDOR - ATOS ORDINATORIOS (Art. 173 + Art. 93, XIV CF + CPC arts. 152, VI e 203, par. 4)",
+        "Juntada de peticoes e documentos; vista obrigatoria as partes, MP ou Defensoria; certidao de decurso de prazo e transito em julgado; intimacoes de rotina sem carater decisorio (ex.: retorno negativo de AR/mandado); remessa de rotina a Contadoria/Distribuicao; retificacao material de autuacao e habilitacao de advogado; expedicao de oficio/mandado em cumprimento estrito de decisao judicial anterior."
+      );
+
+      desenharFaixa(
+        [253, 243, 226], [138, 83, 11],
+        "[AMARELO] ZONA DE FRONTEIRA - EXIGE PORTARIA DA VARA OU PROVIMENTO/RESOLUCAO DO TJAM (Art. 152, par. 1 CPC)",
+        "Reiteracao de oficios ou diligencias sem resposta; intimacao para custas complementares ou regularizacao de procuracao; desarquivamento de autos findos para vista/certidao; expedicao de nova carta/mandado para novo endereco indicado pela parte; sobrestamento de rotina disciplinado em ato previo do Juizo."
+      );
+
+      desenharFaixa(
+        [252, 234, 234], [155, 44, 44],
+        "[VERMELHO] PRIVATIVO DE MAGISTRADO - CONCLUSAO OBRIGATORIA (VEDADO AO SERVIDOR ASSINAR)",
+        "Decisoes interlocutorias, tutelas de urgencia e liminares; bloqueios/penhoras patrimoniais (SISBAJUD, RENAJUD, INFOJUD); alvara de levantamento de valores ou liberacao de bens apreendidos; alvara de soltura, prisao, busca e apreensao ou quebra de sigilo; justica gratuita, indeferimento de provas, homologacao de acordo ou extincao/arquivamento definitivo com merito."
+      );
+
+      // SEÇÃO 3: ALERTAS DE SALVAGUARDA
+      y += 2;
+      doc.setFillColor(244, 247, 250);
+      doc.rect(12, y, 186, 26, "F");
+      doc.setDrawColor(201, 151, 43);
+      doc.rect(12, y, 186, 26);
+      doc.setTextColor(15, 41, 74);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(8.2);
+      doc.text("3. ALERTAS DE SALVAGUARDA NO SEI E NO PROJUDI/SAJ (VADE MECUM LODJ 2026)", 15, y + 5.5);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(7.5);
+      doc.setTextColor(40, 55, 75);
+      doc.text("- Ressalvas do Art. 184, III e IV: continuam vigentes os arts. 420 e 420-B a 420-F da LC n. 17/97 (cartorios) e arts. 6 a 8 da LC n. 68/09 (comarcas).", 15, y + 11);
+      doc.text("- Limite do Art. 173 (STF, ADI 4.140): Resolucoes organizam secretarias/UPJs, mas NAO podem criar cargos/funcoes ou despesas sem lei formal.", 15, y + 16);
+      doc.text("- Erros de remissao na LC 261/23: no Art. 93 ler arts. 91 e 92; no Art. 127 aplicar arts. 124 e 126; alinea 'g' do Art. 95, I revogada pela LC 275/25.", 15, y + 21);
+
+      // Marca d'água autoral
+      try {
+        doc.saveGraphicsState();
+        doc.setGState(new doc.GState({ opacity: 0.07 }));
+        doc.setTextColor(15, 41, 74);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(26);
+        doc.text("PROJETO SERVIDOMETRO | LEI 9.610/98", 30, 222, { angle: 45 });
+        doc.restoreGraphicsState();
+      } catch (e) {}
+
+      // Rodapé
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(7.3);
+      doc.setTextColor(100, 116, 139);
+      doc.text("Projeto Servidometro - Plataforma educativa independente para servidores do TJAM (Sem vinculo institucional com TJAM, CGJ ou AMAZONPREV).", 12, 284);
+      doc.text("Uso funcional autorizado com citacao da fonte (Lei n. 9.610/1998) | Pagina 1 de 1", 12, 289);
+
+      const blob = doc.output("blob");
+      const url = URL.createObjectURL(blob);
+      if (abrirNovaGuia) {
+        window.open(url, "_blank", "noopener");
+      } else {
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "Cartao_Mesa_LODJ_2026_Atos_Cartorarios_Servidometro.pdf";
+        a.target = "_blank";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      logGA("serv_lodj_cartao_pdf", { nova_guia: abrirNovaGuia });
+    }
+
+    /* =========================================================================
+       INICIALIZAÇÃO & EVENTOS
+       ========================================================================= */
+    function iniciarAssistente() {
+      const stDp = document.getElementById("stat-total-depara");
+      const stAt = document.getElementById("stat-total-atos");
+      if (stDp) stDp.textContent = String(DEPARA_DATA.length);
+      if (stAt) stAt.textContent = String(ATOS_DATA.length);
+
+      renderDeParaChips();
+      renderDeParaTable();
+      renderAtosList();
+      popularSelectModelos();
+
+      // Eventos Módulo 1
+      const dpSearch = document.getElementById("depara-search");
+      if (dpSearch) {
+        dpSearch.addEventListener("input", (e) => {
+          deparaQuery = e.target.value || "";
+          renderDeParaTable();
+        });
+      }
+      document.getElementById("btn-depara-clear")?.addEventListener("click", () => {
+        deparaCat = "Todos";
+        deparaQuery = "";
+        if (dpSearch) dpSearch.value = "";
+        renderDeParaChips();
+        renderDeParaTable();
+      });
+
+      document.getElementById("btn-scan-minuta")?.addEventListener("click", auditarMinutaSEI);
+      document.getElementById("btn-scan-exemplo")?.addEventListener("click", () => {
+        const ta = document.getElementById("sei-scanner-input");
+        if (ta) {
+          ta.value = "CERTIDÃO — Certifico que, com fundamento no art. 404 da Lei Complementar nº 17/1997, encaminhei o mandado à Central de Mandados (art. 161-E, III, da LC nº 17/97) e comuniquei a Diretoria do Fórum (art. 148 da LC nº 17/97), observando-se a suspensão das atividades no recesso forense (art. 267, parágrafo único, da LC nº 17/97) e as regras transitórias de vacância de cartórios do art. 420-B da LC nº 17/97.";
+          auditarMinutaSEI();
+        }
+      });
+      document.getElementById("btn-scan-limpar")?.addEventListener("click", () => {
+        const ta = document.getElementById("sei-scanner-input");
+        const rep = document.getElementById("sei-scanner-report");
+        const fb = document.getElementById("scanner-feedback");
+        if (ta) ta.value = "";
+        if (rep) { rep.innerHTML = ""; rep.classList.remove("is-visible"); }
+        if (fb) fb.textContent = "";
+      });
+
+      // Eventos Módulo 2
+      const atSearch = document.getElementById("atos-search");
+      if (atSearch) {
+        atSearch.addEventListener("input", (e) => {
+          atoQuery = e.target.value || "";
+          renderAtosList();
+        });
+      }
+      document.getElementById("btn-atos-clear")?.addEventListener("click", () => {
+        atoBand = "TODOS";
+        atoQuery = "";
+        if (atSearch) atSearch.value = "";
+        document.querySelectorAll("[data-ato-band]").forEach((b) => b.setAttribute("aria-pressed", b.getAttribute("data-ato-band") === "TODOS" ? "true" : "false"));
+        renderAtosList();
+      });
+
+      ["gen-modelo", "gen-unidade", "gen-processo", "gen-detalhe"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("input", atualizarTextoGerador);
+          el.addEventListener("change", atualizarTextoGerador);
+        }
+      });
+
+      document.getElementById("btn-gen-copy")?.addEventListener("click", () => {
+        const out = document.getElementById("gen-output");
+        copiarTexto(out ? out.value : "", document.getElementById("gen-feedback"), "Ato Ordinatório copiado! Cole (Ctrl+V) no PROJUDI/SAJ/SEI.");
+        logGA("serv_lodj_ato_copiar");
+      });
+
+      // Eventos Módulo 3
+      document.getElementById("btn-desk-pdf")?.addEventListener("click", () => exportarCartaoPDF(false));
+      document.getElementById("btn-desk-pdf-aba")?.addEventListener("click", () => exportarCartaoPDF(true));
+      document.getElementById("btn-desk-print")?.addEventListener("click", () => {
+        document.body.classList.add("print-desk-card");
+        logGA("serv_lodj_cartao_print");
+        window.print();
+        setTimeout(() => document.body.classList.remove("print-desk-card"), 500);
+      });
+
+      // Delegação global de cliques
+      document.addEventListener("click", (e) => {
+        const dpCatBtn = e.target.closest("[data-dp-cat]");
+        if (dpCatBtn) {
+          deparaCat = dpCatBtn.getAttribute("data-dp-cat");
+          renderDeParaChips();
+          renderDeParaTable();
+          return;
+        }
+
+        const qBtn = e.target.closest("[data-depara-q]");
+        if (qBtn) {
+          deparaCat = "Todos";
+          deparaQuery = qBtn.getAttribute("data-depara-q") || "";
+          if (dpSearch) dpSearch.value = deparaQuery;
+          renderDeParaChips();
+          renderDeParaTable();
+          return;
+        }
+
+        const copyDpBtn = e.target.closest("[data-copy-dp]");
+        if (copyDpBtn) {
+          const item = DEPARA_DATA.find((d) => d.id === copyDpBtn.getAttribute("data-copy-dp"));
+          if (item) {
+            const cit = item.preserved
+              ? `${item.tema}: ${item.oldArt} — PRESERVADO expressamente pelo ${item.newArt} (Projeto Servidômetro / TJAM).`
+              : `${item.tema}: ${item.newArt} da Lei Complementar Estadual nº 261/2023 (revogou ${item.oldArt} da LC nº 17/1997 — Art. 184).`;
+            copiarTexto(cit, document.getElementById("depara-copy-feedback"), `Fundamentação copiada (${item.newArt}).`);
+            logGA("serv_lodj_depara_copiar", { item_id: item.id });
+          }
+          return;
+        }
+
+        const bandBtn = e.target.closest("[data-ato-band]");
+        if (bandBtn) {
+          atoBand = bandBtn.getAttribute("data-ato-band");
+          document.querySelectorAll("[data-ato-band]").forEach((b) => b.setAttribute("aria-pressed", b === bandBtn ? "true" : "false"));
+          renderAtosList();
+          return;
+        }
+
+        const loadModBtn = e.target.closest("[data-load-modelo]");
+        if (loadModBtn) {
+          const key = loadModBtn.getAttribute("data-load-modelo");
+          const sel = document.getElementById("gen-modelo");
+          if (sel && MODELOS_ATOS[key]) {
+            sel.value = key;
+            atualizarTextoGerador();
+            document.querySelector(".generator-card")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            logGA("serv_lodj_ato_carregar", { modelo: key });
+          }
+          return;
+        }
+      });
+
+      // Suporte a âncoras diretas via hash (#atos ou #cartao)
+      if (window.location.hash === "#atos") ativarAba("panel-atos");
+      else if (window.location.hash === "#cartao") ativarAba("panel-cartao");
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", iniciarAssistente);
+    } else {
+      iniciarAssistente();
+    }
+  })();
+  </script>
+
+  <!-- Google Analytics 4 (GA4) — Telemetria Anônima LGPD -->
+  <script>
+    (function () {
+      var GA_ID = 'G-M0BZ2X91R9';
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+      document.head.appendChild(s);
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', GA_ID, { cookie_flags: 'SameSite=None;Secure' });
+    })();
+  </script>
+
+  <!-- PORTÃO DE ACESSO ROTATIVO (SINCRONIZADO COM CENTRAL E BIBLIOTECA) -->
+  <script>
+    (function () {
+      // === CONFIGURAÇÃO MENSAL (MANTENHA IGUAL À CENTRAL E À BIBLIOTECA) ===
+      var CODIGO_VIGENTE = 'TJAM-DEZ26';
+      var CHAVE_STORAGE  = 'servidometro_codigo_ativo_v1';
+      var LINK_WHATSAPP  = 'https://chat.whatsapp.com/FOeSJMCV8E2CRctS3Lhfxs';
+      // =====================================================================
+
+      var overlay = document.getElementById('servGateOverlay');
+      var form    = document.getElementById('servGateForm');
+      var input   = document.getElementById('servGateInput');
+      var erroBox = document.getElementById('servGateError');
+      var btnWpp  = document.getElementById('servGateWhatsappBtn');
+
+      if (!overlay || !form || !input) return;
+      if (btnWpp) btnWpp.href = LINK_WHATSAPP;
+
+      function logGateGA(ev) {
+        if (typeof window.gtag === 'function') {
+          try { window.gtag('event', ev); } catch (e) {}
+        }
+      }
+
+      function normalizarCodigo(str) {
+        return String(str || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+      }
+
+      var codigoAlvo = normalizarCodigo(CODIGO_VIGENTE);
+
+      function jaDesbloqueado() {
+        try {
+          return normalizarCodigo(window.localStorage.getItem(CHAVE_STORAGE)) === codigoAlvo;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function salvarDesbloqueio() {
+        try { window.localStorage.setItem(CHAVE_STORAGE, codigoAlvo); } catch (e) {}
+      }
+
+      if (!jaDesbloqueado()) {
+        overlay.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        document.body.classList.add('serv-gate-locked');
+        logGateGA('serv_lodj_portao_exibido');
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (normalizarCodigo(input.value) === codigoAlvo) {
+          salvarDesbloqueio();
+          if (erroBox) erroBox.style.display = 'none';
+          overlay.classList.remove('is-open');
+          document.body.style.overflow = '';
+          document.body.classList.remove('serv-gate-locked');
+          logGateGA('serv_lodj_portao_desbloqueado');
+        } else {
+          if (erroBox) erroBox.style.display = 'block';
+          input.focus();
+          input.select();
+          logGateGA('serv_lodj_portao_codigo_invalido');
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (document.body.classList.contains('serv-gate-locked') && (e.ctrlKey || e.metaKey)) {
+          var k = e.key.toLowerCase();
+          if (k === 'p' || k === 's') e.preventDefault();
+        }
+      });
+    })();
+  </script>
+
+  <!-- PROTEÇÃO AUTORAL NA CÓPIA DE TRECHOS (LEI Nº 9.610/1998) -->
+  <script>
+    (function () {
+      document.addEventListener('copy', function (e) {
+        if (e.target && (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT')) return;
+        var sel = window.getSelection ? window.getSelection().toString().trim() : '';
+        if (!sel || sel.length < 40) return;
+        var credito = '\n\n---\nFonte: Assistente LODJ 2026 — Projeto Servidômetro (TJAM) • Protegido pela Lei nº 9.610/1998.';
+        if (e.clipboardData) {
+          e.preventDefault();
+          e.clipboardData.setData('text/plain', sel + credito);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
