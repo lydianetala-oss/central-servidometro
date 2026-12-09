@@ -2538,14 +2538,17 @@
     }
   </style>
 
-  <div id="servPdfModal" class="serv-pdf-modal" role="dialog" aria-modal="true" aria-labelledby="servPdfModalTitle">
+<div id="servPdfModal" class="serv-pdf-modal" role="dialog" aria-modal="true" aria-labelledby="servPdfModalTitle">
     <div class="serv-pdf-bar">
       <div class="serv-pdf-title-wrap">
         <img src="https://lydianetala-oss.github.io/central-servidometro/logo-servidometro-circular.png" alt="" width="30" height="30" style="width:30px;height:30px;object-fit:contain;flex-shrink:0;">
         <h3 id="servPdfModalTitle" class="serv-pdf-title">Documento Técnico</h3>
         <span class="serv-pdf-tag">Leitura Protegida • Lei 9.610/98</span>
       </div>
-      <button type="button" id="servPdfCloseBtn" class="serv-pdf-close">Fechar Leitor (Esc)</button>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <a id="servPdfFallbackBtn" href="#leitor-protegido" target="_blank" rel="noopener noreferrer" style="min-height:38px;padding:6px 12px;background:#173B69;color:#F4F7FA;border:1px solid #C9972B;border-radius:2px;font-size:0.8rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;">Não carregou? Abrir no Drive</a>
+        <button type="button" id="servPdfCloseBtn" class="serv-pdf-close">Fechar Leitor (Esc)</button>
+      </div>
     </div>
     <div class="serv-pdf-stage">
       <div class="serv-pdf-popout-shield" title="Leitura exclusiva na Biblioteca de Direitos"></div>
@@ -2562,14 +2565,21 @@
       var frame = document.getElementById('servPdfFrame');
       var titleEl = document.getElementById('servPdfModalTitle');
       var closeBtn = document.getElementById('servPdfCloseBtn');
+      var fallbackBtn = document.getElementById('servPdfFallbackBtn');
+
+      function extrairDriveId(href) {
+        if (!href) return '';
+        var m = String(href).match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+        return m ? m[1] : '';
+      }
 
       function blindarLinksDrive(raiz) {
         var links = (raiz || document).querySelectorAll('a[href*="drive.google.com/file/d/"]');
         links.forEach(function (a) {
-          var m = a.getAttribute('href').match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-          if (!m) return;
-          a.dataset.servDriveId = m[1];
-          a.dataset.servDocTitle = (a.textContent || 'Documento Técnico').replace(/\s+/g, ' ').trim();
+          var id = extrairDriveId(a.getAttribute('href'));
+          if (!id) return;
+          a.setAttribute('data-serv-drive-id', id);
+          a.setAttribute('data-serv-doc-title', (a.textContent || 'Documento Técnico').replace(/\s+/g, ' ').trim());
           a.setAttribute('href', '#leitor-protegido');
           a.removeAttribute('target');
           a.removeAttribute('rel');
@@ -2578,8 +2588,10 @@
 
       function abrirLeitorProtegido(driveId, titulo) {
         if (!driveId || !modal || !frame) return;
+        var urlPreview = 'https://drive.google.com/file/d/' + encodeURIComponent(driveId) + '/preview';
         titleEl.textContent = titulo || 'Documento Técnico — Servidômetro';
-        frame.src = 'https://drive.google.com/file/d/' + encodeURIComponent(driveId) + '/preview';
+        frame.src = urlPreview;
+        if (fallbackBtn) fallbackBtn.href = urlPreview;
         modal.classList.add('is-open');
         document.body.style.overflow = 'hidden';
       }
@@ -2593,22 +2605,23 @@
         }
       }
 
-      // Intercepta cliques sem bloquear os eventos do GA4
+      // Captura tanto links já blindados quanto links recém-renderizados do Drive
       document.addEventListener('click', function (e) {
-        var a = e.target.closest('a[data-serv-drive-id]');
-        if (!a) return;
+        var a = e.target.closest('a[data-serv-drive-id], a[href*="drive.google.com/file/d/"]');
+        if (!a || a.id === 'servPdfFallbackBtn') return;
+        var id = a.getAttribute('data-serv-drive-id') || extrairDriveId(a.getAttribute('href'));
+        if (!id) return;
         e.preventDefault();
-        abrirLeitorProtegido(a.dataset.servDriveId, a.dataset.servDocTitle);
+        var titulo = a.getAttribute('data-serv-doc-title') || (a.textContent || 'Documento Técnico').replace(/\s+/g, ' ').trim();
+        abrirLeitorProtegido(id, titulo);
       }, true);
 
-      // Bloqueia menu de contexto nos links protegidos e no modal
       document.addEventListener('contextmenu', function (e) {
         if (e.target.closest('a[data-serv-drive-id]') || e.target.closest('#servPdfModal')) {
           e.preventDefault();
         }
       });
 
-      // Fecha com Esc e bloqueia Ctrl+P / Ctrl+S com o leitor aberto
       document.addEventListener('keydown', function (e) {
         if (!modal.classList.contains('is-open')) return;
         if (e.key === 'Escape') {
@@ -2620,7 +2633,6 @@
 
       if (closeBtn) closeBtn.addEventListener('click', fecharLeitorProtegido);
 
-      // Reaplica a blindagem sempre que a vitrine ou o painel de leitura forem filtrados/atualizados
       var observer = new MutationObserver(function () { blindarLinksDrive(document); });
       function iniciarBlindagem() {
         blindarLinksDrive(document);
