@@ -1477,6 +1477,465 @@
       border-top: 1px solid #173B69;
     }
 
+
+    /* ==================== 04. RADAR DO RECESSO FORENSE, FERIADOS E PLANTÃO ==================== */
+    .radar-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin-bottom: var(--space-lg);
+    }
+
+    .radar-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule-thick);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+    }
+
+    .radar-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .radar-card-head h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin: 0 0 0.2rem;
+      color: var(--on-surface);
+    }
+
+    .radar-card-head p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    .radar-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .radar-tab-btn {
+      min-height: 40px;
+      padding: 0.35rem 0.85rem;
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .radar-tab-btn:hover { background-color: var(--primary-container); color: var(--primary); }
+    .radar-tab-btn[aria-selected="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: inset 0 -3px 0 var(--outline);
+    }
+
+    .radar-cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .radar-cal-weekday {
+      text-align: center;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      padding: 4px 0;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+    }
+
+    .radar-cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+      margin-bottom: var(--space-md);
+    }
+
+    .radar-day-empty {
+      min-height: 48px;
+      background: transparent;
+    }
+
+    .radar-day {
+      min-height: 50px;
+      padding: 4px 3px;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-variant-numeric: tabular-nums;
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .radar-day:hover { transform: translateY(-1px); border-color: var(--primary); }
+
+    .radar-day-num {
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .radar-day-tag {
+      font-family: var(--font-label);
+      font-size: 0.58rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      line-height: 1;
+      letter-spacing: 0.02em;
+    }
+
+    .radar-day.is-weekend {
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    .radar-day.is-feriado {
+      background-color: var(--warning-bg);
+      border-color: var(--outline);
+      color: var(--tertiary);
+    }
+
+    .radar-day.is-marco {
+      background-color: var(--secondary-bg);
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    .radar-day.is-recesso {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      border-top: 3px solid var(--outline);
+      color: var(--on-primary);
+    }
+    .radar-day.is-recesso .radar-day-tag { color: var(--gold-on-navy); }
+
+    .radar-day.is-recesso.is-feriado {
+      box-shadow: inset 0 0 0 2px var(--gold-on-navy);
+    }
+
+    .radar-day.is-reforco {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .radar-day.is-selected {
+      outline: 3px solid var(--outline);
+      outline-offset: 1px;
+      z-index: 2;
+    }
+
+    .radar-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 0.76rem;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-md);
+    }
+
+    .radar-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .radar-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      display: inline-block;
+      flex-shrink: 0;
+      border: 1px solid var(--outline-variant);
+    }
+    .radar-swatch.sw-recesso { background: var(--primary); border-color: var(--outline); }
+    .radar-swatch.sw-feriado { background: var(--warning-bg); border-color: var(--outline); }
+    .radar-swatch.sw-weekend { background: var(--surface-container); border-color: var(--outline-variant); }
+    .radar-swatch.sw-marco   { background: var(--secondary-bg); border-color: var(--secondary); }
+    .radar-swatch.sw-reforco { background: var(--primary-container); border-color: var(--primary); }
+
+    .radar-day-detail {
+      background: var(--background);
+      border: var(--hairline);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .radar-day-detail-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .radar-day-detail-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .radar-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .radar-detail-item {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      padding: 0.45rem 0.65rem;
+      border-radius: var(--rounded);
+      font-size: 0.82rem;
+    }
+
+    .radar-detail-lbl {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      margin-bottom: 2px;
+    }
+
+    .radar-detail-val {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .radar-detail-note {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--on-surface-variant);
+      line-height: 1.48;
+    }
+
+    /* Tabela Feriados Anuais 2027 */
+    .radar-table-wrap { overflow-x: auto; }
+    .radar-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .radar-table th, .radar-table td {
+      border: var(--hairline);
+      padding: 0.5rem 0.6rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    .radar-table th {
+      background: var(--surface-container-high);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .radar-table tbody tr:nth-child(even) td { background: var(--background); }
+
+    /* Conferidor Rápido de Plantão Extraordinário */
+    .radar-form-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+      margin-bottom: var(--space-md);
+    }
+
+    .radar-form-row2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .radar-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+    }
+
+    .radar-field label {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface);
+    }
+
+    .radar-field select,
+    .radar-field input {
+      min-height: 42px;
+      padding: 0.45rem 0.65rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.88rem;
+    }
+    .radar-field select:focus,
+    .radar-field input:focus {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+
+    .radar-field small {
+      font-size: 0.73rem;
+      color: var(--on-surface-variant);
+      line-height: 1.35;
+    }
+
+    .radar-calc-out {
+      background: var(--background);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .radar-calc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-size: 0.86rem;
+      padding: 0.3rem 0;
+      border-bottom: 1px dashed var(--outline-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .radar-calc-row:last-of-type { border-bottom: none; }
+    .radar-calc-row.is-total {
+      padding-top: 0.55rem;
+      margin-top: 0.25rem;
+      border-top: var(--hairline);
+      border-bottom: none;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .radar-calc-alert {
+      margin-top: var(--space-sm);
+      padding: 0.65rem 0.8rem;
+      border-radius: var(--rounded);
+      font-size: 0.82rem;
+      line-height: 1.45;
+      border-left: 3px solid var(--secondary);
+      background: var(--secondary-bg);
+      color: var(--secondary);
+    }
+    .radar-calc-alert.is-amarelo {
+      border-left-color: var(--warning);
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+    .radar-calc-alert.is-vermelho {
+      border-left-color: var(--error);
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    .radar-calc-actions {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    /* Cartilha de 4 Abas */
+    .radar-cartilha-body {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .radar-info-tile {
+      background: var(--background);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.86rem;
+      line-height: 1.52;
+    }
+    .radar-info-tile.is-verde    { border-top-color: var(--secondary); background: var(--secondary-bg); }
+    .radar-info-tile.is-amarelo  { border-top-color: var(--warning);   background: var(--warning-bg); }
+    .radar-info-tile.is-vermelho { border-top-color: var(--error);     background: var(--error-bg); }
+
+    .radar-info-tile h4 {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      margin: 0 0 0.4rem;
+      color: var(--on-surface);
+    }
+
+    .radar-info-tile ul {
+      margin: 0.35rem 0 0;
+      padding-left: 1.15rem;
+      display: grid;
+      gap: 0.3rem;
+      color: var(--on-surface-variant);
+    }
+    .radar-info-tile p { margin: 0 0 0.4rem; color: var(--on-surface-variant); }
+    .radar-info-tile p:last-child { margin-bottom: 0; }
+    .radar-info-tile strong { color: var(--on-surface); }
+
+    .radar-polos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 0.78rem;
+    }
+    .radar-polo-chip {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 3px solid var(--outline);
+      padding: 5px 8px;
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+    }
+    .radar-polo-chip strong { color: var(--primary); }
+
     /* Responsive Breakpoints */
     @media (max-width: 1024px) {
       .title-band-inner { grid-template-columns: minmax(0, 1fr); }
@@ -1484,6 +1943,7 @@
       .library-workspace { grid-template-columns: minmax(0, 1fr); }
       .reader-panel { position: static; }
       .semaforo-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .radar-workspace { grid-template-columns: minmax(0, 1fr); }
       .banners-grid { grid-template-columns: minmax(0, 1fr); }
     }
 
@@ -1494,6 +1954,7 @@
       .carousel-track { grid-auto-columns: 92%; }
       .filter-top-row { grid-template-columns: minmax(0, 1fr); }
       .semaforo-strip { grid-template-columns: minmax(0, 1fr); }
+      .radar-detail-grid, .radar-form-row2 { grid-template-columns: minmax(0, 1fr); }
       .reader-meta-grid { grid-template-columns: minmax(0, 1fr); }
     }
 
@@ -1547,7 +2008,7 @@
         </div>
         <div>
           <span class="header-stat-label">Teses-Chave</span>
-          <span class="header-stat-value" id="stat-total-cards">05</span>
+          <span class="header-stat-value" id="stat-total-cards">06</span>
           <span class="header-stat-sub">Cards de consulta rápida</span>
         </div>
         <div>
@@ -1561,13 +2022,13 @@
 
   <main class="page-grid">
 
-    <!-- 1. FAIXA SUPERIOR: CARROSSEL DOS 5 CARDS INFORMATIVOS RÁPIDOS -->
+    <!-- 1. FAIXA SUPERIOR: CARROSSEL DOS 6 CARDS INFORMATIVOS RÁPIDOS -->
     <section aria-labelledby="sec-carrossel-title">
       <div class="section-head">
         <div class="section-head-title-group">
           <p class="section-eyebrow">01 • Consulta Expressa de Jurisprudência &amp; Carreira</p>
           <h2 id="sec-carrossel-title">Teses Vinculantes e Regras-Chave em Destaque</h2>
-          <p>Deslize ou navegue pelos 5 pontos de proteção remuneratória, previdenciária e funcional aplicáveis ao ecossistema TJAM.</p>
+          <p>Deslize ou navegue pelos 6 pontos de proteção remuneratória, previdenciária, funcional e de plantão/recesso aplicáveis ao ecossistema TJAM.</p>
         </div>
         <div class="carousel-controls" aria-label="Controles do carrossel">
           <button type="button" class="carousel-btn" id="btn-carousel-prev" aria-label="Card anterior">
@@ -1587,7 +2048,7 @@
         </div>
         <div class="carousel-dots">
           <div class="dot-group" id="carousel-dots" role="group" aria-label="Selecionar card informativo"></div>
-          <span class="carousel-status" id="carousel-status">Card 1 de 5</span>
+          <span class="carousel-status" id="carousel-status">Card 1 de 6</span>
         </div>
       </div>
     </section>
@@ -1680,11 +2141,153 @@
       </div>
     </section>
 
-    <!-- 4. BANNERS DE INTEGRAÇÃO: CENTRAL DE SIMULADORES & CANAL DE ESCUTA -->
+
+    <!-- 4. RADAR DO RECESSO FORENSE, FERIADOS E PLANTÃO (ART. 183 LC 261/23 + RES. 51/23) -->
+    <section aria-labelledby="sec-radar-title" id="radar-recesso-section">
+      <div class="section-head">
+        <div class="section-head-title-group">
+          <p class="section-eyebrow">04 • Calendário Interativo &amp; Cartilha Normativa</p>
+          <h2 id="sec-radar-title">Radar do Recesso Forense, Feriados e Plantão Judiciário</h2>
+          <p>Integração sistemática do Art. 183 da LC nº 261/2023 (LODJ vigente) com a Resolução TJAM nº 51/2023, Tabela da Lei nº 8.125/2026 e Tema 163/STF.</p>
+        </div>
+        <span class="semaforo-badge semaforo-verde">
+          <span class="semaforo-dot" aria-hidden="true"></span>
+          LC 261/23 • Res. 51/23 • Tema 163
+        </span>
+      </div>
+
+      <div class="radar-workspace">
+        <!-- COLUNA ESQUERDA: CALENDÁRIO INTERATIVO -->
+        <article class="radar-card" aria-label="Calendário Interativo do Recesso e Feriados Forenses">
+          <div class="radar-card-head">
+            <div>
+              <h3>Calendário Interativo — Recesso &amp; Feriados Forenses</h3>
+              <p>Clique em qualquer dia para consultar o regime de expediente, horário do plantão e incidência do acréscimo de +50%.</p>
+            </div>
+          </div>
+
+          <div class="radar-tabs" role="tablist" aria-label="Período do calendário forense">
+            <button type="button" class="radar-tab-btn" role="tab" aria-selected="true" data-radar-view="DEZ2026">Dezembro / 2026</button>
+            <button type="button" class="radar-tab-btn" role="tab" aria-selected="false" data-radar-view="JAN2027">Janeiro / 2027</button>
+            <button type="button" class="radar-tab-btn" role="tab" aria-selected="false" data-radar-view="ANUAL2027">Feriados Forenses 2027 (Art. 183)</button>
+          </div>
+
+          <div id="radar-cal-container">
+            <!-- Renderizado via JS -->
+          </div>
+
+          <div class="radar-legend" id="radar-cal-legend" aria-label="Legenda do calendário">
+            <span class="radar-legend-item"><span class="radar-swatch sw-recesso"></span>Recesso Forense (20/12–06/01 • +50%)</span>
+            <span class="radar-legend-item"><span class="radar-swatch sw-feriado"></span>Feriado Forense (08/12, 25/12, 01/01)</span>
+            <span class="radar-legend-item"><span class="radar-swatch sw-weekend"></span>Sábado/Domingo (Art. 183, I)</span>
+            <span class="radar-legend-item"><span class="radar-swatch sw-marco"></span>Marco 15/12 (Res. Calendário)</span>
+            <span class="radar-legend-item"><span class="radar-swatch sw-reforco"></span>Reforço +2 serv. (até 20/01)</span>
+          </div>
+
+          <div class="radar-day-detail" id="radar-day-detail" aria-live="polite">
+            <!-- Ficha do dia selecionado renderizada via JS -->
+          </div>
+        </article>
+
+        <!-- COLUNA DIREITA: CONFERIDOR RÁPIDO DE PLANTÃO EXTRAORDINÁRIO -->
+        <article class="radar-card" aria-label="Conferidor Rápido de Gratificação de Plantão">
+          <div class="radar-card-head">
+            <div>
+              <h3>Conferidor de Plantão Extraordinário</h3>
+              <p>Calcule o acréscimo de +50% no recesso/feriados prolongados, verifique o teto mensal e audite os 14% (100% local).</p>
+            </div>
+          </div>
+
+          <div class="radar-form-grid">
+            <div class="radar-field">
+              <label for="radar_perfil">1. Lotação / Perfil de Atuação (Res. TJAM nº 51/2023)</label>
+              <select id="radar_perfil">
+                <option value="CAP_SERV" selected>Capital (Manaus) — Servidor em Unidade Plantonista (Art. 9º)</option>
+                <option value="CAP_OJA">Capital (Manaus) — Oficial de Justiça (Art. 9º, V • máx. 1/mês)</option>
+                <option value="INT_PLANTAO">Interior (1ª Entrância — Polos 1 a 9) — Juízo Plantonista (Art. 14)</option>
+                <option value="INT_SOBREAVISO">Interior (1ª Entrância) — Sobreaviso em demais unidades do Polo (Art. 14, § 3º)</option>
+              </select>
+            </div>
+
+            <div class="radar-field" id="radar_regime_wrap">
+              <label for="radar_regime">2. Tipo de Escala / Período</label>
+              <select id="radar_regime">
+                <option value="RECESSO" selected>Recesso Forense (20/12–06/01) ou Feriado Prolongado ≥ 2 dias úteis (+50%)</option>
+                <option value="ORDINARIO">Plantão Ordinário — Semana comum (100% da base)</option>
+              </select>
+            </div>
+
+            <div class="radar-form-row2">
+              <div class="radar-field">
+                <label for="radar_qtd" id="radar_qtd_label">3. Escalas no Mês</label>
+                <input type="number" id="radar_qtd" min="1" max="18" step="1" value="1">
+                <small id="radar_qtd_hint">Teto legal: máx. 2 gratificações/mês.</small>
+              </div>
+              <div class="radar-field" id="radar_base_wrap">
+                <label for="radar_base">4. Base do Plantão (R$)</label>
+                <input type="number" id="radar_base" min="0" step="0.01" value="1773.11">
+                <small>Lei nº 8.125/2026 (Anexo IV) • Art. 9º, § 5º.</small>
+              </div>
+            </div>
+
+            <div class="radar-field" id="radar_desc14_wrap">
+              <label for="radar_desc14">5. Desconto 14% AMAZONPREV sobre o plantão na folha (Opcional — R$)</label>
+              <input type="number" id="radar_desc14" min="0" step="0.01" value="0" placeholder="0,00">
+              <small>Deixe 0 para conferência preventiva ou informe o desconto caso tenha havido retenção.</small>
+            </div>
+          </div>
+
+          <div class="radar-calc-out" id="radar_calc_out" aria-live="polite">
+            <!-- Resultado renderizado via JS -->
+          </div>
+
+          <div class="radar-calc-actions">
+            <button type="button" class="btn-primary" id="btn-radar-copy-sei">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copiar nota de conferência para SEI / anotações
+            </button>
+            <a
+              href="https://sites.google.com/view/projetoservidmetro-centralunif/in%C3%ADcio"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary"
+              id="btn-radar-central"
+            >
+              Auditar contracheque completo na Central (Aba 2)
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+            <span class="copy-feedback" id="radar-copy-feedback" aria-live="polite"></span>
+          </div>
+        </article>
+      </div>
+
+      <!-- CARTILHA DE DIREITOS EM 4 ABAS COMPACTAS -->
+      <article class="radar-card" aria-label="Cartilha de Direitos do Recesso, Feriados e Plantão">
+        <div class="radar-card-head">
+          <div>
+            <h3>Cartilha de Direitos — Art. 183 da LC nº 261/2023 &amp; Resolução TJAM nº 51/2023</h3>
+            <p>Consulta rápida por eixo temático com remissões exatas, alertas do STF e diferenciação entre Capital e Interior.</p>
+          </div>
+        </div>
+
+        <div class="radar-tabs" role="tablist" aria-label="Eixos da cartilha do recesso e plantão">
+          <button type="button" class="radar-tab-btn" role="tab" aria-selected="true" data-radar-cartilha="FERIADOS">1. Feriados &amp; Recesso (Art. 183)</button>
+          <button type="button" class="radar-tab-btn" role="tab" aria-selected="false" data-radar-cartilha="ESCALAS">2. Convocação, Escalas &amp; Ponto</button>
+          <button type="button" class="radar-tab-btn" role="tab" aria-selected="false" data-radar-cartilha="REMUNERACAO">3. +50%, Teto 2/Mês &amp; Sobreaviso</button>
+          <button type="button" class="radar-tab-btn" role="tab" aria-selected="false" data-radar-cartilha="IMUNIDADE">4. Imunidade 14% &amp; Limites STF</button>
+        </div>
+
+        <div class="radar-cartilha-body" id="radar-cartilha-body" aria-live="polite">
+          <!-- Conteúdo da aba da cartilha renderizado via JS -->
+        </div>
+      </article>
+    </section>
+
+    <!-- 5. BANNERS DE INTEGRAÇÃO: CENTRAL DE SIMULADORES & CANAL DE ESCUTA -->
     <section aria-labelledby="sec-integracao-title">
       <div class="section-head">
         <div class="section-head-title-group">
-          <p class="section-eyebrow">04 • Ecossistema Integrado Servidômetro</p>
+          <p class="section-eyebrow">05 • Ecossistema Integrado Servidômetro</p>
           <h2 id="sec-integracao-title">Da Consulta Normativa à Ação Prática</h2>
           <p>Conecte o estudo das normas aos simuladores locais do painel e participe da rede de escuta e atualização contínua.</p>
         </div>
@@ -1776,7 +2379,7 @@
         Iniciativa independente de educação jurídica e inteligência funcional, sem vínculo institucional com o TJAM, Corregedoria ou Fundação AMAZONPREV. Os documentos possuem caráter orientativo e não substituem certidões oficiais.
       </div>
       <div>
-        <strong>Fontes normativas referenciadas:</strong> CF/88 (EC nº 41/03, 47/05, 103/19), STF (Temas 163, 334, 888, 1010; SV 33, 43, 55), Leis Estaduais nº 1.762/86, 3.226/08 e 8.125/26, LCs nº 17/97, 30/01 e 261/23, Resoluções TJAM e Manual AMAZONPREV MPR-01 Rev. 74.
+        <strong>Fontes normativas referenciadas:</strong> CF/88 (EC nº 41/03, 47/05, 103/19), STF (Temas 163, 334, 888, 1010; SV 33, 43, 55), Leis Estaduais nº 1.762/86, 3.226/08 e 8.125/26, LCs nº 261/23 (alt. até LC nº 293/26), 17/97 (revogada c/ ressalvas) e 30/01, Res. TJAM nº 51/2023 e Manual AMAZONPREV MPR-01 Rev. 74.
       </div>
     </div>
   </footer>
@@ -1914,6 +2517,15 @@
         title: "Verbas que não integram a aposentadoria",
         summary: "Parcelas indenizatórias ou transitórias sem previsão legal de incorporação (auxílio-alimentação, 1/3 de férias, plantões e FGs não incorporadas) não se estendem a inativos nem compõem os proventos.",
         targetPubId: "pub-pccs"
+      },
+      {
+        id: "qc-recesso-plantao",
+        code: "CARD 06",
+        basis: "Art. 183 • Res. 51/23",
+        title: "Recesso Forense (20/12–06/01) e +50% no Plantão",
+        summary: "O art. 183 da LC nº 261/2023 fixa feriados forenses (incluindo sábados e 08/12) e o recesso de 20/12 a 06/01. A Res. nº 51/2023 assegura +50% no plantão de recesso/feriados prolongados, teto de 2 gratificações/mês e isenção de 14%.",
+        targetAnchor: "#radar-recesso-section",
+        actionLabel: "Abrir Radar do Recesso"
       }
     ];
 
@@ -2021,25 +2633,25 @@
       {
         id: "pub-lodj",
         code: "PUB-05",
-        title: "LODJ Esquematizada — LC nº 17/1997",
-        subtitle: "Organização Judiciária (LC 17/97 c/c LC 261/2023), UPJs, Plantões e Teletrabalho",
+        title: "Vade Mecum da LODJ — LC nº 261/2023 (Comparada à LC nº 17/1997)",
+        subtitle: "Organização Judiciária Vigente (até LC nº 293/2026), Recesso (Art. 183), Serviços Auxiliares e Plantão",
         primaryCategory: "Organização Judiciária & Plantões",
         categories: ["Organização Judiciária & Plantões", "Carreira/Vencimentos & PCCS"],
         semaforo: "amarelo",
         semaforoLabel: "Regras & Limites Operacionais",
         audience: "Servidores de 1º e 2º Graus, Diretores de Secretaria, Oficiais de Justiça, TI e Comarcas do Interior",
-        norms: "LC nº 17/1997 • LCs nº 236/2022 e 261/2023 • Res. TJAM nº 23/2022, 36/2023, 45/2021 e 51/2023",
-        summary: "Sistematização em Visual Law das normas de organização judiciária e resoluções internas do TJAM: estrutura de Secretarias de Vara e UPJs, garantias correcionais, limites de plantão, férias, licença especial e teletrabalho.",
-        details: "Integra a Lei Complementar Estadual nº 17/1997 (LODJ/AM) com suas alterações recentes e resoluções operacionais do Tribunal Pleno, detectando eventuais excessos regulamentares que restrinjam garantias legais do servidor.",
+        norms: "LC nº 261/2023 (alt. até LC nº 293/2026) • LC nº 17/1997 (revogada — art. 184) • Res. TJAM nº 51/2023 • ADIs 3.823 e 4.140/STF",
+        summary: "Consolidação comparada da nova LODJ/AM (LC nº 261/2023, vigente desde 1º/01/2024) com a revogada LC nº 17/1997: feriados forenses, recesso (20/12–06/01), autonomia dos serviços auxiliares (art. 173), foro extrajudicial e regime do plantão.",
+        details: "A LC nº 261/2023 revogou a LC nº 17/1997 (art. 184), preservando ressalvas transitórias sobre serventias extrajudiciais (arts. 420 e 420-B a 420-F) e comarcas (LC nº 68/2009). Deslegalizou a estrutura dos serviços auxiliares para Resoluções do TJAM (art. 173) e incluiu expressamente os sábados como feriados forenses (art. 183, I).",
         highlights: [
-          "<strong>Secretarias, UPJs e Interior:</strong> Organização dos serviços auxiliares (art. 31, V), criação do cargo de Diretor de Secretaria de Vara na implantação da estrutura, transformação de escrivanias em UPJs e apoio técnico da Contadoria da Capital ao Interior.",
-          "<strong>Plantão Judiciário (Res. nº 51/2023):</strong> Ciclo semanal de domingo a sábado, custódia e trava protetiva de no máximo 1 plantão/mês para Oficiais de Justiça (art. 5º, V), com opção de folgas em dobro (art. 205 da Lei 1.762/86) ou pecúnia sem retenção de 14%.",
-          "<strong>Teletrabalho & Licenças (Res. 23/22 e 36/23):</strong> Abatimento proporcional de meta por pane SETIC ou afastamento médico DVSIS (art. 21, § 5º), isenção de sobretaxa para PCD/cuidadores (Res. CNJ 343/20) e licença especial de 3 meses por quinquênio."
+          "<strong>Feriados Forenses &amp; Recesso (Art. 183 da LC nº 261/2023):</strong> Inclui sábados, domingos, feriados nacionais/estaduais, quinta e sexta da Semana Santa e 8 de dezembro (Dia da Justiça); fixa prazo de 15/12 para o calendário anual e recesso de 20/12 a 06/01 em regime de plantão (ADI 3.823 MC).",
+          "<strong>Plantão Judiciário (Res. TJAM nº 51/2023):</strong> Acréscimo de +50% no recesso e feriados prolongados ≥ 2 dias úteis (art. 9º, § 7º / art. 14, § 6º), teto de 2 gratificações/mês (art. 9º, § 6º / art. 14, § 5º), trava de 1 plantão/mês para Oficiais na Capital (art. 9º, V) e isenção de 14% (Tema 163/STF).",
+          "<strong>Serviços Auxiliares &amp; Reserva Legal (Art. 173):</strong> O TJAM organiza secretarias e UPJs por Resolução, mas criação de cargos/funções ou aumento de despesa exige lei formal (art. 96, II, b, CF; ADI 4.140/STF). No Interior, sobreaviso nos demais fóruns do polo gera 1/2 dia de folga/dia trabalhado (art. 14, §§ 3º e 7º–9º)."
         ],
-        ecosystemTip: "Consulte regras disciplinares e notas técnicas na Subaba 5 (Direitos & PAD) da Central Unificada.",
+        ecosystemTip: "Explore o Calendário Interativo e o Conferidor de Plantão na Seção 04 (Radar do Recesso Forense) logo abaixo.",
         url: null, // Substitua APENAS a palavra null pelo link entre aspas quando publicar a LODJ
-        urlLabel: "Abrir LODJ Esquematizada (PDF)",
-        statusText: "PDF em diagramação • Síntese já disponível ao lado"
+        urlLabel: "Abrir Vade Mecum LODJ (PDF)",
+        statusText: "PDF em diagramação • Síntese e Radar já disponíveis"
       },
       {
         id: "pub-mpr01",
@@ -2155,10 +2767,16 @@
             <p>${card.summary}</p>
           </div>
           <div class="quick-card-footer">
-            <button type="button" class="quick-card-action" data-jump-pub="${card.targetPubId}">
-              Abrir estudo relacionado
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </button>
+            ${card.targetAnchor
+              ? `<button type="button" class="quick-card-action" data-jump-anchor="${card.targetAnchor}">
+                   ${card.actionLabel || "Abrir seção relacionada"}
+                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                 </button>`
+              : `<button type="button" class="quick-card-action" data-jump-pub="${card.targetPubId}">
+                   Abrir estudo relacionado
+                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                 </button>`
+            }
             <span class="carousel-status">${idx + 1}/${QUICK_CARDS.length}</span>
           </div>
         </article>
@@ -2593,6 +3211,15 @@
           return;
         }
 
+        const anchorJumpBtn = e.target.closest("[data-jump-anchor]");
+        if (anchorJumpBtn) {
+          const sel = anchorJumpBtn.getAttribute("data-jump-anchor");
+          const targetEl = sel ? document.querySelector(sel) : null;
+          if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          logGA("serv_bib_card_rapido_radar");
+          return;
+        }
+
         const jumpBtn = e.target.closest("[data-jump-pub]");
         if (jumpBtn) {
           jumpToPublication(jumpBtn.getAttribute("data-jump-pub"));
@@ -2664,6 +3291,592 @@
       document.addEventListener("DOMContentLoaded", iniciarBiblioteca);
     } else {
       iniciarBiblioteca();
+    }
+  })();
+  </script>
+
+
+  <!-- RADAR DO RECESSO FORENSE, FERIADOS E PLANTÃO (ART. 183 LC 261/23 + RES. 51/23) -->
+  <script>
+  (() => {
+    "use strict";
+
+    const fmtBRL = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+    const WEEKDAYS_PT = ["Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"];
+    const MONTHS_PT = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+
+    function logRadarGA(ev, params) {
+      if (typeof window.gtag === "function") {
+        try {
+          if (params) window.gtag("event", ev, params);
+          else window.gtag("event", ev);
+        } catch (e) {}
+      }
+    }
+
+    const FERIADOS_2027 = [
+      { data: "Todos os sábados e domingos", nome: "Feriados Forenses Semanais", base: "Art. 183, I, LC nº 261/2023 c/c art. 216 CPC", plantao: "8h às 18h (fracionável 8h–13h / 13h–18h)", bonus: "Ordinário (100%)" },
+      { data: "01/01/2027 (Sex)", nome: "Confraternização Universal (em Recesso Forense)", base: "Art. 183, I e § 2º, LC nº 261/2023", plantao: "8h às 18h (Art. 1º Res. 51/23)", bonus: "+50% (Recesso)" },
+      { data: "01/01 a 06/01/2027", nome: "Recesso Forense — 2ª Quinzena", base: "Art. 183, § 2º, LC nº 261/2023", plantao: "8h às 18h (Plantão Judicial)", bonus: "+50% (Art. 9º, § 7º / Art. 14, § 6º)" },
+      { data: "25/03/2027 (Qui) e 26/03/2027 (Sex)", nome: "Quinta-feira e Sexta-feira da Semana Santa", base: "Art. 183, I, LC nº 261/2023", plantao: "8h às 18h (Art. 1º Res. 51/23)", bonus: "+50% (Feriado prolongado ≥ 2 dias úteis)" },
+      { data: "21/04/2027 (Qua)", nome: "Tiradentes (Feriado Nacional)", base: "Art. 183, I, LC nº 261/2023", plantao: "8h às 18h", bonus: "Ordinário (ou +50% se prolongado ≥ 2 dias úteis)" },
+      { data: "01/05/2027 (Sáb)", nome: "Dia do Trabalho (Feriado Nacional)", base: "Art. 183, I, LC nº 261/2023", plantao: "8h às 18h", bonus: "Ordinário (100%)" },
+      { data: "05/09/2027 (Dom)", nome: "Elevação do Amazonas à Categoria de Província", base: "Art. 183, I, LC nº 261/2023 (Feriado Estadual)", plantao: "8h às 18h", bonus: "Ordinário (100%)" },
+      { data: "07/09/2027 (Ter)", nome: "Independência do Brasil (Feriado Nacional)", base: "Art. 183, I, LC nº 261/2023", plantao: "8h às 18h", bonus: "Ordinário (ou +50% se prolongado ≥ 2 dias úteis)" },
+      { data: "12/10/2027 (Ter)", nome: "Nossa Senhora Aparecida (Feriado Nacional)", base: "Art. 183, I, LC nº 261/2023", plantao: "8h às 18h", bonus: "Ordinário (ou +50% se prolongado ≥ 2 dias úteis)" },
+      { data: "02/11/2027 (Ter)", nome: "Finados (Feriado Nacional)", base: "Art. 183, I, LC nº 261/2023", plantao: "8h às 18h", bonus: "Ordinário (ou +50% se prolongado ≥ 2 dias úteis)" },
+      { data: "15/11/2027 (Seg)", nome: "Proclamação da República (Feriado Nacional)", base: "Art. 183, I, LC nº 261/2023", plantao: "8h às 18h", bonus: "Ordinário (100%)" },
+      { data: "20/11/2027 (Sáb)", nome: "Dia Nacional de Zumbi e da Consciência Negra", base: "Art. 183, I, LC nº 261/2023 c/c Lei nº 14.759/23", plantao: "8h às 18h", bonus: "Ordinário (100%)" },
+      { data: "08/12/2027 (Qua)", nome: "Dia da Justiça (Feriado Forense Expresso)", base: "Art. 183, II, LC nº 261/2023", plantao: "8h às 18h", bonus: "Ordinário (100%)" },
+      { data: "15/12/2027 (Qua)", nome: "Marco Legal: Aprovação do Calendário Judicial 2028", base: "Art. 183, § 1º, LC nº 261/2023", plantao: "14h às 18h (Expediente Regular)", bonus: "Prazo de Resolução do TJAM" },
+      { data: "20/12 a 31/12/2027", nome: "Recesso Forense — 1ª Quinzena (Natal em 25/12)", base: "Art. 183, I e § 2º, LC nº 261/2023", plantao: "8h às 18h (Plantão Judicial)", bonus: "+50% (Art. 9º, § 7º / Art. 14, § 6º)" }
+    ];
+
+    let radarView = "DEZ2026";
+    let selectedDateKey = "2026-12-20";
+    let activeCartilhaTab = "FERIADOS";
+    let ultimaNotaRadarSEI = "";
+
+    function classifyDay(year, monthIndex, day) {
+      const dt = new Date(year, monthIndex, day, 12, 0, 0);
+      const dow = dt.getDay();
+      const isWeekend = (dow === 0 || dow === 6);
+      const key = `${year}-${String(monthIndex + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+      const dataFmt = `${String(day).padStart(2, "0")}/${String(monthIndex + 1).padStart(2, "0")}/${year} (${WEEKDAYS_PT[dow]})`;
+
+      const isRecesso = (year === 2026 && monthIndex === 11 && day >= 20) || (year === 2027 && monthIndex === 0 && day <= 6);
+      const isDiaJustica = (monthIndex === 11 && day === 8);
+      const isNatal = (monthIndex === 11 && day === 25);
+      const isAnoNovo = (monthIndex === 0 && day === 1);
+      const isMarcoCalendario = (monthIndex === 11 && day === 15);
+      const isReforcoPosRecesso = (year === 2027 && monthIndex === 0 && day >= 7 && day <= 20);
+
+      let classes = [];
+      let shortTag = "";
+      let badgeClass = "semaforo-verde";
+      let badgeText = "Expediente Regular";
+      let regime = "Expediente Forense Regular";
+      let horarioPlantao = "14h às 18h (Art. 1º, Res. nº 51/2023)";
+      let bonusText = "Base Ordinária (100%)";
+      let baseLegal = "Art. 1º da Resolução TJAM nº 51/2023";
+      let nota = "Dia útil forense com expediente regular e plantão judiciário das 14h às 18h para medidas urgentes que não possam aguardar o expediente ordinário (Art. 2º).";
+
+      if (isRecesso) {
+        classes.push("is-recesso");
+        shortTag = "+50%";
+        if (isNatal || isAnoNovo) {
+          classes.push("is-feriado");
+          shortTag = isNatal ? "NATAL" : "01/01";
+        }
+        badgeClass = "semaforo-amarelo";
+        badgeText = "Recesso Forense • +50%";
+        regime = isNatal
+          ? "Recesso Forense + Natal (Feriado Nacional)"
+          : (isAnoNovo ? "Recesso Forense + Confraternização Universal" : "Recesso Forense (Atividades Jurisdicionais Suspensas)");
+        horarioPlantao = "8h às 18h (fracionável: 8h–13h e 13h–18h • Art. 9º, § 3º)";
+        bonusText = "Acréscimo de +50% na gratificação (Art. 9º, § 7º / Art. 14, § 6º)";
+        baseLegal = "Art. 183, § 2º, LC nº 261/2023 • Arts. 1º, 9º (§§ 3º, 7º e 8º) e 14 (§ 6º) da Res. TJAM nº 51/2023";
+        nota = "Suspensão das atividades jurisdicionais de 20/12 a 06/01 sob regime de plantão judicial ininterrupto (ADI 3.823 MC/STF). Na Capital, autoriza-se +2 servidores por unidade plantonista (20/12 a 20/01 — Art. 9º, § 8º). Isento dos 14% da AMAZONPREV (Tema 163/STF).";
+      } else if (isDiaJustica) {
+        classes.push("is-feriado");
+        shortTag = "JUSTIÇA";
+        badgeClass = "semaforo-verde";
+        badgeText = "Feriado Forense Expresso";
+        regime = "Dia da Justiça — Feriado Forense Estadual";
+        horarioPlantao = "8h às 18h (fracionável: 8h–13h e 13h–18h • Art. 9º, § 3º)";
+        bonusText = "Base Ordinária (ou +50% se integrar feriado prolongado ≥ 2 dias úteis)";
+        baseLegal = "Art. 183, II, LC nº 261/2023 • Art. 1º e Art. 9º, § 3º, Res. TJAM nº 51/2023";
+        nota = "O dia 8 de dezembro, consagrado à Justiça, é feriado forense expresso em lei complementar estadual, funcionando exclusivamente o plantão judiciário das 8h às 18h.";
+      } else if (isMarcoCalendario) {
+        classes.push("is-marco");
+        shortTag = "CALEND.";
+        badgeClass = "semaforo-verde";
+        badgeText = "Marco Legal • Art. 183, § 1º";
+        regime = "Expediente Regular — Prazo do Calendário Judicial 2027";
+        horarioPlantao = "14h às 18h (Art. 1º, Res. nº 51/2023)";
+        bonusText = "Base Ordinária (100%)";
+        baseLegal = "Art. 183, § 1º, LC nº 261/2023";
+        nota = "Prazo legal limite (15 de dezembro) para o Tribunal de Justiça aprovar, por meio de Resolução, o calendário judicial que vigorará em todo o ano civil seguinte.";
+      } else if (isReforcoPosRecesso) {
+        classes.push(isWeekend ? "is-weekend" : "is-reforco");
+        shortTag = isWeekend ? "F.SEM" : "+2 SERV";
+        badgeClass = "semaforo-verde";
+        badgeText = isWeekend ? "Feriado Forense + Reforço" : "Expediente + Reforço Plantão";
+        regime = isWeekend
+          ? "Sábado/Domingo (Feriado Forense) + Janela de Reforço de Equipe"
+          : "Expediente Regular + Janela de Reforço de Plantão (até 20/01)";
+        horarioPlantao = isWeekend
+          ? "8h às 18h (fracionável: 8h–13h e 13h–18h • Art. 9º, § 3º)"
+          : "14h às 18h (Art. 1º, Res. nº 51/2023)";
+        bonusText = "Base Ordinária (100% — acréscimo de +50% encerra em 06/01)";
+        baseLegal = "Art. 9º, § 8º, Res. TJAM nº 51/2023" + (isWeekend ? " c/c Art. 183, I, LC nº 261/2023" : "");
+        nota = "Embora o recesso forense termine em 06/01, o Art. 9º, § 8º da Res. TJAM nº 51/2023 autoriza a indicação de +2 servidores em cada unidade plantonista da Capital (1ª e 2ª instâncias) até 20 de janeiro.";
+      } else if (isWeekend) {
+        classes.push("is-weekend");
+        shortTag = dow === 6 ? "SÁB" : "DOM";
+        badgeClass = "semaforo-verde";
+        badgeText = "Feriado Forense • Art. 183, I";
+        regime = dow === 6
+          ? "Sábado — Feriado Forense Expresso (Novidade LC nº 261/2023)"
+          : "Domingo — Feriado Forense (Início do Ciclo Semanal de Plantão)";
+        horarioPlantao = "8h às 18h (fracionável: 8h–13h e 13h–18h • Art. 9º, § 3º)";
+        bonusText = "Base Ordinária (100%)";
+        baseLegal = "Art. 183, I, LC nº 261/2023 c/c art. 216 CPC • Arts. 1º e 12, § 2º, Res. TJAM nº 51/2023";
+        nota = dow === 6
+          ? "A LC nº 261/2023 incluiu expressamente os sábados no rol de feriados forenses (Semáforo Verde — conforme art. 216 do CPC). O ciclo semanal de plantão encerra-se no sábado (Art. 12, § 2º)."
+          : "Feriado forense semanal com plantão das 8h às 18h. O ciclo do plantão judiciário inicia-se no domingo e encerra-se no sábado (Art. 12, § 2º da Res. nº 51/2023).";
+      }
+
+      return { key, dataFmt, classes, shortTag, badgeClass, badgeText, regime, horarioPlantao, bonusText, baseLegal, nota };
+    }
+
+    function renderDayDetail(info) {
+      const box = document.getElementById("radar-day-detail");
+      if (!box || !info) return;
+      box.innerHTML = `
+        <div class="radar-day-detail-head">
+          <h4 class="radar-day-detail-title">${info.dataFmt}</h4>
+          <span class="semaforo-badge ${info.badgeClass}">
+            <span class="semaforo-dot" aria-hidden="true"></span>
+            ${info.badgeText}
+          </span>
+        </div>
+        <div class="radar-detail-grid">
+          <div class="radar-detail-item">
+            <span class="radar-detail-lbl">Regime Forense</span>
+            <span class="radar-detail-val">${info.regime}</span>
+          </div>
+          <div class="radar-detail-item">
+            <span class="radar-detail-lbl">Horário do Plantão</span>
+            <span class="radar-detail-val">${info.horarioPlantao}</span>
+          </div>
+          <div class="radar-detail-item">
+            <span class="radar-detail-lbl">Gratificação de Plantão</span>
+            <span class="radar-detail-val">${info.bonusText}</span>
+          </div>
+          <div class="radar-detail-item">
+            <span class="radar-detail-lbl">Base Normativa</span>
+            <span class="radar-detail-val">${info.baseLegal}</span>
+          </div>
+        </div>
+        <p class="radar-detail-note">${info.nota}</p>
+      `;
+    }
+
+    function renderRadarCalendar() {
+      const container = document.getElementById("radar-cal-container");
+      const legend = document.getElementById("radar-cal-legend");
+      const detail = document.getElementById("radar-day-detail");
+      if (!container) return;
+
+      document.querySelectorAll("[data-radar-view]").forEach((btn) => {
+        btn.setAttribute("aria-selected", btn.getAttribute("data-radar-view") === radarView ? "true" : "false");
+      });
+
+      if (radarView === "ANUAL2027") {
+        if (legend) legend.style.display = "none";
+        if (detail) detail.style.display = "none";
+        container.innerHTML = `
+          <div class="radar-table-wrap">
+            <table class="radar-table" aria-label="Feriados Forenses Oficiais 2027 segundo o Art. 183 da LC 261/2023">
+              <thead>
+                <tr>
+                  <th>Data / Período</th>
+                  <th>Evento / Marco Legal</th>
+                  <th>Plantão (Res. 51/23)</th>
+                  <th>Gratificação</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${FERIADOS_2027.map((f) => `
+                  <tr>
+                    <td><strong>${f.data}</strong></td>
+                    <td>${f.nome}<br><small style="color:var(--on-surface-variant);">${f.base}</small></td>
+                    <td>${f.plantao}</td>
+                    <td><strong>${f.bonus}</strong></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+          <p class="radar-detail-note" style="margin-top:0.75rem;">
+            <strong>Atenção (Art. 183, § 1º):</strong> Pontos facultativos e datas móveis complementares (como Carnaval, Corpus Christi e Dia do Servidor) dependem da Resolução do Calendário Judicial anual aprovada pelo TJAM até 15/12. Decretos do Poder Executivo não suspendem automaticamente o expediente do Judiciário.
+          </p>
+        `;
+        return;
+      }
+
+      if (legend) legend.style.display = "flex";
+      if (detail) detail.style.display = "block";
+
+      const year = radarView === "DEZ2026" ? 2026 : 2027;
+      const monthIndex = radarView === "DEZ2026" ? 11 : 0;
+      const firstDow = new Date(year, monthIndex, 1, 12, 0, 0).getDay();
+      const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
+
+      let selectedInfo = null;
+      let cellsHtml = "";
+      for (let i = 0; i < firstDow; i++) {
+        cellsHtml += `<div class="radar-day-empty" aria-hidden="true"></div>`;
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const info = classifyDay(year, monthIndex, d);
+        const isSel = info.key === selectedDateKey;
+        if (isSel) selectedInfo = info;
+        cellsHtml += `
+          <button
+            type="button"
+            class="radar-day ${info.classes.join(" ")} ${isSel ? "is-selected" : ""}"
+            data-radar-day="${info.key}"
+            aria-label="${info.dataFmt} — ${info.regime}"
+            aria-pressed="${isSel ? "true" : "false"}"
+          >
+            <span class="radar-day-num">${d}</span>
+            ${info.shortTag ? `<span class="radar-day-tag">${info.shortTag}</span>` : ""}
+          </button>
+        `;
+      }
+
+      if (!selectedInfo) {
+        const defaultDay = radarView === "DEZ2026" ? 20 : 1;
+        selectedInfo = classifyDay(year, monthIndex, defaultDay);
+        selectedDateKey = selectedInfo.key;
+      }
+
+      container.innerHTML = `
+        <div class="radar-cal-weekdays" aria-hidden="true">
+          <span class="radar-cal-weekday">Dom</span>
+          <span class="radar-cal-weekday">Seg</span>
+          <span class="radar-cal-weekday">Ter</span>
+          <span class="radar-cal-weekday">Qua</span>
+          <span class="radar-cal-weekday">Qui</span>
+          <span class="radar-cal-weekday">Sex</span>
+          <span class="radar-cal-weekday">Sáb</span>
+        </div>
+        <div class="radar-cal-grid" role="grid" aria-label="${MONTHS_PT[monthIndex]} de ${year}">
+          ${cellsHtml}
+        </div>
+      `;
+
+      // Sincroniza destaque do dia padrão se mudou de mês
+      const activeBtn = container.querySelector(`[data-radar-day="${selectedDateKey}"]`);
+      if (activeBtn && !activeBtn.classList.contains("is-selected")) {
+        activeBtn.classList.add("is-selected");
+        activeBtn.setAttribute("aria-pressed", "true");
+      }
+
+      renderDayDetail(selectedInfo);
+    }
+
+    /* ================= CONFERIDOR DE PLANTÃO EXTRAORDINÁRIO ================= */
+    function calcularConferidorPlantao() {
+      const perfilEl = document.getElementById("radar_perfil");
+      const regimeEl = document.getElementById("radar_regime");
+      const qtdEl    = document.getElementById("radar_qtd");
+      const baseEl   = document.getElementById("radar_base");
+      const desc14El = document.getElementById("radar_desc14");
+      const outEl    = document.getElementById("radar_calc_out");
+      if (!perfilEl || !outEl) return;
+
+      const perfil = perfilEl.value;
+      const isSobreaviso = (perfil === "INT_SOBREAVISO");
+      const isOficialCap = (perfil === "CAP_OJA");
+      const isInterior   = (perfil === "INT_PLANTAO" || isSobreaviso);
+
+      const regimeWrap = document.getElementById("radar_regime_wrap");
+      const baseWrap   = document.getElementById("radar_base_wrap");
+      const descWrap   = document.getElementById("radar_desc14_wrap");
+      const qtdLabel   = document.getElementById("radar_qtd_label");
+      const qtdHint    = document.getElementById("radar_qtd_hint");
+
+      if (regimeWrap) regimeWrap.style.display = isSobreaviso ? "none" : "flex";
+      if (baseWrap)   baseWrap.style.display   = isSobreaviso ? "none" : "flex";
+      if (descWrap)   descWrap.style.display   = isSobreaviso ? "none" : "flex";
+
+      if (isSobreaviso) {
+        if (qtdLabel) qtdLabel.textContent = "2. Dias efetivamente trabalhados no sobreaviso";
+        if (qtdHint)  qtdHint.textContent  = "Proporção: 1/2 dia de folga por dia trabalhado (limite 20 dias/ano).";
+        const dias = Math.max(1, Math.min(40, parseInt(qtdEl.value, 10) || 1));
+        const folgasBrutas = dias * 0.5;
+        const folgasLim    = Math.min(20, folgasBrutas);
+        const excedeuAnual = folgasBrutas > 20;
+
+        const semCls = excedeuAnual ? "semaforo-amarelo" : "semaforo-verde";
+        const semLbl = excedeuAnual ? "Atenção • Limite Anual 20 Dias" : "Conformidade • Sobreaviso Interior";
+        const alertCls = excedeuAnual ? "is-amarelo" : "";
+        const alertMsg = excedeuAnual
+          ? "Atenção (Art. 14, § 8º): a compensação de sobreaviso limita-se a 20 dias de folga ao ano. Verifique o saldo anual acumulado junto à SEGEP."
+          : "Regra do Art. 14, §§ 3º, 7º a 9º da Res. TJAM nº 51/2023: nas demais unidades do Polo (não designadas como Juízo Plantonista), os 2 servidores de sobreaviso (sendo 1 Oficial de Justiça) fazem jus a 1/2 dia de folga por dia trabalhado, com fruição em até 1 ano (registro de ponto obrigatório exceto para Oficiais — § 10).";
+
+        outEl.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <strong style="font-size:0.85rem;color:var(--primary);">Apuração — Sobreaviso Interior (Art. 14, § 3º)</strong>
+            <span class="semaforo-badge ${semCls}"><span class="semaforo-dot"></span>${semLbl}</span>
+          </div>
+          <div class="radar-calc-row"><span>Dias trabalhados informados:</span><strong>${dias} dia(s)</strong></div>
+          <div class="radar-calc-row"><span>Proporção legal (Art. 14, § 7º):</span><span>0,5 dia de folga / dia trabalhado</span></div>
+          <div class="radar-calc-row"><span>Prazo de fruição (Art. 14, § 9º):</span><span>Até 1 ano após o plantão</span></div>
+          <div class="radar-calc-row is-total"><span>Folgas Compensatórias Devidas:</span><span>${folgasLim.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} dia(s)</span></div>
+          <div class="radar-calc-alert ${alertCls}">${alertMsg}</div>
+        `;
+
+        ultimaNotaRadarSEI = `CONFERÊNCIA DE SOBREAVISO EM PLANTÃO DO INTERIOR (RES. TJAM Nº 51/2023)\n` +
+          `- Base Normativa: Art. 14, §§ 3º, 7º, 8º, 9º e 10º da Resolução TJAM nº 51/2023 c/c Art. 183 da LC nº 261/2023.\n` +
+          `- Dias efetivamente trabalhados no sobreaviso: ${dias} dia(s).\n` +
+          `- Folgas compensatórias apuradas (1/2 dia por dia trabalhado, teto 20 dias/ano): ${folgasLim.toLocaleString("pt-BR", { minimumFractionDigits: 1 })} dia(s), para fruição em até 1 ano.\n` +
+          `Fonte: Biblioteca de Direitos — Projeto Servidômetro (TJAM).`;
+        return;
+      }
+
+      if (qtdLabel) qtdLabel.textContent = "3. Escalas / Plantões no Mês";
+      if (qtdHint)  qtdHint.textContent  = isOficialCap ? "Trava Art. 9º, V: máx. 1 plantão/mês na Capital." : "Teto legal: máx. 2 gratificações/mês.";
+
+      const regime = regimeEl ? regimeEl.value : "RECESSO";
+      const isRecesso = (regime === "RECESSO");
+      const qtd = Math.max(1, Math.min(10, parseInt(qtdEl.value, 10) || 1));
+      const baseNum = Math.max(0, parseFloat(baseEl.value) || 0);
+      const desc14  = Math.max(0, parseFloat(desc14El.value) || 0);
+
+      const baseCents = Math.round((baseNum + Number.EPSILON) * 100);
+      const unitCents = isRecesso ? Math.round((baseCents * 1.5) + Number.EPSILON) : baseCents;
+      const tetoEscalas = isOficialCap ? 1 : 2;
+      const escalasPagas = Math.min(qtd, tetoEscalas);
+      const totalDevidoCents = unitCents * escalasPagas;
+      const economia14Cents  = Math.round((totalDevidoCents * 0.14) + Number.EPSILON);
+
+      const artBonus = isInterior ? "Art. 14, § 6º" : "Art. 9º, § 7º";
+      const artTeto  = isOficialCap ? "Art. 9º, V" : (isInterior ? "Art. 14, § 5º" : "Art. 9º, § 6º");
+
+      let semCls = "semaforo-verde";
+      let semLbl = "Conformidade Legal";
+      let alertCls = "";
+      let alertas = [];
+
+      if (desc14 > 0.05) {
+        semCls = "semaforo-vermelho";
+        semLbl = "Retenção Indevida 14% (Tema 163)";
+        alertCls = "is-vermelho";
+        alertas.push(`ALERTA CRÍTICO (Tema 163/STF — RE 593.068): a gratificação de plantão é verba transitória não incorporável e tem 0% de contribuição previdenciária. A retenção de ${fmtBRL.format(desc14)} é indevida e enseja pedido de cessação e restituição no SEI.`);
+      }
+
+      if (isOficialCap && qtd > 1) {
+        if (semCls !== "semaforo-vermelho") {
+          semCls = "semaforo-vermelho";
+          semLbl = "Vedação Art. 9º, V • Oficial";
+          alertCls = "is-vermelho";
+        }
+        alertas.push("VEDAÇÃO EXPRESSA (Art. 9º, V, Res. nº 51/2023): na Capital, não se admite que o mesmo Oficial de Justiça atue em mais de 01 (um) plantão por mês.");
+      } else if (!isOficialCap && qtd > 2) {
+        if (semCls === "semaforo-verde") {
+          semCls = "semaforo-amarelo";
+          semLbl = "Teto de 2 Gratificações/Mês";
+          alertCls = "is-amarelo";
+        }
+        alertas.push(`TRAVA DE TETO (${artTeto}, Res. nº 51/2023): é permitido o pagamento de no máximo 02 (duas) gratificações de plantão por mês, ainda que o servidor figure em mais de duas escalas. Excedente de ${qtd - 2} escala(s) não será pago em folha.`);
+      }
+
+      if (alertas.length === 0) {
+        alertas.push(
+          isRecesso
+            ? `Acréscimo de +50% assegurado (${artBonus}, Res. nº 51/2023) para o recesso forense (20/12 a 06/01) e feriados prolongados com 2 dias úteis ou mais. Pagamento na folha do mês posterior (Art. 9º, caput), com isenção integral dos 14% (economia de ${fmtBRL.format(economia14Cents / 100)}).`
+            : `Escala dentro do teto mensal (${artTeto}, Res. nº 51/2023). Pagamento na folha do mês posterior (Art. 9º, caput), isento dos 14% da AMAZONPREV (Tema 163/STF — economia de ${fmtBRL.format(economia14Cents / 100)}).`
+        );
+      }
+
+      outEl.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <strong style="font-size:0.85rem;color:var(--primary);">Diagnóstico Financeiro e Normativo</strong>
+          <span class="semaforo-badge ${semCls}"><span class="semaforo-dot"></span>${semLbl}</span>
+        </div>
+        <div class="radar-calc-row"><span>Valor unitário (${isRecesso ? "Base + 50% • " + artBonus : "Ordinário 100%"}):</span><strong>${fmtBRL.format(unitCents / 100)}</strong></div>
+        <div class="radar-calc-row"><span>Escalas pagáveis no mês (${artTeto}):</span><strong>${escalasPagas} de ${qtd}</strong></div>
+        <div class="radar-calc-row"><span>Contribuição AMAZONPREV (14%):</span><strong style="color:${desc14 > 0.05 ? "var(--error)" : "var(--secondary)"};">${desc14 > 0.05 ? "Indevido: " + fmtBRL.format(desc14) : "R$ 0,00 (Imune — Tema 163)"}</strong></div>
+        <div class="radar-calc-row"><span>Previsão em folha (Art. 9º, caput):</span><span>Mês posterior ao plantão</span></div>
+        <div class="radar-calc-row is-total"><span>Total Bruto Exigível no Mês:</span><span>${fmtBRL.format(totalDevidoCents / 100)}</span></div>
+        <div class="radar-calc-alert ${alertCls}">${alertas.join("<br>")}</div>
+      `;
+
+      const perfilTxt = perfilEl.options[perfilEl.selectedIndex].text;
+      ultimaNotaRadarSEI = `CONFERÊNCIA DE GRATIFICAÇÃO DE PLANTÃO JUDICIÁRIO (LC Nº 261/2023 + RES. TJAM Nº 51/2023)\n` +
+        `- Perfil: ${perfilTxt}\n` +
+        `- Regime: ${isRecesso ? "Recesso Forense / Feriado Prolongado ≥ 2 dias úteis (+50% — " + artBonus + ")" : "Plantão Ordinário (100%)"}\n` +
+        `- Valor-base de referência: ${fmtBRL.format(baseCents / 100)} (Lei nº 8.125/2026, Anexo IV c/c Art. 9º, § 5º, Res. 51/23)\n` +
+        `- Valor unitário apurado: ${fmtBRL.format(unitCents / 100)} | Escalas no mês: ${qtd} (pagáveis sob teto ${artTeto}: ${escalasPagas})\n` +
+        `- Total bruto exigível (inclusão em folha no mês posterior — Art. 9º, caput): ${fmtBRL.format(totalDevidoCents / 100)}\n` +
+        `- Imunidade Previdenciária (Tema 163/STF — RE 593.068/SC): 0% de desconto AMAZONPREV${desc14 > 0.05 ? " (ALERTA: retenção indevida informada de " + fmtBRL.format(desc14) + " sujeita à restituição)" : " (isento — economia de " + fmtBRL.format(economia14Cents / 100) + ")"}.\n` +
+        `Fonte: Biblioteca de Direitos — Projeto Servidômetro (TJAM).`;
+    }
+
+    /* ================= CARTILHA DE 4 ABAS ================= */
+    const CARTILHA_TABS = {
+      FERIADOS: `
+        <div class="radar-info-tile is-verde">
+          <h4>Rol de Feriados Forenses (Art. 183, I e II, LC nº 261/2023)</h4>
+          <p>A nova LODJ/AM atualizou o rol de feriados forenses oficiais, em harmonia com o art. 216 do CPC:</p>
+          <ul>
+            <li><strong>Sábados e Domingos:</strong> inclusão expressa dos sábados (novidade da LC nº 261/2023 face à revogada LC nº 17/1997).</li>
+            <li><strong>Feriados Nacionais e Estaduais</strong> oficialmente decretados.</li>
+            <li><strong>Quinta-feira e Sexta-feira da Semana Santa</strong> (2 dias úteis consecutivos → ativa o +50% da Res. nº 51/2023).</li>
+            <li><strong>8 de Dezembro:</strong> Dia consagrado à Justiça (Art. 183, II).</li>
+          </ul>
+        </div>
+        <div class="radar-info-tile is-amarelo">
+          <h4>Recesso Forense (20/12 a 06/01) &amp; Marco de 15/12</h4>
+          <ul>
+            <li><strong>Suspensão Jurisdicional (Art. 183, § 2º):</strong> de 20 de dezembro a 6 de janeiro, funcionando em regime de plantão judicial.</li>
+            <li><strong>Calendário Anual (Art. 183, § 1º):</strong> o TJAM aprova por Resolução até <strong>15 de dezembro</strong> o calendário judicial do ano seguinte.</li>
+            <li><strong>Semáforo Amarelo (STF — ADI 3.823 MC e AI 513.027 AgR):</strong> o recesso não configura férias coletivas (vedadas pelo art. 93, XII, CF), impondo plantão ininterrupto para urgências.</li>
+            <li><strong>Ponto Facultativo do Executivo:</strong> decretos do Governador não suspendem automaticamente o expediente do Judiciário sem Portaria da Presidência do TJAM.</li>
+          </ul>
+        </div>
+      `,
+      ESCALAS: `
+        <div class="radar-info-tile">
+          <h4>Horários, Fracionamento e Ponto (Res. TJAM nº 51/2023)</h4>
+          <ul>
+            <li><strong>Horário Regular (Art. 1º):</strong> 14h às 18h (segunda a sexta) e <strong>8h às 18h</strong> (sábados, domingos, feriados, pontos facultativos e recesso forense).</li>
+            <li><strong>Fracionamento em 2 Turnos (Art. 9º, § 3º):</strong> nos sábados, domingos, feriados, recesso e pontos facultativos, autoriza-se dividir a escala em <strong>8h–13h</strong> e <strong>13h–18h</strong> (vedado período menor).</li>
+            <li><strong>Registro de Ponto (Art. 9º, § 1º / Art. 14, § 10º):</strong> obrigatório registrar entrada e saída (inclusive fins de semana e recesso), <strong>exceto Oficiais de Justiça</strong>.</li>
+            <li><strong>Teletrabalho (Art. 9º, § 10):</strong> servidor em teletrabalho escalado fica dispensado do ponto presencial, mediante atesto da chefia imediata à SEGEP.</li>
+            <li><strong>Férias/Folgas Coincidentes (Art. 7º):</strong> só são deferidas pela Presidência se protocoladas <em>antes</em> da comunicação da escala.</li>
+          </ul>
+        </div>
+        <div class="radar-info-tile">
+          <h4>Quantitativos, Reforço (20/12–20/01) e Oficiais</h4>
+          <ul>
+            <li><strong>Capital (Art. 9º, I a VI):</strong> até 4 servidores (Gabinetes, Secretarias, Varas/JECs Cíveis e TI/Manutenção/Frota); até 5 (Juiz Criminal); até 1 (Custódia); até 8/mês na Distribuição (mín. 5h, máx. 2/dia).</li>
+            <li><strong>Reforço de Fim de Ano (Art. 9º, § 8º):</strong> de <strong>20 de dezembro a 20 de janeiro</strong>, autorizam-se <strong>+2 servidores</strong> em cada unidade plantonista da Capital (1ª e 2ª instâncias).</li>
+            <li><strong>Oficiais de Justiça:</strong> na Capital, vedado atuar em mais de <strong>1 plantão/mês</strong> (Art. 9º, V); no Interior, revezamento evitando plantões seguidos (Art. 15).</li>
+            <li><strong>Interior (Art. 12 e Art. 14):</strong> ciclo semanal de domingo a sábado, organizado em <strong>9 Polos regionais</strong> (Art. 13), com até 3 servidores no Juízo plantonista + 2 de sobreaviso nas demais unidades do polo (sendo 1 Oficial).</li>
+          </ul>
+        </div>
+      `,
+      REMUNERACAO: `
+        <div class="radar-info-tile is-verde">
+          <h4>Acréscimo de +50% e Teto Mensal (Capital e Interior)</h4>
+          <ul>
+            <li><strong>Adicional de +50% (Art. 9º, § 7º Capital / Art. 14, § 6º Interior):</strong> incide sobre o plantão trabalhado no <strong>recesso forense (20/12 a 06/01)</strong> e nos <strong>feriados prolongados</strong> (assim entendidos os que abarcarem <strong>2 dias úteis ou mais</strong>, como a Semana Santa).</li>
+            <li><strong>Teto de 2 Gratificações/Mês (Art. 9º, § 6º Capital / Art. 14, § 5º Interior):</strong> limite máximo de 2 gratificações pagas no mesmo mês, ainda que o servidor atue em mais escalas.</li>
+            <li><strong>Pagamento &amp; Data-Base (Art. 9º, caput e § 5º):</strong> inclusão em folha sempre no <strong>mês posterior</strong> ao plantão, com reajuste conjunto na data-base (valor-base 2026 pela Lei nº 8.125/2026: R$ 1.773,11 → <strong>R$ 2.659,67</strong> com +50%).</li>
+          </ul>
+        </div>
+        <div class="radar-info-tile is-amarelo">
+          <h4>Sobreaviso no Interior (Art. 14, §§ 3º e 7º–9º) &amp; Substituição (2º Grau)</h4>
+          <ul>
+            <li><strong>Sobreaviso no Polo (Art. 14, §§ 3º e 7º–9º):</strong> os 2 servidores designados nas demais unidades do polo (não plantonistas) recebem <strong>1/2 dia de folga compensatória por dia efetivamente trabalhado</strong>, com teto de <strong>20 dias/ano</strong> e fruição em até <strong>1 ano</strong>.</li>
+            <li><strong>Desembargador Substituto (Art. 11, § 2º):</strong> pode indicar 1 servidor remoto com gratificação proporcional aos dias efetivos.</li>
+            <li><strong>Polos da 1ª Entrância (Art. 13):</strong> 9 Polos (Polo 1: Tabatinga/Alto Solimões até Polo 9: Parintins/Baixo Amazonas).</li>
+          </ul>
+        </div>
+      `,
+      IMUNIDADE: `
+        <div class="radar-info-tile is-verde">
+          <h4>Imunidade Absoluta aos 14% (Tema 163/STF)</h4>
+          <p>Pelo <strong>RE 593.068/SC (Tema 163/STF)</strong> e Art. 50 da LC nº 30/2001, não incide contribuição previdenciária de 14% da AMAZONPREV sobre verbas transitórias não incorporáveis aos proventos, incluindo o <strong>Plantão Judiciário</strong> e seu adicional de +50%.</p>
+          <p><strong>Ação prática:</strong> ao receber o contracheque do mês posterior ao recesso, confira se os 14% incidiram apenas sobre <em>Vencimento Básico + GAJ 20% + GAQ</em>. Havendo excesso, gere a minuta SEI na Aba 2 da Central Unificada.</p>
+        </div>
+        <div class="radar-info-tile is-vermelho">
+          <h4>Semáforo Vermelho — Reserva Legal (Art. 173 LC 261/23) &amp; Vedações (Art. 3º)</h4>
+          <ul>
+            <li><strong>Limite das Resoluções (Art. 173 c/c ADI 4.140/STF):</strong> o TJAM organiza serviços auxiliares e escalas por Resolução, mas <strong>não pode criar cargos, funções nem elevar despesas sem lei formal</strong> (art. 96, II, b, CF).</li>
+            <li><strong>Vedações no Plantão Ordinário (Art. 3º, Res. 51/23):</strong> salvo durante o recesso forense, é vedada atuação plantonista em tutela de evidência (art. 311 CPC), reexame de pedido já analisado, levantamento de valores/bens apreendidos e concessão de promoção ou vantagens econômicas a agentes públicos.</li>
+          </ul>
+        </div>
+      `
+    };
+
+    function renderCartilhaTab() {
+      const body = document.getElementById("radar-cartilha-body");
+      if (!body) return;
+      document.querySelectorAll("[data-radar-cartilha]").forEach((btn) => {
+        btn.setAttribute("aria-selected", btn.getAttribute("data-radar-cartilha") === activeCartilhaTab ? "true" : "false");
+      });
+      body.innerHTML = CARTILHA_TABS[activeCartilhaTab] || CARTILHA_TABS.FERIADOS;
+    }
+
+    function copiarTextoRadar(texto, feedbackEl, msg) {
+      if (!texto || !feedbackEl) return;
+      const fallback = () => {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = texto;
+          ta.setAttribute("readonly", "");
+          ta.style.cssText = "position:fixed;opacity:0;";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          feedbackEl.textContent = msg;
+        } catch (e) {
+          feedbackEl.textContent = "Não foi possível copiar automaticamente.";
+        }
+      };
+      if (navigator.clipboard && window.isSecureContext && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(texto).then(() => { feedbackEl.textContent = msg; }).catch(fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    function iniciarRadar() {
+      if (!document.getElementById("radar-recesso-section")) return;
+      renderRadarCalendar();
+      calcularConferidorPlantao();
+      renderCartilhaTab();
+
+      document.addEventListener("click", (e) => {
+        const viewBtn = e.target.closest("[data-radar-view]");
+        if (viewBtn) {
+          radarView = viewBtn.getAttribute("data-radar-view");
+          if (radarView === "DEZ2026") selectedDateKey = "2026-12-20";
+          else if (radarView === "JAN2027") selectedDateKey = "2027-01-01";
+          renderRadarCalendar();
+          logRadarGA("serv_bib_radar_view", { view: radarView });
+          return;
+        }
+
+        const dayBtn = e.target.closest("[data-radar-day]");
+        if (dayBtn) {
+          selectedDateKey = dayBtn.getAttribute("data-radar-day");
+          renderRadarCalendar();
+          logRadarGA("serv_bib_radar_dia_click", { data: selectedDateKey });
+          return;
+        }
+
+        const tabBtn = e.target.closest("[data-radar-cartilha]");
+        if (tabBtn) {
+          activeCartilhaTab = tabBtn.getAttribute("data-radar-cartilha");
+          renderCartilhaTab();
+          logRadarGA("serv_bib_radar_cartilha", { aba: activeCartilhaTab });
+          return;
+        }
+      });
+
+      ["radar_perfil", "radar_regime", "radar_qtd", "radar_base", "radar_desc14"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("input", calcularConferidorPlantao);
+          el.addEventListener("change", () => {
+            calcularConferidorPlantao();
+            logRadarGA("serv_bib_radar_simular_plantao");
+          });
+        }
+      });
+
+      const btnCopySei = document.getElementById("btn-radar-copy-sei");
+      if (btnCopySei) {
+        btnCopySei.addEventListener("click", () => {
+          copiarTextoRadar(ultimaNotaRadarSEI, document.getElementById("radar-copy-feedback"), "Nota de conferência copiada! Cole (Ctrl+V) no SEI ou anotações.");
+          logRadarGA("serv_bib_radar_copiar_sei");
+        });
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", iniciarRadar);
+    } else {
+      iniciarRadar();
     }
   })();
   </script>
