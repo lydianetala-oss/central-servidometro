@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="charter">
   <title>Biblioteca de Direitos — Painel Servidômetro (TJAM)</title>
   <link rel="icon" type="image/png" href="https://lydianetala-oss.github.io/central-servidometro/logo-servidometro-circular.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,22 +14,22 @@
     :root {
       color-scheme: light;
 
-      /* Paleta institucional TJAM / Servidômetro */
+      /* 1. Charter base + 2. Institutional TJAM / Servidômetro palette */
       --background: #F4F7FA;
       --surface-container-low: #FFFFFF;
       --surface-container: #E8EEF5;
       --surface-container-high: #DCE4EE;
 
-      /* Tipografia / Tinta */
+      /* Ink */
       --on-surface: #0F1E33;
       --on-surface-variant: #42546B;
 
-      /* Dourado & Divisórias */
+      /* Rules & Gold Accent */
       --outline: #C9972B;
       --outline-variant: #D3DCE7;
       --outline-gold-soft: #E8D8B0;
 
-      /* Destaques */
+      /* Accents */
       --primary: #0F294A;
       --on-primary: #F4F7FA;
       --primary-hover: #173B69;
@@ -41,25 +43,27 @@
       --error-bg: #FCEAEA;
       --on-error: #FFFFFF;
 
-      /* Semântica */
+      /* Semantic */
       --positive: #1B5E46;
       --warning: #8A530B;
       --warning-bg: #FDF3E2;
+
+      /* Focus */
       --focus: #0F294A;
 
-      /* Fontes */
+      /* Fonts */
       --font-headline: 'Libre Caslon Text', Georgia, serif;
       --font-body: 'Inter', system-ui, -apple-system, sans-serif;
       --font-label: 'IBM Plex Mono', monospace;
 
-      /* Escala tipográfica */
+      /* Type scale (Dashboard / Reference Explorer) */
       --display-size: clamp(1.75rem, 1.35rem + 1.3vw, 2.35rem);
       --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
       --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
       --body-size: clamp(0.9375rem, 0.91rem + 0.12vw, 1rem);
       --label-size: 0.75rem;
 
-      /* Espaçamentos */
+      /* Spacing scale (4pt base) */
       --space-xs: 0.25rem;
       --space-sm: 0.5rem;
       --space-md: 1rem;
@@ -67,22 +71,25 @@
       --space-xl: 2.25rem;
       --space-2xl: 3.5rem;
 
-      /* Formas e Bordas */
+      /* Shape (Charter 2px squared corners) */
       --rounded: 0.125rem;
       --rounded-lg: 0.1875rem;
+
+      /* Style effects */
       --brass-rule: 2px solid var(--outline);
       --brass-rule-thick: 3px solid var(--outline);
       --hairline: 1px solid var(--outline-variant);
       --card-shadow: 0 1px 2px rgba(15, 41, 74, 0.06);
 
-      /* Transições */
+      /* Motion */
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
       --dur-micro: 120ms;
       --dur-short: 220ms;
     }
 
+    /* Base reset */
     *, *::before, *::after { box-sizing: border-box; }
-
     html, body {
       overflow-x: clip;
       margin: 0;
@@ -94,6 +101,7 @@
       line-height: 1.58;
       -webkit-font-smoothing: antialiased;
     }
+    header { position: static !important; }
 
     button, input, select, textarea { font-family: inherit; }
 
@@ -109,7 +117,19 @@
       outline-offset: 2px;
     }
 
-    /* ==================== FAIXA DE TÍTULO ==================== */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Title Band (Charter Treatment #1 & #2) */
     .title-band {
       background-color: var(--primary);
       color: var(--on-primary);
@@ -220,7 +240,7 @@
       margin-top: var(--space-xs);
     }
 
-    /* ==================== GRADE PRINCIPAL ==================== */
+    /* Main Page Grid */
     .page-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -231,7 +251,7 @@
     }
     .page-grid * { min-width: 0; }
 
-    /* Cabeçalhos de Seção */
+    /* Section Headings (Charter Treatment #5) */
     .section-head {
       border-top: var(--brass-rule);
       border-bottom: var(--hairline);
@@ -271,7 +291,7 @@
       font-size: 0.92rem;
     }
 
-    /* ==================== 1. CARROSSEL (5 CARDS RÁPIDOS) ==================== */
+    /* 1. Carousel Strip (5 Quick Cards) */
     .carousel-shell { position: relative; }
 
     .carousel-controls {
@@ -304,7 +324,7 @@
     }
 
     .carousel-btn:disabled {
-      opacity: 0.42;
+      opacity: 0.45;
       cursor: not-allowed;
     }
 
@@ -333,10 +353,11 @@
       flex-direction: column;
       justify-content: space-between;
       gap: var(--space-md);
-      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
     }
 
     .quick-card:hover {
+      background-color: var(--surface-container-low);
       transform: translateY(-2px);
       box-shadow: 0 4px 12px rgba(15, 41, 74, 0.08);
     }
@@ -456,7 +477,7 @@
       color: var(--on-surface-variant);
     }
 
-    /* ==================== 2. FILTROS E BUSCA ==================== */
+    /* 2. Filter Bar & Search */
     .filter-panel {
       background-color: var(--surface-container-low);
       border: var(--hairline);
@@ -514,12 +535,12 @@
       border-color: var(--primary);
     }
 
-    /* Botões */
-    .btn-secondary,
-    .btn-primary,
-    .btn-gold {
+    .btn-secondary {
       min-height: 44px;
       padding: var(--space-sm) var(--space-md);
+      background-color: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
       border-radius: var(--rounded);
       font-size: 0.875rem;
       font-weight: 600;
@@ -530,28 +551,47 @@
       gap: var(--space-xs);
       text-decoration: none;
       text-align: center;
-      transition: background-color var(--dur-micro) var(--ease-out), filter var(--dur-micro) var(--ease-out);
-    }
-
-    .btn-secondary {
-      background-color: transparent;
-      color: var(--primary);
-      border: 1px solid var(--primary);
+      transition: background-color var(--dur-micro) var(--ease-out);
     }
     .btn-secondary:hover { background-color: var(--primary-container); }
 
     .btn-primary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
       background-color: var(--primary);
       color: var(--on-primary);
       border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      text-decoration: none;
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out);
     }
     .btn-primary:hover { background-color: var(--primary-hover); }
 
     .btn-gold {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
       background-color: var(--outline);
       color: var(--primary);
       border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
       font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      text-decoration: none;
+      text-align: center;
+      transition: filter var(--dur-micro) var(--ease-out);
     }
     .btn-gold:hover { filter: brightness(1.06); }
 
@@ -626,7 +666,7 @@
       color: var(--gold-on-navy);
     }
 
-    /* ==================== 3. VITRINE + PAINEL DE LEITURA ==================== */
+    /* 3. Showcase Grid + Detailed Reading Panel */
     .library-workspace {
       display: grid;
       grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
@@ -654,10 +694,11 @@
       flex-direction: column;
       justify-content: space-between;
       gap: var(--space-md);
-      transition: box-shadow var(--dur-short) var(--ease-out);
+      transition: box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
     }
 
     .pub-card.is-selected {
+      background-color: var(--surface-container-low);
       box-shadow: 0 0 0 2px var(--primary), 0 6px 18px rgba(15, 41, 74, 0.1);
     }
 
@@ -799,7 +840,7 @@
       font-weight: 600;
     }
 
-    /* Painel de Leitura Detalhada */
+    /* Detailed Reading Panel */
     .reader-panel {
       background-color: var(--surface-container-low);
       border: var(--hairline);
@@ -926,6 +967,7 @@
       min-height: 1.2em;
     }
 
+    /* Empty State */
     .empty-state {
       grid-column: 1 / -1;
       background-color: var(--surface-container-low);
@@ -946,7 +988,7 @@
       margin: 0 0 var(--space-md);
     }
 
-    /* ==================== FAIXA SEMÁFORO DE RISCO ==================== */
+    /* Semáforo Reference Band */
     .semaforo-strip {
       background-color: var(--surface-container-low);
       border: var(--hairline);
@@ -987,7 +1029,7 @@
       align-items: stretch;
     }
 
-    /* ==================== 4. BANNERS DE INTEGRAÇÃO ==================== */
+    /* 4. Integration Banners */
     .banners-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
@@ -1084,7 +1126,7 @@
 
     .banner-card-light .banner-feedback { color: var(--positive); }
 
-    /* ==================== RODAPÉ ==================== */
+    /* Footer */
     .site-footer {
       border-top: var(--brass-rule);
       background-color: var(--surface-container-low);
@@ -1414,7 +1456,6 @@
       background: #FFFFFF;
     }
 
-    /* Escudo transparente sobre o botão "Abrir em nova janela" do visualizador do Drive */
     .serv-pdf-popout-shield {
       position: absolute;
       top: 0;
@@ -1436,7 +1477,7 @@
       border-top: 1px solid #173B69;
     }
 
-    /* ==================== RESPONSIVIDADE & IMPRESSÃO ==================== */
+    /* Responsive Breakpoints */
     @media (max-width: 1024px) {
       .title-band-inner { grid-template-columns: minmax(0, 1fr); }
       .carousel-track { grid-auto-columns: calc((100% - var(--space-md)) / 2); }
@@ -1524,7 +1565,7 @@
     <section aria-labelledby="sec-carrossel-title">
       <div class="section-head">
         <div class="section-head-title-group">
-          <p class="section-eyebrow">01 • Consulta Expressa de Jurisprudência & Carreira</p>
+          <p class="section-eyebrow">01 • Consulta Expressa de Jurisprudência &amp; Carreira</p>
           <h2 id="sec-carrossel-title">Teses Vinculantes e Regras-Chave em Destaque</h2>
           <p>Deslize ou navegue pelos 5 pontos de proteção remuneratória, previdenciária e funcional aplicáveis ao ecossistema TJAM.</p>
         </div>
@@ -1592,7 +1633,7 @@
     <section aria-labelledby="sec-vitrine-title" id="vitrine-section">
       <div class="section-head">
         <div class="section-head-title-group">
-          <p class="section-eyebrow">03 • Acervo Consolidado & Leitura Detalhada</p>
+          <p class="section-eyebrow">03 • Acervo Consolidado &amp; Leitura Detalhada</p>
           <h2 id="sec-vitrine-title">Vitrine de Publicações Técnicas</h2>
           <p>Selecione qualquer publicação para abrir a síntese jurídica no painel de leitura ao lado ou abra o PDF completo no Leitor Protegido.</p>
         </div>
@@ -1661,8 +1702,8 @@
               <span class="sim-pill">1. Progressão (PCCS — Lei 8.125/26)</span>
               <span class="sim-pill">2. Contracheque (Imunidade 14% — T. 163)</span>
               <span class="sim-pill">3. Abono Perm. (Retroativo — T. 888)</span>
-              <span class="sim-pill">4. Aposentadoria (Transição & Paridade)</span>
-              <span class="sim-pill">5. Direitos & PAD (Busca & Notas Técnicas)</span>
+              <span class="sim-pill">4. Aposentadoria (Transição &amp; Paridade)</span>
+              <span class="sim-pill">5. Direitos &amp; PAD (Busca &amp; Notas Técnicas)</span>
             </div>
           </div>
           <div>
@@ -1696,7 +1737,7 @@
           <div>
             <div class="banner-actions-row">
               <a
-                href="https://docs.google.com/forms/d/e/1FAIpQLSdkEGB1WZWUCyquXXVZQCTRbqVVw5HLeh_JbICBcvHz-zLGWA/viewform?usp=sharing&ouid=111011173458866443037"
+                href="https://docs.google.com/forms/d/e/1FAIpQLSdkEGB1WZWUCyquXXVZQCTRbqVVw5HLeh_JbICBcvHz-zLGWA/viewform?usp=sharing&amp;ouid=111011173458866443037"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn-primary"
@@ -1791,7 +1832,7 @@
       </div>
 
       <div class="serv-gate-foot">
-        <strong>100% Gratuito & Seguro (LGPD):</strong> Nenhum cadastro pessoal é exigido. O desbloqueio fica salvo apenas no seu navegador.
+        <strong>100% Gratuito &amp; Seguro (LGPD):</strong> Nenhum cadastro pessoal é exigido. O desbloqueio fica salvo apenas no seu navegador.
       </div>
     </div>
   </div>
@@ -1822,10 +1863,11 @@
       <iframe id="servPdfFrame" class="serv-pdf-frame" title="Leitor Protegido — Biblioteca de Direitos" allow="autoplay"></iframe>
     </div>
     <div class="serv-pdf-foot">
-      Projeto Servidômetro • Uso informativo exclusivo para membros da comunidade. Reprodução não autorizada vedada (Lei nº 9.610/1998).
+      Projeto Servidômetro (TJAM) • Uso informativo exclusivo para membros da comunidade. Reprodução não autorizada vedada (Lei nº 9.610/1998).
     </div>
   </div>
-<script>
+
+  <script>
   (() => {
     "use strict";
 
@@ -1995,7 +2037,7 @@
           "<strong>Teletrabalho & Licenças (Res. 23/22 e 36/23):</strong> Abatimento proporcional de meta por pane SETIC ou afastamento médico DVSIS (art. 21, § 5º), isenção de sobretaxa para PCD/cuidadores (Res. CNJ 343/20) e licença especial de 3 meses por quinquênio."
         ],
         ecosystemTip: "Consulte regras disciplinares e notas técnicas na Subaba 5 (Direitos & PAD) da Central Unificada.",
-        url: null, // Substitua null pelo link do Drive entre aspas quando publicar a LODJ
+        url: null, // Substitua APENAS a palavra null pelo link entre aspas quando publicar a LODJ
         urlLabel: "Abrir LODJ Esquematizada (PDF)",
         statusText: "PDF em diagramação • Síntese já disponível ao lado"
       },
@@ -2018,7 +2060,7 @@
           "<strong>Contraditório perante o TCE/AM (Item 11.14.2):</strong> Em caso de diligência ou notificação via COREP, o beneficiário dispõe de prazo de 10 dias (Capital) e 30 dias (Interior) para manifestação de defesa."
         ],
         ecosystemTip: "Combine este roteiro com o checklist do Guia Técnico de Aposentadoria antes de protocolar seu requerimento.",
-        url: null, // Substitua null pelo link do Drive entre aspas quando publicar o MPR-01
+        url: null, // Substitua APENAS a palavra null pelo link entre aspas quando publicar o MPR-01
         urlLabel: "Abrir Manual MPR-01 (PDF)",
         statusText: "PDF em diagramação • Síntese já disponível ao lado"
       }
@@ -2074,7 +2116,7 @@
     }
 
     function escapeAttr(str) {
-      return String(str || "").replace(/&/g, "&").replace(/"/g, """);
+      return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;");
     }
 
     function buildPdfButtonHtml(pub, isSecondary) {
@@ -2494,8 +2536,8 @@
       }
     }
 
-    /* ================= INICIALIZAÇÃO E EVENTOS DELEGADOS ================= */
-    document.addEventListener("DOMContentLoaded", () => {
+    /* ================= INICIALIZAÇÃO À PROVA DE FALHAS ================= */
+    const iniciarBiblioteca = () => {
       const statPubs = document.getElementById("stat-total-pubs");
       const statCards = document.getElementById("stat-total-cards");
       if (statPubs) statPubs.textContent = pad2(PUBLICATIONS.length);
@@ -2616,10 +2658,17 @@
           if (mapaLinks[trackedEl.id]) logGA(mapaLinks[trackedEl.id]);
         }
       });
-    });
+    };
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", iniciarBiblioteca);
+    } else {
+      iniciarBiblioteca();
+    }
   })();
   </script>
-<!-- Google Analytics 4 (GA4) — Telemetria Anônima LGPD (Biblioteca de Direitos) -->
+
+  <!-- Google Analytics 4 (GA4) — Telemetria Anônima LGPD (Biblioteca de Direitos) -->
   <script>
     (function () {
       var GA_ID = 'G-M0BZ2X91R9';
@@ -2761,7 +2810,7 @@
       });
 
       document.addEventListener('keydown', function (e) {
-        var leitorAberto  = modal.classList.contains('is-open');
+        var leitorAberto   = modal.classList.contains('is-open');
         var portaoTrancado = document.body.classList.contains('serv-gate-locked');
 
         if (leitorAberto && e.key === 'Escape') {
