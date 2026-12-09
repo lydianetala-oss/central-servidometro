@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Biblioteca de Direitos — Painel Servidômetro (TJAM)</title>
+  <link rel="icon" type="image/png" href="https://lydianetala-oss.github.io/central-servidometro/logo-servidometro-circular.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -1127,15 +1128,24 @@
 
   <header class="title-band">
     <div class="title-band-inner">
-      <div>
-        <p class="kicker">
-          <span class="kicker-rule" aria-hidden="true"></span>
-          Projeto Servidômetro • Painel dos Servidores do TJAM
-        </p>
-        <h1>Biblioteca de Direitos</h1>
-        <p class="lede">
-          Acervo técnico sistematizado em <em>Legal Design</em> e <em>Visual Law</em> para servidores efetivos (CNB, CNM, CNS e Oficiais de Justiça), comissionados, aposentados e pensionistas do Tribunal de Justiça do Estado do Amazonas.
-        </p>
+      <div style="display: flex; align-items: center; gap: 1.15rem; flex-wrap: wrap;">
+        <img
+          src="https://lydianetala-oss.github.io/central-servidometro/logo-servidometro-circular.png"
+          alt="Logotipo Circular do Projeto Servidômetro — Dados e Direitos"
+          width="88"
+          height="88"
+          style="width: 88px; height: 88px; object-fit: contain; flex-shrink: 0; display: block;"
+        >
+        <div style="flex: 1 1 260px; min-width: 0;">
+          <p class="kicker">
+            <span class="kicker-rule" aria-hidden="true"></span>
+            Projeto Servidômetro • Painel dos Servidores do TJAM
+          </p>
+          <h1>Biblioteca de Direitos</h1>
+          <p class="lede">
+            Acervo técnico sistematizado em <em>Legal Design</em> e <em>Visual Law</em> para servidores efetivos (CNB, CNM, CNS e Oficiais de Justiça), comissionados, aposentados e pensionistas do Tribunal de Justiça do Estado do Amazonas.
+          </p>
+        </div>
       </div>
       <div class="header-meta-panel" aria-label="Indicadores do acervo">
         <div>
@@ -2225,7 +2235,14 @@
             <polygon points="110,43 103,104 117,104" fill="#F5BE2C"/>
             <circle cx="110" cy="105" r="13" fill="#F5BE2C"/>
           </svg>
-          <div class="serv-gate-brand">SERVIDÔMETRO</div>
+<div class="serv-gate-logo">
+          <img
+            src="https://lydianetala-oss.github.io/central-servidometro/logo-servidometro-circular.png"
+            alt="Logotipo Circular do Projeto Servidômetro"
+            width="76"
+            height="76"
+            style="width: 76px; height: 76px; object-fit: contain; display: block; margin: 0 auto 4px;"
+          >
         </div>
         <span class="serv-gate-badge">Acesso Exclusivo • Código Mensal</span>
         <h2 id="servGateTitle">Biblioteca de Direitos — Painel Servidômetro (TJAM)</h2>
@@ -2325,9 +2342,16 @@
         }
       }
 
+      function normalizarCodigo(str) {
+        return String(str || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+      }
+
+      var codigoAlvo = normalizarCodigo(CODIGO_VIGENTE);
+
       function jaDesbloqueado() {
         try {
-          return window.localStorage.getItem(CHAVE_STORAGE) === CODIGO_VIGENTE;
+          var salvo = window.localStorage.getItem(CHAVE_STORAGE);
+          return normalizarCodigo(salvo) === codigoAlvo;
         } catch (e) {
           return false;
         }
@@ -2335,24 +2359,25 @@
 
       function salvarDesbloqueio() {
         try {
-          window.localStorage.setItem(CHAVE_STORAGE, CODIGO_VIGENTE);
+          window.localStorage.setItem(CHAVE_STORAGE, codigoAlvo);
         } catch (e) {}
       }
 
       if (!jaDesbloqueado()) {
         overlay.style.display = 'flex';
         document.body.style.overflow = 'hidden';
+        document.body.classList.add('serv-gate-locked');
         logGateGA('serv_bib_portao_exibido');
       }
 
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        var digitado = (input.value || '').trim().toUpperCase();
-        if (digitado === CODIGO_VIGENTE) {
+        if (normalizarCodigo(input.value) === codigoAlvo) {
           salvarDesbloqueio();
           erroBox.style.display = 'none';
           overlay.style.display = 'none';
           document.body.style.overflow = '';
+          document.body.classList.remove('serv-gate-locked');
           logGateGA('serv_bib_portao_desbloqueado');
         } else {
           erroBox.style.display = 'block';
@@ -2383,6 +2408,231 @@
         }
       });
     })();
-  </script> 
+  </script>
+    <!-- MÓDULO DE PROTEÇÃO DE DOCUMENTOS (LEITOR EMBUTIDO + TRAVA DE LINKS E IMPRESSÃO) -->
+  <style>
+    /* Oculta botões que expõem links diretos de PDFs do Drive */
+    [data-copy-pub],
+    [data-copy-dest="semaforo"] {
+      display: none !important;
+    }
+
+    /* Ajusta a linha de CTA do painel de leitura após ocultar "Copiar link" */
+    .reader-cta-row {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    /* Impede bypass do Portão via Ctrl+P */
+    @media print {
+      body.serv-gate-locked > * { display: none !important; }
+      .serv-pdf-modal { display: none !important; }
+    }
+
+    /* Modal Leitor Protegido */
+    .serv-pdf-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 99990;
+      background: rgba(9, 27, 56, 0.92);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      flex-direction: column;
+      padding: 12px;
+    }
+    .serv-pdf-modal.is-open { display: flex; }
+
+    .serv-pdf-bar {
+      background: #0F294A;
+      color: #F4F7FA;
+      border-bottom: 3px solid #C9972B;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-radius: 3px 3px 0 0;
+    }
+
+    .serv-pdf-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .serv-pdf-title {
+      font-family: 'Libre Caslon Text', Georgia, serif;
+      font-size: 1rem;
+      margin: 0;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .serv-pdf-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: #173B69;
+      color: #E8C164;
+      border: 1px solid #C9972B;
+      padding: 3px 8px;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    .serv-pdf-close {
+      min-height: 38px;
+      padding: 6px 14px;
+      background: #C9972B;
+      color: #0F294A;
+      border: none;
+      border-radius: 2px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .serv-pdf-close:hover { filter: brightness(1.06); }
+
+    .serv-pdf-stage {
+      position: relative;
+      flex: 1 1 auto;
+      background: #1E293B;
+      border-radius: 0 0 3px 3px;
+      overflow: hidden;
+    }
+
+    .serv-pdf-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #FFFFFF;
+    }
+
+    /* Escudo transparente sobre o botão "Abrir em nova janela" do visualizador do Google Drive */
+    .serv-pdf-popout-shield {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 72px;
+      height: 64px;
+      z-index: 10;
+      background: transparent;
+      cursor: not-allowed;
+    }
+
+    .serv-pdf-foot {
+      background: #0F294A;
+      color: #CBD5E1;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      text-align: center;
+      padding: 6px 12px;
+      border-top: 1px solid #173B69;
+    }
+  </style>
+
+  <div id="servPdfModal" class="serv-pdf-modal" role="dialog" aria-modal="true" aria-labelledby="servPdfModalTitle">
+    <div class="serv-pdf-bar">
+      <div class="serv-pdf-title-wrap">
+        <img src="https://lydianetala-oss.github.io/central-servidometro/logo-servidometro-circular.png" alt="" width="30" height="30" style="width:30px;height:30px;object-fit:contain;flex-shrink:0;">
+        <h3 id="servPdfModalTitle" class="serv-pdf-title">Documento Técnico</h3>
+        <span class="serv-pdf-tag">Leitura Protegida • Lei 9.610/98</span>
+      </div>
+      <button type="button" id="servPdfCloseBtn" class="serv-pdf-close">Fechar Leitor (Esc)</button>
+    </div>
+    <div class="serv-pdf-stage">
+      <div class="serv-pdf-popout-shield" title="Leitura exclusiva na Biblioteca de Direitos"></div>
+      <iframe id="servPdfFrame" class="serv-pdf-frame" title="Leitor Protegido — Biblioteca de Direitos" allow="autoplay"></iframe>
+    </div>
+    <div class="serv-pdf-foot">
+      Projeto Servidômetro (TJAM) • Uso informativo exclusivo para membros da comunidade. Reprodução não autorizada vedada (Lei nº 9.610/1998).
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var modal = document.getElementById('servPdfModal');
+      var frame = document.getElementById('servPdfFrame');
+      var titleEl = document.getElementById('servPdfModalTitle');
+      var closeBtn = document.getElementById('servPdfCloseBtn');
+
+      function blindarLinksDrive(raiz) {
+        var links = (raiz || document).querySelectorAll('a[href*="drive.google.com/file/d/"]');
+        links.forEach(function (a) {
+          var m = a.getAttribute('href').match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+          if (!m) return;
+          a.dataset.servDriveId = m[1];
+          a.dataset.servDocTitle = (a.textContent || 'Documento Técnico').replace(/\s+/g, ' ').trim();
+          a.setAttribute('href', '#leitor-protegido');
+          a.removeAttribute('target');
+          a.removeAttribute('rel');
+        });
+      }
+
+      function abrirLeitorProtegido(driveId, titulo) {
+        if (!driveId || !modal || !frame) return;
+        titleEl.textContent = titulo || 'Documento Técnico — Servidômetro';
+        frame.src = 'https://drive.google.com/file/d/' + encodeURIComponent(driveId) + '/preview';
+        modal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function fecharLeitorProtegido() {
+        if (!modal || !frame) return;
+        modal.classList.remove('is-open');
+        frame.src = 'about:blank';
+        if (!document.body.classList.contains('serv-gate-locked')) {
+          document.body.style.overflow = '';
+        }
+      }
+
+      // Intercepta cliques sem bloquear os eventos do GA4
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest('a[data-serv-drive-id]');
+        if (!a) return;
+        e.preventDefault();
+        abrirLeitorProtegido(a.dataset.servDriveId, a.dataset.servDocTitle);
+      }, true);
+
+      // Bloqueia menu de contexto nos links protegidos e no modal
+      document.addEventListener('contextmenu', function (e) {
+        if (e.target.closest('a[data-serv-drive-id]') || e.target.closest('#servPdfModal')) {
+          e.preventDefault();
+        }
+      });
+
+      // Fecha com Esc e bloqueia Ctrl+P / Ctrl+S com o leitor aberto
+      document.addEventListener('keydown', function (e) {
+        if (!modal.classList.contains('is-open')) return;
+        if (e.key === 'Escape') {
+          fecharLeitorProtegido();
+        } else if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'p' || e.key.toLowerCase() === 's')) {
+          e.preventDefault();
+        }
+      });
+
+      if (closeBtn) closeBtn.addEventListener('click', fecharLeitorProtegido);
+
+      // Reaplica a blindagem sempre que a vitrine ou o painel de leitura forem filtrados/atualizados
+      var observer = new MutationObserver(function () { blindarLinksDrive(document); });
+      function iniciarBlindagem() {
+        blindarLinksDrive(document);
+        var vitrine = document.getElementById('vitrine-section');
+        if (vitrine) observer.observe(vitrine, { childList: true, subtree: true });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', iniciarBlindagem);
+      } else {
+        iniciarBlindagem();
+      }
+    })();
+  </script>
 </body>
 </html>
