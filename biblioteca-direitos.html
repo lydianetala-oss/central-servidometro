@@ -604,6 +604,7 @@
       border-radius: var(--rounded);
       font-size: 0.85rem;
       font-weight: 600;
+      text-decoration: none;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -2256,6 +2257,13 @@
               Auditar contracheque completo na Central (Aba 2)
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             </a>
+            <a
+              href="assistente-lodj.html"
+              class="btn-gold"
+              id="btn-radar-assistente"
+            >
+              Assistente LODJ (De-Para SEI &amp; Atos Cartorários) →
+            </a>
             <span class="copy-feedback" id="radar-copy-feedback" aria-live="polite"></span>
           </div>
         </article>
@@ -2321,6 +2329,13 @@
                 Acessar Central Unificada
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
               </a>
+              <a
+                href="assistente-lodj.html"
+                class="btn-ghost-on-navy"
+                id="btn-abrir-assistente-lodj"
+              >
+                Assistente LODJ (De-Para SEI &amp; Atos) →
+              </a>
               <button type="button" class="btn-ghost-on-navy" data-copy-dest="central">
                 Copiar link
               </button>
@@ -2384,7 +2399,7 @@
     </div>
   </footer>
 
-  <!-- PORTÃO DE ACESSO ROTATIVO (TJAM-DEZ26) -->
+  <!-- PORTÃO DE ACESSO ROTATIVO (COMUNIDADE SERVIDÔMETRO) -->
   <div id="servGateOverlay" class="serv-gate-overlay" role="dialog" aria-modal="true" aria-labelledby="servGateTitle">
     <div class="serv-gate-card">
       <div class="serv-gate-head">
@@ -2396,8 +2411,8 @@
             height="76"
           >
         </div>
-        <span class="serv-gate-badge">Acesso Exclusivo • Dezembro/2026</span>
-        <h2 id="servGateTitle">Biblioteca de Direitos — Painel Servidômetro (TJAM)</h2>
+        <span class="serv-gate-badge">Projeto Servidômetro • Dezembro/2026</span>
+        <h2 id="servGateTitle">Biblioteca de Direitos — Painel Servidômetro</h2>
         <p>Informe o código mensal gratuito para liberar o acervo técnico, guias em PDF e notas normativas.</p>
       </div>
 
@@ -2409,7 +2424,7 @@
             type="text"
             id="servGateInput"
             class="serv-gate-input"
-            placeholder="Ex.: TJAM-DEZ26"
+            placeholder="Digite o código mensal"
             autocomplete="off"
             autocapitalize="characters"
             spellcheck="false"
@@ -2435,7 +2450,7 @@
       </div>
 
       <div class="serv-gate-foot">
-        <strong>100% Gratuito &amp; Seguro (LGPD):</strong> Nenhum cadastro pessoal é exigido. O desbloqueio fica salvo apenas no seu navegador.
+        <strong>Iniciativa Independente • 100% Gratuito (LGPD):</strong> Plataforma educativa sem vínculo institucional. Nenhum cadastro pessoal é exigido; o desbloqueio fica salvo apenas no seu navegador.
       </div>
     </div>
   </div>
@@ -2648,10 +2663,12 @@
           "<strong>Plantão Judiciário (Res. TJAM nº 51/2023):</strong> Acréscimo de +50% no recesso e feriados prolongados ≥ 2 dias úteis (art. 9º, § 7º / art. 14, § 6º), teto de 2 gratificações/mês (art. 9º, § 6º / art. 14, § 5º), trava de 1 plantão/mês para Oficiais na Capital (art. 9º, V) e isenção de 14% (Tema 163/STF).",
           "<strong>Serviços Auxiliares &amp; Reserva Legal (Art. 173):</strong> O TJAM organiza secretarias e UPJs por Resolução, mas criação de cargos/funções ou aumento de despesa exige lei formal (art. 96, II, b, CF; ADI 4.140/STF). No Interior, sobreaviso nos demais fóruns do polo gera 1/2 dia de folga/dia trabalhado (art. 14, §§ 3º e 7º–9º)."
         ],
-        ecosystemTip: "Explore o Calendário Interativo e o Conferidor de Plantão na Seção 04 (Radar do Recesso Forense) logo abaixo.",
+        ecosystemTip: "Explore o Radar do Recesso (Seção 04) e use a página dedicada Assistente LODJ 2026 para converter minutas do SEI (LC 17/97 ➔ LC 261/23) e validar atos ordinatórios.",
         url: null, // Substitua APENAS a palavra null pelo link entre aspas quando publicar a LODJ
         urlLabel: "Abrir Vade Mecum LODJ (PDF)",
-        statusText: "PDF em diagramação • Síntese e Radar já disponíveis"
+        toolUrl: "assistente-lodj.html",
+        toolLabel: "Abrir Assistente LODJ (De-Para & Atos) →",
+        statusText: "PDF em diagramação • Síntese, Radar e Assistente já disponíveis"
       },
       {
         id: "pub-mpr01",
@@ -2963,6 +2980,14 @@
              </div>`
           : "";
 
+        const toolHtml = pub.toolUrl
+          ? `<div class="pub-actions pub-actions-secondary">
+               <a href="${escapeAttr(pub.toolUrl)}" class="btn-gold" data-open-tool="${pub.id}">
+                 ${pub.toolLabel || "Abrir Ferramenta Relacionada →"}
+               </a>
+             </div>`
+          : "";
+
         return `
           <div class="pub-card-wrap">
             <article class="pub-card ${isSelected ? "is-selected" : ""}" id="${pub.id}">
@@ -2993,6 +3018,7 @@
                   ${primaryActionHtml}
                 </div>
                 ${secondaryHtml}
+                ${toolHtml}
               </div>
             </article>
           </div>
@@ -3031,6 +3057,14 @@
 
       const secondaryCta = pub.secondaryUrl
         ? `<div class="reader-cta-row">${buildPdfButtonHtml(pub, true)}</div>`
+        : "";
+
+      const toolCta = pub.toolUrl
+        ? `<div class="reader-cta-row">
+             <a href="${escapeAttr(pub.toolUrl)}" class="btn-gold" data-open-tool="${pub.id}">
+               ${pub.toolLabel || "Abrir Ferramenta Relacionada →"}
+             </a>
+           </div>`
         : "";
 
       panel.innerHTML = `
@@ -3072,6 +3106,7 @@
         <div class="reader-cta-stack">
           ${externalCta}
           ${secondaryCta}
+          ${toolCta}
           <button type="button" class="btn-secondary" data-copy-citation="${pub.id}">
             ${ICON_COPY} Copiar referência normativa para SEI / anotações
           </button>
@@ -3274,13 +3309,20 @@
           return;
         }
 
-        const trackedEl = e.target.closest("#btn-abrir-semaforo, #btn-abrir-central, #btn-abrir-forms, #btn-abrir-whatsapp");
+        const toolBtn = e.target.closest("[data-open-tool]");
+        if (toolBtn) {
+          logGA("serv_bib_abrir_assistente_lodj", { origem: toolBtn.getAttribute("data-open-tool") });
+        }
+
+        const trackedEl = e.target.closest("#btn-abrir-semaforo, #btn-abrir-central, #btn-abrir-forms, #btn-abrir-whatsapp, #btn-abrir-assistente-lodj, #btn-radar-assistente");
         if (trackedEl) {
           const mapaLinks = {
-            "btn-abrir-semaforo": "serv_bib_abrir_semaforo",
-            "btn-abrir-central":  "serv_bib_abrir_central",
-            "btn-abrir-forms":    "serv_bib_abrir_forms",
-            "btn-abrir-whatsapp": "serv_bib_abrir_whatsapp"
+            "btn-abrir-semaforo":        "serv_bib_abrir_semaforo",
+            "btn-abrir-central":         "serv_bib_abrir_central",
+            "btn-abrir-forms":           "serv_bib_abrir_forms",
+            "btn-abrir-whatsapp":        "serv_bib_abrir_whatsapp",
+            "btn-abrir-assistente-lodj": "serv_bib_abrir_assistente_lodj",
+            "btn-radar-assistente":      "serv_bib_abrir_assistente_lodj"
           };
           if (mapaLinks[trackedEl.id]) logGA(mapaLinks[trackedEl.id]);
         }
