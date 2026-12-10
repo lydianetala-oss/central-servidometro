@@ -1359,11 +1359,396 @@
       border-top: 1px solid #D3DCE7;
     }
 
+
+    /* ==================== ESTANTE DE DOCUMENTOS & PAINEL DE LEITURA (CHARTER) ==================== */
+    .section-head-estante {
+      border-top: var(--brass-rule-thick);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) 0 var(--space-sm);
+      margin-bottom: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+    }
+
+    .section-eyebrow-estante {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .section-head-estante h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-head-estante p {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.91rem;
+      max-width: 72ch;
+    }
+
+    .estante-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin-top: var(--space-md);
+    }
+
+    .estante-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(285px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .estante-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .estante-card.is-selected {
+      box-shadow: 0 0 0 2px var(--primary), 0 6px 18px rgba(15, 41, 74, 0.1);
+    }
+
+    .estante-card.is-revoked {
+      border-top-color: var(--error);
+    }
+
+    .estante-card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-bottom: 0.35rem;
+    }
+
+    .estante-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .estante-cat-tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      color: var(--primary);
+      border: 1px solid var(--outline);
+      padding: 0.12rem 0.45rem;
+      border-radius: var(--rounded);
+      margin-bottom: 0.45rem;
+    }
+
+    .estante-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.08rem;
+      line-height: 1.28;
+      margin: 0 0 0.25rem;
+      color: var(--on-surface);
+    }
+
+    .estante-subtitle {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin: 0 0 0.45rem;
+    }
+
+    .estante-summary {
+      font-size: 0.87rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .estante-norms {
+      background-color: var(--background);
+      border-left: 3px solid var(--outline);
+      padding: 0.45rem 0.7rem;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface);
+      line-height: 1.42;
+      margin-bottom: 0.7rem;
+    }
+
+    .estante-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 0.45rem;
+      border-top: var(--hairline);
+      padding-top: 0.75rem;
+    }
+
+    .estante-reader {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+      position: sticky;
+      top: var(--space-md);
+    }
+
+    .estante-reader-head {
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .estante-reader-title {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: 1.28rem;
+      line-height: 1.22;
+      margin: 0.35rem 0 0.25rem;
+      color: var(--on-surface);
+    }
+
+    .estante-reader-sub {
+      margin: 0;
+      font-size: 0.89rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    .estante-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      background-color: var(--background);
+      border: var(--hairline);
+      padding: 0.75rem;
+      margin-bottom: var(--space-md);
+    }
+
+    .estante-meta-lbl {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      margin-bottom: 2px;
+    }
+
+    .estante-meta-val {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .estante-sec-lbl {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin: 0.85rem 0 0.3rem;
+    }
+
+    .estante-prose {
+      margin: 0 0 0.85rem;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      line-height: 1.56;
+    }
+
+    .estante-list {
+      margin: 0 0 0.9rem;
+      padding-left: 1.15rem;
+      display: grid;
+      gap: 0.35rem;
+      font-size: 0.87rem;
+      color: var(--on-surface-variant);
+    }
+    .estante-list strong { color: var(--on-surface); }
+
+    .estante-callout {
+      background-color: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      padding: 0.55rem 0.8rem;
+      font-size: 0.84rem;
+      color: var(--on-surface);
+      margin-bottom: 0.9rem;
+    }
+    .estante-callout.is-revoked {
+      background-color: var(--error-bg);
+      border-left-color: var(--error);
+      color: var(--error);
+    }
+
+    .estante-cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      border-top: var(--hairline);
+      padding-top: 0.85rem;
+    }
+
+    /* ==================== MODAL LEITOR PROTEGIDO DE PDFs & DOCS ==================== */
+    .serv-pdf-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 99990;
+      background: rgba(9, 27, 56, 0.92);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      flex-direction: column;
+      padding: 12px;
+    }
+    .serv-pdf-modal.is-open { display: flex; }
+
+    .serv-pdf-bar {
+      background: #0F294A;
+      color: #F4F7FA;
+      border-bottom: 3px solid #C9972B;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-radius: 3px 3px 0 0;
+    }
+
+    .serv-pdf-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .serv-pdf-title {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      margin: 0;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .serv-pdf-tag {
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: #173B69;
+      color: #E8C164;
+      border: 1px solid #C9972B;
+      padding: 3px 8px;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    .serv-pdf-bar-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .serv-pdf-fallback {
+      min-height: 38px;
+      padding: 6px 12px;
+      background: #173B69;
+      color: #F4F7FA;
+      border: 1px solid #C9972B;
+      border-radius: 2px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+    .serv-pdf-fallback:hover { background: #1E497E; }
+
+    .serv-pdf-close {
+      min-height: 38px;
+      padding: 6px 14px;
+      background: #C9972B;
+      color: #0F294A;
+      border: none;
+      border-radius: 2px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .serv-pdf-close:hover { filter: brightness(1.06); }
+
+    .serv-pdf-stage {
+      position: relative;
+      flex: 1 1 auto;
+      background: #1E293B;
+      border-radius: 0 0 3px 3px;
+      overflow: hidden;
+    }
+
+    .serv-pdf-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #FFFFFF;
+    }
+
+    .serv-pdf-popout-shield {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 72px;
+      height: 64px;
+      z-index: 10;
+      background: transparent;
+      cursor: not-allowed;
+    }
+
+    .serv-pdf-foot {
+      background: #0F294A;
+      color: #CBD5E1;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-align: center;
+      padding: 6px 12px;
+      border-top: 1px solid #173B69;
+    }
+
     /* ==================== RESPONSIVIDADE & IMPRESSÃO ==================== */
     @media (max-width: 1024px) {
       .title-band-inner,
       .shield-tools-grid,
       .desk-grid,
+      .estante-workspace,
       .connect-grid {
         grid-template-columns: minmax(0, 1fr);
       }
@@ -1396,6 +1781,8 @@
       .privacy-bar,
       .tabs-nav,
       .desk-toolbar,
+      .estante-section-print-hide,
+      .serv-pdf-modal,
       .connect-grid,
       .site-footer,
       .module-intro {
@@ -1403,9 +1790,11 @@
       }
       body.print-desk-card .title-band,
       body.print-desk-card #panel-depara,
-      body.print-desk-card #panel-escudo {
+      body.print-desk-card #panel-escudo,
+      body.print-desk-card #estante-section {
         display: none !important;
       }
+      .estante-reader { position: static; }
       body.print-desk-card #panel-cartao {
         display: block !important;
         border: none !important;
@@ -1437,6 +1826,7 @@
     <div class="eco-topbar-inner">
       <span class="eco-breadcrumb">Ecossistema Servidômetro • Blindagem Normativa &amp; Defesa Funcional (2026)</span>
       <div class="eco-nav-links">
+        <a href="#estante-section" class="eco-nav-link" id="nav-link-estante" style="background:rgba(201,151,43,0.25);border-color:#C9972B;color:#E8C164;">Estante de Documentos (08) ↓</a>
         <a href="biblioteca-direitos.html" class="eco-nav-link" id="nav-link-biblioteca">← Biblioteca de Direitos</a>
         <a href="https://sites.google.com/view/projetoservidmetro-centralunif/in%C3%ADcio" target="_blank" rel="noopener noreferrer" class="eco-nav-link" id="nav-link-central">Central de Simuladores ↗</a>
         <a href="https://chat.whatsapp.com/FOeSJMCV8E2CRctS3Lhfxs" target="_blank" rel="noopener noreferrer" class="eco-nav-link" id="nav-link-whatsapp">WhatsApp Oficial ↗</a>
@@ -1479,9 +1869,9 @@
           <span class="header-stat-sub">Garantias em 3 faixas</span>
         </div>
         <div>
-          <span class="header-stat-label">Atualizado</span>
-          <span class="header-stat-value">2026</span>
-          <span class="header-stat-sub">LC 293/26 &amp; Res. 24/26</span>
+          <span class="header-stat-label">Estante</span>
+          <span class="header-stat-value" id="stat-total-estante">08</span>
+          <span class="header-stat-sub">Guias e normas (PDF)</span>
         </div>
       </div>
     </div>
@@ -1672,9 +2062,14 @@
                 <label for="calc-status-proc">Situação procedimental atual</label>
                 <select id="calc-status-proc">
                   <option value="SEM_PROC" selected>Ainda sem abertura de Sindicância ou PAD (ou apenas acolhimento sigiloso)</option>
-                  <option value="INSTAURADO">Já houve abertura formal de Sindicância ou PAD (interrompe o curso)</option>
-                  <option value="TAC_ATIVO">TAC em cumprimento (suspende a prescrição por 6 meses a 2 anos)</option>
+                  <option value="INSTAURADO">Já houve abertura formal de Sindicância Punitiva ou PAD (Súmula 635/STJ)</option>
+                  <option value="TAC_ATIVO">TAC em cumprimento (suspende a prescrição — Art. 30, § 2º, Res. 24/26)</option>
                 </select>
+              </div>
+              <div class="gen-field" id="calc-portaria-wrap" style="display:none;">
+                <label for="calc-data-portaria">Data da publicação da Portaria de Instauração no DJE (Súmula 635/STJ)</label>
+                <input type="date" id="calc-data-portaria">
+                <small>Pela Súmula 635/STJ (Tese 9 — Ed. 154), a prescrição volta a fluir por inteiro após 140 dias da instauração.</small>
               </div>
             </div>
 
@@ -1701,25 +2096,24 @@
 
             <div id="calc-fields-tac" style="display:none;">
               <div class="gen-field">
-                <label for="calc-tac-gravidade">Natureza da falta apurada (Prov. 244/2015 e Arts. 25–36 Res. 24/26)</label>
+                <label for="calc-tac-gravidade">1. Natureza da falta e dolo (Art. 26, II a IV, Res. TJAM nº 24/2026)</label>
                 <select id="calc-tac-gravidade">
-                  <option value="LEVE" selected>Infração de reduzido potencial ofensivo (repreensão / falta leve)</option>
-                  <option value="GRAVE">Falta grave, assédio sexual, improbidade ou hipótese de demissão</option>
+                  <option value="LEVE" selected>Reduzido potencial ofensivo, sem dolo/má-fé e sem dano ao erário não ressarcido</option>
+                  <option value="GRAVE">Falta grave, dolo/má-fé, assédio sexual ou hipótese de demissão</option>
                 </select>
               </div>
               <div class="gen-field">
-                <label for="calc-tac-fase">Momento processual</label>
+                <label for="calc-tac-historico">2. Histórico nos últimos 3 e 5 anos (Art. 26, V a VII, Res. 24/2026)</label>
+                <select id="calc-tac-historico">
+                  <option value="LIMPO" selected>Sem registro válido de pena, sem punição nos últimos 5 anos e sem TAC nos últimos 3 anos</option>
+                  <option value="IMPEDIDO">Teve TAC nos últimos 3 anos ou punição disciplinar válida nos últimos 5 anos</option>
+                </select>
+              </div>
+              <div class="gen-field">
+                <label for="calc-tac-fase">3. Momento processual (Art. 34, Res. 24/2026)</label>
                 <select id="calc-tac-fase">
-                  <option value="ANTES" selected>Antes da decisão final do procedimento</option>
+                  <option value="ANTES" selected>Até a decisão final (antes ou após a instauração do PAD)</option>
                   <option value="DEPOIS">Após a decisão final punitiva</option>
-                </select>
-              </div>
-              <div class="gen-field">
-                <label for="calc-tac-prazo">Prazo estimado de cumprimento das obrigações do TAC</label>
-                <select id="calc-tac-prazo">
-                  <option value="6m" selected>6 meses (mínimo legal)</option>
-                  <option value="12m">12 meses (1 ano)</option>
-                  <option value="24m">24 meses (2 anos — teto legal)</option>
                 </select>
               </div>
             </div>
@@ -1885,6 +2279,48 @@
       </div>
     </section>
 
+    <!-- =========================================================================
+         ESTANTE PROTEGIDA DE DOCUMENTOS & NORMAS DE DEFESA FUNCIONAL
+         ========================================================================= -->
+    <section aria-labelledby="sec-estante-title" id="estante-section" class="estante-section-print-hide">
+      <div class="section-head-estante">
+        <div>
+          <p class="section-eyebrow-estante">04 • Acervo Normativo &amp; Manuais de Defesa Funcional (Leitura Protegida)</p>
+          <h2 id="sec-estante-title">Estante de Documentos, Vade Mecum e Normas Correcionais</h2>
+          <p>Consulte na íntegra os manuais estratégicos do Projeto Servidômetro e os atos normativos oficiais (Resoluções TJAM nº 24/2026 e nº 58/2023, Provimentos, Lei nº 2.794/2003 e Ofício-Circular nº 518/2026) diretamente no Leitor Protegido.</p>
+        </div>
+        <span class="semaforo-badge semaforo-verde">
+          <span class="semaforo-dot" aria-hidden="true"></span>
+          Leitor Protegido • Lei 9.610/98
+        </span>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-row">
+          <input
+            type="search"
+            id="estante-search"
+            class="search-input"
+            placeholder="Buscar documento na estante (ex.: Vade Mecum, Resolução 24/2026, Guia de Defesa, TAC, Prov. 244, Lei 2.794, Pecúnia 518, RICGJ...)"
+            aria-label="Buscar documento na Estante"
+          >
+          <button type="button" class="btn-secondary" id="btn-estante-clear">Limpar filtros</button>
+          <span class="results-meta" id="estante-counter" aria-live="polite">Exibindo 8 de 8 documentos</span>
+        </div>
+        <div class="chips-wrap" id="estante-chips" role="group" aria-label="Categorias da Estante de Documentos"></div>
+      </div>
+
+      <div class="estante-workspace">
+        <div class="estante-grid" id="estante-grid">
+          <!-- Renderizado via JS -->
+        </div>
+
+        <aside class="estante-reader" id="estante-reader-panel" aria-labelledby="estante-reader-title" aria-live="polite">
+          <!-- Renderizado via JS -->
+        </aside>
+      </div>
+    </section>
+
     <!-- CONEXÕES DIRETAS COM A BIBLIOTECA E A CENTRAL -->
     <section aria-label="Conexão com a Biblioteca de Direitos e Central Unificada">
       <div class="connect-grid">
@@ -1979,6 +2415,37 @@
     </div>
   </div>
 
+
+  <!-- MODAL LEITOR PROTEGIDO DE PDFs, GOOGLE DOCS & LEGISLAÇÃO INTEGRADA -->
+  <div id="servPdfModal" class="serv-pdf-modal" role="dialog" aria-modal="true" aria-labelledby="servPdfModalTitle">
+    <div class="serv-pdf-bar">
+      <div class="serv-pdf-title-wrap">
+        <img
+          src="https://lydianetala-oss.github.io/central-servidometro/logo-servidometro-circular.png"
+          alt=""
+          width="30"
+          height="30"
+          style="width:30px;height:30px;object-fit:contain;flex-shrink:0;"
+        >
+        <h3 id="servPdfModalTitle" class="serv-pdf-title">Documento Técnico</h3>
+        <span class="serv-pdf-tag">Leitura Protegida • Lei 9.610/98</span>
+      </div>
+      <div class="serv-pdf-bar-actions">
+        <a id="servPdfFallbackBtn" href="#leitor-protegido" target="_blank" rel="noopener noreferrer" class="serv-pdf-fallback">
+          Não carregou? Abrir visualização
+        </a>
+        <button type="button" id="servPdfCloseBtn" class="serv-pdf-close">Fechar Leitor (Esc)</button>
+      </div>
+    </div>
+    <div class="serv-pdf-stage">
+      <div id="servPdfShield" class="serv-pdf-popout-shield" title="Leitura exclusiva no ecossistema Servidômetro"></div>
+      <iframe id="servPdfFrame" class="serv-pdf-frame" title="Leitor Protegido — Projeto Servidômetro" allow="autoplay"></iframe>
+    </div>
+    <div class="serv-pdf-foot">
+      Projeto Servidômetro • Uso informativo e de resguardo funcional para membros da comunidade. Reprodução comercial não autorizada vedada (Lei nº 9.610/1998).
+    </div>
+  </div>
+
   <!-- MOTOR PRINCIPAL DO ASSISTENTE DE BLINDAGEM NORMATIVA & DEFESA FUNCIONAL -->
   <script>
   (() => {
@@ -2026,6 +2493,8 @@
        ========================================================================= */
     const DEPARA_DATA = [
       // === NOVO BLOCO: REGIME DISCIPLINAR, PAD & ASSÉDIO (2026) ===
+      { id: "dp-67", tema: "Gravação audiovisual integral de audiências e fidedignidade das atas no PAD/Sindicância", cat: "Regime Disciplinar, PAD & Assédio (2026)", oldArt: "Ata escrita resumida unilateralmente pela Comissão", oldNums: ["209","367","459"], newArt: "Res. Conjunta CNJ/CNMP nº 13/2025 + Res. TJAM nº 24/2026 (arts. 37, § 3º, 42 e 47) + CPC (arts. 209, § 2º, 360, V, 367, §§ 5º–6º, e 459, § 3º)", risk: "verde", riskLbl: "Escudo Audiovisual", preserved: false, note: "Sistema oficial obrigatório com link nos autos; assegurada gravação própria pela defesa mediante comunicação prévia (vedada gravação clandestina). Divergências na ata devem ser arguidas oralmente no ato (art. 209, § 2º, CPC)." },
+      { id: "dp-68", tema: "Conversão excepcional em pecúnia de até 10 dias (Licença Especial ou Férias acumuladas)", cat: "Feriados, Recesso & Licenças", oldArt: "Res. TJAM nº 36/2023 (apenas usufruto em até 10 anos)", oldNums: ["518"], newArt: "Ofício-Circular nº 518/2026-SECEX & Decisão GABPRES (SEI nº 2026/000058628-00, de 16/11/2026)", risk: "verde", riskLbl: "Direito Patrimonial", preserved: false, note: "Autorizou conversão de até 10 dias para servidores ativos elegíveis (efetivos e comissionados), priorizando saldo de Licença Especial e, subsidiariamente, férias acumuladas, em folha extraordinária (salvo oposição expressa em 5 dias corridos)." },
       { id: "dp-55", tema: "Manual de Sindicância e PAD no TJAM (Revogação do Prov. 353/2020)", cat: "Regime Disciplinar, PAD & Assédio (2026)", oldArt: "Provimento nº 353/2020-CGJ/AM (Revogado)", oldNums: ["353"], newArt: "Resolução TJAM nº 24/2026 (art. 67 revoga o Prov. 353/2020)", risk: "vermelho", riskLbl: "Revogado em 2026", preserved: false, note: "Todas as manifestações e defesas no SEI/PJeCor devem citar a Resolução TJAM nº 24, de 23/07/2026 — jamais o revogado Provimento nº 353/2020." },
       { id: "dp-56", tema: "Punição Imediata / 'Verdade Sabida' sem Defesa Prévia", cat: "Regime Disciplinar, PAD & Assédio (2026)", oldArt: "Art. 160 da Lei nº 1.762/1986", oldNums: ["160"], newArt: "Afastado — Exige contraditório prévio (STF ADI 2.120; Res. TJAM nº 24/2026, art. 63, p. único)", risk: "vermelho", riskLbl: "Inconstitucional • STF", preserved: false, note: "Nenhuma penalidade (nem repreensão ou suspensão até 5 dias) pode ser imposta de imediato sem defesa prévia e rito regular (Lei nº 2.794/03, art. 83)." },
       { id: "dp-57", tema: "Prisão Administrativa por Autoridade Administrativa", cat: "Regime Disciplinar, PAD & Assédio (2026)", oldArt: "Art. 170 da Lei nº 1.762/1986", oldNums: ["170"], newArt: "NÃO RECEPCIONADO pela CF/1988 (art. 5º, LXI — reserva de jurisdição)", risk: "vermelho", riskLbl: "Não Recepcionado", preserved: false, note: "Prisão somente por ordem escrita e fundamentada de autoridade judiciária competente (salvo flagrante ou crime militar)." },
@@ -2239,6 +2708,20 @@
         desc: "A prescrição impede inclusive a anotação de mau antecedente (STF, ARE 943.503 AgR) e é regulada pela pena aplicada (RMS 24.129). Atenção aos gatilhos objetivos de demissão: abandono de cargo (> 30 dias consecutivos sem justa causa) e inassiduidade habitual (60 dias intercalados em 12 meses). O servidor só pode pedir exoneração após o fim do PAD e se inocente (art. 193).",
         base: "Lei nº 1.762/1986 (arts. 161, §§ 1º–2º, 168–169 e 193) • Res. TJAM nº 24/2026 (art. 56) • STF, RMS 24.129 e ARE 943.503 AgR",
         refKey: "DEFESA_PAD"
+      },
+      {
+        id: "esc-19", band: "VERDE", bandLbl: "Escudo em Audiência",
+        titulo: "Blindagem Audiovisual ('Vale o que está gravado') & Fidedignidade da Ata (Res. Conj. 13/2025)",
+        desc: "Toda audiência no PAD/Sindicância exige gravação integral oficial com link nos autos (art. 37, § 3º, Res. 24/2026), além do direito de gravação própria pela defesa mediante comunicação prévia (vedada gravação oculta ou divulgação externa — LGPD). Exija transcrição literal de perguntas indeferidas (CPC, art. 459, § 3º) e suscite contradições da ata oralmente no ato sob pena de preclusão (CPC, art. 209, § 2º).",
+        base: "Res. Conjunta CNJ/CNMP nº 13/2025 (arts. 1º–5º) • Res. TJAM nº 24/2026 (arts. 37, § 3º, 42 e 47) • CPC (arts. 209, § 2º, 360, V, 367, §§ 5º–6º e 459, § 3º)",
+        refKey: "GRAVACAO_AUDIENCIA"
+      },
+      {
+        id: "esc-20", band: "AMARELO", bandLbl: "Estratégia Defensiva",
+        titulo: "Congelamento Probatório (SV 14), Animus Abandonandi (Tese 37/STJ) e Perspectiva de Gênero",
+        desc: "Antes de arguir nulidade no PJeCor/SEI, baixe a cópia integral dos PDFs e logs de auditoria ('congelamento probatório'). No abandono de cargo (> 30d), o STJ exige prova da intenção específica (animus abandonandi — Tese 37, Ed. 154). Para servidoras, os Protocolos CNJ (Res. 351/2020 e 492/2023) vedam patologizar a autodefesa firme como 'insubordinação' ou 'tumulto'.",
+        base: "Súmula Vinculante 14/STF • STJ Jurisprudência em Teses Ed. 154 (Tese 37 e Súm. 635) • Res. CNJ nº 351/2020 e nº 492/2023",
+        refKey: "PERSPECTIVA_GENERO"
       }
     ];
 
@@ -2265,6 +2748,18 @@
       CONSULTA_PORTARIA: {
         nome: "🟡 Consulta Documental de Portaria Vigente à Chefia (Resguardo Funcional)",
         corpo: "REFERÊNCIA NORMATIVA — CONSULTA PREVENTIVA PARA RESGUARDO FUNCIONAL\n\nCom fundamento no dever legal de conhecimento das leis, regulamentos, regimentos e ordens de serviço (art. 149, IX, da Lei Estadual nº 1.762/1986) e na autonomia organizacional prevista no art. 173 da LC nº 261/2023 [CONTEXTO], solicita-se respeitosamente a indicação/cópia da Portaria de Atos Ordinatórios ou Resolução vigente aplicável à unidade, a fim de assegurar o fiel cumprimento das rotinas administrativas e resguardar o servidor contra divergências interpretativas ou excesso de delegação."
+      },
+      GRAVACAO_AUDIENCIA: {
+        nome: "🟢 Comunicação Prévia de Gravação Audiovisual & Link Oficial (Res. Conj. CNJ 13/2025)",
+        corpo: "REFERÊNCIA NORMATIVA — GRAVAÇÃO AUDIOVISUAL INTEGRAL E COMUNICAÇÃO PRÉVIA (PJeCor / SEI)\n\nCom fundamento no art. 5º, LIV, LV e LXXIX, da CF/88, nos arts. 15 e 367, §§ 5º e 6º, do CPC, na Resolução Conjunta CNJ/CNMP nº 13/2025 (art. 3º, §§ 1º a 3º) e nos arts. 37, § 3º, 42 e 47 da Resolução TJAM nº 24/2026 [CONTEXTO], requer-se a confirmação da gravação audiovisual integral da audiência em sistema oficial com imediata disponibilização do link nos autos, comunicando-se previamente, por boa-fé objetiva, que a defesa realizará registro audiovisual próprio exclusivamente para exercício regular da ampla defesa nos autos, observados os deveres de sigilo da LGPD (Lei nº 13.709/2018)."
+      },
+      PROTESTO_ATA: {
+        nome: "🟡 Questão de Ordem Oral em Audiência — Divergência na Ata ou Pergunta Indeferida",
+        corpo: "REFERÊNCIA ORAL PARA CONSTAR EM ATA DE AUDIÊNCIA (EVITA PRECLUSÃO — ART. 209, § 2º, CPC)\n\n'Pela ordem, Senhor(a) Presidente: com fundamento no art. 5º, LIV e LV, da CF/88, nos arts. 15, 209, § 2º, 360, V, e 459, § 3º, do CPC (c/c art. 2º, VI, da Resolução TJAM nº 24/2026) e na Resolução Conjunta CNJ/CNMP nº 13/2025 [CONTEXTO], a defesa suscita questão de ordem imediata para evitar preclusão, requerendo a transcrição literal no termo da pergunta indeferida e/ou a consignação da divergência entre o resumo escrito e o registro audiovisual integral, com disponibilização imediata do link da mídia oficial nos autos (art. 37, § 3º, Res. 24/2026).'"
+      },
+      PERSPECTIVA_GENERO: {
+        nome: "🟢 Aplicação do Protocolo de Perspectiva de Gênero (Res. CNJ 351/2020 e 492/2023)",
+        corpo: "REFERÊNCIA NORMATIVA — JULGAMENTO E INSTRUÇÃO SOB PERSPECTIVA DE GÊNERO (CNJ)\n\nCom fundamento na Resolução CNJ nº 492/2023 (Protocolo para Julgamento com Perspectiva de Gênero) e na Resolução CNJ nº 351/2020 (compilada até a Resolução CNJ nº 671/2026) [CONTEXTO], requer-se que a colheita e a valoração da prova observem estritamente a vedação de estereótipos discriminatórios ou interrupções da autodefesa, garantindo-se que o exercício firme do contraditório e a juntada de laudos/documentos não sejam patologizados como 'insubordinação' ou 'tumulto processual', sob pena de nulidade por violência institucional."
       },
       ORDEM_ILEGAL: {
         nome: "🔴 Representação Respeitosa contra Ordem Manifestamente Ilegal / Carga Decisória",
@@ -2513,6 +3008,8 @@
         const pena   = document.getElementById("calc-pena-presc")?.value || "SUSP";
         const dtStr  = document.getElementById("calc-data-ciencia")?.value || "";
         const status = document.getElementById("calc-status-proc")?.value || "SEM_PROC";
+        const portWrap = document.getElementById("calc-portaria-wrap");
+        if (portWrap) portWrap.style.display = (status === "INSTAURADO" && pena !== "CRIME") ? "flex" : "none";
 
         if (pena === "CRIME") {
           out.innerHTML = `
@@ -2534,16 +3031,18 @@
         const prazoLbl = pena === "REP" ? "2 meses (Art. 168, I)" : (pena === "SUSP" ? "2 anos (Art. 168, II)" : "5 anos (Art. 168, III)");
         const dtCiencia = parseDateLocal(dtStr);
 
-        if (!dtCiencia) {
+        const dtPortCheck = parseDateLocal(document.getElementById("calc-data-portaria")?.value || "");
+        const dtRefBase = dtCiencia || (status === "INSTAURADO" ? dtPortCheck : null);
+        if (!dtRefBase) {
           out.innerHTML = `
             <div class="calc-row"><span>Prazo legal selecionado:</span><strong>${prazoLbl}</strong></div>
-            <div class="calc-alert is-amarelo">Informe acima a <strong>data da ciência do fato pela autoridade competente</strong> para simular o marco prescricional.</div>
+            <div class="calc-alert is-amarelo">Informe acima a <strong>data da ciência do fato</strong>${status === "INSTAURADO" ? " ou a <strong>data da Portaria no DJE</strong>" : ""} para simular o marco prescricional.</div>
           `;
-          ultimaMemoriaCalc = `CONFERÊNCIA DE PRESCRIÇÃO DISCIPLINAR: Prazo legal de ${prazoLbl} (Lei nº 1.762/1986, arts. 168–169 e Res. TJAM nº 24/2026, art. 56).`;
+          ultimaMemoriaCalc = `CONFERÊNCIA DE PRESCRIÇÃO DISCIPLINAR: Prazo legal de ${prazoLbl} (Lei nº 1.762/1986, arts. 168–169; Res. TJAM nº 24/2026, art. 56; Súmula 635/STJ).`;
           return;
         }
 
-        const dtLimite = addMonthsClamped(dtCiencia, meses);
+        const dtLimite = addMonthsClamped(dtRefBase, meses);
         const diffDias = Math.round((dtLimite.getTime() - hoje.getTime()) / 86400000);
 
         let semCls = "semaforo-amarelo";
@@ -2557,10 +3056,28 @@
           alertCls = "";
           alertMsg = "Durante o cumprimento do Termo de Ajustamento de Conduta (6 meses a 2 anos — Res. TJAM nº 24/2026, arts. 25–36), o prazo prescricional fica SUSPENSO; cumprido integralmente, extingue-se a punibilidade sem registro punitivo.";
         } else if (status === "INSTAURADO") {
-          semCls = "semaforo-amarelo";
-          semLbl = "Interrompida pela Abertura";
-          alertCls = "is-amarelo";
-          alertMsg = "A abertura formal de Sindicância ou PAD interrompe a prescrição (art. 169, p. único e art. 56, Res. 24/2026). Atenção (STF, RMS 24.129): a pena efetivamente aplicada regula a prescrição; se anulado o processo original, o prazo volta a correr da ciência até a instauração válida.";
+          const dtPort = parseDateLocal(document.getElementById("calc-data-portaria")?.value || "");
+          if (dtPort) {
+            const dtReinicio140 = new Date(dtPort.getTime() + 140 * 86400000);
+            const dtPrescInterc = addMonthsClamped(dtReinicio140, meses);
+            const diasRest = Math.round((dtPrescInterc.getTime() - hoje.getTime()) / 86400000);
+            if (diasRest < 0) {
+              semCls = "semaforo-verde";
+              semLbl = "Prescrição Intercorrente (Súm. 635)";
+              alertCls = "";
+              alertMsg = `Pela Súmula 635/STJ (Tese 9 — Ed. 154), a prescrição interrompida em ${fmtDateBR(dtPort)} voltou a fluir por inteiro após 140 dias (${fmtDateBR(dtReinicio140)}) e consumou-se em <strong>${fmtDateBR(dtPrescInterc)}</strong> (${Math.abs(diasRest)} dias atrás). Vedada anotação de mau antecedente (STF, ARE 943.503 AgR).`;
+            } else {
+              semCls = "semaforo-amarelo";
+              semLbl = "Súmula 635/STJ (+140d)";
+              alertCls = "is-amarelo";
+              alertMsg = `Portaria em ${fmtDateBR(dtPort)}: a prescrição reinicia por inteiro após 140 dias (em <strong>${fmtDateBR(dtReinicio140)}</strong> — Súmula 635/STJ) e projeta prescrição intercorrente para <strong>${fmtDateBR(dtPrescInterc)}</strong> (faltam ${diasRest} dias).`;
+            }
+          } else {
+            semCls = "semaforo-amarelo";
+            semLbl = "Interrompida • Informe Portaria";
+            alertCls = "is-amarelo";
+            alertMsg = "A publicação da Portaria no DJE interrompe a prescrição uma única vez e, pela Súmula 635/STJ, o prazo volta a correr por inteiro após 140 dias. Informe acima a data da Portaria para calcular a prescrição intercorrente.";
+          }
         } else if (diffDias < 0) {
           semCls = "semaforo-verde";
           semLbl = "Prazo Alcançado (Prescrição)";
@@ -2579,14 +3096,14 @@
             <span class="semaforo-badge ${semCls}"><span class="semaforo-dot"></span>${semLbl}</span>
           </div>
           <div class="calc-row"><span>Prazo estatutário:</span><strong>${prazoLbl}</strong></div>
-          <div class="calc-row"><span>Ciência pela autoridade:</span><span>${fmtDateBR(dtCiencia)}</span></div>
+          <div class="calc-row"><span>Ciência pela autoridade:</span><span>${dtCiencia ? fmtDateBR(dtCiencia) : 'Não informada (usada Portaria)'}</span></div>
           <div class="calc-row"><span>Marco projetado (sem interrupção):</span><strong>${fmtDateBR(dtLimite)}</strong></div>
           <div class="calc-alert ${alertCls}">${alertMsg}</div>
         `;
 
         ultimaMemoriaCalc = `MEMÓRIA DE CONFERÊNCIA — PRESCRIÇÃO DISCIPLINAR (Lei nº 1.762/1986, arts. 168–169; Res. TJAM nº 24/2026, art. 56)\n` +
           `- Prazo aplicável: ${prazoLbl}\n` +
-          `- Data da ciência pela autoridade competente: ${fmtDateBR(dtCiencia)}\n` +
+          `- Data da ciência pela autoridade competente: ${dtCiencia ? fmtDateBR(dtCiencia) : 'Não informada (usada Portaria)'}\n` +
           `- Marco prescricional projetado (sem causa interruptiva/suspensiva): ${fmtDateBR(dtLimite)} (${semLbl})\n` +
           `- Precedentes STF: RMS 24.129 e ARE 943.503 AgR (prescrição impede anotação de mau antecedente).\n` +
           `Fonte: Assistente de Blindagem Normativa — Projeto Servidômetro.`;
@@ -2639,30 +3156,34 @@
         return;
       }
 
-      // Modo TAC
-      const grav  = document.getElementById("calc-tac-gravidade")?.value || "LEVE";
-      const fase  = document.getElementById("calc-tac-fase")?.value || "ANTES";
-      const prazo = document.getElementById("calc-tac-prazo")?.value || "6m";
-      const prazoTxt = prazo === "6m" ? "6 meses" : (prazo === "12m" ? "12 meses (1 ano)" : "24 meses (2 anos)");
-      const cabivel = (grav === "LEVE" && fase === "ANTES");
+      // Modo TAC (Requisitos literais do Art. 26, I a VII, e Arts. 28–36 da Res. TJAM nº 24/2026)
+      const grav = document.getElementById("calc-tac-gravidade")?.value || "LEVE";
+      const hist = document.getElementById("calc-tac-historico")?.value || "LIMPO";
+      const fase = document.getElementById("calc-tac-fase")?.value || "ANTES";
+      const cabivel = (grav === "LEVE" && hist === "LIMPO" && fase === "ANTES");
 
       const semCls = cabivel ? "semaforo-verde" : "semaforo-vermelho";
-      const semLbl = cabivel ? "TAC em Tese Cabível" : "TAC Não Cabível";
+      const semLbl = cabivel ? "TAC em Tese Cabível (Art. 26)" : "Óbice Legal ao TAC";
       const alertCls = cabivel ? "" : "is-vermelho";
-      const alertMsg = cabivel
-        ? `Requisitos atendidos (Prov. nº 244/2015 e Arts. 25–36 da Res. TJAM nº 24/2026): infração de reduzido potencial ofensivo antes da decisão final. Advogado NÃO é obrigatório, não há registro punitivo no assentamento, a prescrição fica suspensa por ${prazoTxt} e o cumprimento integral extingue a punibilidade.`
-        : (grav === "GRAVE"
-          ? "Infrações de natureza grave (como assédio sexual — Res. CNJ 351/2020, art. 18, § 2º — ou hipóteses de demissão) não admitem TAC, seguindo rito formal de PAD com ampla defesa."
-          : "O TAC somente pode ser celebrado até a decisão final do procedimento (Res. TJAM nº 24/2026, arts. 25–36). Após decisão, avalie recurso (10 dias) ou revisão (art. 196, se houver fatos novos).");
+      let alertMsg = "";
+      if (cabivel) {
+        alertMsg = "Requisitos do Art. 26 da Res. TJAM nº 24/2026 atendidos: falta de reduzido potencial ofensivo sem dolo/má-fé, sem TAC nos últimos 3 anos, sem punição nos últimos 5 anos e antes da decisão final (art. 34). Independe de advogado (art. 36), suspende a prescrição durante o cumprimento (6 meses a 2 anos — art. 28, IV e art. 30, § 2º), não tem caráter de pena disciplinar (anotado só por 3 anos para controle interno — art. 30, § 3º) e extingue a punibilidade ao final.";
+      } else if (grav === "GRAVE") {
+        alertMsg = "Óbice do Art. 26, II a IV, da Res. TJAM nº 24/2026: condutas com dolo/má-fé, dano ao erário não ressarcido, assédio sexual (falta grave — Res. CNJ 351/2020, art. 18, § 2º) ou hipóteses de demissão não admitem TAC.";
+      } else if (hist === "IMPEDIDO") {
+        alertMsg = "Óbice do Art. 26, V a VII, da Res. TJAM nº 24/2026: a nova Resolução exige ausência de registro válido de penalidade, não ter celebrado TAC nos últimos 3 anos (ampliando os 12 meses do antigo Prov. 244/2015) e ausência de punição nos últimos 5 anos.";
+      } else {
+        alertMsg = "Óbice temporal (Art. 34 da Res. TJAM nº 24/2026): o TAC só pode ser firmado até a decisão final. Após julgamento, avalie Recurso ao Pleno em 10 dias úteis (art. 60) ou Revisão por fatos novos (art. 196 do Estatuto).";
+      }
 
       out.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
-          <strong style="font-size:0.84rem;color:var(--primary);">Triagem de Cabimento de TAC</strong>
+          <strong style="font-size:0.84rem;color:var(--primary);">Triagem de Cabimento de TAC (Res. 24/2026)</strong>
           <span class="semaforo-badge ${semCls}"><span class="semaforo-dot"></span>${semLbl}</span>
         </div>
-        <div class="calc-row"><span>Defesa técnica (advogado):</span><strong>Facultativa (dispensada)</strong></div>
-        <div class="calc-row"><span>Registro punitivo no RH:</span><strong>Não gera registro punitivo</strong></div>
-        <div class="calc-row"><span>Prazo de cumprimento / suspensão:</span><strong>${prazoTxt} (6m a 2 anos)</strong></div>
+        <div class="calc-row"><span>Advogado obrigatório (Art. 36):</span><strong>Dispensado (facultativo)</strong></div>
+        <div class="calc-row"><span>Natureza jurídica (Art. 30, § 3º):</span><strong>Não tem caráter de pena disciplinar</strong></div>
+        <div class="calc-row"><span>Cumprimento &amp; interstício:</span><strong>6m a 2 anos • veda novo TAC por 3 anos</strong></div>
         <div class="calc-alert ${alertCls}">${alertMsg}</div>
       `;
 
@@ -2959,17 +3480,471 @@
     /* =========================================================================
        INICIALIZAÇÃO & EVENTOS
        ========================================================================= */
+
+    /* =========================================================================
+       MÓDULO 4 (SEÇÃO 04): ESTANTE PROTEGIDA DE DOCUMENTOS & NORMAS DE DEFESA
+       ========================================================================= */
+    const ICON_DOC = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`;
+    const ICON_COPY = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+
+    const LEI_2794_PARAGRAPHS = ["LEI Nº 2794 de 06/05/2003", "REGULA o processo administrativo no âmbito da Administração Pública Estadual.", "(Regula Julgamento de procedimento administrativo de 10 para 5 anos)", "CAPÍTULO I", "DAS DISPOSIÇÕES GERAIS", "Art. 1º - Esta Lei estabelece normas gerais sobre o processo administrativo no âmbito da Administração centralizada e descentralizada do Estado do Amazonas, visando, em especial, à proteção dos direitos dos administrados e ao melhor cumprimento do interesse público.", "Parágrafo único - Os preceitos desta Lei aplicam-se, inclusive, aos órgãos dos Poderes Legislativo e Judiciário do Estado, quando no desempenho de função administrativa, bem como às pessoas que exploram serviço público estadual por delegação ou outorga.", "Art. 2º - A Administração Pública obedecerá, dentre outros, aos princípios da legalidade, prevalência e indisponibilidade do interesse público, presunção de legitimidade, autotutela, finalidade, impessoalidade, publicidade, motivação, razoabilidade, proporcionalidade, moralidade, devido processo legal, ampla defesa, contraditório, segurança jurídica, boa-fé e eficiência.", "Parágrafo único - Nos processos administrativos serão observados, especialmente, os critérios de:", "I - atuação conforme a lei e o Direito;", "II - atendimento a fins de interesse geral, vedada a renúncia total ou parcial de poderes ou competências, salvo autorização em lei;", "III - objetividade no atendimento do interesse público, vedada a promoção pessoal de agentes ou autoridades;", "IV - atuação segundo padrões éticos de probidade, decoro e boa-fé;", "V - divulgação oficial dos atos administrativos, ressalvadas as hipóteses de sigilo previstas na Constituição;", "VI - adequação entre meios e fins, vedada a imposição de obrigações, restrições e sanções em medida superior àquelas estritamente necessárias ao atendimento do interesse público;", "VII - indicação dos pressupostos de fato e de direito que determinarem a decisão;", "VIII - observância das formalidades essenciais à garantia dos direitos dos administrados;", "IV - adoção de formas simples, suficientes para propiciar adequado grau de certeza, segurança e respeito aos direitos dos administrados;", "X - garantia dos direitos à comunicação, à apresentação de razões finais, à produção de provas e à interposição de recursos, nos processos de que possam resultar sanções e nas situações de litígio;", "XI - proibição de cobrança de despesas processuais, ressalvadas as previstas em lei;", "XII - impulsão, de ofício, do processo administrativo, sem prejuízo da atuação dos interessados;", "XIII - interpretação da norma administrativa da forma que melhor garanta o atendimento do fim público a que se dirige;", "XIV - vedação à aplicação retroativa de nova interpretação, ressalvados os casos de invalidade.", "Art. 3º - A Administração não iniciará qualquer atuação material relacionada com a esfera jurídica dos particulares sem a prévia expedição do ato administrativo previsto em lei, que lhe sirva de fundamento, salvo expressa permissão legal.", "Parágrafo único - Os atos administrativos que julgarem pretensões dos particulares ou importarem na revisão de situações e direitos individuais serão precedidos do procedimento exigido por lei, sob pena de nulidade.", "CAPÍTULO II", "DOS DIREITOS DOS ADMINISTRADOS", "Art. 4º - O administrado tem os seguintes direitos perante a Administração, sem prejuízo de outros que lhe sejam assegurados:", "I - ser tratado com respeito pelas autoridades e servidores, que deverão facilitar o exercício de seus direitos e o cumprimento de suas obrigações;", "II - ter ciência da tramitação dos processos administrativos em que tenha a condição de interessado;", "III - ter vista dos autos dos processos administrativos em que tenha a condição de interessado, obter cópias de documentos neles contidos e recorrer das decisões que lhe sejam desfavoráveis;", "IV - conhecer as decisões proferidas nos processos administrativos;", "V - formular alegações e apresentar documentos referentes a matéria de fato, antes da decisão, os quais serão objetos de consideração pelo órgão competente;", "VI - fazer-se assistir, facultativamente, por advogado, salvo quando obrigatória a representação, por força de lei.", "Art. 5º - É assegurado a qualquer pessoa, física ou jurídica, independentemente do pagamento de taxas, o direito de petição contra ilegalidade ou abuso de poder e para a defesa de direitos.", "Parágrafo único - Os órgãos e entidades administrativas elaborarão modelos ou formulários padronizados para assuntos que importem pretensões equivalentes.", "CAPÍTULO III", "DOS DEVERES DO ADMINISTRADO", "Art. 6º - São deveres do administrado perante a Administração, sem prejuízo de outros previstos em ato normativo:", "I - expor os fatos conforme a verdade;", "II - proceder com lealdade, urbanidade e boa-fé;", "III - não agir de modo temerário;", "IV - prestar as informações que lhe forem solicitadas;", "V - colaborar para o esclarecimento dos fatos;", "VI - não produzir provas nem praticar atos inúteis ou desnecessários à declaração ou defesa de direito;", "VII - não usar do processo para conseguir objetivo ilegal;", "VIII - não opor resistência injustificada ao andamento do processo;", "IX - não provocar incidentes manifestamente infundados.", "Art. 7º - É defeso ao administrado empregar expressões injuriosas nos escritos apresentados no processo, cabendo à autoridade administrativa, de ofício ou a requerimento do ofendido, mandar riscá-las.", "Parágrafo único - Quando as expressões injuriosas forem proferidas em defesa oral, a autoridade advertirá o administrado que não as use, sob pena de lhe ser cassada a palavra.", "CAPÍTULO IV", "DO INÍCIO DO PROCESSO", "Art. 8º - O processo administrativo iniciar-se-á de ofício ou a pedido do interessado.", "Art. 9º - o requerimento inicial do interessado, ressalvados os casos em que for admitida solicitação oral, será formulado por escrito e conterá os seguintes dados:", "I - órgão ou autoridade administrativa a que se dirige;", "II - identificação do interessado ou de quem o represente;", "III - domicílio do requerente ou local para recebimento de comunicações;", "IV - formulação do pedido, com exposição dos fatos e de seus fundamentos;", "V - data e assinatura do requerente ou de seu representante.", "§ 1º - Em nenhuma hipótese, a Administração poderá recusar-se a protocolar a petição, sob pena de responsabilidade do agente.", "§ 2º - É vedada à Administração a recusa imotivada de recebimento de documentos, devendo o agente orientar o interessado quanto ao suprimento de eventuais falhas.", "§ 3º - Se o requerimento houver sido dirigido a órgão incompetente, este providenciará seu encaminhamento à unidade adequada, notificando-se o requerente.", "Art. 10 - Quando os pedidos de uma pluralidade de interessados tiverem conteúdo e fundamentos idênticos, poderão ser formulados em um único requerimento, salvo preceito legal em contrário.", "CAPÍTULO V", "DOS INTERESSADOS", "Art. 11 - São legitimados como interessados no processo administrativo:", "I - pessoas físicas ou jurídicas que o iniciem como titulares de direitos ou interesses individuais ou no exercício do direito de petição ou representação;", "II - os acusados em geral;", "III - aqueles que, sem terem iniciado o processo, têm direitos ou interesses que possam ser afetados pela decisão a ser adotada;", "IV - os que assim o forem, extraordinariamente, considerados na forma da lei.", "CAPÍTULO VI", "DA COMPETÊNCIA", "Art. 12 - A competência é irrenunciável e se exerce pelos agentes, órgãos e entidades administrativas a que foi atribuída como própria.", "Parágrafo único - O titular da competência poderá, se não houver impedimento legal, delegar atribuição que integre a sua competência, quando for conveniente, em razão de circunstâncias de índole técnica, hierárquica, social, econômica, jurídica ou territorial.", "Art. 13 - Não podem ser objeto de delegação, entre outras hipóteses decorrentes de normas específicas:", "I - a competência para a edição de atos de caráter normativo;", "II- a decisão de recursos administrativos;", "III- as atribuições recebidas por delegação, salvo autorização expressa e na forma por ela determinada;", "IV - as matérias de competência exclusiva do agente, órgão ou entidade;", "V - as competências essenciais, que justifiquem a existência do órgão ou entidade.", "Art. 14 - O ato de delegação e sua revogação serão publicados no Diário Oficial do Estado.", "§ 1º - O ato de delegação especificará as matérias e poderes transferidos, a duração, os objetivos, os limites da atuação do delegado, o recurso cabível, podendo conter ressalva de exercício da atribuição delegada, inclusive por avocação.", "§ 2º - O ato de delegação é revogável a qualquer tempo pela autoridade delegante.", "§ 3º - As decisões proferidas por delegação mencionarão explicitamente esta qualidade e considerar-se-ão editadas pelo delegado.", "Art. 15 - Inexistindo competência específica, o processo administrativo será iniciado e julgado perante a autoridade de menor grau hierárquico para decidir, designada pelo dirigente do órgão ou entidade.", "CAPÍTULO VII", "DOS IMPEDIMENTOS E DA SUSPEIÇÃO", "Art. 16 - É impedido de atuar em processo administrativo o servidor ou autoridade que:", "I - tenha interesse pessoal, direto ou indireto, na matéria;", "II - tenha participado ou venha a participar como perito, testemunha ou representante, ou se tais situações ocorrem quanto ao cônjuge, companheiro ou parente e afins até o terceiro grau;", "III - esteja litigando judicial ou administrativamente com o interessado ou respectivo cônjuge ou companheiro.", "Art. 17 - A autoridade ou servidor que incorrer em impedimento comunicará o fato à autoridade competente, abstendo-se de atuar.", "Parágrafo único - A omissão do dever de comunicar o impedimento constitui falta grave para efeitos disciplinares.", "Art. 18 - Poderá ser argüida pelos interessados, na primeira oportunidade de manifestação, a suspeição de autoridade ou servidor que tenha amizade íntima ou inimizade notória com algum dos interessados ou com os respectivos cônjuges, companheiros, parentes e afins até o terceiro grau.", "Art. 19 - Do indeferimento da alegação de suspeição caberá recurso sem efeito suspensivo.", "CAPÍTULO VIII", "DA FORMA, TEMPO E LUGAR DOS ATOS DO PROCESSO", "Art. 20 - Os atos do processo administrativo não dependem de forma determinada salvo quando a lei expressamente a exigir.", "§ 1º - Os atos do processo serão produzidos por escrito, em vernáculo, com a data e o local de sua realização e a assinatura da autoridade responsável.", "§ 2º - Salvo imposição legal, o reconhecimento de firma somente será exigido quando houver dúvida de autenticidade.", "§ 3º - A autenticação de documentos exigidos em cópia poderá ser feita pelo órgão administrativo.", "§ 4º - Os autos do processo terão suas páginas numeradas seqüencialmente e rubricadas.", "Art. 21 - Os atos do processo devem realizar-se em dias úteis, no horário normal de funcionamento da repartição na qual tramitar o processo.", "Parágrafo único - Serão concluídos depois do horário normal os atos já iniciados, cujo adiamento prejudique o curso regular do procedimento ou cause dano ao interessado ou à Administração.", "Art. 22 - Os atos do processo devem realizar-se-ão preferencialmente na sede do órgão, cientificando-se o interessado se outro for o local de realização.", "CAPÍTULO IX", "DA COMUNICAÇÃO DOS ATOS", "Art. 23 - O órgão competente, perante o qual tramita o processo administrativo, determinará a intimação do interessado para manifestações, ciência da decisão ou a efetivação de diligências.", "§ 1º - O instrumento de intimação conterá:", "I - identificação do intimado e nome do órgão ou entidade administrativa;", "II - finalidade da intimação;", "III - data, hora e local em que o intimado deverá comparecer;", "IV - se o intimado deverá comparecer pessoalmente ou fazer-se representar;", "V - informação da continuidade do processo independentemente do comparecimento do intimado;", "VI - indicação dos fatos e fundamentos legais pertinentes.", "§ 2º - A intimação observará a antecedência mínima de cinco dias quanto à data de comparecimento.", "§ 3º - Constitui ônus do interessado informar seu endereço para correspondência, bem como alterações posteriores.", "Art. 24 - A intimação poderá ser efetuada por ciência no processo, por carta com aviso de recebimento ou por outro meio que assegure a certeza da ciência do interessado.", "Art. 25 - A intimação por carta reputar-se-á efetivada mediante a entrega do instrumento no endereço do interessado e assinatura do comprovante de recebimento.", "§ 1º - Sendo o interessado pessoa jurídica, a intimação por carta será validamente efetivada por meio de entrega à pessoa com poderes de gerência geral ou de administração.", "§ 2º - Caso o destinatário se recuse a assinar o comprovante de recebimento e, no caso de interessados indeterminados, desconhecidos, com domicílio fora do Estado do Amazonas ou no estrangeiro, ou com domicílio incerto ou não sabido, a intimação será efetuada por meio de publicação no Diário Oficial do Estado.", "Art. 26 - As intimações serão nulas quando feitas sem observância das prescrições legais, mas o comparecimento do administrado supre sua falta ou irregularidade.", "Art. 27 - O desatendimento da intimação para oferecimento de defesa não importa o reconhecimento da verdade dos fatos nem a renúncia a direito pelo administrado.", "Parágrafo único - No prosseguimento do processo, será garantido o direito de ampla defesa ao interessado por meio de defensor dativo.", "Art. 28 - Serão objeto de intimação os atos do processo que resultem para o interessado em imposição de deveres, ônus, sanções ou restrição ao exercício de direitos e atividades e os atos de outra natureza, de seu interesse.", "Parágrafo único - Quando o particular estiver representado nos autos por procurador, a este serão dirigidas as intimações, salvo disposição em contrário.", "CAPÍTULO X", "DA INSTRUÇÃO", "Art. 29 - As atividades de instrução destinadas a averiguar e comprovar os fatos necessários à tomada de decisão realizar-se-ão de ofício ou mediante impulsão do órgão responsável pelo processo, sem prejuízo do direito dos interessados de propor atuações probatórias.", "§ 1º - O órgão competente para a instrução fará constar dos autos os elementos necessários à decisão do processo.", "§ 2º - Os atos de instrução que exijam a atuação dos interessados realizar-se-ão do modo menos oneroso para estes.", "§ 3º - Durante a instrução, os autos do processo administrativo permanecerão na repartição competente.", "Art. 30 - São inadmissíveis no processo administrativo as provas obtidas por meios ilícitos.", "Art. 31 - Quando a matéria do processo envolver assunto de interesse geral, o órgão competente poderá, mediante despacho motivado, abrir período de consulta pública para manifestação de terceiros, antes da decisão do pedido, se não houver prejuízo para a parte interessada.", "§ 1º - A abertura da consulta pública será objeto de divulgação no Diário Oficial do Estado e jornal de grande circulação, a fim de que pessoas físicas ou jurídicas possam examinar os autos, fixando-se prazo para oferecimento de alegações escritas.", "§ 2º - O comparecimento à consulta pública não confere, por si, a condição de interessado do processo, mas confere o direito de obter da Administração resposta fundamentada, que poderá ser comum a todas as alegações substancialmente iguais.", "Art. 32 - Antes da tomada de decisão, a juízo da autoridade, diante da relevância da questão, poderá ser realizada audiência pública para debates sobre a matéria do processo.", "Art. 33 - Os órgãos e entidades, em matéria relevante, poderão estabelecer outros meios de participação de administrados, diretamente ou por meio de organizações e associações reconhecidas na forma da lei.", "Art. 34 - Os resultados da consulta e audiência pública e de outros meios de participação de administrados serão apresentados com a indicação do procedimento adotado.", "Art. 35 - O órgão ou entidade da Administração estadual que necessitar de informações de outros órgãos e entidades, para instrução de procedimento administrativo, poderá solicitar diretamente mediante ofício, do qual uma cópia será juntada aos autos.", "Parágrafo único - Quando necessária à instrução do processo, a audiência de outros órgãos ou entidades administrativas poderá ser realizada em reunião conjunta, com a participação de titulares ou representantes dos órgãos competentes, lavrando-se a respectiva ata, a ser juntada aos autos.", "Art. 36 - Cabe ao interessado a prova dos fatos que tenha alegado, sem prejuízo do dever atribuído ao órgão competente para a instrução e do disposto no art. 37 desta Lei.", "Art. 37 - Quando o interessado declarar que fatos e dados estão registrados em documentos existentes na própria Administração responsável pelo processo ou em outro órgão administrativo, o órgão competente para a instrução proverá, de ofício, à obtenção dos documentos ou das respectivas cópias.", "Art. 38 - O interessado poderá, na postulação ou no prazo de defesa, juntar documentos e pareceres, requerer diligências e perícias, bem como aduzir alegações referentes à matéria objeto do processo.", "§ 1º - Os elementos probatórios serão considerados na motivação da decisão.", "§ 2º - Somente poderá ser recusada, mediante decisão fundamentada, a produção de provas propostas pelos interessados quando sejam ilícitas, impertinentes, desnecessárias ou protelatórias.", "Art. 39 - Quando for necessária a prestação de informações e esclarecimentos, serão expedidas intimações e notificações para esse fim, mencionando-se data, prazo, forma e condições de atendimento.", "Parágrafo único - Não sendo atendida a intimação ou notificação, poderá o órgão competente, se entender relevante a matéria, suprir de ofício a omissão, não se eximindo de proferir a decisão.", "Art. 40 - Os interessados serão intimados de prova ou diligência ordenada, com antecedência mínima de cinco dias mencionando-se data, hora e local de realização.", "Art. 41 - Quando deva ser obrigatoriamente ouvido um órgão consultivo, o parecer será emitido no prazo máximo de quinze dias, salvo norma especial ou comprovada necessidade de maior prazo.", "Parágrafo único - Se um parecer obrigatório e não vinculante deixar de ser emitido no prazo fixado, o processo poderá ter prosseguimento e ser decidido com sua dispensa.", "Art. 42 - Quando, por disposição de ato normativo, devam ser previamente obtidos laudos técnicos de órgãos administrativos, e estes não cumprirem o encargo no prazo assinalado, o órgão responsável pela instrução solicitará laudo técnico de outro órgão dotado de qualificação e capacidade técnica equivalentes.", "Art. 43 - Em caso de risco iminente, a Administração Pública poderá adotar providências acauteladoras sem a prévia manifestação do interessado.", "Art. 44 - Os interessados têm direito a obter vista, certidões e cópia dos autos, ressalvadas as hipóteses de sigilo.", "Art. 45 - Ao advogado é assegurado o direito de retirar os autos da repartição, mediante recibo, durante o prazo para manifestação de seu constituinte, salvo na hipótese de prazo comum.", "Art. 46 - O órgão de instrução que não for competente para emitir a decisão final elaborará relatório indicando o pedido inicial, o conteúdo das fases do procedimento e formulará proposta de decisão, objetivamente justificada, encaminhando o processo à autoridade competente.", "CAPÍTULO XI", "DO DEVER DE DECIDIR", "Art. 47 - A Administração tem o dever de emitir decisão expressa nos processos administrativos em matéria de sua competência.", "Art. 48 - Concluída a instrução de processo administrativo, a Administração tem o prazo de até trinta dias para decidir, prorrogável por justo motivo.", "CAPÍTULO XII", "DA MOTIVAÇÃO", "Art. 49 - Os atos administrativos serão motivados, com indicação dos fatos e dos fundamentos jurídicos.", "§ 1º - A motivação deverá ser explícita, clara e congruente, podendo consistir em declaração de concordância com fundamentos de pareceres, informações, decisões ou propostas, que, neste caso, serão parte integrante do ato.", "§ 2º - Na solução de vários assuntos da mesma natureza, poderá ser utilizado meio mecânico que reproduza os fundamentos das decisões.", "§ 3º - A motivação das decisões orais constará de termo escrito.", "CAPÍTULO XIII", "DA DESISTÊNCIA E OUTROS CASOS DE EXTINÇÃO DO PROCESSO", "Art. 50 - O interessado poderá, mediante manifestação escrita, desistir total ou parcialmente do pedido formulado ou, ainda, renunciar a direitos disponíveis.", "§ 1º - Havendo vários interessados, a desistência ou renúncia atinge somente quem a tenha formulado.", "§ 2º - A desistência ou renúncia do interessado, conforme o caso, não prejudicará o prosseguimento do processo, se a Administração considerar que o interesse público assim o exige.", "Art. 51 - O órgão competente poderá declarar extinto o processo quando exaurida sua finalidade ou o objeto da decisão se tornar impossível, inútil ou prejudicado por fato superveniente.", "CAPÍTULO XIV", "DA ANULAÇÃO, REVOGAÇÃO E CONVALIDAÇÃO", "Art. 52 - A Administração anulará seus próprios atos, quando eivados de vício de legalidade, porque deles não se originam direitos, e poderá revogar os atos discricionários, por conveniência ou oportunidade, respeitados os direitos adquiridos.", "Art. 53 - São inválidos os atos administrativos que desatendam os pressupostos legais e regulamentares de sua edição, ou os princípios da Administração Pública, especialmente nos casos de:", "I - incompetência da pessoa jurídica, órgão ou agente de que emane;", "II - omissão de formalidades ou procedimento essencial;", "III- ilicitude, impossibilidade ou inexistência do objeto;", "IV - inexistência ou inadequação do motivo de fato ou de direito;", "V - abuso de poder ou desvio de finalidade;", "VI - falta ou insuficiência de motivação.", "Parágrafo único - Nos atos discricionários, também haverá invalidade quando faltar correlação lógica entre o motivo e o objeto do ato, tendo em vista a sua finalidade.", "Art. 54 - A Administração anulará seus atos inválidos, de ofício ou por provocação, salvo quando:", "I - forem passíveis de convalidação;", "II - ultrapassado o prazo de dez anos contado de sua produção, quando se tratar de ato de que decorram efeitos favoráveis aos seus destinatários, exceto comprovada má-fé.", "Art. 55 - Em decisão na qual se evidencie não acarretarem lesão ao interesse público nem prejuízo a terceiros, os atos que apresentarem defeitos sanáveis poderão ser convalidados pela própria Administração.", "CAPÍTULO XV", "DO RECURSO ADMINISTRATIVO", "Art. 56 - Das decisões administrativas caberá recursos, em face de razões de legalidade e de mérito.", "§ 1º - O recurso será dirigido à autoridade que proferiu a decisão, a qual, se não a reconsiderar no prazo de cinco dias, o encaminhará à autoridade superior.", "§ 2º - Salvo exigência legal, a interposição de recurso administrativo independe de caução.", "Art. 57 - O processo administrativo comportará recursos por, no máximo, duas instâncias administrativas, salvo disposição legal diversa.", "Art. 58 - Têm legitimidade para interpor recurso administrativo:", "I - os interessados a que se refere o art. 11;", "II - os terceiros juridicamente interessados.", "Art. 59 - Salvo disposição legal específica, é de dez dias o prazo para interposição de recurso administrativo, contado a partir do ato de intimação da decisão recorrida.", "§ 1º - Quando a lei não fixar prazo diferente, o recurso administrativo será decidido em trinta dias, a partir do recebimento dos autos pelo órgão competente.", "§ 2º - O prazo mencionado no parágrafo anterior poderá ser prorrogado por igual período, mediante decisão motivada.", "Art. 60 - O recurso será interposto por meio de requerimento no qual o recorrente deverá expor os fundamentos do pedido de reexame, podendo juntar os documentos que julgar convenientes.", "Parágrafo único - Conhecer-se-á do recurso erroneamente designado, quando de seu conteúdo resultar induvidosa a impugnação do ato.", "Art. 61 - Salvo disposição legal em contrário, o recurso não tem efeito suspensivo.", "Parágrafo único - Havendo justo receio de prejuízo de difícil ou incerta reparação decorrente da execução, a autoridade recorrida ou a imediatamente superior poderá, de ofício ou a pedido, dar efeito suspensivo ao recurso.", "Art. 62 - Quando a norma legal não dispuser de outro modo, será competente para conhecer do recurso a autoridade imediatamente superior àquela que praticou o ato.", "Art. 63 - Das decisões proferidas pelos dirigentes superiores das entidades da Administração descentralizada caberá recurso ao órgão a que a entidade esteja vinculada.", "Art. 64 - Interposto o recurso, o órgão competente para dele conhecer intimará os demais interessados para que, no prazo de cinco dias, apresentem alegações.", "Art. 65 - O recurso não será conhecido quando interposto:", "I - fora do prazo;", "II - perante órgão incompetente;", "III - por quem não seja legitimado;", "IV - pela falta de interesse de agir;", "V - após exaurida a esfera administrativa.", "Parágrafo único - O não conhecimento do recurso não impede a Administração de rever de ofício o ato ilegal, desde que não ocorrida preclusão administrativa.", "Art. 66 - O órgão competente para decidir o recurso poderá confirmar, modificar, anular ou revogar, total ou parcialmente, a decisão recorrida, se a matéria for de sua competência.", "Parágrafo único - Se da aplicação do disposto neste artigo puder decorrer gravame à situação do recorrente, este será cientificado para que formule suas alegações antes da decisão.", "Art. 67 - Esgotados os recursos, a decisão final tomada em procedimento administrativo regular não poderá ser modificada pela Administração, salvo por anulação ou revisão motivada, ou quando o ato, por sua natureza, for revogável.", "CAPÍTULO XVI", "DA REVISÃO", "Art. 68 - Os processos administrativos de que resultem sanções poderão ser revistos, a qualquer tempo, a pedido ou de ofício, quando surgirem fatos novos ou circunstâncias relevantes suscetíveis de justificar a inadequação da sanção aplicada.", "Parágrafo único - Da revisão do processo não poderá resultar agravamento da sanção.", "CAPÍTULO XVII", "DOS PRAZOS", "Art. 69 - Os prazos começam a correr a partir da data da intimação ou divulgação oficial, excluindo-se da contagem o dia do começo e incluindo-se o do vencimento.", "§ 1º - Considera-se prorrogado o prazo até o primeiro dia útil seguinte se o vencimento cair em dia em que não houver expediente ou este for encerrado antes da hora normal.", "§ 2º - Os prazos expressos em dias contam-se de modo contínuo.", "§ 3º - Os prazos fixados em meses ou anos contam-se de data a data. Se no mês do vencimento não houver o dia equivalente àquele do início do prazo, tem-se como termo o último dia do mês.", "Art. 70 - Salvo motivo de força maior devidamente comprovado, os prazos processuais não se suspendem.", "Art. 71 - Os prazos da Administração previstos nesta Lei poderão ser, caso a caso, prorrogados uma vez, por igual período, pela autoridade superior, à vista de representação fundamentada do agente responsável por seu cumprimento.", "Art. 72 - Inexistindo disposição específica, os atos do órgão ou autoridade responsável pelo processo e dos administrados que dele participem serão praticados no prazo de cinco dias, salvo motivo de força maior.", "Parágrafo único - O prazo previsto neste artigo poderá ser dilatado até o dobro, mediante justificativa expressa.", "Art. 73 - A extrapolação dos prazos fixados para a Administração não implica a nulidade do processo.", "CAPÍTULO XVIII", "DOS PROCEDIMENTOS EM ESPÉCIE", "SEÇÃO I", "DO PROCEDIMENTO DE OUTORGA", "Art. 74 - Regem-se pelo disposto nesta Seção os pedidos de reconhecimento, de atribuição ou de liberação de direito.", "Art. 75 - A competência para apreciação do requerimento será do dirigente do órgão ou entidade encarregados da matéria versada, salvo previsão legal ou regulamentar em contrário.", "Art. 76 - O requerimento será dirigido à autoridade competente para sua decisão, observado o seguinte na sua tramitação:", "I - protocolado o expediente, o órgão que o receber providenciará a autuação e seu encaminhamento à repartição competente, no prazo de dois dias;", "II - o requerimento será desde logo indeferido, se não atender aos requisitos do art. 9º, notificando-se o requerente;", "III - a autoridade determinará as providências adequadas à instrução dos autos, ouvindo, em caso de dúvida quanto à matéria jurídica, a Procuradoria Geral do Estado;", "IV - terminada a instrução, a autoridade proferirá decisão motivada nos vinte dias subseqüentes.", "Art. 77 - Quando duas ou mais pessoas pretenderem da Administração o reconhecimento ou atribuição de direitos que se excluam mutuamente, será instaurado procedimento administrativo para a decisão, ditado pelo princípio da impessoalidade, podendo ser deflagrada a licitação, se for o caso.", "Art. 78 - Quando dados, esclarecimentos, atuações ou documentos solicitados ao interessado forem necessários à apreciação do pedido formulado, o não atendimento no prazo fixado pela Administração para a respectiva apresentação implicará arquivamento do processo.", "SEÇÃO II", "DO PROCEDIMENTO DE INVALIDAÇÃO", "Art. 79 - Rege-se pelo disposto nesta Seção o procedimento para invalidação de ato ou contrato administrativo e, no que couber, de outros ajustes.", "Art. 80 - O procedimento para invalidação será iniciado de ofício ou a requerimento, observando as seguintes regras:", "I - o requerimento será dirigido à autoridade dirigente do órgão ou entidade que praticou o ato ou firmou o contrato, que instaurará, presidirá e julgará o processo;", "II - instaurado o processo, serão intimados os contratados ou beneficiários diretos do ato administrativo, para, no prazo de quinze dias, apresentarem defesa escrita e, versando a invalidação sobre matéria de fato, indicarem as provas que pretendam produzir, justificando a sua finalidade;", "III - concluída a instrução, serão intimados os interessados para, em sete dias, apresentarem suas razões finais;", "IV - findo o prazo de apresentação das razões finais, a consultoria jurídica do órgão ou entidade emitirá parecer conclusivo, em quinze dias, podendo propor, preliminarmente, diligências complementares, de cujo resultado serão intimados os interessados;", "V - a autoridade dirigente, após o parecer do órgão jurídico, decidirá em trinta dias, por decisão motivada, do qual serão intimadas as partes mediante publicação no Diário Oficial do Estado.", "Parágrafo único - É facultado à autoridade dirigente, em face da complexidade da matéria, constituir comissão especial para presidir o processo, composta, na administração direta e autárquica, por servidores estáveis, e, nas demais entidades, preferencialmente por seus empregados.", "Art. 81 - No curso de procedimento de invalidação, a autoridade poderá, de ofício ou em face de requerimento, suspender a execução do ato ou contrato, para evitar prejuízos de reparação onerosa ou impossível.", "Art. 82 - Invalidado o ato ou contrato, a Administração tomará as providências necessárias para desfazer os efeitos produzidos, determinando a apuração de eventuais responsabilidades.", "SEÇÃO III", "DO PROCEDIMENTO SANCIONATÓRIO", "Art. 83 - Nenhuma sanção administrativa será aplicada a pessoa física ou jurídica pela Administração Pública, sem que lhe seja assegurada ampla defesa, em procedimento sancionatório.", "Parágrafo único - No curso do procedimento ou, em caso de extrema urgência, antes dele, a Administração poderá adotar as medidas cautelares estritamente indispensáveis à eficácia do ato final.", "Art. 84 - O procedimento sancionatório observará, salvo legislação específica, as seguintes regras:", "I - verificada a ocorrência de infração administrativa, será instaurado o respectivo procedimento para sua apuração;", "II - o ato de instauração, expedido pela autoridade competente, indicará os fatos em que se baseia e as normas pertinentes à infração e à sanção aplicável;", "III- o acusado será intimado, com cópia do ato de instauração, para, em quinze dias, oferecer sua defesa e indicar as provas que pretende produzir;", "IV - caso haja requerimento para produção de provas, a autoridade apreciará sua pertinência, em despacho motivado;", "V - o acusado será intimado para acompanhar a produção das provas e, concluída a instrução, apresentar, em sete dias, suas razões finais;", "VI - antes da decisão, será ouvido o órgão de consultoria jurídica;", "VII - a decisão, devidamente motivada, será proferida no prazo máximo de trinta dias, notificando-se o interessado por publicação no Diário Oficial do Estado.", "SEÇÃO IV", "DO PROCEDIMENTO DE DENÚNCIA", "Art. 85 - Qualquer pessoa que tiver conhecimento de violação da ordem jurídica, praticada por agentes administrativos, poderá denunciá-la à Administração.", "Art. 86 - A denúncia conterá a identificação do seu autor, devendo indicar o fato e suas circunstâncias, e se possível, seus responsáveis ou beneficiários.", "Parágrafo único - Quando a denúncia for apresentada verbalmente, a autoridade lavrará termo, assinado pelo denunciante.", "Art. 87 - Instaurado o procedimento administrativo, a autoridade responsável determinará as providências necessárias à sua instrução, observando-se os prazos legais e as seguintes regras:", "I - manifestação obrigatória do órgão de consultoria jurídica;", "II - o denunciante poderá ser convocado para depor;", "III- o resultado da denúncia será comunicado ao autor, se este assim o solicitar.", "CAPÍTULO XIX", "DAS DISPOSIÇÕES FINAIS", "Art. 88 - Os processos administrativos que tenham disciplina legal específica continuarão a reger-se por lei própria, aplicando-se-lhes apenas subsidiariamente os preceitos desta Lei.", "Art. 89 - O Governador do Estado poderá, em face da complexidade da matéria, constituir comissão especial composta por servidores públicos estáveis, para presidir os procedimentos de invalidação e sancionatório na Administração Pública centralizada e descentralizada, respeitadas as regras de competência decisória estabelecidas nesta Lei.", "Art. 90 - Inexistindo órgão de consultoria jurídica no órgão ou entidade da Administração Pública ou em caso de alta indagação jurídica o dirigente solicitará manifestação da Procuradoria Geral do Estado.", "Art. 91 - Esta Lei entra em vigor na data de sua publicação."];
+
+    const ESTANTE_CATS = [
+      "Todos",
+      "Manuais & Vade Mecum Servidômetro",
+      "Normas TJAM & Corregedoria",
+      "Rito de Sindicância, PAD & TAC",
+      "Direitos Patrimoniais & Histórico"
+    ];
+
+    const ESTANTE_DOCS = [
+      {
+        id: "est-vade-1762",
+        code: "DOC-01",
+        title: "Vade Mecum do Regime Disciplinar (Lei nº 1.762/1986) & Manual de Sindicância, PAD e Assédio",
+        subtitle: "Edição Ampliada 2026 (54 págs.) • Matrizes em 6 Colunas, Gravação Audiovisual (CNJ 13/2025) e Teses STJ Ed. 154",
+        primaryCategory: "Manuais & Vade Mecum Servidômetro",
+        categories: ["Manuais & Vade Mecum Servidômetro", "Rito de Sindicância, PAD & TAC"],
+        semaforo: "verde",
+        semaforoLabel: "Obra-Base • 54 Páginas",
+        audience: "Servidores efetivos e comissionados, defesas técnicas, gestores e comissões processantes",
+        norms: "Lei nº 1.762/1986 (arts. 146–213) • Res. TJAM nº 24/2026 e nº 58/2023 • Res. CNJ nº 351/2020 (até 671/2026) • Res. Conj. CNJ/CNMP nº 13/2025 • STF & STJ (Ed. 154)",
+        summary: "Consolidação integral e cotejada do regime disciplinar estatutário com o novo rito correcional de 2026, protocolo antissédio, blindagem audiovisual de audiências, matrizes-mestras e 48 teses selecionadas do STJ.",
+        details: "Reúne em corpo único de Visual Law o texto cotejado dos arts. 146 a 213 da Lei Estadual nº 1.762/1986, o fluxo integrado de acolhimento sigiloso de assédio e PAD, o regime da Resolução Conjunta CNJ/CNMP nº 13/2025 sobre fidedignidade das atas, duas Matrizes-Mestras em 6 colunas (diálogo das fontes) e o Apêndice Operacional para audiências.",
+        highlights: [
+          "<strong>Blindagem Audiovisual (Seção III &amp; Apêndice):</strong> Garante gravação integral em sistema oficial com link nos autos (art. 37, § 3º, Res. 24/2026), gravação própria mediante comunicação prévia e transcrição obrigatória de perguntas indeferidas (CPC, arts. 209, § 2º, 367 e 459, § 3º).",
+          "<strong>Cotejo com Jurisprudência em Teses STJ (Ed. 154):</strong> Sistematiza Súmula 635/STJ (prescrição reinicia após 140 dias), Tese 37 (exigência de <em>animus abandonandi</em> no abandono de cargo) e Súmula 591/STJ (limites da prova emprestada).",
+          "<strong>Matriz Consolidada de Riscos Críticos e Condicionais:</strong> Mapeia dispositivos não recepcionados (arts. 150, XVI–XVII, 160 e 170) e revogações expressas (Prov. nº 353/2020)."
+        ],
+        tip: "Utilize em conjunto com a Aba 2 (Escudo Disciplinar) para simular prazos prescricionais e copiar referências de autodefesa.",
+        url: "https://drive.google.com/file/d/1aryt90s-RPYx60tPfNLg_q65FZTwzjdL/view?usp=sharing",
+        urlLabel: "Abrir Vade Mecum (PDF)"
+      },
+      {
+        id: "est-guia-defesa",
+        code: "DOC-02",
+        title: "Manual Técnico de Prerrogativas e Defesa do Servidor — Guia Estratégico em Sindicância e PAD",
+        subtitle: "Guia Prático em Visual Law • 4 Passos na Notificação, Congelamento Probatório e Reação em Audiência",
+        primaryCategory: "Manuais & Vade Mecum Servidômetro",
+        categories: ["Manuais & Vade Mecum Servidômetro", "Rito de Sindicância, PAD & TAC"],
+        semaforo: "verde",
+        semaforoLabel: "Guia Estratégico • Out/2026",
+        audience: "Servidores notificados em Sindicância ou PAD, servidoras sob proteção de gênero e defensores",
+        norms: "CF/88 (art. 5º, LIV, LV, LVII) • Lei nº 1.762/86 • Lei nº 2.794/03 • Res. TJAM nº 24/2026 • Res. CNJ nº 351/2020 e nº 492/2023 • Res. Conj. CNJ/CNMP nº 13/2025",
+        summary: "Manual prático de sobrevivência funcional (elaborado por Lydia J. Azêdo Neta): ensina passo a passo como agir desde o recebimento da notificação até a audiência, defesa escrita, arguição de nulidades e controle judicial.",
+        details: "Traduz o Direito Administrativo Sancionador em protocolos acionáveis para o servidor não cair em armadilhas processuais (como prestar depoimento antes de ter acesso integral aos autos, aceitar punição direta em sindicância investigativa ou assinar ata resumida distorcida sem ressalva).",
+        highlights: [
+          "<strong>Tática do 'Congelamento Probatório' (SV 14/STF):</strong> Antes de apontar nulidade no SEI/PJeCor, faça o download integral dos PDFs e extraia logs de auditoria e assinaturas digitais para impedir juntada retroativa de certidões.",
+          "<strong>Sinergia entre Autodefesa e Advogado:</strong> A Súmula Vinculante 5 não restringe a voz técnica do servidor ao auxiliar seu patrono nas perguntas sobre rotinas do cargo; recusa imotivada de perguntas gera nulidade por cerceamento.",
+          "<strong>Perspectiva de Gênero (Res. CNJ 492/2023):</strong> Proíbe patologizar a autodefesa firme da servidora como 'insubordinação' ou 'tumulto processual' e coíbe interrupções sistemáticas."
+        ],
+        tip: "Leia os Capítulos 1 e 3 imediatamente caso receba qualquer citação ou intimação via PJeCor ou e-mail funcional.",
+        url: "https://docs.google.com/document/d/1ScuCqcIBtexFvDKHArT-UYwAJIrV2p0BJRL8vCixhyM/edit?usp=sharing",
+        urlLabel: "Abrir Guia Estratégico"
+      },
+      {
+        id: "est-res-24-2026",
+        code: "DOC-03",
+        title: "Resolução TJAM nº 24, de 23 de Julho de 2026 (c/ Ofício-Circular nº 338/2026-SECEX)",
+        subtitle: "Novo Regulamento Oficial de Sindicância, Processo Administrativo Disciplinar e TAC no TJAM",
+        primaryCategory: "Normas TJAM & Corregedoria",
+        categories: ["Normas TJAM & Corregedoria", "Rito de Sindicância, PAD & TAC"],
+        semaforo: "verde",
+        semaforoLabel: "Rito Vigente • PJeCor 2026",
+        audience: "Todos os servidores, gestores de unidades, delegatários e magistrados do TJAM",
+        norms: "Resolução TJAM nº 24/2026 (SEI 2025/000017651-00) • Revoga expressamente o Provimento nº 353/2020-CGJ/AM (art. 67)",
+        summary: "Norma central vigente que rege sindicâncias, PADs e Termos de Ajustamento de Conduta no Poder Judiciário do Amazonas, instituindo tramitação pelo PJeCor, contagem em dias úteis e gravação audiovisual obrigatória.",
+        details: "Aprovada pelo Tribunal Pleno em julho de 2026, substituiu integralmente o antigo manual de 2020 e consolidou garantias modernas de preservação moral, contraditório prévio, produção probatória gravada e reabilitação funcional.",
+        highlights: [
+          "<strong>Preservação Moral &amp; Citação (Arts. 18 e 19):</strong> A portaria instauradora NÃO inclui o nome do acusado (art. 18, p. único); comunicações ocorrem pelo PJeCor (10 dias para ciência) e o defensor dativo tem <strong>prazo em dobro</strong> (art. 22, § 4º).",
+          "<strong>Defesa Prévia &amp; Instrução (Arts. 23–24 e 37–47):</strong> Prazo de 10 dias úteis (prorrogável por igual período — art. 24, p. único), até 8 testemunhas no PAD (3 na sindicância), intimação com 5 dias úteis de antecedência (art. 37, § 2º), gravação audiovisual com link nos autos e interrogatório ao final.",
+          "<strong>Novo Regime do TAC &amp; Cancelamento (Arts. 25–36 e 55):</strong> TAC até a decisão final sem advogado obrigatório (art. 36), vedado novo TAC por 3 anos; cancelamento de registro de repreensão em 3 anos e suspensão em 5 anos (art. 55, § 1º)."
+        ],
+        tip: "Confira sempre os arts. 26 (requisitos do TAC), 37 § 3º (link da gravação) e 61 § 2º (contagem em dias úteis).",
+        url: "https://drive.google.com/file/d/10F-tiWGA1esaxf1QNYynted_hWCZFKdo/view?usp=sharing",
+        urlLabel: "Abrir Resolução 24/2026 (PDF)"
+      },
+      {
+        id: "est-res-58-2023",
+        code: "DOC-04",
+        title: "Resolução TJAM nº 58, de 09 de Novembro de 2023 — Regimento Interno da CGJ/AM",
+        subtitle: "Estrutura da Corregedoria-Geral, NAPP, Afastamento sem Corte Salarial (Art. 63) e Recurso Suspensivo",
+        primaryCategory: "Normas TJAM & Corregedoria",
+        categories: ["Normas TJAM & Corregedoria", "Rito de Sindicância, PAD & TAC"],
+        semaforo: "verde",
+        semaforoLabel: "Regimento Vigente • CGJ/AM",
+        audience: "Servidores de 1º e 2º Graus, Oficiais de Justiça (Central de Mandados) e unidades da CGJ/AM",
+        norms: "Resolução TJAM nº 58/2023 (DJe Extra Ed. 3671) • LC nº 245/2023 • LC nº 261/2023 • Lei nº 2.794/2003",
+        summary: "Aprova o Regimento Interno da Corregedoria-Geral de Justiça do Amazonas, definindo atribuições correcionais, o Núcleo de Atendimento Pré-Processual (NAPP) e garantias recursais e remuneratórias nos arts. 39 a 81.",
+        details: "Complementa a Resolução TJAM nº 24/2026 com regras regimentais decisivas para a proteção do servidor perante a CGJ/AM, incluindo filtro contra denúncias anônimas, preservação integral do salário em afastamento cautelar e efeito suspensivo nos recursos.",
+        highlights: [
+          "<strong>Inadmissibilidade de Anonimato Puro (Arts. 39–40):</strong> Reclamações exigem identificação completa, endereço e provas; requerimentos anônimos ou apócrifos são arquivados de plano quando não identificados no prazo legal (art. 40, p. único).",
+          "<strong>Afastamento Cautelar sem Perda Salarial (Art. 63):</strong> Autoriza afastamento preventivo por até 60 dias expressamente <strong>sem prejuízo da remuneração</strong>, superando o corte de 1/3 previsto no art. 172 do Estatuto de 1986.",
+          "<strong>Recurso com Efeito Suspensivo e Sem Caução (Arts. 67–70 e 76):</strong> Recurso ao Tribunal Pleno em 10 dias dotado de efeito suspensivo (art. 69), independente de caução (art. 70), além de revisão a qualquer tempo sem agravamento (art. 76)."
+        ],
+        tip: "Invoque o art. 63 contra qualquer tentativa de redução salarial cautelar e o art. 69 para assegurar efeito suspensivo em recurso ao Pleno.",
+        url: "https://drive.google.com/file/d/1Pz_LLIsV7RfmRvo_lcKwwczGrGmwnd_V/view?usp=sharing",
+        urlLabel: "Abrir RICGJ — Res. 58/23 (PDF)"
+      },
+      {
+        id: "est-prov-244-2015",
+        code: "DOC-05",
+        title: "Provimento nº 244/2015-CGJ/AM — Medidas Disciplinares Alternativas (TAC)",
+        subtitle: "Base Normativa Originária do Ajustamento de Conduta no Judiciário Amazonense (Lei nº 3.278/2008)",
+        primaryCategory: "Rito de Sindicância, PAD & TAC",
+        categories: ["Normas TJAM & Corregedoria", "Rito de Sindicância, PAD & TAC"],
+        semaforo: "amarelo",
+        semaforoLabel: "Integrar c/ Res. 24/2026",
+        audience: "Servidores efetivos, Oficiais de Justiça e unidades em composição consensual de faltas leves",
+        norms: "Provimento nº 244/2015-CGJ/AM • Lei Estadual nº 3.278/2008 • Atualizado pelos arts. 25 a 36 da Res. TJAM nº 24/2026",
+        summary: "Ato da CGJ/AM que recepcionou as medidas disciplinares alternativas sem caráter punitivo e sem efeito de reincidência. Deve ser aplicado de forma harmonizada com o Capítulo VII da Resolução TJAM nº 24/2026.",
+        details: "Consagrou no âmbito do TJAM a diretriz pedagógica de substituir punições leves por compromissos de ajustamento com arquivamento imediato e ausência de reincidência (art. 6º). Em 2026, a Resolução TJAM nº 24/2026 detalhou e atualizou os requisitos objetivos.",
+        highlights: [
+          "<strong>Natureza Não Punitiva (Art. 1º, §§ 1º–2º, e Art. 6º):</strong> As medidas alternativas não possuem caráter punitivo e seu registro não gera efeito para fins de reincidência.",
+          "<strong>Atenção à Atualização de 2026 (Semáforo Amarelo):</strong> Enquanto o art. 2º, VI, do Prov. 244/2015 previa interstício de 12 meses sem medida anterior, o <strong>art. 26, VI e VII, da Res. TJAM nº 24/2026</strong> passou a exigir ausência de TAC nos últimos <strong>3 anos</strong> e ausência de punição nos últimos <strong>5 anos</strong>.",
+          "<strong>Dispensa de Advogado Confirmada:</strong> A Res. TJAM nº 24/2026 (art. 36) simplificou a celebração, dispensando expressamente a obrigatoriedade de advogado."
+        ],
+        tip: "Simule seu enquadramento exato na aba '3. Cabimento de TAC' do Conferidor Local na Aba 2 acima.",
+        url: "https://drive.google.com/file/d/1DgneG4_DTjt0FtwN6WwjxVSx_he3LBL-/view?usp=sharing",
+        urlLabel: "Abrir Provimento 244/15 (PDF)"
+      },
+      {
+        id: "est-oficio-518-2026",
+        code: "DOC-06",
+        title: "Ofício-Circular nº 518/2026-SECEX & Decisão GABPRES — Conversão em Pecúnia (10 Dias)",
+        subtitle: "Autorização de Indenização de até 10 Dias de Saldo de Licença Especial ou Férias Acumuladas (Nov/2026)",
+        primaryCategory: "Direitos Patrimoniais & Histórico",
+        categories: ["Direitos Patrimoniais & Histórico", "Normas TJAM & Corregedoria"],
+        semaforo: "verde",
+        semaforoLabel: "Direito Patrimonial • 2026",
+        audience: "Servidores ativos (efetivos e comissionados) com saldo acumulado de Licença Especial ou Férias",
+        norms: "Processo SEI nº 2026/000058628-00 (Decisão GABPRES 7089049, de 16/11/2026) • LC nº 261/2023 • Res. TJAM nº 36/2023 (arts. 9º, § 9º, e 33, § 3º)",
+        summary: "Íntegra do Ofício-Circular nº 518/2026 e da Decisão da Presidência que autorizou a conversão excepcional em pecúnia de até 10 dias de Licença Especial (prioritariamente) ou Férias acumuladas em folha extraordinária.",
+        details: "Documento fundamental para comprovação da natureza indenizatória da conversão parcial de passivo acumulado (R$ 10,08 milhões para 1.763 servidores elegíveis: 1.423 com Licença Especial e 340 com saldo exclusivo de férias), preservando a continuidade do serviço público.",
+        highlights: [
+          "<strong>Ordem de Prioridade do Saldo:</strong> Abate prioritariamente até 10 dias do saldo disponível de <strong>Licença Especial</strong> e, somente na insuficiência deste, utiliza o saldo de <strong>férias acumuladas</strong>.",
+          "<strong>Sistemática de Adesão &amp; Folha Extraordinária:</strong> Pagamento processado em folha extraordinária para todos os servidores elegíveis que não manifestaram oposição expressa no prazo de 5 dias corridos.",
+          "<strong>Reflexo Previdenciário &amp; Tributário (Alerta Servidômetro):</strong> Por se tratar de indenização de férias/licença não gozada, trata-se de verba tipicamente indenizatória — audite sempre o contracheque na Central Unificada contra qualquer desconto indevido de 14% (Tema 163/STF)."
+        ],
+        tip: "Guarde este ato como precedente administrativo (junto ao SEI 2026/000053284-00) e confira a não incidência de 14% sobre a folha extraordinária.",
+        url: "https://drive.google.com/file/d/1hh4WtDerseYWBCKzLMCUHZAmGTUx-7ao/view?usp=sharing",
+        urlLabel: "Abrir Ofício 518/2026 (PDF)"
+      },
+      {
+        id: "est-prov-353-revogado",
+        code: "DOC-07",
+        title: "Provimento nº 353/2020-CGJ/AM — Antigo Manual de PAD e Sindicância [REVOGADO]",
+        subtitle: "Acervo Histórico para Auditoria de Processos Antigos e Arguição de Erro de Fundamentação",
+        primaryCategory: "Direitos Patrimoniais & Histórico",
+        categories: ["Direitos Patrimoniais & Histórico", "Rito de Sindicância, PAD & TAC"],
+        semaforo: "vermelho",
+        semaforoLabel: "REVOGADO • Apenas Cotejo",
+        isRevoked: true,
+        audience: "Servidores e defensores auditando PADs antigos (pré-julho/2026) ou impugnando minutas desatualizadas",
+        norms: "REVOGADO EXPRESSAMENTE pelo Art. 67 da Resolução TJAM nº 24, de 23/07/2026",
+        summary: "⚠️ ATENÇÃO: Norma REVOGADA em 23/07/2026. Mantida nesta estante exclusivamente para consulta histórica, exame de direito intertemporal em processos instaurados sob sua vigência e comprovação de revogação.",
+        details: "O antigo Manual da CGJ/AM de 2020 adotava estrutura procedimental distinta (notificação prévia antes da indiciação formal ao final da instrução e remissões à revogada LC nº 17/1997 e ao Prov. 41/2000). Com a entrada em vigor da Resolução TJAM nº 24/2026, sua citação como norma vigente constitui erro técnico crítico.",
+        highlights: [
+          "<strong>Proibição de Uso em Novas Minutas:</strong> Jamais fundamente defesas, requerimentos ou atos novos no Provimento nº 353/2020; utilize o Scanner da Aba 1 para substituir automaticamente pela Resolução TJAM nº 24/2026.",
+          "<strong>Utilidade Defensiva (Direito Intertemporal):</strong> Permite confrontar atos praticados entre junho/2020 e julho/2026 (como regras de intimação por e-mail institucional, lista de causas frequentes de nulidade na fl. 30 e não vinculação do relatório).",
+          "<strong>Mudança de Rito em 2026:</strong> Na Res. nº 24/2026, a citação inicial já abre 10 dias úteis para defesa prévia e rol de testemunhas via PJeCor (arts. 19 e 23–24)."
+        ],
+        tip: "Consulte apenas para auditoria histórica; para o rito atual, abra o DOC-03 (Resolução TJAM nº 24/2026).",
+        url: "https://drive.google.com/file/d/1gI6WNd3VWgMcIcxoSKkp_Jb3D5liCDp6/view?usp=sharing",
+        urlLabel: "Consultar Texto Revogado (PDF)"
+      },
+      {
+        id: "est-lei-2794",
+        code: "DOC-08",
+        title: "Lei Estadual nº 2.794, de 06 de Maio de 2003 — Processo Administrativo Estadual",
+        subtitle: "Texto Integral Consolidado (Arts. 1º a 91) • Direitos do Administrado, Provas, Impedimento, Recursos e Revisão",
+        primaryCategory: "Normas TJAM & Corregedoria",
+        categories: ["Normas TJAM & Corregedoria", "Rito de Sindicância, PAD & TAC"],
+        semaforo: "verde",
+        semaforoLabel: "Lei Geral Subsidiária",
+        audience: "Todos os servidores estaduais e do Poder Judiciário do Amazonas em processos no SEI e PJeCor",
+        norms: "Lei Estadual nº 2.794/2003 (arts. 1º, p. único, e 88) • Aplicável subsidiariamente no TJAM (art. 2º, IV, Res. TJAM nº 24/2026)",
+        summary: "Lei Geral do Processo Administrativo do Amazonas, aplicável ao Poder Judiciário no exercício de função administrativa: blinda o direito de petição, veda recusa de protocolo, regula impedimentos e proíbe sancionamento sem ampla defesa.",
+        details: "Constitui o segundo pilar de proteção subsidiária nos fluxos do SEI e do PJeCor. Garante obtenção de ofício de documentos existentes na própria Administração (art. 37), exige motivação congruente (art. 49) e veda agravamento da pena em revisão (art. 68, p. único).",
+        highlights: [
+          "<strong>Direitos no SEI &amp; Protocolo Obrigatório (Arts. 4º e 9º, §§ 1º–2º):</strong> Direito de vista, cópias, assistência facultativa por advogado e proibição absoluta de a Administração recusar protocolo ou recebimento de documentos.",
+          "<strong>Impedimento, Provas e Revelia sem Confissão (Arts. 16–19, 27, 30 e 37–38):</strong> Omissão de impedimento é falta grave (art. 17, p. único); revelia não importa confissão e exige defensor dativo (art. 27); recusa de prova exige decisão fundamentada (art. 38, § 2º).",
+          "<strong>Atenção na Contagem de Prazos (Art. 69, § 2º vs. Res. 24/2026):</strong> No processo administrativo geral da Lei 2.794/03 os dias são contínuos, mas em Sindicância e PAD no TJAM prevalecem os <strong>dias úteis</strong> do art. 61, § 2º, da Res. nº 24/2026."
+        ],
+        tip: "Abra no Leitor Integrado abaixo para pesquisar instantaneamente qualquer artigo (1º ao 91) sem sair da página.",
+        url: null, // Opcional: se desejar usar PDF do Drive, substitua null pelo link entre aspas
+        nativeId: "lei-2794",
+        urlLabel: "Abrir Texto Integral (Arts. 1º–91)"
+      }
+    ];
+
+    let estanteCat = "Todos";
+    let estanteQuery = "";
+    let selectedEstanteId = "est-vade-1762";
+
+    function extractDriveId(url) {
+      if (!url) return "";
+      const m = String(url).match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      return m ? m[1] : "";
+    }
+
+    function extractGDocId(url) {
+      if (!url) return "";
+      const m = String(url).match(/\/document\/d\/([a-zA-Z0-9_-]+)/);
+      return m ? m[1] : "";
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+    }
+
+    function buildEstanteOpenBtn(doc) {
+      const btnCls = doc.isRevoked ? "btn-secondary" : "btn-primary";
+      const driveId = extractDriveId(doc.url);
+      const gdocId  = extractGDocId(doc.url);
+
+      if (driveId) {
+        return `<button type="button" class="${btnCls}" data-est-open="${doc.id}" data-open-drive="${driveId}" data-doc-title="${escapeAttr(doc.title)}">
+                  ${doc.urlLabel} ${ICON_DOC}
+                </button>`;
+      }
+      if (gdocId) {
+        return `<button type="button" class="${btnCls}" data-est-open="${doc.id}" data-open-gdoc="${gdocId}" data-doc-title="${escapeAttr(doc.title)}">
+                  ${doc.urlLabel} ${ICON_DOC}
+                </button>`;
+      }
+      if (doc.nativeId) {
+        return `<button type="button" class="${btnCls}" data-est-open="${doc.id}" data-open-native="${doc.nativeId}" data-doc-title="${escapeAttr(doc.title)}">
+                  ${doc.urlLabel} ${ICON_DOC}
+                </button>`;
+      }
+      return `<span class="results-meta">Em atualização</span>`;
+    }
+
+    function renderEstanteChips() {
+      const wrap = document.getElementById("estante-chips");
+      if (!wrap) return;
+      wrap.innerHTML = ESTANTE_CATS.map((cat) => {
+        const count = cat === "Todos" ? ESTANTE_DOCS.length : ESTANTE_DOCS.filter((d) => d.categories.includes(cat)).length;
+        return `<button type="button" class="filter-chip" aria-pressed="${estanteCat === cat ? "true" : "false"}" data-est-cat="${cat}">${cat} (${count})</button>`;
+      }).join("");
+    }
+
+    function getFilteredEstanteDocs() {
+      const q = norm(estanteQuery.trim());
+      const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+      return ESTANTE_DOCS.filter((doc) => {
+        if (estanteCat !== "Todos" && !doc.categories.includes(estanteCat)) return false;
+        if (!tokens.length) return true;
+        const hay = norm(`${doc.code} ${doc.title} ${doc.subtitle} ${doc.norms} ${doc.summary} ${doc.details} ${doc.highlights.join(" ")}`);
+        return tokens.every((tk) => hay.includes(tk));
+      });
+    }
+
+    function renderEstanteGrid() {
+      const grid = document.getElementById("estante-grid");
+      const counter = document.getElementById("estante-counter");
+      if (!grid) return;
+
+      const filtrados = getFilteredEstanteDocs();
+      if (counter) {
+        const pl = filtrados.length === 1 ? "documento" : "documentos";
+        counter.textContent = `Exibindo ${filtrados.length} de ${ESTANTE_DOCS.length} ${pl}`;
+      }
+
+      if (!filtrados.length) {
+        selectedEstanteId = null;
+        grid.innerHTML = `
+          <div class="scanner-hit" style="grid-column:1/-1;padding:1.25rem;">
+            <strong>Nenhum documento encontrado para o filtro selecionado.</strong><br>
+            <button type="button" class="btn-primary btn-sm" data-est-reset="true" style="margin-top:0.6rem;">Exibir todos os documentos</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (!filtrados.some((d) => d.id === selectedEstanteId)) {
+        selectedEstanteId = filtrados[0].id;
+      }
+
+      grid.innerHTML = filtrados.map((doc) => {
+        const isSel = doc.id === selectedEstanteId;
+        const bCls = badgeClass(doc.semaforo);
+        return `
+          <article class="estante-card ${isSel ? "is-selected" : ""} ${doc.isRevoked ? "is-revoked" : ""}" id="${doc.id}">
+            <div>
+              <div class="estante-card-meta">
+                <span class="estante-code">${doc.code}</span>
+                <span class="semaforo-badge ${bCls}"><span class="semaforo-dot"></span>${doc.semaforoLabel}</span>
+              </div>
+              <span class="estante-cat-tag">${doc.primaryCategory}</span>
+              <h3>${doc.title}</h3>
+              <p class="estante-subtitle">${doc.subtitle}</p>
+              <p class="estante-summary">${doc.summary}</p>
+            </div>
+            <div>
+              <div class="estante-norms">${doc.norms}</div>
+              <div class="estante-actions">
+                <button type="button" class="btn-secondary" aria-pressed="${isSel ? "true" : "false"}" data-est-select="${doc.id}">
+                  ${isSel ? "Em leitura ao lado" : "Síntese detalhada"}
+                </button>
+                ${buildEstanteOpenBtn(doc)}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderEstanteReader() {
+      const panel = document.getElementById("estante-reader-panel");
+      if (!panel) return;
+
+      if (!selectedEstanteId) {
+        panel.innerHTML = `
+          <div class="estante-reader-head">
+            <span class="estante-code">Leitura Detalhada</span>
+            <h3 class="estante-reader-title" id="estante-reader-title">Nenhum documento selecionado</h3>
+          </div>
+          <p class="estante-prose">Restaure os filtros para consultar todos os manuais e atos normativos da Estante.</p>
+          <button type="button" class="btn-primary" data-est-reset="true">Restaurar Estante Completa</button>
+        `;
+        return;
+      }
+
+      const doc = ESTANTE_DOCS.find((d) => d.id === selectedEstanteId) || ESTANTE_DOCS[0];
+      const bCls = badgeClass(doc.semaforo);
+
+      panel.innerHTML = `
+        <div class="estante-reader-head">
+          <div class="estante-card-meta">
+            <span class="estante-code">Leitura Detalhada • ${doc.code}</span>
+            <span class="semaforo-badge ${bCls}"><span class="semaforo-dot"></span>${doc.semaforoLabel}</span>
+          </div>
+          <h3 class="estante-reader-title" id="estante-reader-title">${doc.title}</h3>
+          <p class="estante-reader-sub">${doc.subtitle}</p>
+        </div>
+
+        <div class="estante-meta-grid">
+          <div>
+            <span class="estante-meta-lbl">Eixo Principal</span>
+            <span class="estante-meta-val">${doc.primaryCategory}</span>
+          </div>
+          <div>
+            <span class="estante-meta-lbl">Público-Alvo</span>
+            <span class="estante-meta-val">${doc.audience}</span>
+          </div>
+        </div>
+
+        <p class="estante-sec-lbl">Escopo &amp; Aplicação Funcional</p>
+        <p class="estante-prose">${doc.details}</p>
+
+        <p class="estante-sec-lbl">Destaques Extraídos para Blindagem do Servidor</p>
+        <ul class="estante-list">
+          ${doc.highlights.map((h) => `<li>${h}</li>`).join("")}
+        </ul>
+
+        <div class="estante-callout ${doc.isRevoked ? "is-revoked" : ""}">
+          <strong>Orientação Prática:</strong> ${doc.tip}
+        </div>
+
+        <div class="estante-cta-stack">
+          ${buildEstanteOpenBtn(doc)}
+          <button type="button" class="btn-secondary" data-est-copy="${doc.id}">
+            ${ICON_COPY} Copiar referência normativa para SEI / PJeCor
+          </button>
+          <span class="copy-feedback" id="estante-copy-feedback" aria-live="polite"></span>
+        </div>
+      `;
+    }
+
+    function buildNativeLei2794Srcdoc() {
+      const rowsHtml = LEI_2794_PARAGRAPHS.map((p) => {
+        const esc = p.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        if (/^(LEI Nº|CAPÍTULO|SEÇÃO|DA\s+|DAS\s+|DO\s+|DOS\s+)/.test(p)) {
+          return `<h2 class="cap">${esc}</h2>`;
+        }
+        if (/^Art\.\s*\d+/.test(p)) {
+          const bolded = esc.replace(/^(Art\.\s*\d+[º°]?\s*[-–]?)/, "<strong>$1</strong>");
+          return `<p class="art">${bolded}</p>`;
+        }
+        return `<p class="inc">${esc}</p>`;
+      }).join("");
+
+      return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><style>
+        body { font-family: 'Inter', system-ui, sans-serif; background:#F4F7FA; color:#0F1E33; margin:0; padding:0; line-height:1.6; }
+        .top { position:sticky; top:0; background:#0F294A; color:#F4F7FA; padding:12px 20px; border-bottom:3px solid #C9972B; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; z-index:5; }
+        .top strong { font-size:0.95rem; }
+        .top input { min-width:260px; flex:1; max-width:420px; padding:7px 11px; border-radius:2px; border:1px solid #C9972B; font-size:0.86rem; }
+        .wrap { max-width:900px; margin:20px auto; background:#FFFFFF; border:1px solid #D3DCE7; border-top:3px solid #C9972B; padding:28px 32px; }
+        h2.cap { font-family: Georgia, serif; font-size:1.05rem; color:#0F294A; border-top:1px solid #D3DCE7; padding-top:14px; margin:20px 0 8px; text-transform:uppercase; letter-spacing:0.03em; }
+        p.art { margin:10px 0 6px; font-size:0.93rem; }
+        p.art strong { color:#0F294A; }
+        p.inc { margin:4px 0 4px 18px; font-size:0.9rem; color:#2C3E55; }
+        .hidden { display:none !important; }
+      </style></head><body>
+        <div class="top">
+          <strong>Lei Estadual nº 2.794, de 06/05/2003 — Processo Administrativo Estadual (Arts. 1º a 91)</strong>
+          <input type="search" id="q" placeholder="Filtrar artigo ou termo (ex.: Art. 38, impedimento, recurso, 68)...">
+        </div>
+        <div class="wrap" id="content">${rowsHtml}</div>
+        <script>
+          const q = document.getElementById('q');
+          const els = Array.from(document.querySelectorAll('#content > *'));
+          q.addEventListener('input', () => {
+            const v = q.value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            els.forEach(el => {
+              if (!v) { el.classList.remove('hidden'); return; }
+              const t = el.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+              el.classList.toggle('hidden', !t.includes(v));
+            });
+          });
+          document.addEventListener('contextmenu', e => e.preventDefault());
+          document.addEventListener('keydown', e => {
+            if ((e.ctrlKey || e.metaKey) && ['p','s'].includes(e.key.toLowerCase())) e.preventDefault();
+          });
+        <\/script>
+      </body></html>`;
+    }
+
+    window.__servBuildNativeDoc = function (nativeId) {
+      if (nativeId === "lei-2794") return buildNativeLei2794Srcdoc();
+      return "";
+    };
+
     function iniciarAssistente() {
       const stDp = document.getElementById("stat-total-depara");
       const stEs = document.getElementById("stat-total-escudo");
+      const stEt = document.getElementById("stat-total-estante");
       if (stDp) stDp.textContent = String(DEPARA_DATA.length);
       if (stEs) stEs.textContent = String(ESCUDO_DATA.length);
+      if (stEt) stEt.textContent = String(ESTANTE_DOCS.length).padStart(2, "0");
 
       renderDeParaChips();
       renderDeParaTable();
       atualizarConferidorDisciplinar();
       popularSelectAutodefesa();
       renderEscudoList();
+      renderEstanteChips();
+      renderEstanteGrid();
+      renderEstanteReader();
+
+      const estSearch = document.getElementById("estante-search");
+      if (estSearch) {
+        estSearch.addEventListener("input", (e) => {
+          estanteQuery = e.target.value || "";
+          renderEstanteGrid();
+          renderEstanteReader();
+        });
+      }
+      document.getElementById("btn-estante-clear")?.addEventListener("click", () => {
+        estanteCat = "Todos";
+        estanteQuery = "";
+        if (estSearch) estSearch.value = "";
+        renderEstanteChips();
+        renderEstanteGrid();
+        renderEstanteReader();
+      });
 
       // Eventos Módulo 1
       const dpSearch = document.getElementById("depara-search");
@@ -3008,7 +3983,7 @@
       [
         "calc-pena-presc", "calc-data-ciencia", "calc-status-proc",
         "calc-pena-canc", "calc-data-pena", "calc-reincidente",
-        "calc-tac-gravidade", "calc-tac-fase", "calc-tac-prazo"
+        "calc-data-portaria", "calc-tac-gravidade", "calc-tac-historico", "calc-tac-fase"
       ].forEach((id) => {
         const el = document.getElementById(id);
         if (el) {
@@ -3126,11 +4101,62 @@
           }
           return;
         }
+
+        const estCatBtn = e.target.closest("[data-est-cat]");
+        if (estCatBtn) {
+          estanteCat = estCatBtn.getAttribute("data-est-cat");
+          renderEstanteChips();
+          renderEstanteGrid();
+          renderEstanteReader();
+          logGA("serv_lodj_estante_cat", { categoria: estanteCat });
+          return;
+        }
+
+        const estResetBtn = e.target.closest("[data-est-reset]");
+        if (estResetBtn) {
+          estanteCat = "Todos";
+          estanteQuery = "";
+          const es = document.getElementById("estante-search");
+          if (es) es.value = "";
+          renderEstanteChips();
+          renderEstanteGrid();
+          renderEstanteReader();
+          return;
+        }
+
+        const estSelBtn = e.target.closest("[data-est-select]");
+        if (estSelBtn) {
+          selectedEstanteId = estSelBtn.getAttribute("data-est-select");
+          renderEstanteGrid();
+          renderEstanteReader();
+          logGA("serv_lodj_estante_sintese", { doc_id: selectedEstanteId });
+          if (window.innerWidth <= 1024) {
+            document.getElementById("estante-reader-panel")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+          return;
+        }
+
+        const estCopyBtn = e.target.closest("[data-est-copy]");
+        if (estCopyBtn) {
+          const doc = ESTANTE_DOCS.find((d) => d.id === estCopyBtn.getAttribute("data-est-copy"));
+          if (doc) {
+            const cit = `${doc.title} — Base normativa: ${doc.norms} (Estante de Defesa Funcional — Projeto Servidômetro).`;
+            copiarTexto(cit, document.getElementById("estante-copy-feedback"), "Referência normativa copiada para a área de transferência.");
+            logGA("serv_lodj_estante_copiar", { doc_id: doc.id });
+          }
+          return;
+        }
+
+        const estOpenBtn = e.target.closest("[data-est-open]");
+        if (estOpenBtn) {
+          logGA("serv_lodj_estante_abrir_doc", { doc_id: estOpenBtn.getAttribute("data-est-open") });
+        }
       });
 
       // Suporte a âncoras diretas via hash (#escudo, #atos ou #cartao)
       if (window.location.hash === "#escudo" || window.location.hash === "#atos") ativarAba("panel-escudo");
       else if (window.location.hash === "#cartao") ativarAba("panel-cartao");
+      else if (window.location.hash === "#estante") document.getElementById("estante-section")?.scrollIntoView({ behavior: "smooth" });
     }
 
     if (document.readyState === "loading") {
@@ -3230,6 +4256,105 @@
           if (k === 'p' || k === 's') e.preventDefault();
         }
       });
+    })();
+  </script>
+
+
+  <!-- LEITOR PROTEGIDO DE PDFs, GOOGLE DOCS & LEGISLAÇÃO INTEGRADA (LEI Nº 9.610/1998) -->
+  <script>
+    (function () {
+      var modal       = document.getElementById('servPdfModal');
+      var frame       = document.getElementById('servPdfFrame');
+      var titleEl     = document.getElementById('servPdfModalTitle');
+      var closeBtn    = document.getElementById('servPdfCloseBtn');
+      var fallbackBtn = document.getElementById('servPdfFallbackBtn');
+      var shieldEl    = document.getElementById('servPdfShield');
+
+      if (!modal || !frame) return;
+
+      function abrirUrlNoLeitor(urlPreview, titulo, labelFallback) {
+        if (titleEl) titleEl.textContent = titulo || 'Documento Técnico — Servidômetro';
+        frame.removeAttribute('srcdoc');
+        frame.src = urlPreview;
+        if (shieldEl) shieldEl.style.display = 'block';
+        if (fallbackBtn) {
+          fallbackBtn.style.display = 'inline-flex';
+          fallbackBtn.href = urlPreview;
+          fallbackBtn.textContent = labelFallback || 'Não carregou? Abrir visualização';
+        }
+        modal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function abrirNativoNoLeitor(nativeId, titulo) {
+        var htmlDoc = typeof window.__servBuildNativeDoc === 'function' ? window.__servBuildNativeDoc(nativeId) : '';
+        if (!htmlDoc) return;
+        if (titleEl) titleEl.textContent = titulo || 'Legislação Consolidada — Servidômetro';
+        frame.src = 'about:blank';
+        frame.srcdoc = htmlDoc;
+        if (shieldEl) shieldEl.style.display = 'none';
+        if (fallbackBtn) fallbackBtn.style.display = 'none';
+        modal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function fecharLeitorProtegido() {
+        modal.classList.remove('is-open');
+        frame.removeAttribute('srcdoc');
+        frame.src = 'about:blank';
+        if (!document.body.classList.contains('serv-gate-locked')) {
+          document.body.style.overflow = '';
+        }
+      }
+
+      document.addEventListener('click', function (e) {
+        var btnDrive = e.target.closest('[data-open-drive]');
+        if (btnDrive) {
+          e.preventDefault();
+          var id = btnDrive.getAttribute('data-open-drive');
+          var t  = btnDrive.getAttribute('data-doc-title') || 'Documento Técnico';
+          abrirUrlNoLeitor('https://drive.google.com/file/d/' + encodeURIComponent(id) + '/preview', t, 'Não carregou? Abrir no Drive');
+          return;
+        }
+
+        var btnGDoc = e.target.closest('[data-open-gdoc]');
+        if (btnGDoc) {
+          e.preventDefault();
+          var gid = btnGDoc.getAttribute('data-open-gdoc');
+          var gt  = btnGDoc.getAttribute('data-doc-title') || 'Guia Estratégico';
+          abrirUrlNoLeitor('https://docs.google.com/document/d/' + encodeURIComponent(gid) + '/preview', gt, 'Não carregou? Abrir Documento');
+          return;
+        }
+
+        var btnNat = e.target.closest('[data-open-native]');
+        if (btnNat) {
+          e.preventDefault();
+          var nid = btnNat.getAttribute('data-open-native');
+          var nt  = btnNat.getAttribute('data-doc-title') || 'Legislação Consolidada';
+          abrirNativoNoLeitor(nid, nt);
+          return;
+        }
+      });
+
+      document.addEventListener('contextmenu', function (e) {
+        if (e.target.closest('[data-open-drive], [data-open-gdoc], [data-open-native], #servPdfModal')) {
+          e.preventDefault();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        var leitorAberto = modal.classList.contains('is-open');
+        if (leitorAberto && e.key === 'Escape') {
+          fecharLeitorProtegido();
+          return;
+        }
+        if (leitorAberto && (e.ctrlKey || e.metaKey)) {
+          var k = e.key.toLowerCase();
+          if (k === 'p' || k === 's') e.preventDefault();
+        }
+      });
+
+      if (closeBtn) closeBtn.addEventListener('click', fecharLeitorProtegido);
     })();
   </script>
 
