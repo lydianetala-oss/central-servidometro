@@ -3,67 +3,174 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projeto Servidômetro — Radar AcolheJuris (Autodiagnóstico e Observatório LGPD)</title>
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="charter">
+  <title>Radar AcolheJuris — Autodiagnóstico, Blindagem Funcional e Observatório (Projeto Servidômetro)</title>
+  <link rel="icon" type="image/png" href="https://lydianetala-oss.github.io/central-servidometro/logo-servidometro-circular.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     :root {
-      --navy: #0F294A;
-      --navy-dark: #08192E;
-      --navy-light: #1B3F6E;
-      --gold: #F5BE2C;
-      --teal-bg: #ECFDF5;
-      --teal-bd: #6EE7B7;
-      --teal-tx: #065F46;
-      --bg: #F4F7FA;
-      --card: #FFFFFF;
-      --text: #1E293B;
-      --muted: #526075;
-      --border: #D8E1EB;
-      --green: #16A34A;
-      --green-bg: #DCFCE7;
-      --green-tx: #14532D;
-      --amber: #D97706;
-      --amber-bg: #FEF3C7;
-      --amber-tx: #7C4A03;
-      --danger: #B91C1C;
-      --danger-hover: #991B1B;
-      --danger-bg: #FEE2E2;
-      --danger-tx: #7F1D1D;
-      --radius: 12px;
-      --shadow: 0 4px 18px rgba(15, 41, 74, 0.08);
+      color-scheme: light;
+
+      /* Paleta institucional unificada Charter / Projeto Servidômetro */
+      --background: #F4F7FA;
+      --surface-container-low: #FFFFFF;
+      --surface-container: #E8EEF5;
+      --surface-container-high: #DCE4EE;
+
+      --on-surface: #0F1E33;
+      --on-surface-variant: #42546B;
+
+      --outline: #C9972B;
+      --outline-variant: #D3DCE7;
+      --outline-gold-soft: #E8D8B0;
+
+      --primary: #0F294A;
+      --on-primary: #F4F7FA;
+      --primary-hover: #173B69;
+      --primary-container: #E2EAF4;
+      --on-primary-container: #0F294A;
+
+      --secondary: #1B5E46;
+      --secondary-bg: #E6F3EE;
+      --tertiary: #7A5811;
+      --gold-on-navy: #E8C164;
+      --warning: #8A530B;
+      --warning-bg: #FDF3E2;
+      --error: #9B2C2C;
+      --error-bg: #FCEAEA;
+      --error-hover: #7F1D1D;
+      --positive: #1B5E46;
+      --focus: #0F294A;
+
+      /* Tipografia editorial Charter */
+      --font-headline: 'Libre Caslon Text', Georgia, serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      --display-size: clamp(1.65rem, 1.3rem + 1.15vw, 2.25rem);
+      --headline-size: clamp(1.18rem, 1.05rem + 0.45vw, 1.45rem);
+      --body-size: clamp(0.9375rem, 0.91rem + 0.1vw, 0.98rem);
+      --label-size: 0.75rem;
+
+      /* Espaçamento e forma (Charter 2px) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --rounded: 0.125rem;
+      --rounded-lg: 0.1875rem;
+
+      --brass-rule: 2px solid var(--outline);
+      --brass-rule-thick: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --card-shadow: 0 1px 2px rgba(15, 41, 74, 0.06);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html, body {
       margin: 0;
       padding: 0;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.58;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
     }
 
-    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-      outline: 2px solid var(--gold);
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    a {
+      color: var(--primary);
+      text-decoration-color: var(--outline);
+      text-underline-offset: 3px;
+    }
+    a:hover { text-decoration-thickness: 2px; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
       outline-offset: 2px;
     }
 
-    /* Barra Superior Fixa: Selo LGPD + Botão Saída Rápida (ESC) */
+    /* ==================== FAIXA DE NAVEGAÇÃO DO ECOSSISTEMA ==================== */
+    .eco-topbar {
+      background-color: #091B33;
+      color: var(--surface-container);
+      border-bottom: 1px solid rgba(201, 151, 43, 0.45);
+      padding: 0.45rem var(--space-lg);
+      font-size: 0.78rem;
+    }
+
+    .eco-topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .eco-breadcrumb {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      color: var(--gold-on-navy);
+      text-transform: uppercase;
+    }
+
+    .eco-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .eco-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0.28rem 0.65rem;
+      border-radius: var(--rounded);
+      border: 1px solid rgba(232, 193, 100, 0.45);
+      background-color: rgba(23, 59, 105, 0.55);
+      color: #F4F7FA;
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: 0.71rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .eco-nav-link:hover {
+      background-color: var(--outline);
+      color: var(--primary);
+      border-color: var(--outline);
+    }
+
+    /* ==================== BARRA FIXA DE SIGILO LGPD & SAÍDA RÁPIDA (ESC) ==================== */
     .safety-topbar {
       position: sticky;
       top: 0;
       z-index: 9000;
-      background: var(--teal-bg);
-      border-bottom: 1px solid var(--teal-bd);
-      padding: 8px 16px;
-      box-shadow: 0 2px 10px rgba(6, 95, 70, 0.08);
+      background-color: var(--secondary-bg);
+      border-bottom: 1px solid var(--secondary);
+      padding: 0.5rem var(--space-lg);
+      box-shadow: 0 2px 8px rgba(15, 41, 74, 0.07);
     }
 
     .safety-inner {
-      max-width: 1060px;
+      max-width: 1240px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -75,146 +182,215 @@
     .lgpd-seal {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--teal-tx);
+      gap: 10px;
+      font-size: 0.81rem;
+      color: var(--secondary);
       font-weight: 500;
       flex: 1;
       min-width: 240px;
     }
 
     .lgpd-seal-badge {
-      background: #059669;
+      background-color: var(--secondary);
       color: #FFFFFF;
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
       padding: 3px 8px;
-      border-radius: 99px;
+      border-radius: var(--rounded);
       text-transform: uppercase;
       white-space: nowrap;
       flex-shrink: 0;
     }
 
     .btn-quick-exit {
-      background: var(--danger);
+      min-height: 36px;
+      background-color: var(--error);
       color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 7px;
-      padding: 6px 12px;
-      font-size: 12px;
+      border: 1px solid var(--error);
+      border-radius: var(--rounded);
+      padding: 0.35rem 0.75rem;
+      font-size: 0.79rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       white-space: nowrap;
+      transition: background-color var(--dur-micro) var(--ease-out);
     }
-
-    .btn-quick-exit:hover { background: var(--danger-hover); }
+    .btn-quick-exit:hover { background-color: var(--error-hover); }
     .btn-quick-exit kbd {
       background: rgba(0, 0, 0, 0.28);
-      border-radius: 4px;
-      padding: 1px 5px;
-      font-size: 10.5px;
-      font-family: monospace;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: var(--rounded);
+      padding: 1px 6px;
+      font-size: 0.68rem;
+      font-family: var(--font-label);
     }
 
-    /* Cabeçalho Independente (Velocímetro acima de SERVIDÔMETRO) */
-    .app-header {
-      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, var(--navy-light) 100%);
-      color: #FFFFFF;
-      border-bottom: 4px solid var(--gold);
-      padding: 22px 20px 18px;
-      text-align: center;
+    /* ==================== CABEÇALHO INSTITUCIONAL CHARTER ==================== */
+    .title-band {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-bottom: var(--brass-rule-thick);
+      padding: var(--space-xl) var(--space-lg);
     }
 
-    .logo-wrapper {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 8px;
-    }
-
-    .logo-wrapper svg { display: block; margin: 0 auto 4px; }
-
-    .logo-title {
-      font-size: 25px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      color: #FFFFFF;
-      margin: 2px 0;
-      line-height: 1.1;
-      text-transform: uppercase;
-    }
-
-    .logo-subtitle {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      color: var(--gold);
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .header-module-title {
-      max-width: 900px;
-      margin: 0 auto 4px;
-      font-size: 18.5px;
-      font-weight: 700;
-      color: #FFFFFF;
-      border-top: 1px solid rgba(255, 255, 255, 0.16);
-      padding-top: 10px;
-    }
-
-    .header-module-sub {
+    .title-band-inner {
+      max-width: 1240px;
       margin: 0 auto;
-      max-width: 800px;
-      font-size: 12.5px;
-      color: #CBD5E1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: end;
     }
 
-    /* Navegação e Containers */
-    .main-shell {
-      max-width: 1060px;
-      margin: 20px auto 40px;
-      padding: 0 16px;
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      flex-wrap: wrap;
     }
+
+    .brand-logo-img {
+      width: 88px;
+      height: 88px;
+      object-fit: contain;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-text-wrap {
+      flex: 1 1 260px;
+      min-width: 0;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-on-navy);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .kicker-rule {
+      display: inline-block;
+      width: 1.5rem;
+      height: 2px;
+      background-color: var(--outline);
+    }
+
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.14;
+      letter-spacing: -0.015em;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-primary);
+    }
+
+    .title-band .lede {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--surface-container);
+      font-size: 0.92rem;
+      line-height: 1.52;
+    }
+
+    .header-meta-panel {
+      background-color: var(--primary-hover);
+      border-top: var(--brass-rule);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .header-stat-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gold-on-navy);
+      margin-bottom: var(--space-xs);
+    }
+
+    .header-stat-value {
+      display: block;
+      font-family: var(--font-headline);
+      font-size: 1.32rem;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-primary);
+      line-height: 1.15;
+    }
+
+    .header-stat-sub {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--surface-container);
+      margin-top: var(--space-xs);
+    }
+
+    /* ==================== SHELL PRINCIPAL & ABAS CHARTER ==================== */
+    .main-shell {
+      max-width: 1240px;
+      margin: var(--space-lg) auto var(--space-xl);
+      padding: 0 var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .main-shell * { min-width: 0; }
 
     .tabs-bar {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      background: #E4EBF3;
-      padding: 6px;
-      border-radius: var(--radius);
-      margin-bottom: 20px;
+      grid-template-columns: repeat(2, minmax(240px, 1fr));
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      padding: var(--space-sm);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-shadow);
     }
-
-    @media (max-width: 640px) { .tabs-bar { grid-template-columns: 1fr; } }
 
     .tab-btn {
       appearance: none;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      padding: 12px 16px;
-      border-radius: 9px;
+      min-height: 58px;
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      padding: 0.7rem 1rem;
+      border-radius: var(--rounded);
       cursor: pointer;
       text-align: left;
-      transition: all 0.18s ease;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
       display: flex;
       flex-direction: column;
+      justify-content: center;
       gap: 3px;
     }
 
-    .tab-btn:hover { background: rgba(255, 255, 255, 0.65); color: var(--navy); }
+    .tab-btn:hover {
+      background: var(--primary-container);
+      color: var(--primary);
+    }
+
     .tab-btn.active {
-      background: var(--card);
-      color: var(--navy);
-      border-color: var(--border);
-      box-shadow: 0 2px 8px rgba(15, 41, 74, 0.08);
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: inset 0 -3px 0 var(--outline);
     }
 
     .tab-top {
@@ -222,55 +398,87 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 14px;
-      font-weight: 800;
+      font-size: 0.93rem;
+      font-weight: 700;
     }
 
-    .tab-sub { font-size: 11.8px; color: var(--muted); font-weight: 500; }
+    .tab-sub {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .tab-btn.active .tab-sub {
+      color: var(--gold-on-navy);
+    }
 
     .chip-status {
-      font-size: 10px;
-      font-weight: 800;
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      font-weight: 600;
       padding: 2px 8px;
-      border-radius: 99px;
+      border-radius: var(--rounded);
       text-transform: uppercase;
-      letter-spacing: 0.4px;
-      background: var(--green-bg);
-      color: var(--green-tx);
+      letter-spacing: 0.05em;
+      background: var(--secondary-bg);
+      color: var(--secondary);
+      border: 1px solid var(--secondary);
+      white-space: nowrap;
+    }
+
+    .tab-btn.active .chip-status {
+      background: var(--primary-hover);
+      color: var(--gold-on-navy);
+      border-color: var(--outline);
     }
 
     .tab-panel { display: none; }
-    .tab-panel.active { display: block; animation: fadeIn 0.2s ease-out; }
+    .tab-panel.active { display: block; animation: fadeIn 0.18s var(--ease-out); }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Stepper e Cartões das Etapas A, B, C e D */
+    /* ==================== STEPPER & CARTÕES DAS ETAPAS A, B, C E D ==================== */
     .stepper-bar {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 18px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
     }
-    @media (max-width: 720px) { .stepper-bar { grid-template-columns: repeat(2, 1fr); } }
 
     .step-pill {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 4px solid #94A3B8;
-      border-radius: 8px;
-      padding: 9px 12px;
-      font-size: 12px;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 4px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.6rem 0.85rem;
+      box-shadow: var(--card-shadow);
     }
-    .step-pill.done { border-left-color: var(--green); background: #F0FDF4; }
-    .step-pill strong { display: block; color: var(--navy); font-size: 12px; }
-    .step-pill span { color: var(--muted); font-size: 11px; }
+    .step-pill.done {
+      border-left-color: var(--secondary);
+      background: var(--secondary-bg);
+    }
+    .step-pill strong {
+      display: block;
+      font-family: var(--font-label);
+      color: var(--primary);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .step-pill.done strong { color: var(--secondary); }
+    .step-pill span {
+      color: var(--on-surface-variant);
+      font-size: 0.76rem;
+    }
 
     .stage-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 22px;
-      margin-bottom: 18px;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule-thick);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-shadow);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
     }
 
     .stage-head {
@@ -279,69 +487,100 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 16px;
+      border-bottom: var(--hairline);
+      padding-bottom: 0.85rem;
+      margin-bottom: var(--space-md);
     }
 
     .stage-tag {
       display: inline-block;
-      background: var(--navy);
-      color: var(--gold);
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
+      background: var(--primary);
+      color: var(--gold-on-navy);
+      border: 1px solid var(--outline);
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      padding: 3px 9px;
-      border-radius: 99px;
-      margin-bottom: 5px;
+      padding: 2px 8px;
+      border-radius: var(--rounded);
+      margin-bottom: 6px;
     }
 
-    .stage-head h2 { margin: 0; font-size: 16.5px; color: var(--navy); font-weight: 800; }
-    .stage-head p { margin: 3px 0 0; font-size: 12.8px; color: var(--muted); }
+    .stage-head h2 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      color: var(--on-surface);
+      line-height: 1.22;
+    }
+
+    .stage-head p {
+      margin: 4px 0 0;
+      font-size: 0.86rem;
+      color: var(--on-surface-variant);
+    }
+
+    .optional-pill,
+    .required-pill {
+      font-family: var(--font-label);
+      font-size: 0.69rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 9px;
+      border-radius: var(--rounded);
+      white-space: nowrap;
+    }
 
     .optional-pill {
-      background: #EFF6FF;
-      color: #1D4ED8;
-      border: 1px solid #BFDBFE;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 99px;
-      white-space: nowrap;
+      background: var(--primary-container);
+      color: var(--primary);
+      border: 1px solid var(--outline-variant);
     }
 
     .required-pill {
-      background: var(--amber-bg);
-      color: var(--amber-tx);
-      border: 1px solid #FDE68A;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 99px;
-      white-space: nowrap;
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid var(--warning);
     }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-bottom: 14px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 14px; margin-bottom: 14px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 14px; margin-bottom: 18px; }
 
-    .field { display: flex; flex-direction: column; }
-    .field label.field-lbl { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .field { display: flex; flex-direction: column; gap: 0.3rem; }
+    .field label.field-lbl {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface);
+    }
     .field select {
-      padding: 10px 12px;
-      border: 1px solid #C5D2E0;
-      border-radius: 8px;
-      font-size: 14px;
-      color: var(--text);
-      background: #FFFFFF;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      background: var(--background);
+    }
+    .field select:focus {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
     }
 
     .choice-group-lbl {
       display: block;
-      font-size: 13.2px;
-      font-weight: 700;
-      color: var(--navy);
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
       margin: 14px 0 8px;
     }
     .choice-group-lbl:first-of-type { margin-top: 0; }
@@ -354,88 +593,161 @@
       align-items: flex-start;
       gap: 10px;
       padding: 12px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      background: #FAFBFD;
+      border: 1px solid var(--outline-variant);
+      border-left: 3px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
     }
-    .choice-card:hover { border-color: #93AECB; background: #FFFFFF; }
-    .choice-card.selected { border-color: var(--navy); background: #EFF6FF; }
-    .choice-card.selected-critical { border-color: var(--danger); background: #FEF2F2; }
+    .choice-card:hover {
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+    }
+    .choice-card.selected {
+      border-color: var(--primary);
+      border-left-color: var(--outline);
+      background: var(--primary-container);
+    }
+    .choice-card.selected-critical {
+      border-color: var(--error);
+      border-left-color: var(--error);
+      background: var(--error-bg);
+    }
 
     .choice-card input {
       width: 18px;
       height: 18px;
       margin-top: 2px;
-      accent-color: var(--navy);
+      accent-color: var(--primary);
       cursor: pointer;
       flex-shrink: 0;
     }
-    .choice-body strong { display: block; font-size: 13.2px; color: var(--navy); margin-bottom: 2px; }
-    .choice-body span { display: block; font-size: 12px; color: var(--muted); line-height: 1.42; }
+    .choice-body strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--on-surface);
+      margin-bottom: 2px;
+    }
+    .choice-body span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+      line-height: 1.44;
+    }
 
     .consent-strip {
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      background: #F0FDF4;
-      border: 1px solid #BBF7D0;
-      border-radius: 9px;
+      background: var(--secondary-bg);
+      border: 1px solid var(--secondary);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded);
       padding: 12px 14px;
       margin-bottom: 14px;
-      font-size: 12.5px;
-      color: var(--teal-tx);
+      font-size: 0.83rem;
+      color: var(--secondary);
+      cursor: pointer;
     }
-    .consent-strip input { width: 18px; height: 18px; margin-top: 2px; accent-color: #059669; flex-shrink: 0; }
+    .consent-strip input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+    }
 
     .alert-msg {
       display: none;
-      background: var(--danger-bg);
-      color: var(--danger-tx);
-      border-left: 4px solid var(--danger);
+      background: var(--error-bg);
+      color: var(--error);
+      border: 1px solid var(--error);
+      border-left: 4px solid var(--error);
       padding: 12px 15px;
-      border-radius: 8px;
-      font-size: 13px;
+      border-radius: var(--rounded);
+      font-size: 0.86rem;
       font-weight: 600;
       margin-bottom: 16px;
     }
 
-    .action-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .action-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
 
+    /* Botões padronizados Charter */
     .btn {
       appearance: none;
-      border: none;
-      border-radius: 8px;
-      padding: 12px 18px;
-      font-size: 13.5px;
-      font-weight: 700;
+      min-height: 44px;
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      padding: 0.6rem 1.1rem;
+      font-size: 0.875rem;
+      font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
+      text-decoration: none;
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out), filter var(--dur-micro) var(--ease-out);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
     }
-    .btn-primary { background: var(--navy); color: #FFFFFF; flex: 1; min-width: 230px; }
-    .btn-primary:hover { background: var(--navy-light); }
-    .btn-secondary { background: #E2E8F0; color: var(--text); }
-    .btn-secondary:hover { background: #CBD5E1; }
-    .btn-green { background: #15803D; color: #FFFFFF; }
-    .btn-green:hover { background: #166534; }
-    .btn-gold { background: #C9972B; color: #FFFFFF; }
-    .btn-gold:hover { background: #AD7F1E; }
-    .btn-outline { background: #FFFFFF; color: var(--navy); border: 1px solid #B8C7D9; }
-    .btn-outline:hover { background: #EDF2F7; }
-    .btn-sm { padding: 8px 13px; font-size: 12.3px; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      flex: 1;
+      min-width: 240px;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
 
-    /* Painel de Diagnóstico e Minutas (Aba 1) */
-    #resultadoDiagnostico { display: none; margin-top: 22px; }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover { background: var(--primary-container); }
+
+    .btn-green {
+      background: var(--secondary);
+      color: #FFFFFF;
+      border-color: var(--secondary);
+    }
+    .btn-green:hover { filter: brightness(1.08); }
+
+    .btn-gold {
+      background: var(--outline);
+      color: var(--primary);
+      border-color: var(--outline);
+      font-weight: 700;
+    }
+    .btn-gold:hover { filter: brightness(1.06); }
+
+    .btn-outline {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      border-color: var(--outline-variant);
+    }
+    .btn-outline:hover { background: var(--primary-container); border-color: var(--primary); }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 0.38rem 0.8rem;
+      font-size: 0.79rem;
+    }
+
+    /* ==================== PAINEL DE DIAGNÓSTICO E MINUTAS (ABA 1) ==================== */
+    #resultadoDiagnostico { display: none; margin-top: 20px; }
 
     .semaforo-box {
       padding: 16px 20px;
-      border-radius: 10px;
-      border-left: 7px solid transparent;
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      border-left: 6px solid transparent;
       margin-bottom: 18px;
       display: flex;
       justify-content: space-between;
@@ -443,21 +755,44 @@
       gap: 14px;
       flex-wrap: wrap;
     }
-    .sem-VERDE { background: var(--green-bg); color: var(--green-tx); border-left-color: var(--green); }
-    .sem-AMARELO { background: var(--amber-bg); color: var(--amber-tx); border-left-color: var(--amber); }
-    .sem-VERMELHO { background: var(--danger-bg); color: var(--danger-tx); border-left-color: var(--danger); }
+    .sem-VERDE { background: var(--secondary-bg); color: var(--secondary); border-color: var(--secondary); border-left-color: var(--secondary); }
+    .sem-AMARELO { background: var(--warning-bg); color: var(--warning); border-color: var(--warning); border-left-color: var(--warning); }
+    .sem-VERMELHO { background: var(--error-bg); color: var(--error); border-color: var(--error); border-left-color: var(--error); }
 
-    .sem-kicker { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; opacity: 0.88; }
-    .sem-headline { font-size: 17px; font-weight: 800; margin: 2px 0 4px; }
-    .sem-sub { font-size: 13px; margin: 0; }
+    .sem-kicker {
+      font-family: var(--font-label);
+      font-size: 0.71rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .sem-headline {
+      font-family: var(--font-headline);
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin: 3px 0 4px;
+    }
+    .sem-sub { font-size: 0.86rem; margin: 0; line-height: 1.48; }
+
     .score-pill {
-      background: rgba(255, 255, 255, 0.85);
+      background: var(--surface-container-low);
+      border: 1px solid currentColor;
       padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 800;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
       text-align: center;
       white-space: nowrap;
+    }
+
+    .sub-sec-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+      margin: 0 0 10px;
     }
 
     .shield-grid {
@@ -467,85 +802,124 @@
       margin-bottom: 18px;
     }
     .shield-item {
-      background: #F8FAFC;
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--navy);
-      border-radius: 9px;
+      background: var(--background);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
       padding: 14px;
-      font-size: 12.6px;
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
     }
-    .shield-item strong { display: block; color: var(--navy); font-size: 13px; margin-bottom: 5px; }
+    .shield-item strong {
+      display: block;
+      color: var(--primary);
+      font-size: 0.86rem;
+      margin-bottom: 5px;
+    }
 
     .minuta-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
     .minuta-tab-btn {
-      background: #EDF2F7;
-      color: var(--navy);
-      border: 1px solid #CBD5E1;
-      border-radius: 7px;
-      padding: 8px 12px;
-      font-size: 12.2px;
-      font-weight: 700;
+      min-height: 38px;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 6px 12px;
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      font-weight: 600;
       cursor: pointer;
     }
-    .minuta-tab-btn.active { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
-    .minuta-tab-btn .rec-dot { color: var(--gold); margin-right: 4px; }
+    .minuta-tab-btn:hover { background: var(--primary-container); color: var(--primary); }
+    .minuta-tab-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: inset 0 -3px 0 var(--outline);
+    }
+    .minuta-tab-btn .rec-dot { color: var(--outline); margin-right: 4px; }
+    .minuta-tab-btn.active .rec-dot { color: var(--gold-on-navy); }
 
     .minuta-textarea {
       width: 100%;
-      min-height: 290px;
+      min-height: 300px;
       padding: 14px;
-      border: 1px solid #CBD5E1;
-      border-radius: 8px;
-      font-family: 'Consolas', 'Courier New', monospace;
-      font-size: 12.4px;
-      line-height: 1.5;
-      color: #0F172A;
-      background: #FFFFFF;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      line-height: 1.54;
+      color: var(--on-surface);
+      background: var(--background);
       resize: vertical;
     }
+    .minuta-textarea:focus {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+
     .minuta-print-mirror {
       display: none;
       white-space: pre-wrap;
-      font-family: 'Georgia', 'Times New Roman', serif;
-      font-size: 11.5pt;
+      font-family: var(--font-headline);
+      font-size: 11pt;
       line-height: 1.55;
       color: #000000;
     }
-    .copy-toast { display: none; margin-top: 8px; font-size: 12.5px; font-weight: 700; color: #15803D; }
 
-    /* ABA 2: OBSERVATÓRIO ESTATÍSTICO ANÔNIMO (LGPD) */
+    .copy-toast {
+      display: none;
+      margin-top: 8px;
+      font-family: var(--font-label);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--positive);
+    }
+
+    /* ==================== ABA 2: OBSERVATÓRIO ESTATÍSTICO ANÔNIMO (LGPD) ==================== */
     .pipeline-banner {
-      background: linear-gradient(135deg, #0F294A 0%, #1B3F6E 100%);
-      color: #FFFFFF;
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      margin-bottom: 18px;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-top: var(--brass-rule-thick);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
       flex-wrap: wrap;
     }
+    .pipeline-title {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      color: var(--on-primary);
+      display: block;
+      margin-bottom: 4px;
+    }
     .pipeline-steps {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
       align-items: center;
-      font-size: 11.8px;
-      margin-top: 8px;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      margin-top: 10px;
     }
     .pipe-node {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(245, 190, 44, 0.45);
+      background: var(--primary-hover);
+      border: 1px solid var(--outline);
+      color: var(--gold-on-navy);
       padding: 4px 10px;
-      border-radius: 6px;
+      border-radius: var(--rounded);
       font-weight: 600;
     }
 
     .obs-toolbar {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
       padding: 12px 16px;
       margin-bottom: 16px;
       display: flex;
@@ -553,91 +927,128 @@
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
+      box-shadow: var(--card-shadow);
     }
     .obs-toggle-lbl {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--navy);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
       cursor: pointer;
     }
-    .obs-toggle-lbl input { width: 17px; height: 17px; accent-color: var(--navy); }
+    .obs-toggle-lbl input { width: 17px; height: 17px; accent-color: var(--primary); }
 
     .kpi-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--navy);
-      border-radius: 10px;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
       padding: 15px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--card-shadow);
     }
-    .kpi-card.k-red { border-top-color: var(--danger); }
-    .kpi-card.k-amber { border-top-color: var(--amber); }
-    .kpi-card.k-green { border-top-color: #059669; }
-    .kpi-lbl { display: block; font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--muted); }
-    .kpi-val { display: block; font-size: 24px; font-weight: 800; color: var(--navy); margin: 4px 0 2px; }
-    .kpi-sub { font-size: 11.5px; color: var(--muted); }
+    .kpi-card.k-red { border-top-color: var(--error); }
+    .kpi-card.k-amber { border-top-color: var(--outline); }
+    .kpi-card.k-green { border-top-color: var(--secondary); }
+
+    .kpi-lbl {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .kpi-val {
+      display: block;
+      font-family: var(--font-headline);
+      font-size: 1.65rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--primary);
+      margin: 4px 0 2px;
+      line-height: 1.15;
+    }
+    .kpi-sub { font-size: 0.78rem; color: var(--on-surface-variant); }
 
     .obs-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
       gap: 16px;
       margin-bottom: 18px;
     }
-    @media (max-width: 520px) { .obs-grid { grid-template-columns: 1fr; } }
 
     .ind-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
       padding: 18px 20px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--card-shadow);
     }
     .ind-card.full-span { grid-column: 1 / -1; }
     .ind-num {
-      font-size: 10.5px;
-      font-weight: 800;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: #B7840B;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
       display: block;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
-    .ind-card h3 { margin: 0 0 4px; font-size: 15.5px; color: var(--navy); }
-    .ind-card p.ind-desc { margin: 0 0 14px; font-size: 12.2px; color: var(--muted); }
+    .ind-card h3 {
+      margin: 0 0 4px;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.06rem;
+      color: var(--on-surface);
+    }
+    .ind-card p.ind-desc {
+      margin: 0 0 14px;
+      font-size: 0.83rem;
+      color: var(--on-surface-variant);
+    }
 
-    /* Barras de Progresso em CSS Puro */
+    /* Barras de Progresso Charter (CSS Puro) */
     .bar-row { margin-bottom: 11px; }
     .bar-row:last-child { margin-bottom: 0; }
     .bar-meta {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      font-size: 12.5px;
+      font-size: 0.83rem;
       margin-bottom: 4px;
       gap: 8px;
     }
-    .bar-meta strong { color: var(--text); font-weight: 700; }
-    .bar-meta span { color: var(--muted); font-weight: 700; font-size: 12px; white-space: nowrap; }
+    .bar-meta strong { color: var(--on-surface); font-weight: 600; }
+    .bar-meta span {
+      font-family: var(--font-label);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
     .bar-track {
       width: 100%;
-      height: 11px;
-      background: #E2E8F0;
-      border-radius: 99px;
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
       overflow: hidden;
     }
     .bar-fill {
       height: 100%;
-      border-radius: 99px;
-      transition: width 0.35s ease;
+      border-radius: var(--rounded);
+      transition: width 0.35s var(--ease-out);
     }
-    .fill-navy { background: linear-gradient(90deg, #0F294A, #2563EB); }
-    .fill-red { background: linear-gradient(90deg, #B91C1C, #EF4444); }
-    .fill-amber { background: linear-gradient(90deg, #B45309, #F59E0B); }
-    .fill-teal { background: linear-gradient(90deg, #047857, #10B981); }
-    .fill-purple { background: linear-gradient(90deg, #5B21B6, #8B5CF6); }
+    .fill-navy   { background-color: var(--primary); }
+    .fill-red    { background-color: var(--error); }
+    .fill-amber  { background-color: var(--outline); }
+    .fill-teal   { background-color: var(--secondary); }
+    .fill-purple { background-color: #3B5278; }
 
     .cross-matrix {
       display: grid;
@@ -645,23 +1056,96 @@
       gap: 10px;
       margin-top: 14px;
       padding-top: 12px;
-      border-top: 1px dashed var(--border);
+      border-top: 1px dashed var(--outline-variant);
     }
     .cross-box {
-      background: #F8FAFC;
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      background: var(--background);
+      border: var(--hairline);
+      border-left: 3px solid var(--outline);
+      border-radius: var(--rounded);
       padding: 10px 12px;
-      font-size: 12px;
+      font-size: 0.81rem;
+      color: var(--on-surface-variant);
     }
-    .cross-box strong { display: block; color: var(--navy); margin-bottom: 3px; font-size: 12.5px; }
+    .cross-box strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 3px;
+      font-size: 0.84rem;
+    }
 
-    /* Tela Limpa / Saída Rápida (ESC) */
+    /* ==================== CONEXÕES DO ECOSSISTEMA & RODAPÉ ==================== */
+    .connect-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-sm);
+    }
+
+    .connect-card-navy {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-top: var(--brass-rule-thick);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .connect-card-navy h3 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: 1.18rem;
+      margin: 0 0 0.35rem;
+      color: #FFFFFF;
+    }
+    .connect-card-navy p { margin: 0; font-size: 0.88rem; color: var(--surface-container); }
+
+    .connect-card-light {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule-thick);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .connect-card-light h3 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: 1.18rem;
+      margin: 0 0 0.35rem;
+      color: var(--on-surface);
+    }
+    .connect-card-light p { margin: 0; font-size: 0.88rem; color: var(--on-surface-variant); }
+
+    .app-footer {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.83rem;
+      color: var(--on-surface-variant);
+    }
+    .footer-inner strong { color: var(--on-surface); }
+
+    /* ==================== TELA LIMPA / SAÍDA RÁPIDA (ESC) ==================== */
     #safeScreenOverlay {
       display: none;
       position: fixed;
       inset: 0;
-      z-index: 99999;
+      z-index: 100005;
       background: #F8FAFC;
       color: #334155;
       padding: 40px 20px;
@@ -672,11 +1156,23 @@
       margin: 30px auto;
       background: #FFFFFF;
       border: 1px solid #E2E8F0;
-      border-radius: 10px;
+      border-radius: 4px;
       padding: 28px;
     }
-    .safe-calc-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 16px 0; }
-    .safe-calc-row input { width: 100%; padding: 9px 10px; border: 1px solid #CBD5E1; border-radius: 6px; font-size: 13.5px; }
+    .safe-calc-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .safe-calc-row input {
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 10px;
+      border: 1px solid #CBD5E1;
+      border-radius: 3px;
+      font-size: 13.5px;
+    }
     .safe-footer-links {
       margin-top: 22px;
       padding-top: 12px;
@@ -693,26 +1189,243 @@
       background: transparent;
       border: 1px solid #CBD5E1;
       color: #64748B;
-      padding: 5px 10px;
-      border-radius: 6px;
+      padding: 6px 11px;
+      border-radius: 3px;
       font-size: 11.5px;
       cursor: pointer;
       text-decoration: none;
     }
 
-    .app-footer {
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 18px 16px 34px;
+    /* ==================== PORTÃO DE ACESSO ROTATIVO (COMUNIDADE SERVIDÔMETRO) ==================== */
+    .serv-gate-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: rgba(9, 27, 56, 0.90);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .serv-gate-overlay.is-open { display: flex; }
+
+    .serv-gate-card {
+      width: 100%;
+      max-width: 465px;
+      background: #FFFFFF;
+      border-radius: 3px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.40);
+      border: 1px solid #D3DCE7;
+      margin: auto;
+    }
+
+    .serv-gate-head {
+      background: #0F294A;
+      color: #F4F7FA;
       text-align: center;
-      font-size: 11.5px;
-      color: var(--muted);
+      padding: 20px 18px 16px;
+      border-bottom: 3px solid #C9972B;
+    }
+
+    .serv-gate-head img {
+      width: 76px;
+      height: 76px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 8px;
+    }
+
+    .serv-gate-badge {
+      display: inline-block;
+      background: #173B69;
+      color: #E8C164;
+      border: 1px solid #C9972B;
+      font-family: var(--font-label);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 2px;
+      margin-bottom: 8px;
+    }
+
+    .serv-gate-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      margin: 0 0 6px;
+      font-size: 19px;
+      color: #F4F7FA;
+      line-height: 1.22;
+    }
+
+    .serv-gate-head p {
+      margin: 0;
+      font-size: 12.5px;
+      color: #E8EEF5;
+      line-height: 1.45;
+    }
+
+    .serv-gate-body { padding: 18px; color: #0F1E33; }
+
+    .serv-gate-block {
+      background: #F4F7FA;
+      border: 1px solid #D3DCE7;
+      border-top: 2px solid #C9972B;
+      border-radius: 2px;
+      padding: 14px;
+    }
+
+    .serv-gate-block-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0F294A;
+      margin: 0 0 4px;
+    }
+
+    .serv-gate-hint {
+      font-size: 12px;
+      color: #42546B;
+      margin: 0 0 10px;
+      line-height: 1.45;
+    }
+
+    .serv-gate-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      font-family: var(--font-label);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      text-align: center;
+      border: 1px solid #0F294A;
+      border-radius: 2px;
+      margin-bottom: 10px;
+      color: #0F294A;
+      background: #FFFFFF;
+    }
+
+    .serv-gate-btn-primary {
+      width: 100%;
+      min-height: 44px;
+      padding: 11px;
+      border: 1px solid #0F294A;
+      border-radius: 2px;
+      background: #0F294A;
+      color: #F4F7FA;
+      font-size: 13.8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .serv-gate-btn-primary:hover { background: #173B69; }
+
+    .serv-gate-error {
+      display: none;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #9B2C2C;
+      background: #FCEAEA;
+      border-left: 3px solid #9B2C2C;
+      padding: 7px 10px;
+      border-radius: 2px;
+    }
+
+    .serv-gate-divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 13px 0;
+      color: #42546B;
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .serv-gate-divider::before,
+    .serv-gate-divider::after {
+      content: "";
+      flex: 1;
+      border-bottom: 1px solid #D3DCE7;
+    }
+    .serv-gate-divider span { padding: 0 10px; }
+
+    .serv-gate-cta-box {
+      background: #FDF3E2;
+      border: 1px solid #E8D8B0;
+      border-left: 3px solid #C9972B;
+      border-radius: 2px;
+      padding: 13px;
+    }
+
+    .serv-gate-btn-gold {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      padding: 11px;
+      border-radius: 2px;
+      background: #C9972B;
+      color: #0F294A;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    .serv-gate-foot {
+      text-align: center;
+      font-size: 11px;
+      color: #42546B;
+      padding: 10px 16px 13px;
+      background: #F4F7FA;
+      border-top: 1px solid #D3DCE7;
+    }
+
+    /* ==================== RESPONSIVIDADE & IMPRESSÃO ==================== */
+    @media (max-width: 1024px) {
+      .title-band-inner,
+      .connect-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .stepper-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .eco-topbar, .safety-topbar, .title-band { padding-left: var(--space-md); padding-right: var(--space-md); }
+      .main-shell { padding: 0 var(--space-md); }
+      .header-meta-panel,
+      .tabs-bar,
+      .stepper-bar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .stage-card { padding: var(--space-md); }
     }
 
     @media print {
       *, *::before, *::after { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       body { background: #FFFFFF !important; }
-      .safety-topbar, .app-header, .tabs-bar, .no-print, .action-bar, .minuta-tabs, .minuta-textarea, .obs-toolbar, .app-footer {
+      body.serv-gate-locked > * { display: none !important; }
+      .serv-gate-overlay,
+      .eco-topbar,
+      .safety-topbar,
+      .title-band,
+      .tabs-bar,
+      .no-print,
+      .action-bar,
+      .minuta-tabs,
+      .minuta-textarea,
+      .obs-toolbar,
+      .connect-grid,
+      .app-footer {
         display: none !important;
       }
       .main-shell { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
@@ -723,12 +1436,25 @@
 </head>
 <body>
 
+  <!-- BARRA DE CONEXÃO COM O ECOSSISTEMA SERVIDÔMETRO -->
+  <nav class="eco-topbar" aria-label="Navegação do Ecossistema Servidômetro">
+    <div class="eco-topbar-inner">
+      <span class="eco-breadcrumb">Ecossistema Servidômetro • Acolhimento, Blindagem &amp; Observatório LGPD</span>
+      <div class="eco-nav-links">
+        <a href="biblioteca-direitos.html" class="eco-nav-link" id="nav-link-biblioteca">← Biblioteca de Direitos</a>
+        <a href="assistente-lodj.html#escudo" class="eco-nav-link" id="nav-link-escudo">Escudo Disciplinar &amp; PAD</a>
+        <a href="https://sites.google.com/view/projetoservidmetro-centralunif/in%C3%ADcio" target="_blank" rel="noopener noreferrer" class="eco-nav-link" id="nav-link-central">Central de Simuladores ↗</a>
+        <a href="https://chat.whatsapp.com/FOeSJMCV8E2CRctS3Lhfxs" target="_blank" rel="noopener noreferrer" class="eco-nav-link" id="nav-link-whatsapp">WhatsApp Oficial ↗</a>
+      </div>
+    </div>
+  </nav>
+
   <!-- SELO DE SIGILO LGPD + BOTÃO SAÍDA RÁPIDA (TECLA ESC) -->
   <div class="safety-topbar" role="region" aria-label="Controles de Sigilo e Saída Rápida">
     <div class="safety-inner">
       <div class="lgpd-seal">
-        <span class="lgpd-seal-badge">Sigilo & LGPD</span>
-        <span>Nenhum dado identificável (nome, matrícula, lotação específica ou IP) é gravado em servidor. Use <strong>ESC</strong> para limpar a tela imediatamente.</span>
+        <span class="lgpd-seal-badge">Sigilo &amp; LGPD</span>
+        <span>Nenhum dado identificável (nome, matrícula, lotação específica ou IP) é gravado em servidor. Pressione <strong>ESC</strong> para limpar a tela imediatamente.</span>
       </div>
       <button type="button" id="btnSaidaRapida" class="btn-quick-exit" title="Limpa imediatamente as respostas da tela e exibe uma calculadora neutra (Tecla ESC)">
         <span>Saída Rápida / Tela Limpa</span>
@@ -737,21 +1463,47 @@
     </div>
   </div>
 
-  <!-- CABEÇALHO INDEPENDENTE PROJETO SERVIDÔMETRO -->
-  <header class="app-header">
-    <div class="logo-wrapper">
-      <svg width="118" height="67" viewBox="0 0 220 125" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logotipo Projeto Servidômetro">
-        <path d="M 38 110 A 74 74 0 0 1 60 54" fill="none" stroke="#00B87C" stroke-width="13"/>
-        <path d="M 67 48 A 74 74 0 0 1 153 48" fill="none" stroke="#F5BE2C" stroke-width="13"/>
-        <path d="M 160 54 A 74 74 0 0 1 182 110" fill="none" stroke="#F0483E" stroke-width="13"/>
-        <polygon points="110,43 103,104 117,104" fill="#F5BE2C"/>
-        <circle cx="110" cy="105" r="13" fill="#F5BE2C"/>
-      </svg>
-      <div class="logo-title">SERVIDÔMETRO</div>
-      <div class="logo-subtitle">MONITORAMENTO DE DIREITOS, NORMAS, DEFESA FUNCIONAL E CARREIRA</div>
+  <!-- CABEÇALHO INSTITUCIONAL CHARTER (COM LOGOTIPO CIRCULAR UNIFICADO) -->
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div class="brand-lockup">
+        <img
+          id="serv_logo_header"
+          src="https://lydianetala-oss.github.io/central-servidometro/logo-servidometro-circular.png"
+          alt="Logotipo Circular do Projeto Servidômetro — Dados e Direitos"
+          width="88"
+          height="88"
+          class="brand-logo-img"
+        >
+        <div class="brand-text-wrap">
+          <p class="kicker">
+            <span class="kicker-rule" aria-hidden="true"></span>
+            Projeto Servidômetro • Direitos Humanos, Saúde &amp; Proteção Funcional
+          </p>
+          <h1>Radar AcolheJuris</h1>
+          <p class="lede">
+            Autodiagnóstico local de violência institucional, geração de minutas cautelares de blindagem e observatório estatístico anonimizado sob privacidade diferencial (Resolução CNJ nº 351/2020 até Res. CNJ nº 671/2026 e Protocolo de Perspectiva de Gênero — Res. CNJ nº 492/2023).
+          </p>
+        </div>
+      </div>
+      <div class="header-meta-panel" aria-label="Indicadores do Radar AcolheJuris">
+        <div>
+          <span class="header-stat-label">Triagem</span>
+          <span class="header-stat-value">04</span>
+          <span class="header-stat-sub">Etapas 100% locais</span>
+        </div>
+        <div>
+          <span class="header-stat-label">Minutas</span>
+          <span class="header-stat-value">04</span>
+          <span class="header-stat-sub">Tutelas sigilosas</span>
+        </div>
+        <div>
+          <span class="header-stat-label">Observatório</span>
+          <span class="header-stat-value" id="stat-header-obs">120</span>
+          <span class="header-stat-sub">Casos anonimizados</span>
+        </div>
+      </div>
     </div>
-    <h1 class="header-module-title">Radar AcolheJuris — Autodiagnóstico, Blindagem Funcional e Observatório</h1>
-    <p class="header-module-sub">Ferramenta independente, educativa e informativa alinhada à Resolução CNJ nº 351/2020 e ao Protocolo para Julgamento com Perspectiva de Gênero</p>
   </header>
 
   <main class="main-shell">
@@ -759,10 +1511,10 @@
     <nav class="tabs-bar" role="tablist" aria-label="Módulos do Radar AcolheJuris">
       <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-triagem" id="tab-triagem" data-target="panel-triagem">
         <span class="tab-top">
-          <span>1. Autodiagnóstico e Blindagem</span>
+          <span>1. Autodiagnóstico e Blindagem Funcional</span>
           <span class="chip-status">100% Local</span>
         </span>
-        <span class="tab-sub">Triagem em 4 Etapas, Semáforo de Risco e Minutas Cautelares</span>
+        <span class="tab-sub">Triagem em 4 Etapas • Semáforo de Risco • Minutas Cautelares</span>
       </button>
 
       <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-observatorio" id="tab-observatorio" data-target="panel-observatorio">
@@ -827,9 +1579,9 @@
               <label class="field-lbl" for="a_vinculo">4. Vínculo Funcional</label>
               <select id="a_vinculo">
                 <option value="Nao_Informado" selected>Selecionar vínculo (opcional)...</option>
-                <option value="CNA">Auxiliar Judiciário (CNA)</option>
+                <option value="CNA">Auxiliar Judiciário (CNA / CNB)</option>
                 <option value="CNM">Assistente Judiciário (CNM)</option>
-                <option value="CNS">Analista Judiciário (CNS)</option>
+                <option value="CNS">Analista Judiciário / Oficial de Justiça (CNS)</option>
                 <option value="Comissionado">Cargo Comissionado Puro</option>
                 <option value="Estagiario_Terceirizado">Estagiário / Terceirizado</option>
               </select>
@@ -858,7 +1610,7 @@
             </label>
             <label class="choice-card">
               <input type="checkbox" value="PCD_Doenca_Grave" class="chk-vuln">
-              <span class="choice-body"><strong>PCD ou Doença Grave</strong><span>Servidor(a) com deficiência ou acometido(a) por doença grave/crônica.</span></span>
+              <span class="choice-body"><strong>PCD, Fibromialgia ou Doença Grave</strong><span>Servidor(a) com deficiência, fibromialgia (Lei nº 8.197/26) ou doença grave/crônica.</span></span>
             </label>
             <label class="choice-card selected">
               <input type="checkbox" value="Nenhuma" id="chkVulnNenhuma" checked>
@@ -941,7 +1693,7 @@
             </label>
             <label class="choice-card" data-critical="true">
               <input type="checkbox" name="condutas" value="Invasao_Sexual">
-              <span class="choice-body"><strong>Invasão da Esfera Íntima / Sexual</strong><span>Comentários sobre corpo/vestimenta, toques indesejados, piadas sexuais ou chantagem por favores sexuais.</span></span>
+              <span class="choice-body"><strong>Invasão da Esfera Íntima / Sexual</strong><span>Comentários sobre corpo/vestimenta, toques indesejados, piadas sexuais ou chantagem por favores sexuais (falta grave — Res. CNJ 351/20, art. 18, § 2º).</span></span>
             </label>
             <label class="choice-card">
               <input type="checkbox" name="condutas" value="Discriminacao_Maternidade_Saude">
@@ -1035,17 +1787,18 @@
             <div class="score-pill" id="diagScorePill">-</div>
           </div>
 
-          <h3 style="margin:0 0 10px;font-size:15px;color:var(--navy);">Protocolo Imediato de Produção de Provas e Blindagem Funcional</h3>
+          <h3 class="sub-sec-title">Protocolo Imediato de Produção de Provas e Blindagem Funcional</h3>
           <div class="shield-grid" id="gridEscudoProbatorio"></div>
 
-          <div style="border-top:1px solid var(--border);padding-top:16px;margin-top:8px;">
+          <div style="border-top:var(--hairline);padding-top:16px;margin-top:8px;">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
-              <h3 style="margin:0;font-size:15.5px;color:var(--navy);">Minutas Cautelares Editáveis (Prontas para Processo Sigiloso)</h3>
+              <h3 class="sub-sec-title" style="margin:0;">Minutas Cautelares Editáveis (Prontas para Processo Sigiloso)</h3>
               <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button type="button" id="btnCopiarMinuta" class="btn btn-green btn-sm">Copiar Minuta</button>
+                <button type="button" id="btnBaixarPdf" class="btn btn-gold btn-sm">Baixar PDF (100% Local)</button>
                 <button type="button" id="btnBaixarTxt" class="btn btn-outline btn-sm">Baixar (.TXT)</button>
-                <button type="button" id="btnImprimirDiag" class="btn btn-gold btn-sm">Imprimir / Salvar PDF</button>
-                <button type="button" id="btnIrObservatorio" class="btn btn-outline btn-sm">Ver Observatório (Aba 2)</button>
+                <button type="button" id="btnImprimirDiag" class="btn btn-outline btn-sm">Imprimir Folha</button>
+                <button type="button" id="btnIrObservatorio" class="btn btn-secondary btn-sm">Ver Observatório (Aba 2)</button>
               </div>
             </div>
 
@@ -1065,8 +1818,8 @@
 
       <div class="pipeline-banner">
         <div>
-          <strong style="font-size:16px;color:var(--gold);display:block;">Arquitetura de Privacidade Diferencial e Higienização LGPD</strong>
-          <span style="font-size:12.5px;color:#E2E8F0;">Consolidação estatística coletiva sem coleta de nomes, matrículas, IPs, horários exatos ou lotações com menos de 5 integrantes.</span>
+          <span class="pipeline-title">Arquitetura de Privacidade Diferencial e Higienização LGPD</span>
+          <span style="font-size:0.86rem;color:var(--surface-container);">Consolidação estatística coletiva sem coleta de nomes, matrículas, IPs, horários exatos ou lotações com menos de 5 integrantes.</span>
           <div class="pipeline-steps">
             <span class="pipe-node">1. Memória Volátil do Navegador</span>
             <span>➔</span>
@@ -1075,13 +1828,13 @@
             <span class="pipe-node">3. Painel Coletivo Agregado</span>
           </div>
         </div>
-        <button type="button" onclick="window.print()" class="btn btn-gold btn-sm no-print">Imprimir Relatório (PDF)</button>
+        <button type="button" id="btnPrintObs" class="btn btn-gold btn-sm no-print">Imprimir Relatório (PDF)</button>
       </div>
 
       <div class="obs-toolbar no-print">
         <label class="obs-toggle-lbl">
           <input type="checkbox" id="chkIncluirAmostraRef" checked>
-          <span>Somar "Amostra Base de Referência" (<span id="lblCountBase">120</span> registros) às simulações realizadas (<span id="lblCountLocal">0</span> locais)</span>
+          <span>Somar "Amostra Base de Referência" (<span id="lblCountBase">120</span> registros) às simulações realizadas (<span id="lblCountLocal">0</span> coletivas)</span>
         </label>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" id="btnExportJSON" class="btn btn-outline btn-sm">Exportar JSON</button>
@@ -1158,12 +1911,49 @@
         </article>
       </div>
     </section>
+
+    <!-- CONEXÕES DIRETAS COM O ECOSSISTEMA SERVIDÔMETRO -->
+    <section class="connect-grid no-print" aria-label="Integração com a Biblioteca de Direitos, Escudo PAD e Central Unificada">
+      <article class="connect-card-light">
+        <div>
+          <p class="kicker" style="color:var(--tertiary);margin-bottom:0.35rem;">
+            <span class="kicker-rule" aria-hidden="true"></span>
+            Acervo Técnico &amp; Defesa Disciplinar
+          </p>
+          <h3>Vade Mecum Disciplinar, Guia de Defesa &amp; Escudo PAD</h3>
+          <p>
+            Consulte na <strong>Biblioteca de Direitos</strong> e na <strong>Estante de Defesa</strong> o Vade Mecum completo (Lei nº 1.762/86 + Res. CNJ nº 351/2020 até 671/2026), o Guia Estratégico contra Sindicância/PAD e a Resolução nº 24/2026.
+          </p>
+        </div>
+        <div class="action-bar">
+          <a href="biblioteca-direitos.html" class="btn btn-secondary btn-sm">Abrir Biblioteca de Direitos</a>
+          <a href="assistente-lodj.html#escudo" class="btn btn-outline btn-sm">Ir ao Escudo Disciplinar &amp; TAC →</a>
+        </div>
+      </article>
+
+      <article class="connect-card-navy">
+        <div>
+          <p class="kicker" style="margin-bottom:0.35rem;">
+            <span class="kicker-rule" aria-hidden="true"></span>
+            Simuladores Locais &amp; Canal de Escuta (LGPD)
+          </p>
+          <h3>Central Unificada de Simuladores &amp; Rede de Escuta</h3>
+          <p>
+            Acesse os simuladores 100% locais (Progressão PCCS, Contracheque/Tema 163, Abono/Tema 888, Aposentadoria e Notas Técnicas de PAD) ou participe anonimamente pelo Canal de Escuta.
+          </p>
+        </div>
+        <div class="action-bar">
+          <a href="https://sites.google.com/view/projetoservidmetro-centralunif/in%C3%ADcio" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">Acessar Central Unificada ↗</a>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSdkEGB1WZWUCyquXXVZQCTRbqVVw5HLeh_JbICBcvHz-zLGWA/viewform?usp=sharing&amp;ouid=111011173458866443037" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="background:transparent;color:#F4F7FA;border-color:#C9972B;">Formulário de Escuta ↗</a>
+        </div>
+      </article>
+    </section>
   </main>
 
   <!-- TELA LIMPA / SAÍDA RÁPIDA (ESC) -->
   <section id="safeScreenOverlay" aria-label="Calculadora Neutra de Prazos">
     <div class="safe-card">
-      <h2 style="margin:0 0 6px;font-size:18px;">Calculadora Rápida de Prazos Corridos</h2>
+      <h2 style="margin:0 0 6px;font-size:18px;font-family:var(--font-body);">Calculadora Rápida de Prazos Corridos</h2>
       <p style="margin:0;font-size:13px;color:#64748B;">Utilitário auxiliar para consulta rápida de vencimentos em rotinas administrativas.</p>
       <div class="safe-calc-row">
         <div>
@@ -1190,10 +1980,68 @@
   </section>
 
   <footer class="app-footer">
-    <strong>© 2026 Projeto Servidômetro • Iniciativa Independente de Educação Jurídica, Direitos Humanos e Inteligência Funcional</strong><br>
-    Ferramenta autônoma, educativa e informativa voltada à proteção funcional e prevenção ao assédio, sem vínculo institucional com órgãos públicos.
+    <div class="footer-inner">
+      <div>
+        <strong>© 2026 Projeto Servidômetro • Radar AcolheJuris (Autodiagnóstico, Blindagem Funcional e Observatório LGPD)</strong><br>
+        Iniciativa independente de educação jurídica, direitos humanos e inteligência funcional, sem vínculo institucional com órgãos públicos. Caráter estritamente orientativo e preventivo.
+      </div>
+      <div>
+        <strong>Base normativa referenciada:</strong> CF/88 (arts. 1º, III, 5º, III, X, LIV, LV e 37), Convenção 190 da OIT, Res. CNJ nº 351/2020 (compilada até a Res. CNJ nº 671/2026), Protocolo de Perspectiva de Gênero (Res. CNJ nº 492/2023), Res. CNJ nº 343/2020, Tema 237/STF, Leis Estaduais nº 1.762/86 (alt. Lei nº 8.197/26), 2.794/03 e 3.226/08, e Res. nº 24/2026.
+      </div>
+    </div>
   </footer>
 
+  <!-- PORTÃO DE ACESSO ROTATIVO (COMUNIDADE SERVIDÔMETRO — SEM MENÇÃO INSTITUCIONAL) -->
+  <div id="servGateOverlay" class="serv-gate-overlay" role="dialog" aria-modal="true" aria-labelledby="servGateTitle">
+    <div class="serv-gate-card">
+      <div class="serv-gate-head">
+        <img
+          src="https://lydianetala-oss.github.io/central-servidometro/logo-servidometro-circular.png"
+          alt="Logotipo Circular do Projeto Servidômetro"
+          width="76"
+          height="76"
+        >
+        <span class="serv-gate-badge">Projeto Servidômetro • Dezembro/2026</span>
+        <h2 id="servGateTitle">Radar AcolheJuris — Autodiagnóstico &amp; Observatório</h2>
+        <p>Informe o código mensal gratuito da Comunidade Servidômetro (o mesmo da Central, da Biblioteca e do Assistente).</p>
+      </div>
+      <div class="serv-gate-body">
+        <form id="servGateForm" class="serv-gate-block" novalidate>
+          <div class="serv-gate-block-title">Já possui o código de acesso deste mês?</div>
+          <p class="serv-gate-hint">O desbloqueio fica salvo apenas no seu navegador e libera todo o ecossistema simultaneamente:</p>
+          <input
+            type="text"
+            id="servGateInput"
+            class="serv-gate-input"
+            placeholder="Digite o código mensal"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            required
+          >
+          <button type="submit" class="serv-gate-btn-primary">Liberar Radar AcolheJuris Agora</button>
+          <div id="servGateError" class="serv-gate-error" role="alert">
+            Código inválido ou expirado. Confira a senha vigente fixada na descrição do grupo do WhatsApp.
+          </div>
+        </form>
+        <div class="serv-gate-divider"><span>Ainda não participa?</span></div>
+        <div class="serv-gate-cta-box">
+          <div class="serv-gate-block-title">Retire gratuitamente no WhatsApp</div>
+          <p class="serv-gate-hint" style="margin-bottom:0;">
+            Entre na comunidade oficial do Projeto Servidômetro para pegar o código mensal atualizado e acessar todas as ferramentas:
+          </p>
+          <a id="servGateWhatsappBtn" href="https://chat.whatsapp.com/FOeSJMCV8E2CRctS3Lhfxs" target="_blank" rel="noopener noreferrer" class="serv-gate-btn-gold">
+            Entrar no Grupo no WhatsApp e Pegar Código →
+          </a>
+        </div>
+      </div>
+      <div class="serv-gate-foot">
+        <strong>Iniciativa Independente • 100% Gratuito (LGPD):</strong> Ferramenta educativa sem vínculo institucional. Nenhum dado pessoal identificável é coletado.
+      </div>
+    </div>
+  </div>
+
+  <!-- MOTOR PRINCIPAL DO RADAR ACOLHEJURIS -->
   <script>
   (() => {
     "use strict";
@@ -1206,6 +2054,14 @@
     const WEBHOOK_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxEgGBNPqiA7VUwEvBYINvbRik_7kClhti-iNukwhlNVtcXR7Czmbe6Cbbbr6UKf6jX/exec";
 
     const $ = (id) => document.getElementById(id);
+    const txtPDF = (str) => String(str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\x20-\x7E\n]/g, "");
+
+    /* Telemetria estritamente genérica — JAMAIS envia respostas ou perfis sensíveis ao GA4 */
+    function logGA(ev) {
+      if (typeof window.gtag === "function") {
+        try { window.gtag("event", ev); } catch (e) {}
+      }
+    }
 
     /* =======================================================================
        1. AMOSTRA BASE DE REFERÊNCIA (N = 120 CASOS ANONIMIZADOS ILUSTRATIVOS)
@@ -1267,7 +2123,7 @@
         const json = await resp.json();
         if (json && json.ok && Array.isArray(json.registros)) {
           cacheColetivoNuvem = json.registros;
-          if (typeof renderizarObservatorio === "function") renderizarObservatorio();
+          renderizarObservatorio();
         }
       } catch {
         // Mantém fallback local silencioso em caso de falha de rede
@@ -1319,8 +2175,6 @@
       }
     };
 
-    setTimeout(sincronizarObservatorioNuvem, 200);
-
     /* =======================================================================
        2. MOTOR DE PONTUAÇÃO DO SEMÁFORO E MINUTAS DE BLINDAGEM (ABA 1)
        ======================================================================= */
@@ -1343,9 +2197,9 @@
         return {
           nivel: "VERMELHO",
           score,
-          kicker: "Classificação: Risco Crítico • Tutela Protetiva Urgente",
+          kicker: "Classificação: Risco Crítico • Tutela Protetiva Urgente (24h)",
           status: "Violação Direta de Prerrogativas, Dignidade Funcional e Desvio de Finalidade",
-          acao_prioritaria: "Ação imediata: preservação probatória (gravação ambiental lícita — Tema 237/STF), protocolo sob sigilo estrito e pedido cautelar de Relotação Protetiva / Suspeição Avaliativa.",
+          acao_prioritaria: "Ação imediata: preservação probatória (gravação ambiental lícita — Tema 237/STF), protocolo sob sigilo estrito (vedada oitiva do noticiado sem sua anuência — art. 16, § 3º, Res. CNJ 351/20) e pedido cautelar em 24h de Relotação Protetiva / Suspeição Avaliativa.",
           recomendadas: ["Relotacao_Protetiva_Art17", "Suspeicao_Chefia_Art37", "Noticia_Comissao_Assedio"]
         };
       }
@@ -1355,7 +2209,7 @@
           score,
           kicker: "Classificação: Risco Moderado • Prática Sistemática em Formação",
           status: "Assédio Moral Organizacional ou Violação de Prerrogativas (Res. CNJ nº 351/2020)",
-          acao_prioritaria: "Ação prioritária: abertura de Diário de Bordo cronológico, backup externo de mensagens/processos, acolhimento clínico para registro de nexo temporal e notícia sigilosa à Comissão de Prevenção.",
+          acao_prioritaria: "Ação prioritária: abertura de Diário de Bordo cronológico fora da rede institucional, backup externo de mensagens/processos, acolhimento clínico para registro de nexo temporal e notícia sigilosa à Comissão de Prevenção.",
           recomendadas: ["Noticia_Comissao_Assedio", "Suspeicao_Chefia_Art37", "Relotacao_Protetiva_Art17"]
         };
       }
@@ -1371,25 +2225,25 @@
 
     const CATALOGO_MINUTAS = Object.freeze({
       Relotacao_Protetiva_Art17: {
-        tituloCurto: "Minuta 1 • Relotação Protetiva (Art. 17 Res. CNJ 351)",
+        tituloCurto: "Minuta 1 • Relotação / Teletrabalho em 24h (Arts. 11 e 17 Res. CNJ 351)",
         gerar: () => `À PRESIDÊNCIA E À COMISSÃO DE PREVENÇÃO E ENFRENTAMENTO DO ASSÉDIO MORAL, DO ASSÉDIO SEXUAL E DA DISCRIMINAÇÃO
 [TRAMITAÇÃO EM NÍVEL DE SIGILO RESTRITO — ART. 5º, X DA CF/88 E RES. CNJ Nº 351/2020]
 
-ASSUNTO: Requerimento Cautelar de Acolhimento Sigiloso e Relotação Protetiva de Urgência sem Prejuízo Remuneratório (Art. 17 da Resolução CNJ nº 351/2020).
+ASSUNTO: Requerimento Cautelar de Acolhimento Sigiloso e Medida Protetiva Urgente em 24 Horas — Relotação Protetiva / Teletrabalho Cautelar sem Prejuízo Remuneratório (Arts. 11, 14, 16, § 3º, 17 e 21, § 3º da Resolução CNJ nº 351/2020, compilada até a Resolução CNJ nº 671/2026).
 
-[NOME COMPLETO DO(A) SERVIDOR(A)], ocupante do cargo de [CARGO EFETIVO / VÍNCULO], matrícula nº [MATRÍCULA], atualmente em exercício na unidade [UNIDADE DE LOTAÇÃO], vem, respeitosamente, requerer AÇÃO PROTETIVA IMEDIATA E RELOTAÇÃO CAUTELAR DE URGÊNCIA, pelos fatos e fundamentos jurídicos a seguir:
+[NOME COMPLETO DO(A) SERVIDOR(A)], ocupante do cargo de [CARGO EFETIVO / VÍNCULO], matrícula nº [MATRÍCULA], atualmente em exercício na unidade [UNIDADE DE LOTAÇÃO], vem, respeitosamente, requerer ACOLHIMENTO SIGILOSO E MEDIDA PROTETIVA URGENTE, pelos fatos e fundamentos jurídicos a seguir:
 
 1. SÍNTESE RESERVADA DO RISCO OCUPACIONAL E PSÍQUICO
 O(A) requerente vem suportando quadro sistemático de degradação do meio ambiente de trabalho [descrever objetivamente datas, condutas de sobrecarga, esvaziamento, humilhação ou intimidação], situação que já repercute sobre sua integridade psíquica e saúde ocupacional, conforme documentação médica e registros probatórios preservados sob cadeia de custódia.
 
-2. DO DIREITO SUBJETIVO À RELOTAÇÃO PROTETIVA (ART. 17 DA RES. CNJ Nº 351/2020)
-Nos termos dos arts. 1º, III, 5º, III e X, e 7º, XXII da Constituição Federal e do art. 17 da Resolução CNJ nº 351/2020 (atualizada pela Res. CNJ nº 518/2023), constitui dever da Administração adotar medidas urgentes acautelatórias para preservar a integridade física e mental da pessoa noticiante, incluindo a alteração imediata de lotação ou concessão de regime remoto protetivo, vedado qualquer decesso remuneratório ou prejuízo funcional.
+2. DO DIREITO À MEDIDA PROTETIVA EM 24 HORAS, SIGILO E ANTIRRETALIAÇÃO (RES. CNJ Nº 351/2020)
+Nos termos dos arts. 1º, III, 5º, III e X, e 7º, XXII da Constituição Federal e dos arts. 11, 14, 17 e 21 da Resolução CNJ nº 351/2020 (compilada até a Resolução CNJ nº 671/2026), incumbe à Administração apreciar em até 24 (vinte e quatro) horas medidas acautelatórias urgentes para preservar a integridade física e mental da pessoa noticiante, incluindo alteração imediata de lotação ou concessão de regime especial de teletrabalho com anuência da vítima, vedado qualquer decesso remuneratório, prejuízo funcional ou ato de retaliação (invertendo-se à Administração o ônus de provar motivação legítima — art. 21, § 3º). Ressalta-se, ainda, que o acolhimento é confidencial, sendo vedada a cientificação ou oitiva da pessoa noticiada sem consentimento expresso da pessoa noticiante (art. 16, § 3º).
 
 3. DOS PEDIDOS CAUTELARES
 Requer:
-a) A autuação deste expediente sob ESTRITO SIGILO PESSOAL, restringindo-se o acesso exclusivamente à Presidência, à Comissão de Prevenção ao Assédio e ao setor de saúde;
-b) O deferimento in limine da RELOTAÇÃO PROTETIVA (ou regime especial de teletrabalho cautelar) para unidade distinta da chefia/autoridade envolvida, mantendo-se integralmente preservados vencimentos, vantagens e direitos de carreira (Art. 17 da Res. CNJ nº 351/2020);
-c) O agendamento de escuta acolhedora junto ao setor psicossocial/médico oficial para registro técnico do nexo ocupacional.
+a) A autuação deste expediente sob ESTRITO SIGILO PESSOAL, restringindo-se o acesso exclusivamente à Presidência, à Comissão de Prevenção ao Assédio e ao setor de saúde, vedada qualquer comunicação à pessoa noticiada sem anuência expressa do(a) requerente (art. 16, § 3º da Res. CNJ nº 351/2020);
+b) A apreciação em até 24 HORAS (art. 11) e o deferimento in limine da RELOTAÇÃO PROTETIVA (ou regime especial de teletrabalho cautelar) para unidade distinta da chefia/autoridade envolvida, mantendo-se integralmente preservados vencimentos, vantagens e direitos de carreira (arts. 17 e 21 da Res. CNJ nº 351/2020);
+c) O agendamento de escuta acolhedora humanizada junto à equipe multidisciplinar/setor médico oficial para registro técnico do nexo ocupacional.
 
 Local e data: [Município/UF], [Data].
 ______________________________________________________
@@ -1401,15 +2255,15 @@ ______________________________________________________
         gerar: () => `À PRESIDÊNCIA DA COMISSÃO PERMANENTE DE AVALIAÇÃO DE DESEMPENHO / SECRETARIA DE GESTÃO DE PESSOAS
 [INCIDENTE DE IMPEDIMENTO E SUSPEIÇÃO EM PROCESSO SIGILOSO]
 
-ASSUNTO: Arguição Incidental de Suspeição e Impedimento de Chefia Avaliadora e Designação de Avaliador Neutro (Art. 37, caput da CF/88, Art. 37, § 3º da Lei Estadual nº 3.226/2008, Art. 181 da Lei nº 1.762/1986 e Art. 16 da Resolução nº 24/2026).
+ASSUNTO: Arguição Incidental de Suspeição e Impedimento de Chefia Avaliadora e Designação de Avaliador Neutro (Art. 37, caput da CF/88, Art. 37, § 3º da Lei Estadual nº 3.226/2008, Art. 181 da Lei nº 1.762/1986, Arts. 16 a 19 da Lei nº 2.794/2003 e Art. 16 da Resolução nº 24/2026).
 
 [NOME COMPLETO DO(A) SERVIDOR(A)], cargo [CARGO], matrícula nº [MATRÍCULA], lotado(a) em [UNIDADE], vem suscitar EXCEÇÃO DE SUSPEIÇÃO E IMPEDIMENTO em face de [NOME / CARGO DO(A) AVALIADOR(A)], requerendo seu imediato afastamento do ciclo de Avaliação Periódica de Desempenho / apuração funcional:
 
 1. DA QUEBRA DE IMPESSOALIDADE E DO RISCO DE RETALIAÇÃO AVALIATIVA (LAWFARE INTERNO)
 Conforme elementos probatórios objetivos [mencionar mensagens, relatórios de produtividade dos sistemas oficiais e histórico de conflito], instaurou-se grave litígio/animosidade funcional que retira a isenção necessária para aferição objetiva do desempenho do(a) requerente, havendo ameaça concreta de atribuição retaliatória de pontuação inferior ao mínimo regulamentar para obstar progressão ou promoção na carreira.
 
-2. DA VEDAÇÃO LEGAL EXPRESSA E DA JURISPRUDÊNCIA DO STF
-O Supremo Tribunal Federal (RE 598.099/MS e RMS 33.666) assenta que a avaliação de merecimento e os atos correcionais exigem motivação objetiva, sindicável e absoluta imparcialidade. No plano legal estrito, o art. 37, § 3º da Lei Estadual nº 3.226/2008 veda a participação da chefia envolvida na apreciação avaliativa, impondo os arts. 17 a 19 da Lei Estadual nº 2.794/2003 e o art. 16 da Resolução nº 24/2026 a suspensão imediata do ato avaliativo/disciplinar até o julgamento do incidente.
+2. DA VEDAÇÃO LEGAL EXPRESSA, INVERSÃO DO ÔNUS E JURISPRUDÊNCIA DO STF
+O Supremo Tribunal Federal (RE 598.099/MS e RMS 33.666) assenta que a avaliação de merecimento e os atos correcionais exigem motivação objetiva, sindicável e absoluta imparcialidade. No plano legal estrito, o art. 37, § 3º da Lei Estadual nº 3.226/2008 veda a participação da chefia envolvida na apreciação avaliativa, impondo os arts. 16 a 19 da Lei Estadual nº 2.794/2003 e o art. 16 da Resolução nº 24/2026 a abstenção e suspensão imediata do ato avaliativo/disciplinar até o julgamento do incidente, somados à garantia antirretaliação com inversão do ônus probatório à Administração (art. 21, § 3º da Resolução CNJ nº 351/2020).
 
 3. DOS PEDIDOS
 Requer:
@@ -1426,18 +2280,18 @@ ______________________________________________________
         gerar: () => `À OUVIDORIA DA MULHER / COMISSÃO DE PREVENÇÃO E ENFRENTAMENTO DO ASSÉDIO E DA DISCRIMINAÇÃO
 [PROCEDIMENTO PROTEGIDO POR SIGILO ESTRITO — PROTOCOLO CNJ DE PERSPECTIVA DE GÊNERO]
 
-ASSUNTO: Notícia Circunstanciada de Violência Institucional / Discriminação Funcional e Pedido de Tutela Preventiva (Resolução CNJ nº 351/2020, Convenção 190 da OIT, Protocolo de Perspectiva de Gênero do CNJ e Art. 13 da Resolução nº 45/2021).
+ASSUNTO: Notícia Circunstanciada de Violência Institucional / Discriminação Funcional e Pedido de Tutela Preventiva (Resolução CNJ nº 351/2020 até Res. CNJ nº 671/2026, Convenção 190 da OIT, Protocolo de Perspectiva de Gênero — Res. CNJ nº 492/2023 e Res. CNJ nº 343/2020).
 
 [NOME COMPLETO DO(A) SERVIDOR(A)], cargo [CARGO], matrícula nº [MATRÍCULA], lotado(a) em [UNIDADE], vem formalizar NOTÍCIA SIGILOSA DE VIOLÊNCIA INSTITUCIONAL / DISCRIMINAÇÃO:
 
 1. RELATO CIRCUNSTANCIADO E CADEIA PROBATÓRIA
-[Descrever cronologicamente os episódios, datas aproximadas, contexto de clandestinidade ou exposição pública, recusa de adaptação para maternidade/PCD ou imposição ilegal de sobretaxa de metas]. Ressalta-se a plena licitude das gravações ambientais realizadas por um dos interlocutores como legítimo exercício de autodefesa (STF, Tema 237 de Repercussão Geral — RE 583.937).
+[Descrever cronologicamente os episódios, datas aproximadas, contexto de clandestinidade ou exposição pública, recusa de adaptação para maternidade/PCD/fibromialgia ou imposição ilegal de sobretaxa de metas]. Ressalta-se a plena licitude das gravações ambientais realizadas por um dos interlocutores como legítimo exercício de autodefesa (STF, Tema 237 de Repercussão Geral — RE 583.937).
 
 2. APLICAÇÃO DO PROTOCOLO COM PERSPECTIVA DE GÊNERO E INCLUSÃO DO CNJ
-Consoante diretriz cogente do Conselho Nacional de Justiça (Protocolo para Julgamento com Perspectiva de Gênero e Resolução CNJ nº 254/2018), nas infrações praticadas em contexto de assimetria hierárquica e clandestinidade, a palavra coerente da pessoa vitimada somada aos indícios circunstanciais e clínicos reveste-se de especial relevância probante. Outrossim, tratando-se de condição especial de maternidade, deficiência ou saúde grave, o art. 13 da Resolução nº 45/2021 (c/c Res. CNJ nº 343/2020) veda qualquer sobretaxa de produtividade ou retaliação funcional.
+Consoante diretriz cogente do Conselho Nacional de Justiça (Protocolo para Julgamento com Perspectiva de Gênero — Res. CNJ nº 492/2023 e Res. CNJ nº 351/2020), nas infrações praticadas em contexto de assimetria hierárquica e clandestinidade, veda-se qualquer prática revitimizante ou pergunta estereotipada, revestindo-se de especial valor probatório a palavra coerente da pessoa vitimada somada aos indícios circunstanciais e clínicos. Tratando-se de condição especial de maternidade, deficiência, fibromialgia (art. 37-A da Lei nº 1.762/1986, incl. Lei nº 8.197/2026) ou saúde grave, a Res. CNJ nº 343/2020 e o art. 13 da Res. nº 45/2021 vedam sobretaxa de produtividade ou retaliação funcional.
 
 3. DOS PEDIDOS
-Requer o acolhimento sigiloso da presente notícia, a adoção das medidas preventivas para cessação imediata das condutas hostis/discriminatórias e a blindagem funcional do(a) noticiante contra qualquer ato de retaliação administrativa.
+Requer a escuta ativa humanizada sob sigilo profissional absoluto, observando-se que eventual encaminhamento a órgão disciplinar depende de consentimento expresso do(a) noticiante (arts. 14 e 16, § 3º da Res. CNJ nº 351/2020), bem como a adoção de medidas preventivas imediatas e blindagem contra qualquer retaliação administrativa (art. 21, § 3º).
 
 Local e data: [Município/UF], [Data].
 ______________________________________________________
@@ -1452,9 +2306,9 @@ ASSUNTO: Solicitação de Alinhamento Objetivo de Fluxo de Trabalho, Prioridades
 
 Senhor(a) Gestor(a),
 
-Com o objetivo de assegurar máxima eficiência, rastreabilidade e segurança procedimental às rotinas desta unidade (CF/88, art. 37, caput), solicito respeitosamente a formalização por escrito (via sistema eletrônico ou correio institucional) dos critérios vigentes de distribuição de processos, prazos prioritários e escopo das atribuições afetas ao meu cargo de [CARGO], matrícula nº [MATRÍCULA].
+Com o objetivo de assegurar máxima eficiência, rastreabilidade e segurança procedimental às rotinas desta unidade (CF/88, art. 37, caput; Lei Estadual nº 1.762/1986, art. 149, IV e IX), solicito respeitosamente a formalização por escrito (via sistema eletrônico ou correio institucional) dos critérios vigentes de distribuição de processos, prazos prioritários e escopo das atribuições afetas ao meu cargo de [CARGO], matrícula nº [MATRÍCULA].
 
-Informo que mantenho registro atualizado das entregas realizadas dentro da jornada regulamentar e permaneço à disposição para alinhamento técnico construtivo que preserve a equidade de carga de trabalho entre os integrantes da equipe.
+Informo que mantenho registro atualizado das entregas realizadas dentro da jornada regulamentar e permaneço à disposição para alinhamento técnico construtivo que preserve a urbanidade e a equidade de carga de trabalho entre os integrantes da equipe.
 
 Atenciosamente,
 [Município/UF], [Data].
@@ -1481,7 +2335,7 @@ ______________________________________________________
         </div>`;
     };
 
-    const renderizarObservatorio = () => {
+    function renderizarObservatorio() {
       const locais = lerRegistrosLocais();
       const incluirBase = $("chkIncluirAmostraRef").checked;
       const baseConsolidada = incluirBase ? [...AMOSTRA_REFERENCIA, ...locais] : [...locais];
@@ -1490,6 +2344,7 @@ ______________________________________________________
       $("lblCountBase").textContent = String(AMOSTRA_REFERENCIA.length);
       $("lblCountLocal").textContent = String(locais.length);
       $("badgeTotalObs").textContent = `${total} casos`;
+      if ($("stat-header-obs")) $("stat-header-obs").textContent = String(total);
 
       $("kpiTotalCasos").textContent = String(total);
       $("kpiSubOrigem").textContent = incluirBase
@@ -1553,288 +2408,510 @@ ______________________________________________________
           <span>${recorteMulheres.length} relatos de mulheres/não-binários, concentrando ${sexualEmMulheres} ocorrência(s) de invasão íntima/sexual.</span>
         </div>
         <div class="cross-box">
-          <strong>Maternidade & Cuidado (${pctStr(recorteMaternidade.length)})</strong>
+          <strong>Maternidade &amp; Cuidado (${pctStr(recorteMaternidade.length)})</strong>
           <span>${recorteMaternidade.length} casos envolvendo gestantes, lactantes ou mães/pais de dependentes PCD.</span>
         </div>
         <div class="cross-box">
           <strong>Servidores / Família PCD (${pctStr(recortePCD.length)})</strong>
           <span>${recortePCD.length} registros ligados a recusa de adaptação razoável ou sobretaxa indevida no teletrabalho.</span>
         </div>`;
-    };
+    }
 
     /* =======================================================================
-       4. CONTROLES DE INTERFACE, EXPORTAÇÃO CSV/JSON E SAÍDA RÁPIDA (ESC)
+       4. EXPORTAÇÃO LOCAL DE PDF DA MINUTA CAUTELAR (100% LOCAL • LGPD)
        ======================================================================= */
-    const ativarAba = (painelId) => {
-      document.querySelectorAll(".tab-btn").forEach((b) => {
-        const on = b.getAttribute("data-target") === painelId;
-        b.classList.toggle("active", on);
-        b.setAttribute("aria-selected", String(on));
+    let cacheLogoDataUrl = null;
+    function obterLogoPDF() {
+      if (cacheLogoDataUrl) return cacheLogoDataUrl;
+      try {
+        const imgEl = $("serv_logo_header");
+        if (imgEl && imgEl.complete && imgEl.naturalWidth > 0) {
+          const canvas = document.createElement("canvas");
+          canvas.width = 240;
+          canvas.height = 240;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(imgEl, 0, 0, 240, 240);
+          cacheLogoDataUrl = canvas.toDataURL("image/png");
+          return cacheLogoDataUrl;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function baixarMinutaPDF() {
+      if (!window.jspdf?.jsPDF) {
+        window.print();
+        return;
+      }
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+
+      // Cabeçalho institucional discreto
+      doc.setFillColor(15, 41, 74);
+      doc.rect(0, 0, 210, 26, "F");
+      doc.setFillColor(201, 151, 43);
+      doc.rect(0, 26, 210, 1.5, "F");
+
+      const logo = obterLogoPDF();
+      const xTit = logo ? 34 : 14;
+      if (logo) {
+        try { doc.addImage(logo, "PNG", 10, 3, 20, 20); } catch (e) {}
+      }
+
+      doc.setTextColor(255, 255, 255);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(11);
+      doc.text("RADAR ACOLHEJURIS - MINUTA CAUTELAR DE BLINDAGEM FUNCIONAL", xTit, 11);
+      doc.setTextColor(232, 193, 100);
+      doc.setFontSize(7.8);
+      doc.text("GERACAO 100% LOCAL (LGPD) | RES. CNJ N. 351/2020 (ATE RES. 671/2026) & PROTOCOLO DE GENERO", xTit, 17);
+      doc.setTextColor(220, 230, 240);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(7.3);
+      doc.text(txtPDF(`Status apurado: ${$("diagKicker").textContent} (${$("diagScorePill").textContent})`), xTit, 22.5);
+
+      let y = 36;
+      doc.setTextColor(15, 30, 51);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9.5);
+
+      const textoLimpo = txtPDF($("txtMinutaEditavel").value || "");
+      const paragrafos = textoLimpo.split("\n");
+      paragrafos.forEach((par) => {
+        const linhas = doc.splitTextToSize(par || " ", 182);
+        linhas.forEach((ln) => {
+          if (y > 276) {
+            doc.addPage();
+            y = 18;
+          }
+          const isHeading = /^(A PRESIDENCIA|A OUVIDORIA|A CHEFIA|ASSUNTO:|[123]\.\s)/.test(ln.trim());
+          doc.setFont("helvetica", isHeading ? "bold" : "normal");
+          doc.text(ln, 14, y);
+          y += 4.8;
+        });
       });
-      document.querySelectorAll(".tab-panel").forEach((p) => {
-        p.classList.toggle("active", p.id === painelId);
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(7.2);
+      doc.setTextColor(100, 116, 139);
+      doc.text("Documento gerado localmente no navegador pelo Radar AcolheJuris (Projeto Servidometro - Iniciativa Independente).", 14, 287);
+
+      const blob = doc.output("blob");
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "minuta-cautelar-acolhejuris.pdf";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 15000);
+      logGA("serv_acolhe_baixar_pdf");
+    }
+
+    /* =======================================================================
+       5. INICIALIZAÇÃO À PROVA DE FALHAS, EXPORTAÇÃO E SAÍDA RÁPIDA (ESC)
+       ======================================================================= */
+    const iniciarAcolheJuris = () => {
+      setTimeout(sincronizarObservatorioNuvem, 200);
+
+      const ativarAba = (painelId) => {
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          const on = b.getAttribute("data-target") === painelId;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-selected", String(on));
+        });
+        document.querySelectorAll(".tab-panel").forEach((p) => {
+          p.classList.toggle("active", p.id === painelId);
+        });
+        if (painelId === "panel-observatorio") renderizarObservatorio();
+        logGA("serv_acolhe_aba");
+      };
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => ativarAba(btn.getAttribute("data-target")));
       });
-      if (painelId === "panel-observatorio") renderizarObservatorio();
-    };
 
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => ativarAba(btn.getAttribute("data-target")));
-    });
+      const atualizarEstiloCartoes = (container) => {
+        container.querySelectorAll(".choice-card").forEach((card) => {
+          const input = card.querySelector("input");
+          const crit = card.getAttribute("data-critical") === "true";
+          card.classList.toggle("selected", input.checked && !crit);
+          card.classList.toggle("selected-critical", input.checked && crit);
+        });
+      };
 
-    const atualizarEstiloCartoes = (container) => {
-      container.querySelectorAll(".choice-card").forEach((card) => {
-        const input = card.querySelector("input");
-        const crit = card.getAttribute("data-critical") === "true";
-        card.classList.toggle("selected", input.checked && !crit);
-        card.classList.toggle("selected-critical", input.checked && crit);
-      });
-    };
+      const atualizarStepper = () => {
+        const okB = Boolean(document.querySelector('input[name="agressor"]:checked')) &&
+          Boolean(document.querySelector(".chk-dep-sim:checked") || $("chkDepAutonoma").checked);
+        const okC = document.querySelectorAll('input[name="condutas"]:checked').length > 0;
+        const okD = Boolean($("d_frequencia").value && $("d_duracao").value && $("d_saude").value && document.querySelector('input[name="denuncia_previa"]:checked'));
+        $("pill_stepB").classList.toggle("done", okB);
+        $("pill_stepC").classList.toggle("done", okC);
+        $("pill_stepD").classList.toggle("done", okD);
+      };
 
-    const atualizarStepper = () => {
-      const okB = Boolean(document.querySelector('input[name="agressor"]:checked')) &&
-        Boolean(document.querySelector(".chk-dep-sim:checked") || $("chkDepAutonoma").checked);
-      const okC = document.querySelectorAll('input[name="condutas"]:checked').length > 0;
-      const okD = Boolean($("d_frequencia").value && $("d_duracao").value && $("d_saude").value && document.querySelector('input[name="denuncia_previa"]:checked'));
-      $("pill_stepB").classList.toggle("done", okB);
-      $("pill_stepC").classList.toggle("done", okC);
-      $("pill_stepD").classList.toggle("done", okD);
-    };
-
-    const chkVulnNenhuma = $("chkVulnNenhuma");
-    const listaChkVuln = document.querySelectorAll(".chk-vuln");
-    chkVulnNenhuma.addEventListener("change", () => {
-      if (chkVulnNenhuma.checked) listaChkVuln.forEach((c) => { c.checked = false; });
-      atualizarEstiloCartoes($("grupoVulnerabilidade"));
-    });
-    listaChkVuln.forEach((chk) => {
-      chk.addEventListener("change", () => {
-        if (chk.checked) chkVulnNenhuma.checked = false;
-        else if (![...listaChkVuln].some((c) => c.checked)) chkVulnNenhuma.checked = true;
+      const chkVulnNenhuma = $("chkVulnNenhuma");
+      const listaChkVuln = document.querySelectorAll(".chk-vuln");
+      chkVulnNenhuma.addEventListener("change", () => {
+        if (chkVulnNenhuma.checked) listaChkVuln.forEach((c) => { c.checked = false; });
         atualizarEstiloCartoes($("grupoVulnerabilidade"));
       });
-    });
+      listaChkVuln.forEach((chk) => {
+        chk.addEventListener("change", () => {
+          if (chk.checked) chkVulnNenhuma.checked = false;
+          else if (![...listaChkVuln].some((c) => c.checked)) chkVulnNenhuma.checked = true;
+          atualizarEstiloCartoes($("grupoVulnerabilidade"));
+        });
+      });
 
-    const chkDepAutonoma = $("chkDepAutonoma");
-    const listaChkDepSim = document.querySelectorAll(".chk-dep-sim");
-    chkDepAutonoma.addEventListener("change", () => {
-      if (chkDepAutonoma.checked) listaChkDepSim.forEach((c) => { c.checked = false; });
-      atualizarEstiloCartoes($("grupoDependencia"));
-      atualizarStepper();
-    });
-    listaChkDepSim.forEach((chk) => {
-      chk.addEventListener("change", () => {
-        if (chk.checked) chkDepAutonoma.checked = false;
+      const chkDepAutonoma = $("chkDepAutonoma");
+      const listaChkDepSim = document.querySelectorAll(".chk-dep-sim");
+      chkDepAutonoma.addEventListener("change", () => {
+        if (chkDepAutonoma.checked) listaChkDepSim.forEach((c) => { c.checked = false; });
         atualizarEstiloCartoes($("grupoDependencia"));
         atualizarStepper();
       });
-    });
-
-    ["grupoAgressor", "grupoCondutas", "grupoDenuncia"].forEach((id) => {
-      $(id).addEventListener("change", () => { atualizarEstiloCartoes($(id)); atualizarStepper(); });
-    });
-    ["d_frequencia", "d_duracao", "d_saude"].forEach((id) => $(id).addEventListener("change", atualizarStepper));
-
-    const exibirErro = (msg = "") => {
-      const el = $("alertTriagem");
-      el.textContent = msg;
-      el.style.display = msg ? "block" : "none";
-      if (msg) el.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    };
-
-    const selecionarMinuta = (chave, recomendadas = []) => {
-      const texto = CATALOGO_MINUTAS[chave].gerar();
-      $("txtMinutaEditavel").value = texto;
-      $("mirrorMinutaPrint").textContent = texto;
-      $("msgCopiaMinuta").style.display = "none";
-
-      const frag = document.createDocumentFragment();
-      Object.entries(CATALOGO_MINUTAS).forEach(([k, obj]) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = `minuta-tab-btn ${k === chave ? "active" : ""}`;
-        const isRec = recomendadas.includes(k);
-        b.innerHTML = `${isRec ? '<span class="rec-dot">★</span>' : ""}${obj.tituloCurto}`;
-        b.addEventListener("click", () => selecionarMinuta(k, recomendadas));
-        frag.appendChild(b);
-      });
-      $("barraMinutas").replaceChildren(frag);
-    };
-
-    $("txtMinutaEditavel").addEventListener("input", () => {
-      $("mirrorMinutaPrint").textContent = $("txtMinutaEditavel").value;
-    });
-
-    $("formAcolheJuris").addEventListener("submit", (e) => {
-      e.preventDefault();
-      exibirErro("");
-
-      const agressorEl = document.querySelector('input[name="agressor"]:checked');
-      const depSim = [...listaChkDepSim].filter((c) => c.checked).map((c) => c.value);
-      const condutas = [...document.querySelectorAll('input[name="condutas"]:checked')].map((c) => c.value);
-      const frequencia = $("d_frequencia").value;
-      const duracao = $("d_duracao").value;
-      const impacto_saude = $("d_saude").value;
-      const denunciaEl = document.querySelector('input[name="denuncia_previa"]:checked');
-
-      if (!agressorEl) { exibirErro("Etapa B (Item 1): Selecione o autor da conduta questionada."); return; }
-      if (depSim.length === 0 && !chkDepAutonoma.checked) { exibirErro("Etapa B (Item 2): Informe seu grau de dependência funcional."); return; }
-      if (condutas.length === 0) { exibirErro("Etapa C: Marque ao menos uma conduta vivenciada."); return; }
-      if (!frequencia || !duracao || !impacto_saude || !denunciaEl) { exibirErro("Etapa D: Preencha frequência, duração, impacto clínico e denúncia prévia."); return; }
-
-      const perfil = {
-        genero: $("a_genero").value,
-        raca: $("a_raca").value,
-        vulnerabilidade: [...listaChkVuln].filter((c) => c.checked).map((c) => c.value),
-        cargo: $("a_vinculo").value,
-        lotacao: $("a_lotacao").value,
-        agressor: agressorEl.value,
-        dependencia_funcional: depSim.length > 0,
-        condutas,
-        frequencia,
-        duracao,
-        impacto_saude,
-        motivo_nao_denuncia: denunciaEl.value
-      };
-
-      const diag = calcularSemaforoAssedio(perfil);
-
-      if ($("chkConsentObs").checked) {
-        salvarRegistroAnonimo(perfil, diag);
-        renderizarObservatorio();
-      }
-
-      $("diagBanner").className = `semaforo-box sem-${diag.nivel}`;
-      $("diagKicker").textContent = diag.kicker;
-      $("diagStatus").textContent = diag.status;
-      $("diagAcaoPrioritaria").textContent = diag.acao_prioritaria;
-      $("diagScorePill").textContent = `Índice Técnico: ${diag.score} pts`;
-
-      const passosEscudo = [
-        ["1. Diário de Bordo & Backup Externo", "Registre fora do computador institucional: data, hora, presentes, teor exato da conduta e números de processos/chamados envolvidos, exportando conversas com cabeçalho intacto."],
-        ["2. Gravação Ambiental Lícita (Tema 237/STF)", "Gravar conversa, reunião ou ligação da qual você participe diretamente independe de autorização e constitui prova lícita de autodefesa (STF, RE 583.937)."],
-        ["3. Nexo Clínico e Blindagem de Carreira", "Havendo insônia, ansiedade ou exaustão, solicite registro médico do nexo laboral e acione imediatamente o protocolo sigiloso com as minutas abaixo."]
-      ];
-      $("gridEscudoProbatorio").innerHTML = passosEscudo.map(([t, d]) => `<div class="shield-item"><strong>${t}</strong><span>${d}</span></div>`).join("");
-
-      selecionarMinuta(diag.recomendadas[0], diag.recomendadas);
-      $("resultadoDiagnostico").style.display = "block";
-      $("resultadoDiagnostico").scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-
-    $("btnCopiarMinuta").addEventListener("click", async () => {
-      const ta = $("txtMinutaEditavel");
-      let ok = false;
-      if (navigator.clipboard && window.isSecureContext) {
-        try { await navigator.clipboard.writeText(ta.value); ok = true; } catch { ok = false; }
-      }
-      if (!ok) { ta.focus(); ta.select(); try { ok = document.execCommand("copy"); } catch {} }
-      $("msgCopiaMinuta").style.display = "block";
-    });
-
-    $("btnBaixarTxt").addEventListener("click", () => {
-      const blob = new Blob([$("txtMinutaEditavel").value], { type: "text/plain;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "minuta-blindagem-acolhejuris.txt";
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 5000);
-    });
-
-    $("btnImprimirDiag").addEventListener("click", () => window.print());
-    $("btnIrObservatorio").addEventListener("click", () => { ativarAba("panel-observatorio"); window.scrollTo({ top: 0, behavior: "smooth" }); });
-
-    const limparSessaoTela = () => {
-      $("formAcolheJuris").reset();
-      chkVulnNenhuma.checked = true;
-      $("chkConsentObs").checked = true;
-      ["grupoVulnerabilidade", "grupoAgressor", "grupoDependencia", "grupoCondutas", "grupoDenuncia"].forEach((id) => atualizarEstiloCartoes($(id)));
-      atualizarStepper();
-      exibirErro("");
-      $("resultadoDiagnostico").style.display = "none";
-      $("txtMinutaEditavel").value = "";
-      $("mirrorMinutaPrint").textContent = "";
-    };
-
-    const acionarSaidaRapida = () => {
-      limparSessaoTela();
-      document.title = TITULO_TELA_LIMPA;
-      $("safeScreenOverlay").style.display = "block";
-      window.scrollTo(0, 0);
-    };
-
-    $("btnLimparFormulario").addEventListener("click", limparSessaoTela);
-    $("btnSaidaRapida").addEventListener("click", acionarSaidaRapida);
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") acionarSaidaRapida(); });
-    $("btnRestaurarRadar").addEventListener("click", () => {
-      document.title = TITULO_ORIGINAL;
-      $("safeScreenOverlay").style.display = "none";
-    });
-
-    $("chkIncluirAmostraRef").addEventListener("change", renderizarObservatorio);
-
-    const obterDadosAtivosObs = () => (
-      $("chkIncluirAmostraRef").checked ? [...AMOSTRA_REFERENCIA, ...lerRegistrosLocais()] : lerRegistrosLocais()
-    );
-
-    $("btnExportJSON").addEventListener("click", () => {
-      const dados = obterDadosAtivosObs();
-      const payload = {
-        projeto: "Projeto Servidometro - Observatorio Radar AcolheJuris (Anonimizado LGPD)",
-        gerado_em_mes: new Date().toISOString().slice(0, 7),
-        total_registros: dados.length,
-        registros_anonimos: dados
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "observatorio-acolhejuris-lgpd.json";
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 5000);
-    });
-
-    $("btnExportCSV").addEventListener("click", () => {
-      const dados = obterDadosAtivosObs();
-      const cabecalho = ["origem", "periodo", "genero", "vulnerabilidade", "cargo", "lotacao", "agressor", "condutas", "impacto_saude", "motivo_nao_denuncia", "nivel_risco"];
-      const linhas = [cabecalho.join(";")];
-      dados.forEach((r) => {
-        const vals = cabecalho.map((col) => {
-          const v = Array.isArray(r[col]) ? r[col].join("|") : (r[col] ?? "");
-          return `"${String(v).replace(/"/g, '""')}"`;
+      listaChkDepSim.forEach((chk) => {
+        chk.addEventListener("change", () => {
+          if (chk.checked) chkDepAutonoma.checked = false;
+          atualizarEstiloCartoes($("grupoDependencia"));
+          atualizarStepper();
         });
-        linhas.push(vals.join(";"));
       });
-      const blob = new Blob(["\uFEFF" + linhas.join("\n")], { type: "text/csv;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "observatorio-acolhejuris-lgpd.csv";
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 5000);
-    });
 
-    $("btnLimparLocais").addEventListener("click", () => {
-      try { window.localStorage.removeItem(STORAGE_KEY_OBS); } catch {}
-      cacheColetivoNuvem = [];
-      renderizarObservatorio();
-    });
+      ["grupoAgressor", "grupoCondutas", "grupoDenuncia"].forEach((id) => {
+        $(id).addEventListener("change", () => { atualizarEstiloCartoes($(id)); atualizarStepper(); });
+      });
+      ["d_frequencia", "d_duracao", "d_saude"].forEach((id) => $(id).addEventListener("change", atualizarStepper));
 
-    const calcPrazo = () => {
-      const iso = $("safeDataIni").value;
-      const dias = Number.parseInt($("safeDias").value || "0", 10);
-      if (!iso || Number.isNaN(dias)) return;
-      const [a, m, d] = iso.split("-").map(Number);
-      $("safeResultado").value = new Intl.DateTimeFormat("pt-BR").format(new Date(a, m - 1, d + dias, 12, 0, 0));
+      const exibirErro = (msg = "") => {
+        const el = $("alertTriagem");
+        el.textContent = msg;
+        el.style.display = msg ? "block" : "none";
+        if (msg) el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      };
+
+      const selecionarMinuta = (chave, recomendadas = []) => {
+        const texto = CATALOGO_MINUTAS[chave].gerar();
+        $("txtMinutaEditavel").value = texto;
+        $("mirrorMinutaPrint").textContent = texto;
+        $("msgCopiaMinuta").style.display = "none";
+
+        const frag = document.createDocumentFragment();
+        Object.entries(CATALOGO_MINUTAS).forEach(([k, obj]) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = `minuta-tab-btn ${k === chave ? "active" : ""}`;
+          const isRec = recomendadas.includes(k);
+          b.innerHTML = `${isRec ? '<span class="rec-dot">★</span>' : ""}${obj.tituloCurto}`;
+          b.addEventListener("click", () => selecionarMinuta(k, recomendadas));
+          frag.appendChild(b);
+        });
+        $("barraMinutas").replaceChildren(frag);
+      };
+
+      $("txtMinutaEditavel").addEventListener("input", () => {
+        $("mirrorMinutaPrint").textContent = $("txtMinutaEditavel").value;
+      });
+
+      $("formAcolheJuris").addEventListener("submit", (e) => {
+        e.preventDefault();
+        exibirErro("");
+
+        const agressorEl = document.querySelector('input[name="agressor"]:checked');
+        const depSim = [...listaChkDepSim].filter((c) => c.checked).map((c) => c.value);
+        const condutas = [...document.querySelectorAll('input[name="condutas"]:checked')].map((c) => c.value);
+        const frequencia = $("d_frequencia").value;
+        const duracao = $("d_duracao").value;
+        const impacto_saude = $("d_saude").value;
+        const denunciaEl = document.querySelector('input[name="denuncia_previa"]:checked');
+
+        if (!agressorEl) { exibirErro("Etapa B (Item 1): Selecione o autor da conduta questionada."); return; }
+        if (depSim.length === 0 && !chkDepAutonoma.checked) { exibirErro("Etapa B (Item 2): Informe seu grau de dependência funcional."); return; }
+        if (condutas.length === 0) { exibirErro("Etapa C: Marque ao menos uma conduta vivenciada."); return; }
+        if (!frequencia || !duracao || !impacto_saude || !denunciaEl) { exibirErro("Etapa D: Preencha frequência, duração, impacto clínico e denúncia prévia."); return; }
+
+        const perfil = {
+          genero: $("a_genero").value,
+          raca: $("a_raca").value,
+          vulnerabilidade: [...listaChkVuln].filter((c) => c.checked).map((c) => c.value),
+          cargo: $("a_vinculo").value,
+          lotacao: $("a_lotacao").value,
+          agressor: agressorEl.value,
+          dependencia_funcional: depSim.length > 0,
+          condutas,
+          frequencia,
+          duracao,
+          impacto_saude,
+          motivo_nao_denuncia: denunciaEl.value
+        };
+
+        const diag = calcularSemaforoAssedio(perfil);
+
+        if ($("chkConsentObs").checked) {
+          salvarRegistroAnonimo(perfil, diag);
+          renderizarObservatorio();
+        }
+
+        $("diagBanner").className = `semaforo-box sem-${diag.nivel}`;
+        $("diagKicker").textContent = diag.kicker;
+        $("diagStatus").textContent = diag.status;
+        $("diagAcaoPrioritaria").textContent = diag.acao_prioritaria;
+        $("diagScorePill").textContent = `Índice Técnico: ${diag.score} pts`;
+
+        const passosEscudo = [
+          ["1. Diário de Bordo & Backup Externo", "Registre fora do computador institucional: data, hora, presentes, teor exato da conduta e números de expedientes/chamados envolvidos, exportando conversas com cabeçalho intacto."],
+          ["2. Gravação Ambiental Lícita (Tema 237/STF)", "Gravar conversa, reunião ou ligação da qual você participe diretamente independe de autorização e constitui prova lícita de autodefesa (STF, RE 583.937 — uso restrito à defesa sob LGPD)."],
+          ["3. Nexo Clínico, Sigilo & Medida em 24h", "Havendo insônia, ansiedade ou exaustão, solicite registro médico do nexo laboral e acione o protocolo sigiloso (Res. CNJ 351/20: medidas urgentes em 24h e vedada oitiva do noticiado sem sua anuência)."]
+        ];
+        $("gridEscudoProbatorio").innerHTML = passosEscudo.map(([t, d]) => `<div class="shield-item"><strong>${t}</strong><span>${d}</span></div>`).join("");
+
+        selecionarMinuta(diag.recomendadas[0], diag.recomendadas);
+        $("resultadoDiagnostico").style.display = "block";
+        $("resultadoDiagnostico").scrollIntoView({ behavior: "smooth", block: "start" });
+        logGA("serv_acolhe_gerar_diagnostico");
+      });
+
+      $("btnCopiarMinuta").addEventListener("click", async () => {
+        const ta = $("txtMinutaEditavel");
+        let ok = false;
+        if (navigator.clipboard && window.isSecureContext) {
+          try { await navigator.clipboard.writeText(ta.value); ok = true; } catch { ok = false; }
+        }
+        if (!ok) { ta.focus(); ta.select(); try { ok = document.execCommand("copy"); } catch {} }
+        $("msgCopiaMinuta").style.display = "block";
+        logGA("serv_acolhe_copiar_minuta");
+      });
+
+      $("btnBaixarPdf").addEventListener("click", baixarMinutaPDF);
+
+      $("btnBaixarTxt").addEventListener("click", () => {
+        const blob = new Blob([$("txtMinutaEditavel").value], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "minuta-blindagem-acolhejuris.txt";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+        logGA("serv_acolhe_baixar_txt");
+      });
+
+      $("btnImprimirDiag").addEventListener("click", () => window.print());
+      $("btnPrintObs").addEventListener("click", () => window.print());
+      $("btnIrObservatorio").addEventListener("click", () => { ativarAba("panel-observatorio"); window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+      const limparSessaoTela = () => {
+        $("formAcolheJuris").reset();
+        chkVulnNenhuma.checked = true;
+        $("chkConsentObs").checked = true;
+        ["grupoVulnerabilidade", "grupoAgressor", "grupoDependencia", "grupoCondutas", "grupoDenuncia"].forEach((id) => atualizarEstiloCartoes($(id)));
+        atualizarStepper();
+        exibirErro("");
+        $("resultadoDiagnostico").style.display = "none";
+        $("txtMinutaEditavel").value = "";
+        $("mirrorMinutaPrint").textContent = "";
+      };
+
+      const acionarSaidaRapida = () => {
+        limparSessaoTela();
+        document.title = TITULO_TELA_LIMPA;
+        $("safeScreenOverlay").style.display = "block";
+        window.scrollTo(0, 0);
+      };
+
+      $("btnLimparFormulario").addEventListener("click", limparSessaoTela);
+      $("btnSaidaRapida").addEventListener("click", acionarSaidaRapida);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") acionarSaidaRapida();
+      });
+      $("btnRestaurarRadar").addEventListener("click", () => {
+        document.title = TITULO_ORIGINAL;
+        $("safeScreenOverlay").style.display = "none";
+        if (document.body.classList.contains("serv-gate-locked")) {
+          document.body.style.overflow = "hidden";
+        }
+      });
+
+      $("chkIncluirAmostraRef").addEventListener("change", renderizarObservatorio);
+
+      const obterDadosAtivosObs = () => (
+        $("chkIncluirAmostraRef").checked ? [...AMOSTRA_REFERENCIA, ...lerRegistrosLocais()] : lerRegistrosLocais()
+      );
+
+      $("btnExportJSON").addEventListener("click", () => {
+        const dados = obterDadosAtivosObs();
+        const payload = {
+          projeto: "Projeto Servidometro - Observatorio Radar AcolheJuris (Anonimizado LGPD)",
+          gerado_em_mes: new Date().toISOString().slice(0, 7),
+          total_registros: dados.length,
+          registros_anonimos: dados
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "observatorio-acolhejuris-lgpd.json";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+        logGA("serv_acolhe_export_json");
+      });
+
+      $("btnExportCSV").addEventListener("click", () => {
+        const dados = obterDadosAtivosObs();
+        const cabecalho = ["origem", "periodo", "genero", "vulnerabilidade", "cargo", "lotacao", "agressor", "condutas", "impacto_saude", "motivo_nao_denuncia", "nivel_risco"];
+        const linhas = [cabecalho.join(";")];
+        dados.forEach((r) => {
+          const vals = cabecalho.map((col) => {
+            const v = Array.isArray(r[col]) ? r[col].join("|") : (r[col] ?? "");
+            return `"${String(v).replace(/"/g, '""')}"`;
+          });
+          linhas.push(vals.join(";"));
+        });
+        const blob = new Blob(["\uFEFF" + linhas.join("\n")], { type: "text/csv;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "observatorio-acolhejuris-lgpd.csv";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+        logGA("serv_acolhe_export_csv");
+      });
+
+      $("btnLimparLocais").addEventListener("click", () => {
+        try { window.localStorage.removeItem(STORAGE_KEY_OBS); } catch {}
+        cacheColetivoNuvem = null;
+        renderizarObservatorio();
+      });
+
+      const calcPrazo = () => {
+        const iso = $("safeDataIni").value;
+        const dias = Number.parseInt($("safeDias").value || "0", 10);
+        if (!iso || Number.isNaN(dias)) return;
+        const [a, m, d] = iso.split("-").map(Number);
+        $("safeResultado").value = new Intl.DateTimeFormat("pt-BR").format(new Date(a, m - 1, d + dias, 12, 0, 0));
+      };
+      const hj = new Date();
+      $("safeDataIni").value = `${hj.getFullYear()}-${String(hj.getMonth() + 1).padStart(2, "0")}-${String(hj.getDate()).padStart(2, "0")}`;
+      calcPrazo();
+      $("safeDataIni").addEventListener("change", calcPrazo);
+      $("safeDias").addEventListener("input", calcPrazo);
+
+      if (window.location.hash === "#observatorio") ativarAba("panel-observatorio");
+      else renderizarObservatorio();
     };
-    const hj = new Date();
-    $("safeDataIni").value = `${hj.getFullYear()}-${String(hj.getMonth() + 1).padStart(2, "0")}-${String(hj.getDate()).padStart(2, "0")}`;
-    calcPrazo();
-    $("safeDataIni").addEventListener("change", calcPrazo);
-    $("safeDias").addEventListener("input", calcPrazo);
 
-    renderizarObservatorio();
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", iniciarAcolheJuris);
+    } else {
+      iniciarAcolheJuris();
+    }
   })();
+  </script>
+
+  <!-- Google Analytics 4 (GA4) — Telemetria Anônima LGPD (Sem envio de respostas sensíveis) -->
+  <script>
+    (function () {
+      var GA_ID = 'G-M0BZ2X91R9';
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+      document.head.appendChild(s);
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', GA_ID, { cookie_flags: 'SameSite=None;Secure' });
+    })();
+  </script>
+
+  <!-- PORTÃO DE ACESSO ROTATIVO (SINCRONIZADO COM CENTRAL, BIBLIOTECA E ASSISTENTE) -->
+  <script>
+    (function () {
+      // === CONFIGURAÇÃO MENSAL (MANTENHA IGUAL À CENTRAL, BIBLIOTECA E ASSISTENTE) ===
+      var CODIGO_VIGENTE = 'TJAM-DEZ26';
+      var CHAVE_STORAGE  = 'servidometro_codigo_ativo_v1';
+      var LINK_WHATSAPP  = 'https://chat.whatsapp.com/FOeSJMCV8E2CRctS3Lhfxs';
+      // ===============================================================================
+
+      var overlay = document.getElementById('servGateOverlay');
+      var form    = document.getElementById('servGateForm');
+      var input   = document.getElementById('servGateInput');
+      var erroBox = document.getElementById('servGateError');
+      var btnWpp  = document.getElementById('servGateWhatsappBtn');
+
+      if (!overlay || !form || !input) return;
+      if (btnWpp) btnWpp.href = LINK_WHATSAPP;
+
+      function logGateGA(ev) {
+        if (typeof window.gtag === 'function') {
+          try { window.gtag('event', ev); } catch (e) {}
+        }
+      }
+
+      function normalizarCodigo(str) {
+        return String(str || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+      }
+
+      var codigoAlvo = normalizarCodigo(CODIGO_VIGENTE);
+
+      function jaDesbloqueado() {
+        try {
+          return normalizarCodigo(window.localStorage.getItem(CHAVE_STORAGE)) === codigoAlvo;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function salvarDesbloqueio() {
+        try { window.localStorage.setItem(CHAVE_STORAGE, codigoAlvo); } catch (e) {}
+      }
+
+      if (!jaDesbloqueado()) {
+        overlay.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        document.body.classList.add('serv-gate-locked');
+        logGateGA('serv_acolhe_portao_exibido');
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (normalizarCodigo(input.value) === codigoAlvo) {
+          salvarDesbloqueio();
+          if (erroBox) erroBox.style.display = 'none';
+          overlay.classList.remove('is-open');
+          document.body.style.overflow = '';
+          document.body.classList.remove('serv-gate-locked');
+          logGateGA('serv_acolhe_portao_desbloqueado');
+        } else {
+          if (erroBox) erroBox.style.display = 'block';
+          input.focus();
+          input.select();
+          logGateGA('serv_acolhe_portao_codigo_invalido');
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (document.body.classList.contains('serv-gate-locked') && (e.ctrlKey || e.metaKey)) {
+          var k = e.key.toLowerCase();
+          if (k === 'p' || k === 's') e.preventDefault();
+        }
+      });
+    })();
+  </script>
+
+  <!-- PROTEÇÃO AUTORAL NA CÓPIA DE TRECHOS (IGNORA TEXTAREAS DE MINUTA — LEI Nº 9.610/1998) -->
+  <script>
+    (function () {
+      document.addEventListener('copy', function (e) {
+        if (e.target && (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT')) return;
+        var sel = window.getSelection ? window.getSelection().toString().trim() : '';
+        if (!sel || sel.length < 40) return;
+        var credito = '\n\n---\nFonte: Radar AcolheJuris — Projeto Servidômetro • Protegido pela Lei nº 9.610/1998.';
+        if (e.clipboardData) {
+          e.preventDefault();
+          e.clipboardData.setData('text/plain', sel + credito);
+        }
+      });
+    })();
   </script>
 </body>
 </html>
